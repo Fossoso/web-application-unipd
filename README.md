@@ -19,6 +19,6 @@ The goal of the project is to design a simple but complete web application that 
 ---
 
 ## Group Members
+- Cavalli Riccardo (2195319) - riccardo.cavalli@studenti.unipd.it
 - Tiberio Filippo (2158295) - filippo.tiberio@studenti.unipd.it
-- Angelica Zonta (2158814) - angelica.zonta@studenti.unipd.it
-
+- Zonta Angelica (2158814) - angelica.zonta@studenti.unipd.it
