@@ -1,0 +1,51 @@
+name: wise-docs
+
+services:
+  # single compilation
+  compile:
+    # create the image from the Dockerfile in the current folder
+    build: .
+    # bind the host to the container
+    volumes: 
+      - .:/doc
+    # generate a PDF file, without requiring interaction in case of errors, but helping to find them 
+    command: [
+      "-pdf", 
+      "-interaction=nonstopmode", 
+      "-file-line-error", 
+      "main.tex"
+    ]
+
+  # continuous compilation
+  watch:
+    # create the image from the Dockerfile in the current folder
+    build: .
+    # correct handling of interrupt signals (Ctrl+C)
+    init: true
+    # bind the host to the container
+    volumes: 
+      - .:/doc
+    # observe file changes and generate PDF accordingly (with proper error handling)  
+    command: [
+      "-pdf", 
+      "-pvc", 
+      "-interaction=nonstopmode", 
+      "-file-line-error", 
+      "main.tex"
+    ]
+    # the service requires an explicit call to start (not just a docker compose up command)
+    profiles:
+      - dev
+
+  # remove auxiliary files
+  clean:
+    # create the image from the Dockerfile in the current folder 
+    build: .
+    # bind the host to the container
+    volumes: 
+      - .:/doc
+    # clean the folder
+    command: ["-C", "main.tex"]
+    # the service requires an explicit call to start (not just a docker compose up command)
+    profiles:
+      - tools
