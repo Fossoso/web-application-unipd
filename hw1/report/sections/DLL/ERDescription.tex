@@ -1,0 +1,59 @@
+%! Date = 28/03/2026
+
+\subsection{Entity-Relationship (ER) Schema}
+The ER schema contains the following entities:
+
+\subsubsection*{Movie}
+The movie entity represents the films available on the platform for users to browse and rent. The attributes include:
+\texttt{movie\_ID}, which serves as the primary key and is a \texttt{SERIAL} number that auto-increments as soon as a new movie instance is added (type: \texttt{INT}),
+\texttt{title} (type: \texttt{VARCHAR}),
+\texttt{synopsis} (type: \texttt{TEXT}) representing the plot,
+\texttt{base\_price\_eur} (type: \texttt{REAL}) representing the price of the movie,
+\texttt{trailer} (type: \texttt{VARCHAR}) storing the YouTube link,
+\texttt{poster\_pic} (type: \texttt{VARCHAR}),
+\texttt{release\_year} (type: \texttt{INT}),
+\texttt{running\_time} (type: \texttt{INT}) storing the duration in minutes, and
+\texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{RatingPG} entity.
+
+Each movie must have one rating (1-1 relation: \texttt{HasRating} relationship), and can belong to 1-N genres (\texttt{HasGenre} relationship).
+Additionally, each movie can belong to 0-N categories (\texttt{HasCategory} relationship).
+Movies also have 0-N audio languages and 0-N subtitle languages, represented respectively by the \texttt{Dub} and \texttt{Subtitle} relationships (we assumed there can be silent films with no subtitles in the catalogue).
+
+Given the cardinalities, the tuples of
+\texttt{HasGenre},
+\texttt{HasCategory},
+\texttt{Dub}, and
+\texttt{Subtitle}
+relationships store \texttt{movie\_ID} alongside their respective foreign keys.
+
+\subsubsection*{RatingPG}
+This entity represents the parental classification of the movie (e.g., VM14). The attributes include:
+\texttt{rating\_ID}, which serves as the primary key (type: \texttt{SERIAL}),
+\texttt{name} (type: \texttt{VARCHAR}), and
+\texttt{description} (type: \texttt{TEXT}).
+It maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning a single rating classification can be associated with multiple movies.
+Because of the 1-N cardinality between \texttt{RatingPG} and \texttt{Movie}, the \texttt{HasRating} relationship collapses into the \texttt{Movie} entity, which stores the \texttt{rating\_ID} as a foreign key.
+
+\subsubsection*{Genre}
+
+\subsubsection*{Category}
+This entity represents the collections (such as ``OSCAR\textsuperscript{\textregistered} nominated and award-winning movies'') to which staff can add or remove movies. The attributes are
+\texttt{category\_ID} as the primary key (type: \texttt{SERIAL}),
+\texttt{name} (type: \texttt{VARCHAR}), and
+\texttt{description} (type: \texttt{TEXT}).
+%not sure
+This entity maintains a 1-N relationship with the \texttt{Movie} entity, with the tuples of the \texttt{HasCategory} relationship storing \texttt{category\_ID} and \texttt{movie\_ID}.
+
+\subsubsection*{Language}
+
+
+\subsubsection*{Worker}
+
+
+\subsubsection*{MovieRole}
+
+\subsubsection*{Credit}
+This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities. It represents the specific cast and crew information, tracking which worker played which role in a specific movie (such as ``director'' or ``actor''). The tuples of the Credit relationship store
+\texttt{movie\_ID},
+\texttt{worker\_ID}, and
+\texttt{role\_ID} as foreign keys.
