@@ -4,6 +4,7 @@
 The ER schema contains the following entities:
 
 \subsubsection*{Movie}
+
 The movie entity represents the films available on the platform for users to browse and rent. The attributes include:
 \texttt{movie\_ID}, which serves as the primary key and is a \texttt{SERIAL} number that auto-increments as soon as a new movie instance is added (type: \texttt{INT}),
 \texttt{title} (type: \texttt{VARCHAR}),
@@ -27,6 +28,7 @@ Given the cardinalities, the tuples of
 relationships store \texttt{movie\_ID} alongside their respective foreign keys.
 
 \subsubsection*{RatingPG}
+
 This entity represents the parental classification of the movie (e.g., VM14). The attributes include:
 \texttt{rating\_ID}, which serves as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
@@ -37,6 +39,7 @@ Because of the 1-N cardinality between \texttt{RatingPG} and \texttt{Movie}, the
 \subsubsection*{Genre}
 
 \subsubsection*{Category}
+
 This entity represents the collections (such as ``OSCAR\textsuperscript{\textregistered} nominated and award-winning movies'') to which staff can add or remove movies. The attributes are
 \texttt{category\_ID} as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
@@ -53,6 +56,7 @@ This entity maintains a 1-N relationship with the \texttt{Movie} entity, with th
 \subsubsection*{MovieRole}
 
 \subsubsection*{Credit}
+
 This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities. It represents the specific cast and crew information, tracking which worker played which role in a specific movie (such as ``director'' or ``actor''). The tuples of the Credit relationship store
 \texttt{movie\_ID},
 \texttt{worker\_ID}, and
