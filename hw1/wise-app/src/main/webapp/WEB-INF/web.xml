@@ -4,19 +4,31 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
          version="6.1">
 
-	<display-name>Movie Rent</display-name>
-	<description>Web Applications Project 2025/26</description>
-  
-  <!-- Default welcome files -->
-  <welcome-file-list>
-    <welcome-file>index.jsp</welcome-file>
-  </welcome-file-list>
+    <display-name>Movie Rent</display-name>
+    <description>Web Applications Project 2025/26</description>
 
-  <!-- Connection pooling to reduce the overhead of opening and closing database connections -->
-	<resource-ref>
-    <description>Database Connection Pool (via Tomcat)</description>
-    <res-ref-name>jdbc/wise</res-ref-name>
-    <res-type>javax.sql.DataSource</res-type>
-    <res-auth>Container</res-auth>
-  </resource-ref>
+    <!-- Default welcome files -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+
+    <servlet>
+        <servlet-name>DBCheckServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DBCheckServlet</servlet-name>
+        <url-pattern>/check_db</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- Connection pooling to reduce the overhead of opening and closing database connections -->
+    <resource-ref>
+        <description>Database Connection Pool (via Tomcat)</description>
+        <res-ref-name>jdbc/wise_db</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
 </web-app>
