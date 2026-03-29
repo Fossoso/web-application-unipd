@@ -9,6 +9,7 @@
     - verifica nella tabella `user` se l’utente esiste ed è attivo
     - controlla l’hash della password
     - associa i privilegi corretti
+    - instaura una sessione
 - Output:
     - Errore se il login fallisce
     - Redirect a `/home` se ha successo
@@ -37,51 +38,27 @@
     - verifica che l’utente non esista già
     - registra l’utente con ruolo `User`
 - Output:
-    - ❌ errore se fallisce
-    - ✅ redirect a `/home` se ha successo
+    - errore se fallisce
+    - redirect a `/home` se ha successo
 
 ---
 
-## Search Profile
+### View Personal Profile
 
-### Note progettuali
-
-- Barra di ricerca unica (film/utente?) oppure separata?
-- Pagina default con top 50 utenti? *(probabilmente no)*
-
-### Flusso
-
-- L’utente clicca su `search` / `search user`
-- Inserisce username e preme invio
+- L’utente va su `/user` (tramite apposito tasto in navbar)
 - Il sistema:
-    - cerca i profili corrispondenti
-    - mostra una lista
-    - mostra un avviso se nessun risultato
-
-### Permessi
-
-- **USER** → solo profili pubblici
-- **STAFF / ADMIN** → tutti i profili
+    - ritorna i dati dalla tabella `user`
+- Output:
+    - i dati del profilo dell'utente
 
 ---
 
-## Get Profile
+### Edit Personal Profile
 
-- L’utente clicca su un username
-- Il sistema apre:
-  `/user/{username}`
-
----
-
-## Edit Profile
-
-- L’utente va su `/user`
-- Clicca su **edit profile**
+- L’utente va su `/user` (tramite apposito tasto in navbar) -> Clicca su **edit profile** -> raggiunge `/edit-user`
 - Modifica:
     - nome
     - cognome
-    - bio
-    - immagine profilo (opzionale)
 - Il sistema:
     - aggiorna la tabella `user`
 - Output:
@@ -90,48 +67,83 @@
 
 ---
 
-## Delete Profile (Optional)
+### Delete Profile (Optional)
 
-- *(Non specificato)*
+- L’utente va su `/user` (tramite apposito tasto in navbar) -> Clicca su **delete profile** -> raggiunge `/delete-user`
+- Da conferma
+- Il sistema:
+    - aggiorna la tabella `user`
+- Output:
+    - Errore → avviso
+    - Successo → redirect a `/login`
+
+Nota: in caso di implementaziona va modificata la procedura di signIn
 
 ---
 
-# STAFF
+## STAFF
 
-## List All Profiles
+### List All Profiles
 
-- Già incluso nella search?
+- L’utente va su `/users` (tramite apposito tasto in navbar)
+- Il sistema:
+    - fornisce i dati dalla tabella `user`
+- Output:
+    - Errore → avviso
+    - Successo → visualizza una tabella (paginata?) con i dati degli utenti. In questa tabella c'è un link per ogni profilo che porta a `/user/{username}` (solo per gli utenti con ruolo `User`).
 
 ---
 
-## Edit Any Profile (Optional)
+
+### View Any Profile
 
 - Lo staff accede a `/user/{username}`
-- Modifica i campi
-- Il sistema aggiorna il database
+- Il sistema:
+    - ritorna i dati dalla tabella `user`
+- Output:
+    - Errore → avviso (anche se utente selezionato non ha ruolo `User`)
+    - Successo → redirect a `/users`
 
-### Nota
 
-- Possibile inviare notifica all’utente modificato?
+### Edit Any Profile (Optional)
+
+- Lo staff accede a `/user/{username}` -> Clicca su **edit profile** -> raggiunge `/edit-user/{username}`
+- Modifica:
+    - nome
+    - cognome
+    - email
+    - password (only if administrator)
+- Il sistema:
+    - aggiorna la tabella `user`
+- Output:
+    - Errore → avviso (in base ai ruoli)
+    - Successo → redirect a `/user/{username}`
 
 ---
 
-## Ban User
+### Delete Any Profile (Optional)
 
-- Lo staff accede a `/user/{username}`
-- Clicca su **ban user**
+- Lo staff accede a `/user/{username}` -> Clicca su **delete profile** -> raggiunge `/delete-user/{username}`
+- Da conferma
 - Il sistema:
-    - chiede conferma
-    - disabilita il profilo
+    - aggiorna la tabella `user`
+- Output:
+    - Errore → avviso (in base ai ruoli)
+    - Successo → redirect a `/user/{username}`
+---
+
+## ADMIN
+
+### Change Profile Role
+
+- Lo staff accede a `/user/{username}` -> Clicca su **change profile role** -> raggiunge `/edit-user/{username}/role`
+- Modifica il ruolo dell'utente
+- Il sistema:
+    - aggiorna la tabella `user`
+- Output:
+    - Errore → avviso (in base ai ruoli)
+    - Successo → redirect a `/user/{username}`
 
 ---
 
-# ADMIN
 
-## Change Profile Role
-
-- L’admin accede a `/user/{username}`
-- Clicca su **change role**
-- Il sistema:
-    - chiede conferma
-    - modifica il ruolo dell’utente
