@@ -48,6 +48,7 @@ From the root folder, choose the command that fits your needs:
   ```
 
 - **Fresh Start (Troubleshooting):**
+  
   ```bash
   docker compose build --no-cache
   ```
@@ -57,10 +58,30 @@ From the root folder, choose the command that fits your needs:
 Ideal for rapid and dynamic development. In this mode, you explicitly compile the .war file and mount it on the container running Tomcat. Requires a local installation of Maven and JDK.
 
   ```bash
-    - mvn clean package
-    - docker compose -f docker-compose.dev.yml up -d
+  - mvn clean package
+  - docker compose -f docker-compose.dev.yml up -d
   ```
 
 ### 3. Accessing the application
 
 Once the application is up and running, you can access it at `http://localhost:8080`.
+
+### 4. Troubleshooting
+
+Use these commands to resolve common issues.
+
+### Stop the Application
+
+To stop and remove containers, launch:
+
+  ```bash
+  docker compose down
+  ```
+
+### Full reset
+
+If you modify the `schema.sql` file and want to re-initialize the database from scratch, you must remove the persistent volumes (this will delete the data stored in the database!).
+
+  ```bash
+  docker compose down -v
+  ```

@@ -6,37 +6,42 @@ The ER schema contains the following entities:
 \subsubsection*{Movie}
 
 The movie entity represents the films available on the platform for users to browse and rent. The attributes include:
-\texttt{movie\_ID}, which serves as the primary key and is a \texttt{SERIAL} number that auto-increments as soon as a new movie instance is added (type: \texttt{INT}),
-\texttt{title} (type: \texttt{VARCHAR}),
-\texttt{synopsis} (type: \texttt{TEXT}) representing the plot,
-\texttt{base\_price\_eur} (type: \texttt{REAL}) representing the price of the movie,
-\texttt{trailer} (type: \texttt{VARCHAR}) storing the YouTube link,
-\texttt{poster\_pic} (type: \texttt{VARCHAR}),
-\texttt{release\_year} (type: \texttt{INT}),
-\texttt{running\_time} (type: \texttt{INT}) storing the duration in minutes, and
-\texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{RatingPG} entity.
+\begin{itemize}
+  \item \texttt{movie\_ID}, which serves as the primary key and is a \texttt{SERIAL} number that auto-increments as soon as a new movie instance is added (type: \texttt{INT})
+  \item \texttt{title} (type: \texttt{VARCHAR}), which is the English version of the movie title (not necessarily the original title)
+  \item \texttt{synopsis} (type: \texttt{TEXT}), representing the plot
+  \item \texttt{base\_price\_eur} (type: \texttt{REAL}), representing the basic price of the movie
+  \item \texttt{trailer} (type: \texttt{VARCHAR}), storing the YouTube link
+  \item \texttt{poster\_pic} (type: \texttt{VARCHAR}), storing the path of the image
+  \item \texttt{release\_year} (type: \texttt{INT}), which is the year of release in the United States
+  \item \texttt{running\_time} (type: \texttt{INT}), storing the duration in minutes
+  %\item \texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{RatingPG} entity.
+\end{itemize}
 
-Each movie must have one rating (1-1 relation: \texttt{HasRating} relationship), and can belong to 1-N genres (\texttt{HasGenre} relationship).
+\vspace{10pt}
+\noindent Each movie must have one rating (1-1 relation: \texttt{HasRating} relationship), and can belong to 1-N genres (\texttt{HasGenre} relationship).
 Additionally, each movie can belong to 0-N categories (\texttt{HasCategory} relationship).
-Movies also have 0-N audio languages and 0-N subtitle languages, represented respectively by the \texttt{Dub} and \texttt{Subtitle} relationships (we assumed there can be silent films with no subtitles in the catalogue).
+Movies also have 0-N audio languages and 0-N subtitle languages, represented respectively by the \texttt{Dub} and \texttt{Subtitle} relationships (we assumed there can be silent films in the catalogue,  therefore only with subtitles).
 
-Given the cardinalities, the tuples of
-\texttt{HasGenre},
-\texttt{HasCategory},
-\texttt{Dub}, and
-\texttt{Subtitle}
-relationships store \texttt{movie\_ID} alongside their respective foreign keys.
+%\noindent Given the cardinalities, the tuples of
+%\texttt{HasGenre},
+%\texttt{HasCategory},
+%\texttt{Dub}, and
+%\texttt{Subtitle}
+%relationships store \texttt{movie\_ID} alongside their %respective foreign keys.
 
 \subsubsection*{RatingPG}
 
-This entity represents the parental classification of the movie (e.g., VM14). The attributes include:
+This entity represents the parental classification of the movie (e.g., PG-13). The attributes include:
 \texttt{rating\_ID}, which serves as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
 \texttt{description} (type: \texttt{TEXT}).
 It maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning a single rating classification can be associated with multiple movies.
-Because of the 1-N cardinality between \texttt{RatingPG} and \texttt{Movie}, the \texttt{HasRating} relationship collapses into the \texttt{Movie} entity, which stores the \texttt{rating\_ID} as a foreign key.
+%Because of the 1-N cardinality between \texttt{RatingPG} %and \texttt{Movie}, the \texttt{HasRating} relationship %collapses into the \texttt{Movie} entity, which stores the %\texttt{rating\_ID} as a foreign key.
 
 \subsubsection*{Genre}
+
+This entity represents the genre of a movie. \texttt{Genre} has a 0-N relationship (\texttt{HasGenre}) with \texttt{Movie}. The attributes are \texttt{genre\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "horror", "action", and so on.
 
 \subsubsection*{Category}
 
@@ -44,20 +49,33 @@ This entity represents the collections (such as ``OSCAR\textsuperscript{\textreg
 \texttt{category\_ID} as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
 \texttt{description} (type: \texttt{TEXT}).
-%not sure
-This entity maintains a 1-N relationship with the \texttt{Movie} entity, with the tuples of the \texttt{HasCategory} relationship storing \texttt{category\_ID} and \texttt{movie\_ID}.
+This entity maintains a 0-N relationship with the \texttt{Movie} entity. This choice makes it easier for staff to manage categories, as they can create empty collections (for future use, for example).
+%with the tuples of the \texttt{HasCategory} relationship %storing \texttt{category\_ID} and \texttt{movie\_ID}.
 
 \subsubsection*{Language}
 
+This entity represents the language of a movie, referring to both audio and subtitles. The attributes are \texttt{lang\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "English", "Italian", and so on. \texttt{Language} has two 0-N relationships with \texttt{Movie}, one for audio (\texttt{Dub}) and one for subtitles (\texttt{Subtitle}).
 
 \subsubsection*{Worker}
 
+This entity represents a person who works in the film industry (actor, director, etc.). A worker can play multiple roles in the film industry (perhaps a director in one film, an actor in another), but he can also play multiple roles within the same movie (for example, both director and actor). Hence the idea of ​​creating a generic \texttt{Worker} entity. The primary key is \texttt{worker\_id} (type: SERIAL, an auto-incrementing number), then there are other attributes, such as: \texttt{name} (type: \texttt{VARCHAR}) and \texttt{surname} (type: \texttt{VARCHAR}).
 
 \subsubsection*{MovieRole}
 
+This entity represents the role a \texttt{Worker} is credited for in a \texttt{Movie}. The attributes are \texttt{role\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "actor", "director", and so on. As mentioned previously, there is a ternary relationship (\texttt{Credit}) between \texttt{MovieRole}, \texttt{Worker} and \texttt{Movie}.
+
+\vspace{20pt}
+\noindent Here are some particular relations:
+
 \subsubsection*{Credit}
 
-This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities. It represents the specific cast and crew information, tracking which worker played which role in a specific movie (such as ``director'' or ``actor''). The tuples of the Credit relationship store
-\texttt{movie\_ID},
-\texttt{worker\_ID}, and
-\texttt{role\_ID} as foreign keys.
+This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities. It represents the specific cast and crew information, tracking which worker played which role in a specific movie. The constraints are defined as follows:
+\begin{itemize}
+  \item \texttt{Worker}: 0-N relationship, meaning that a worker can be associated with zero or more credits across different movies and roles
+  \item \texttt{MovieRole}: 0-N relationship, meaning that a specific role can be associated with zero or more workers across different movies
+  \item \texttt{Movie}: 1-N relationship, meaning that each movie must have at least one credit, but tipically has many
+\end{itemize}
+%The tuples of the Credit relationship store
+%\texttt{movie\_ID},
+%\texttt{worker\_ID}, and
+%\texttt{role\_ID} as foreign keys.
