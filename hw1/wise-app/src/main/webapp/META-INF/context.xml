@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
   <!-- configure JNDI objects -->
-  <Resource name="jdbc/wise"
+  <Resource name="jdbc/wise_db"
     auth="Container"
     type="javax.sql.DataSource"
     factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
