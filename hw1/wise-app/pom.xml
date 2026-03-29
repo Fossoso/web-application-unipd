@@ -53,9 +53,18 @@
 			<artifactId>log4j-core</artifactId>
 			<version>${log4j.version}</version>
 		</dependency>
+
+		<!-- Syncs Log4j with Tomcat's lifecycle, preventing memory leaks by safely stopping background threads during local app reloads -->
+		<!-- <dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-web</artifactId>
+			<version>${log4j.version}</version>
+			<scope>runtime</scope>
+		</dependency> -->
+
 	</dependencies>
-	
-	<!-- build phase configuration -->	
+
+<!-- build phase configuration -->
 	<build>
 		<plugins>
 			<!-- project compilation -->
