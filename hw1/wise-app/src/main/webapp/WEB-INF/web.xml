@@ -23,6 +23,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.CreateAgeRatingServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>SearchMovieById</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
+    </servlet>
+
     <servlet-mapping>
         <servlet-name>DBCheckServlet</servlet-name>
         <url-pattern>/check_db</url-pattern>
@@ -30,7 +35,12 @@
 
     <servlet-mapping>
         <servlet-name>CreateAgeRating</servlet-name>
-        <url-pattern>/create_age_rating</url-pattern>
+        <url-pattern>/create-age-rating</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>SearchMovieById</servlet-name>
+        <url-pattern>/search-movie-by-id</url-pattern>
     </servlet-mapping>
 
 

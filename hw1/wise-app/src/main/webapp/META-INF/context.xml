@@ -11,4 +11,19 @@
     password="${DB_PASS}"
     closeMethod="close"
   />
+
+  <!-- application file system manager -->
+  <Resources>
+    <!-- 
+      Define a directory external to the application in which to store uploads.
+
+      In particular:
+      - "base" is the real directory on the file system of the server.
+      - "webAppMount" is the virtual path through which uploads will be accessible from the browser.
+    -->
+    <PostResources className="org.apache.catalina.webresources.DirResourceSet"
+      base="/usr/local/tomcat/uploads"
+      webAppMount="/uploads" 
+    />
+  </Resources>
 </Context>

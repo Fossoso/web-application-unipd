@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import it.unipd.dei.webapp.resource.AgeRating;
-import it.unipd.dei.webapp.resource.DBHealthCheck;
 import it.unipd.dei.webapp.resource.Movie;
 
 /**

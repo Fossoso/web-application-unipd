@@ -10,6 +10,11 @@ public final class Actions {
   public static final String CREATE_AGE_RATING = "CREATE_AGE_RATING";
 
   /**
+   * Searching for a movie by its ID
+   */
+  public static final String SEARCH_MOVIE_BY_ID = "SEARCH_MOVIE_BY_ID";
+
+  /**
    * This class can be neither instantiated nor sub-classed.
    */
   private Actions() {

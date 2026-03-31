@@ -46,7 +46,6 @@ services:
     environment:
       # special environment variable (used by catalina.sh)
       CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://db:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
-      UPLOAD_PATH: /usr/local/tomcat/uploads
     # the app only starts when the database has successfully passed the healthcheck
     depends_on:
       db:

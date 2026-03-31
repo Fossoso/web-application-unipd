@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Creates a new age rating in the database.
  */
-@WebServlet(name = "CreateAgeRating", value = "/create_age_rating")
+@WebServlet(name = "CreateAgeRating", value = "/create-age-rating")
 public final class CreateAgeRatingServlet extends AbstractDatabaseServlet {
 
   /**
@@ -32,7 +32,7 @@ public final class CreateAgeRatingServlet extends AbstractDatabaseServlet {
   public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
     // setup logging
     LogContext.setIPAddress(req.getRemoteAddr());
-    LogContext.setResource(Actions.CREATE_AGE_RATING);
+    LogContext.setAction(Actions.CREATE_AGE_RATING);
 
     // request parameters and models
     String name = null;
