@@ -12,7 +12,7 @@
 1. L'utente clicca sulla locandina di un film.
 2. L'utente raggiunge la pagina `/movie/{movie_ID}`.
 3. Il sistema esegue le query per popolare la scheda.
-4. **Query 1 (Dati base):** `SELECT * FROM Movie JOIN RatingPG` per recuperare `title`, `poster_pic`, `synopsis`, `base_price_eur`, `release_year`, `running_time`, `trailer` (link YouTube) e la classificazione (es. VM14).
+4. **Query 1 (Dati base):** `SELECT * FROM Movie JOIN AgeRating` per recuperare `title`, `poster_pic`, `synopsis`, `base_price_eur`, `release_year`, `running_time`, `trailer` (link YouTube) e la classificazione (es. VM14).
 5. **Query 2 (Generi):** `SELECT Genre.name FROM Genre JOIN HasGenre` usando il `movie_ID`.
 6. **Query 3 (Lingue):** `SELECT` su `Language` in `JOIN` con `Dub` (per l'audio) e `Subtitle` (per i sottotitoli).
 7. **Query 4 (Cast):** `SELECT Worker.name, Worker.surname, MovieRole.name FROM Worker JOIN Credit JOIN MovieRole` filtrando per `movie_ID` per ottenere registi e attori.
@@ -63,7 +63,7 @@
 
 ### 7. Caricamento e modifica film
 1. Lo staff raggiunge la pagina `/staff/movie-management`.
-2. Lo staff preme "Aggiungi nuovo film" e compila il form inserendo: Titolo, Sinossi, Prezzo base, Trailer (se disponibile), Poster, Anno d'uscita, Durata. Seleziona poi da menu a tendina la Classificazione (`RatingPG`), i Generi e le Lingue (audio e sottotitoli).
+2. Lo staff preme "Aggiungi nuovo film" e compila il form inserendo: Titolo, Sinossi, Prezzo base, Trailer (se disponibile), Poster, Anno d'uscita, Durata. Seleziona poi da menu a tendina la Classificazione (`AgeRating`), i Generi e le Lingue (audio e sottotitoli).
 3. Un'opzione è quella di dare la possibilità allo staff di aggiungere crediti, ovvero digitare nome e cognome di un worker, e selezionare un ruolo da menu a tendina. Se il worker non è presente nel sistema , viene restituito un errore.
 
     - Opzione alternativa: lo staff cerca un worker già presente nel sistema e ci aggancia un ruolo.

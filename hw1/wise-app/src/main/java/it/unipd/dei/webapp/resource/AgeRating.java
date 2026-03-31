@@ -1,12 +1,22 @@
 package it.unipd.dei.webapp.resource;
 
-public class RatingPG {
+public class AgeRating {
+  private final Long id;
   private final String name;
   private final String description;
 
-  public RatingPG(String name, String description) {
+  public AgeRating(Long id, String name, String description) {
+    this.id = id;
     this.name = name;
     this.description = description;
+  }
+
+  public AgeRating(String name, String description) {
+    this(null, name, description);
+  }
+
+  public Long getId() {
+    return id;
   }
 
   public String getName() {

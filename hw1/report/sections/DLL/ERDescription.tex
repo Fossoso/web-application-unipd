@@ -15,7 +15,7 @@ The movie entity represents the films available on the platform for users to bro
   \item \texttt{poster\_pic} (type: \texttt{VARCHAR}), storing the path of the image
   \item \texttt{release\_year} (type: \texttt{INT}), which is the year of release in the United States
   \item \texttt{running\_time} (type: \texttt{INT}), storing the duration in minutes
-  %\item \texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{RatingPG} entity.
+  %\item \texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{AgeRating} entity.
 \end{itemize}
 
 \vspace{10pt}
@@ -30,14 +30,14 @@ Movies also have 0-N audio languages and 0-N subtitle languages, represented res
 %\texttt{Subtitle}
 %relationships store \texttt{movie\_ID} alongside their %respective foreign keys.
 
-\subsubsection*{RatingPG}
+\subsubsection*{AgeRating}
 
-This entity represents the parental classification of the movie (e.g., PG-13). The attributes include:
+This entity represents the age classification of the movie (e.g., PG-13). The attributes include:
 \texttt{rating\_ID}, which serves as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
 \texttt{description} (type: \texttt{TEXT}).
-It maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning a single rating classification can be associated with multiple movies.
-%Because of the 1-N cardinality between \texttt{RatingPG} %and \texttt{Movie}, the \texttt{HasRating} relationship %collapses into the \texttt{Movie} entity, which stores the %\texttt{rating\_ID} as a foreign key.
+It maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning a single age classification can be associated with multiple movies.
+%Because of the 1-N cardinality between \texttt{AgeRating} %and \texttt{Movie}, the \texttt{HasRating} relationship %collapses into the \texttt{Movie} entity, which stores the %\texttt{rating\_ID} as a foreign key.
 
 \subsubsection*{Genre}
 

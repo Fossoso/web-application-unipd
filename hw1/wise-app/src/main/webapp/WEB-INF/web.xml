@@ -18,9 +18,19 @@
         <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>CreateAgeRating</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.CreateAgeRatingServlet</servlet-class>
+    </servlet>
+
     <servlet-mapping>
         <servlet-name>DBCheckServlet</servlet-name>
         <url-pattern>/check_db</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>CreateAgeRating</servlet-name>
+        <url-pattern>/create_age_rating</url-pattern>
     </servlet-mapping>
 
 

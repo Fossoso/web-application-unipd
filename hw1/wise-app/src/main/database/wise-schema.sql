@@ -81,10 +81,10 @@ CREATE TABLE "HasGenre" (
   PRIMARY KEY ("movie_id", "genre_id")
 );
 
-CREATE TABLE "RatingPG" (
-  "rating_id" int PRIMARY KEY,
-  "name" varchar,
-  "description" text
+CREATE TABLE AgeRating (
+  rating_id SERIAL PRIMARY KEY,
+  name VARCHAR(50) UNIQUE NOT NULL,
+  description TEXT NOT NULL
 );
 
 CREATE TABLE "Language" (
@@ -134,7 +134,7 @@ CREATE TABLE "HasCategory" (
   PRIMARY KEY ("movie_id", "category_id")
 );
 
-ALTER TABLE "Movie" ADD FOREIGN KEY ("rating") REFERENCES "RatingPG" ("rating_id") DEFERRABLE INITIALLY IMMEDIATE;
+ALTER TABLE "Movie" ADD FOREIGN KEY ("rating") REFERENCES "AgeRating" ("rating_id") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "HasGenre" ADD FOREIGN KEY ("movie_id") REFERENCES "Movie" ("movie_id") DEFERRABLE INITIALLY IMMEDIATE;
 
