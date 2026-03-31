@@ -1,0 +1,54 @@
+package it.unipd.dei.webapp.resource;
+
+/**
+ * Represents a language.
+ */
+public class Language {
+  /**
+   * The unique identifier of the language
+   */
+  private final Long id;
+
+  /**
+   * The name of the language
+   */
+  private final String name;
+
+  /**
+   * Creates a language with an associated id.
+   * 
+   * @param id the unique identifier.
+   * @param name the name.
+   */
+  public Language(Long id, String name) {
+    this.id = id;
+    this.name = name;
+  }
+
+  /**
+   * Creates a language.
+   * 
+   * @param name the name.
+   */
+  public Language(String name) {
+    this(null, name);
+  }
+
+  /**
+   * Returns the id.
+   * 
+   * @return the id.
+   */
+  public Long getId() {
+    return id;
+  }
+
+  /**
+   * Returns the name.
+   * 
+   * @return the name.
+   */
+  public String getName() {
+    return name;
+  }
+}
