@@ -73,6 +73,7 @@ CREATE TABLE Movie (
   rating INT NOT NULL,
   base_price_eur REAL NOT NULL,
   poster_pic VARCHAR(150) NOT NULL,
+  -- https://www.youtube.com/embed/{trailer}
   trailer VARCHAR(150)
 );
 

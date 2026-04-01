@@ -3,14 +3,17 @@ package it.unipd.dei.webapp.servlet;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.SQLException;
+import java.util.List;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
+import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.Worker;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -112,9 +115,37 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
         out.printf("<li>%s</li>%n", movie.getAgeRating().getName());
         out.printf("<li>%s</li>%n", movie.getAgeRating().getDescription());
         out.printf("</ul>%n");
+        out.printf("<li>Genres:</li>%n");
+        out.printf("<ul>%n");
+        for (int i = 0; i < movie.getGenres().size(); i++) {
+          out.printf("<li>%s</li>%n", movie.getGenres().get(i).getName());
+        }
+        out.printf("</ul>%n");
+        out.printf("<li>Audio Languages:</li>%n");
+        out.printf("<ul>%n");
+        for (int i = 0; i < movie.getAudios().size(); i++) {
+          out.printf("<li>%s</li>%n", movie.getAudios().get(i).getName());
+        }
+        out.printf("</ul>%n");
+        out.printf("<li>Subtitle Languages:</li>%n");
+        out.printf("<ul>%n");
+        for (int i = 0; i < movie.getSubtitles().size(); i++) {
+          out.printf("<li>%s</li>%n", movie.getSubtitles().get(i).getName());
+        }
+        out.printf("</ul>%n");
+        out.printf("<li>Cast:</li>%n");
+        out.printf("<ul>%n");
+        List<Credit> credits = movie.getCredits();
+        for (int i = 0; i < credits.size(); i++) {
+          Credit credit = (movie.getCredits().get(i));
+          if ("actor".equals(credit.getRole().getName().toLowerCase())) {
+            Worker worker = credit.getWorker();
+            out.printf("<li>%s %s</li>%n", worker.getName(), worker.getSurname()); 
+          }
+        }
+        out.printf("</ul>%n");
         out.printf("<li>Base Price: %s</li>%n", movie.getBasePriceEur());
         out.printf("</ul>%n");
-        out.printf("<ul>%n");
         out.printf("<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/%s\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>%n", movie.getTrailer());
       }
       

@@ -69,6 +69,11 @@ public class Movie {
   private final List<Language> subtitles;
 
   /**
+   * The list of credits
+   */
+  private final List<Credit> credits;
+
+  /**
    * Creates a movie with the help of {@link MovieBuilder}.
    * 
    * @param builder the builder containing the movie configuration.
@@ -86,6 +91,7 @@ public class Movie {
     this.genres = builder.genres;
     this.audios = builder.audios;
     this.subtitles = builder.subtitles;
+    this.credits = builder.credits;
   }
 
   /**
@@ -197,6 +203,15 @@ public class Movie {
   }
 
   /**
+   * Returns the list of credits.
+   * 
+   * @return the list of credits.
+   */
+  public List<Credit> getCredits() {
+    return credits;
+  }
+
+  /**
    * Returns a movie builder to construct a {@link Movie}.
    * 
    * @return a new movie builder instance.
@@ -221,6 +236,7 @@ public class Movie {
     private List<Genre> genres = new ArrayList<>();
     private List<Language> audios = new ArrayList<>();
     private List<Language> subtitles = new ArrayList<>();
+    private List<Credit> credits = new ArrayList<>();
 
     /**
      * Creates a movie builder.
@@ -357,6 +373,17 @@ public class Movie {
      */
     public MovieBuilder withSubtitles(List<Language> subtitles) {
       this.subtitles = subtitles;
+      return this;
+    }
+
+    /**
+     * Sets the list of credits.
+     * 
+     * @param credits the list of credits.
+     * @return the movie builder itself.
+     */
+    public MovieBuilder withCredits(List<Credit> credits) {
+      this.credits = credits;
       return this;
     }
 

@@ -8,6 +8,9 @@
 5. L'utente visualizza la homepage con le varie liste di film (es. "Oscar - Vincitori di sempre", "I più popolari").
 6. I caroselli hanno lunghezza limitata, mentre le categorie no.
 
+### 1.1 Visualizzare Categoria con Film associati
+1. categoria + info
+
 ### 2. Visualizzazione caratteristiche film
 1. L'utente clicca sulla locandina di un film.
 2. L'utente raggiunge la pagina `/movie/{movie_ID}`.
