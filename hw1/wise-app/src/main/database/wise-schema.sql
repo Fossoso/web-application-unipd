@@ -1,61 +1,66 @@
--- DRAFT FOR USER/RENT FLOWS!!!!!
-/* CREATE TYPE transaction_type AS ENUM (
-  'rent',
-  'extension',
-  'refund'
-);
+CREATE TYPE transaction_type AS ENUM (
+    'rent',
+    'extension',
+    'refund'
+    );
 
 CREATE TABLE User
 (
-    id          int PRIMARY KEY,
-    username    varchar,
-    password    varchar,
-    profile_pic varchar,
-    bio         varchar,
-    email       varchar,
-    first_name  varchar,
-    last_name   varchar,
-    isPublic    boolean,
-    role        int,
-    created     datetime,
-    last_update datetime,
-    isActive    boolean
+    "id"          int PRIMARY KEY,
+    "username"    varchar,
+    "password"    varchar,
+    "email"       varchar,
+    "first_name"  varchar,
+    "last_name"   varchar,
+    "role"        int,
+    "created"     timestamp,
+    "last_update" timestamp,
+    "isActive"    boolean
+);
+
+CREATE TABLE Likes
+(
+    "user"     int,
+    "movie"    int,
+    "hasLiked" int,
+    PRIMARY KEY ("user", "movie")
 );
 
 CREATE TABLE UserRole
 (
-    id          int PRIMARY KEY,
-    description varchar,
-    created     datetime,
-    last_update datetime,
-    isActive    boolean
+    "id"          int PRIMARY KEY,
+    "description" varchar,
+    "created"     timestamp,
+    "last_update" timestamp,
+    "isActive"    boolean
 );
 
 CREATE TABLE Rent
 (
-    id       int PRIMARY KEY,
-    user     int,
-    movie    int,
-    checkout datetime,
-    isActive boolean
+    "id"       int PRIMARY KEY,
+    "user"     int,
+    "movie"    int,
+    "checkout" timestamp,
+    "isActive" boolean
 );
 
 CREATE TABLE Rent_Expiration
 (
-    id         int PRIMARY KEY,
-    rent       int,
-    expiration datetime,
-    created    datetime
+    "id"         int PRIMARY KEY,
+    "rent"       int,
+    "expiration" timestamp,
+    "created"    timestamp
 );
 
 CREATE TABLE Transactions
 (
-    id      int PRIMARY KEY,
-    rent    int,
-    amount  real,
-    type    transaction_type,
-    created datetime
-); */
+    "id"      int PRIMARY KEY,
+    "rent"    int,
+    "amount"  real,
+    "type"    transaction_type,
+    "created" timestamp
+);
+
 
 -- DRAFT FOR DB CHECK!!!!!
 CREATE TABLE DB_CHECKS (
