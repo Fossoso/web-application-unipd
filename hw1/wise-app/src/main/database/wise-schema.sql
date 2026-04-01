@@ -4,7 +4,7 @@ CREATE TYPE transaction_type AS ENUM (
     'refund'
     );
 
-CREATE TABLE User
+CREATE TABLE AppUser
 (
     "id"          int PRIMARY KEY,
     "username"    varchar,
