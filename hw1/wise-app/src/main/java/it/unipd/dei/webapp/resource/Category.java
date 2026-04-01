@@ -20,7 +20,7 @@ public class Category {
     private final String description;
 
     /**
-     * Creates an age classification with an associated id.
+     * Creates a category with an associated id.
      *
      * @param id          the unique identifier.
      * @param name        the name.
@@ -33,7 +33,7 @@ public class Category {
     }
 
     /**
-     * Creates an category.
+     * Creates a category without an associated id.
      *
      * @param name        the name.
      * @param description the description.
@@ -42,7 +42,13 @@ public class Category {
         this(null, name, description);
     }
 
-    //Override con solo ID e name
+//    /**
+//     * Creates a category with only name.
+//     *
+//     * @param id   the unique identifier.
+//     * @param name the name.
+//     */
+//    public Category(Long id, String name) { this(null, name, null); }
 
     /**
      * Returns the id.

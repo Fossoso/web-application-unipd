@@ -21,10 +21,12 @@
 		<maven.compiler.release>21</maven.compiler.release>
 		<jakarta.servlet.version>6.1.0</jakarta.servlet.version>
 		<log4j.version>2.22.1</log4j.version>
-    <postgresql.version>42.7.2</postgresql.version>
+    	<postgresql.version>42.7.2</postgresql.version>
 		<compiler.plugin.version>3.12.1</compiler.plugin.version>
 		<war.plugin.version>3.4.0</war.plugin.version>
 		<javadoc.plugin.version>3.6.3</javadoc.plugin.version>
+		<jakarta.jstl.version>3.0.0</jakarta.jstl.version>
+		<glassfish.jstl.version>3.0.1</glassfish.jstl.version>
 	</properties>
 
 	<!-- project dependencies -->
@@ -52,6 +54,18 @@
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-core</artifactId>
 			<version>${log4j.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>jakarta.servlet.jsp.jstl</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+			<version>${jakarta.jstl.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.glassfish.web</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
+			<version>${glassfish.jstl.version}</version>
 		</dependency>
 
 		<!-- Syncs Log4j with Tomcat's lifecycle, preventing memory leaks by safely stopping background threads during local app reloads -->
