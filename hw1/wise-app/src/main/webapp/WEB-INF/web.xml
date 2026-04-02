@@ -4,14 +4,36 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
          version="6.1">
 
+    <!-- ======================== Application Info ======================== -->
     <display-name>Movie Rent</display-name>
     <description>Web Applications Project 2025/26</description>
 
-    <!-- Default welcome files -->
+    <!-- ======================== Welcome Files ========================== -->
     <welcome-file-list>
         <welcome-file>jsp/index.jsp</welcome-file>
     </welcome-file-list>
 
+    <!-- ======================== Filters ================================ -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>it.unipd.dei.webapp.filters.AuthFilter</filter-class>
+    </filter>
+    <!-- ======================== Filter Mappings ======================== -->
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/auth/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ======================== Servlets =============================== -->
+    <servlet>
+        <servlet-name>Login</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Logout</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.LogoutServlet</servlet-class>
+    </servlet>
 
     <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
@@ -28,6 +50,17 @@
         <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
     </servlet>
 
+    <!-- ======================== Servlet Mappings ======================= -->
+    <servlet-mapping>
+        <servlet-name>Login</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Logout</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
     <servlet-mapping>
         <servlet-name>DBCheckServlet</servlet-name>
         <url-pattern>/check_db</url-pattern>
@@ -43,8 +76,7 @@
         <url-pattern>/search-movie-by-id</url-pattern>
     </servlet-mapping>
 
-
-    <!-- Connection pooling to reduce the overhead of opening and closing database connections -->
+    <!-- ======================== Resources ============================== -->
     <resource-ref>
         <description>Database Connection Pool (via Tomcat)</description>
         <res-ref-name>jdbc/wise_db</res-ref-name>
