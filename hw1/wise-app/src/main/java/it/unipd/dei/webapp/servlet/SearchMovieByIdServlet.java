@@ -1,19 +1,16 @@
 package it.unipd.dei.webapp.servlet;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.sql.SQLException;
-import java.util.List;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.Worker;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,7 +29,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
    * 
    * @throws IOException if any error occurs during client/server communication.
    */
-  public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+  public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
     // setup logging
     LogContext.setIPAddress(req.getRemoteAddr());
     LogContext.setAction(Actions.SEARCH_MOVIE_BY_ID);
@@ -73,92 +70,12 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
       LOGGER.error("Cannot search for a movie: unexpected error while accessing the database", ex);
     }
 
-    // generating the HTML response
     try {
-      res.setContentType("text/html; charset=utf-8");
+      req.setAttribute("movie", movie);
+      req.setAttribute("message", m);
 
-      // get a stream to write the response
-      PrintWriter out = res.getWriter();
-
-      out.printf("<!DOCTYPE html>%n");
-
-      out.printf("<html lang=\"en\">%n");
-      out.printf("<head>%n");
-      out.printf("<meta charset=\"utf-8\">%n");
-      out.printf("<title>Search Movie</title>%n");
-      out.printf("</head>%n");
-
-      out.printf("<body>%n");
-      out.printf("<h1>Search Movie</h1>%n");
-      out.printf("<hr>%n");
-
-      if (m.isError()) {
-        out.printf("<ul>%n");
-        out.printf("<li>Error code: %s</li>%n", m.getErrorCode());
-        out.printf("<li>Message: %s</li>%n", m.getMessage());
-        out.printf("<li>Details: %s</li>%n", m.getErrorDetails());
-        out.printf("</ul>%n");
-      } else if (movie == null) {
-        out.printf("<p>%s</p>%n", m.getMessage());
-      } else {
-        out.printf("<p>%s</p>%n", m.getMessage());
-        // build the path to access the image
-        String posterPath = req.getContextPath() + "/uploads/" + movie.getPosterPic();
-        out.printf("<img src=\"%s\" width=\"200\" height=\"300\" alt=\"Poster of %s\">%n", posterPath, movie.getTitle());
-        out.printf("<ul>%n");
-        out.printf("<li>Title: %s</li>%n", movie.getTitle());
-        out.printf("<li>Synopsis: %s</li>%n", movie.getSynopsis());
-        out.printf("<li>Release Year: %s</li>%n", movie.getReleaseYear());
-        out.printf("<li>Running Time: %s</li>%n", movie.getRunningTime());
-        out.printf("<li>Age Classification:</li>%n");
-        out.printf("<ul>%n");
-        out.printf("<li>%s</li>%n", movie.getAgeRating().getName());
-        out.printf("<li>%s</li>%n", movie.getAgeRating().getDescription());
-        out.printf("</ul>%n");
-        out.printf("<li>Genres:</li>%n");
-        out.printf("<ul>%n");
-        for (int i = 0; i < movie.getGenres().size(); i++) {
-          out.printf("<li>%s</li>%n", movie.getGenres().get(i).getName());
-        }
-        out.printf("</ul>%n");
-        out.printf("<li>Audio Languages:</li>%n");
-        out.printf("<ul>%n");
-        for (int i = 0; i < movie.getAudios().size(); i++) {
-          out.printf("<li>%s</li>%n", movie.getAudios().get(i).getName());
-        }
-        out.printf("</ul>%n");
-        out.printf("<li>Subtitle Languages:</li>%n");
-        out.printf("<ul>%n");
-        for (int i = 0; i < movie.getSubtitles().size(); i++) {
-          out.printf("<li>%s</li>%n", movie.getSubtitles().get(i).getName());
-        }
-        out.printf("</ul>%n");
-        out.printf("<li>Cast:</li>%n");
-        out.printf("<ul>%n");
-        List<Credit> credits = movie.getCredits();
-        for (int i = 0; i < credits.size(); i++) {
-          Credit credit = (movie.getCredits().get(i));
-          if ("actor".equals(credit.getRole().getName().toLowerCase())) {
-            Worker worker = credit.getWorker();
-            out.printf("<li>%s %s</li>%n", worker.getName(), worker.getSurname()); 
-          }
-        }
-        out.printf("</ul>%n");
-        out.printf("<li>Base Price: %s</li>%n", movie.getBasePriceEur());
-        out.printf("</ul>%n");
-        out.printf("<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/%s\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>%n", movie.getTrailer());
-      }
-      
-      out.printf("</body>%n");
-
-      out.printf("</html>%n");
-
-      // flush the output stream buffer
-      out.flush();
-      
-      // close the output stream
-      out.close();
-    } catch (IOException ex) {
+      req.getRequestDispatcher("jsp/search-movie-by-id-result.jsp").forward(req, res);
+    } catch (Exception ex) {
       // critical error
       LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", id), ex);
       throw ex;
