@@ -36,6 +36,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>Register</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RegisterServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
     </servlet>
@@ -59,6 +64,11 @@
     <servlet-mapping>
         <servlet-name>Logout</servlet-name>
         <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Register</servlet-name>
+        <url-pattern>/register</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

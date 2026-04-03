@@ -22,10 +22,6 @@
                     <th colspan="2">Your Profile Information</th>
                 </tr>
                 <tr>
-                    <td><b>Username:</b></td>
-                    <td>${sessionScope.AppUser.username}</td>
-                </tr>
-                <tr>
                     <td><b>Email:</b></td>
                     <td>${sessionScope.AppUser.email}</td>
                 </tr>
