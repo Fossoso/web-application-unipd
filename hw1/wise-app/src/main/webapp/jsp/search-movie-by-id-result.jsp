@@ -50,6 +50,15 @@
             <li><c:out value="${subtitle.name}"/></li>
           </c:forEach>
         </ul>
+        <li>Director:</li>
+        <ul>
+          <c:forEach var="credit" items="${movie.credits}">
+            <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
+              <c:set var="worker" value="${credit.worker}"/>
+              <li><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></li>
+            </c:if>  
+          </c:forEach>
+        </ul>
         <li>Cast:</li>
         <ul>
           <c:forEach var="credit" items="${movie.credits}">

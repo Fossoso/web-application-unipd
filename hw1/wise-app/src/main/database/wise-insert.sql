@@ -49,7 +49,8 @@ INSERT INTO Worker (name, surname) VALUES
                                        ('James', 'Gunn'),
                                        ('Christopher', 'Nolan'),
                                        ('Denis', 'Villeneuve'),
-                                       ('Jack', 'Black');
+                                       ('Jack', 'Black'),
+                                       ('Ariana', 'Grande');
 
 -- 8. Link Categories using Subqueries
 INSERT INTO HasCategory (movie_id, category_id) VALUES
@@ -67,23 +68,21 @@ INSERT INTO Credit (movie_id, worker_id, role_id) VALUES
                                                       ((SELECT movie_id FROM Movie WHERE title = 'Oppenheimer'), (SELECT worker_id FROM Worker WHERE surname = 'Nolan'), (SELECT role_id FROM MovieRole WHERE name = 'Director')),
                                                       ((SELECT movie_id FROM Movie WHERE title = 'Dune: Part Two'), (SELECT worker_id FROM Worker WHERE surname = 'Villeneuve'), (SELECT role_id FROM MovieRole WHERE name = 'Director')),
                                                       -- Actors
-                                                      ((SELECT movie_id FROM Movie WHERE title = 'A Minecraft Movie'), (SELECT worker_id FROM Worker WHERE surname = 'Black'), (SELECT role_id FROM MovieRole WHERE name = 'Actor'));
+                                                      ((SELECT movie_id FROM Movie WHERE title = 'A Minecraft Movie'), (SELECT worker_id FROM Worker WHERE surname = 'Black'), (SELECT role_id FROM MovieRole WHERE name = 'Actor')),
+                                                      ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT worker_id FROM Worker WHERE surname = 'Grande'), (SELECT role_id FROM MovieRole WHERE name = 'Actor'));
 
 -- 10. Additional Linkage (Using direct IDs)
 INSERT INTO HasGenre (movie_id, genre_id) VALUES
-                                              (1, 1),
-                                              (1, 2),
-                                              (1, 3),
-                                              (1, 4),
-                                              (1, 5);
+                                              ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT genre_id FROM Genre WHERE name = 'Musical')),
+                                              ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT genre_id FROM Genre WHERE name = 'Fantasy')),
+                                              ((SELECT movie_id FROM Movie WHERE title = 'A Minecraft Movie'), (SELECT genre_id FROM Genre WHERE name = 'Action')),
+                                              ((SELECT movie_id FROM Movie WHERE title = 'A Minecraft Movie'), (SELECT genre_id FROM Genre WHERE name = 'Adventure')),
+                                              ((SELECT movie_id FROM Movie WHERE title = 'Oppenheimer'), (SELECT genre_id FROM Genre WHERE name = 'Thriller'));
 
 INSERT INTO Audio (movie_id, lang) VALUES
-    (1, 1);
+    ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'English'));
 
 INSERT INTO Subtitle (movie_id, lang) VALUES
-                                          (1, 1),
-                                          (1, 2),
-                                          (1, 3);
-
-INSERT INTO Credit (movie_id, worker_id, role_id) VALUES
-    (1, 1, 1);
+                                          ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'English')),
+                                          ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Italian')),
+                                          ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Spanish'));

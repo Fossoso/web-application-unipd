@@ -1,4 +1,4 @@
-# avoid conflicts in case there is a file named, for exmpale, "clean"
+# avoid conflicts in case there is a file named, for example, "clean"
 .PHONY: compile watch clean
 
 # compile in a temporary container

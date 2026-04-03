@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Searches for a movie by its ID.
  */
-@WebServlet(name = "SearchMovieById", value = "/search-movie-by-id")
+@WebServlet(name = "SearchMovieById", value = "/movie")
 public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
   /**
@@ -27,6 +27,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
    * @param req the HTTP request from the client.
 	 * @param res the HTTP response from the server.
    * 
+   * @throws ServletException if a server-side error occurs.
    * @throws IOException if any error occurs during client/server communication.
    */
   public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

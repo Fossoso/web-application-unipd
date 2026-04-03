@@ -88,10 +88,10 @@ public class Movie {
     this.basePriceEur = builder.basePriceEur;
     this.posterPic = builder.posterPic;
     this.trailer = builder.trailer;
-    this.genres = builder.genres;
-    this.audios = builder.audios;
-    this.subtitles = builder.subtitles;
-    this.credits = builder.credits;
+    this.genres = List.copyOf(builder.genres);
+    this.audios = List.copyOf(builder.audios);
+    this.subtitles = List.copyOf(builder.subtitles);
+    this.credits = List.copyOf(builder.credits);
   }
 
   /**

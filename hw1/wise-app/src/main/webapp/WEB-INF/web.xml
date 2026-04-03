@@ -55,6 +55,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>MovieCatalog</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.MovieCatalogServlet</servlet-class>
+    </servlet>
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>Login</servlet-name>
@@ -83,7 +88,12 @@
 
     <servlet-mapping>
         <servlet-name>SearchMovieById</servlet-name>
-        <url-pattern>/search-movie-by-id</url-pattern>
+        <url-pattern>/movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>MovieCatalog</servlet-name>
+        <url-pattern>/catalog</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
