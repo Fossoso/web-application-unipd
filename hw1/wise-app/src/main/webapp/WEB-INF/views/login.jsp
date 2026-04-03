@@ -27,7 +27,7 @@
     </form>
 
     <c:if test="${not empty param.error}">
-        <p style="color:red;" role="alert">Credenziali errate</p>
+        <p style="color:red;" role="alert">Wrong credentials</p>
     </c:if>
 
     <c:if test="${not empty message}">

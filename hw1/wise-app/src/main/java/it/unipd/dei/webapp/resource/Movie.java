@@ -2,12 +2,13 @@ package it.unipd.dei.webapp.resource;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.core.JsonGenerator;
 
 /**
  * Represents a movie.
  * Since this is a very complex object, the Builder pattern helps you construct it (by providing a Fluent API).
  */
-public class Movie {
+public class Movie extends AbstractResource {
   /**
    * The unique identifier of the movie
    */
@@ -211,6 +212,76 @@ public class Movie {
     return credits;
   }
 
+
+  /**
+   * Writes the JSON representation of the movie role.
+   *
+   * @param jg the generator to use for writing.
+   * @throws Exception if an error occurs during JSON writing.
+   */
+  @Override
+  public void writeJSON(JsonGenerator jg) throws Exception {
+    jg.writeStartObject();
+
+    // Mandatory/Basic fields (Safely checked in case builder missed them)
+    if (id != null) {
+      jg.writeNumberField("id", id);
+    }
+    if (title != null && !title.isEmpty()) {
+      jg.writeStringField("title", title);
+    }
+    if (posterPic != null && !posterPic.isEmpty()) {
+      jg.writeStringField("poster-pic", posterPic);
+    }
+    if (basePriceEur > 0) { //(Assumes there are no free movies)
+      jg.writeNumberField("base-price-eur", basePriceEur);
+    }
+
+    // Optional basic fields
+    if (synopsis != null && !synopsis.isEmpty()) {
+      jg.writeStringField("synopsis", synopsis);
+    }
+
+    // Primitives default to 0, so we check if they are greater than 0
+    if (releaseYear > 0) {
+      jg.writeNumberField("release-year", releaseYear);
+    }
+    if (runningTime > 0) {
+      jg.writeNumberField("running-time", runningTime);
+    }
+
+    if (trailer != null && !trailer.isEmpty()) {
+      jg.writeStringField("trailer", trailer);
+    }
+
+    if (ageRating != null) {
+      jg.writeFieldName("age-rating");
+      ageRating.writeJSON(jg);
+    }
+
+    // Lists (Omitted entirely if empty)
+    writeArray(jg, "genres", genres);
+    writeArray(jg, "audios", audios);
+    writeArray(jg, "subtitles", subtitles);
+    writeArray(jg, "credits", credits);
+
+    jg.writeEndObject();
+  }
+
+  // Private helper to keep the main method clean
+  private void writeArray(JsonGenerator jg, String fieldName, List<? extends AbstractResource> list) throws Exception {
+    // Only write the array field if the list actually contains items
+    if (list != null && !list.isEmpty()) {
+      jg.writeArrayFieldStart(fieldName);
+      for (AbstractResource item : list) {
+        if (item != null) {
+          item.writeJSON(jg);
+        }
+      }
+    }
+    jg.writeEndArray();
+  }
+
   /**
    * Returns a movie builder to construct a {@link Movie}.
    * 
@@ -397,4 +468,5 @@ public class Movie {
       return new Movie(this);
     }
   }
+
 }

@@ -41,6 +41,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>ViewProfile</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ViewProfileServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
     </servlet>
@@ -60,6 +65,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.MovieCatalogServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>Person</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.PersonServlet</servlet-class>
+    </servlet>
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>Login</servlet-name>
@@ -74,6 +84,11 @@
     <servlet-mapping>
         <servlet-name>Register</servlet-name>
         <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ViewProfile</servlet-name>
+        <url-pattern>/profile</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
@@ -94,6 +109,11 @@
     <servlet-mapping>
         <servlet-name>MovieCatalog</servlet-name>
         <url-pattern>/catalog</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Person</servlet-name>
+        <url-pattern>/auth/person/*</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

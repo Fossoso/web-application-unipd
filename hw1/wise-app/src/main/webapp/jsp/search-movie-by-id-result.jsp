@@ -64,7 +64,10 @@
           <c:forEach var="credit" items="${movie.credits}">
             <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
               <c:set var="worker" value="${credit.worker}"/>
-              <li><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></li>
+              <li>
+                <a href="${pageContext.request.contextPath}/auth/person?id=${credit.worker.id}">
+                <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></a>
+              </li>
             </c:if>  
           </c:forEach>
         </ul>

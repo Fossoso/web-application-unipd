@@ -11,16 +11,26 @@ import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.Movie;
 
 /**
- * Searches for all movies in which a specific worker participated.
- * Based on the Credit ternary relationship.
+ * Retrieves the profile information of a worker (name and surname) and
+ * searches for all movies in which they participated.
+ * <p>
+ * This DAO executes two separate queries to ensure the worker's data is retrieved
+ * even if they currently have no associated movies in the database.
+ * </p>
  */
 public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
 
     /**
-     * The SQL statement to be executed.
+     * The SQL statement to retrieve the worker's personal information.
+     */
+    private static final String STATEMENT_WORKER =
+            "SELECT name, surname FROM Worker WHERE worker_id = ?";
+
+    /**
+     * The SQL statement to retrieve the movies.
      * Joins Movie with Credit to filter by worker_id and joins with AgeRating for complete movie data.
      */
-    private static final String STATEMENT =
+    private static final String STATEMENT_MOVIES =
             "SELECT DISTINCT m.*, ar.name AS rating_name, ar.description AS rating_description " +
                     "FROM Movie AS m " +
                     "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
@@ -33,8 +43,18 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
     private final Long workerId;
 
     /**
-     * Creates a new object to search for movies by worker ID.
-     * @param con the database connection.
+     * The retrieved first name of the worker.
+     */
+    private String workerName;
+
+    /**
+     * The retrieved surname of the worker.
+     */
+    private String workerSurname;
+
+    /**
+     * Creates a new object to search for a worker's info and their associated movies.
+     * * @param con the database connection.
      * @param workerId the ID of the worker.
      */
     public SearchMoviesByWorkerIdDAO(final Connection con, final Long workerId) {
@@ -45,46 +65,86 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
     @Override
     protected final void doAccess() throws SQLException {
 
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
+        PreparedStatement pstmtWorker = null;
+        ResultSet rsWorker = null;
 
-        // results of the search
+        PreparedStatement pstmtMovies = null;
+        ResultSet rsMovies = null;
+
+        // Results of the search
         final List<Movie> movies = new ArrayList<>();
 
         try {
-            pstmt = con.prepareStatement(STATEMENT);
-            pstmt.setLong(1, workerId);
+            // --- 1. Fetch the Worker's Name and Surname ---
+            pstmtWorker = con.prepareStatement(STATEMENT_WORKER);
+            pstmtWorker.setLong(1, workerId);
+            rsWorker = pstmtWorker.executeQuery();
 
-            rs = pstmt.executeQuery();
+            if (rsWorker.next()) {
+                this.workerName = rsWorker.getString("name");
+                this.workerSurname = rsWorker.getString("surname");
+            } else {
+                LOGGER.warn("Worker with ID {} not found in the database.", workerId);
+                // If no worker is found, fields remain null
+            }
 
-            while (rs.next()) {
-                // new movie object
+            // --- 2. Fetch the Movies ---
+            pstmtMovies = con.prepareStatement(STATEMENT_MOVIES);
+            pstmtMovies.setLong(1, workerId);
+            rsMovies = pstmtMovies.executeQuery();
+
+            while (rsMovies.next()) {
+                // Instantiate a new movie object using the builder pattern
                 Movie movie = Movie.builder()
-                        .withId(rs.getLong("movie_id"))
-                        .withTitle(rs.getString("title"))
-                        .withSynopsis(rs.getString("synopsis"))
-                        .withReleaseYear(rs.getInt("release_year"))
-                        .withRunningTime(rs.getInt("running_time"))
-                        .withAgeRating(new AgeRating(rs.getString("rating_name"), rs.getString("rating_description")))
-                        .withBasePriceEur(rs.getDouble("base_price_eur"))
-                        .withPosterPic(rs.getString("poster_pic"))
-                        .withTrailer(rs.getString("trailer"))
+                        .withId(rsMovies.getLong("movie_id"))
+                        .withTitle(rsMovies.getString("title"))
+                        .withSynopsis(rsMovies.getString("synopsis"))
+                        .withReleaseYear(rsMovies.getInt("release_year"))
+                        .withRunningTime(rsMovies.getInt("running_time"))
+                        .withAgeRating(new AgeRating(rsMovies.getString("rating_name"), rsMovies.getString("rating_description")))
+                        .withBasePriceEur(rsMovies.getDouble("base_price_eur"))
+                        .withPosterPic(rsMovies.getString("poster_pic"))
+                        .withTrailer(rsMovies.getString("trailer"))
                         .build();
 
-                movies.add(movie); // we add every movie to the list
+                movies.add(movie);
             }
 
-            LOGGER.info("Successfully retrieved %d movies for worker with ID %d", movies.size(), workerId);
+            LOGGER.info("Successfully retrieved profile info and %d movies for worker with ID %d", movies.size(), workerId);
+
         } finally {
-            if (rs != null) {
-                rs.close();
+            // Safely close all database resources in reverse order of their opening
+            if (rsWorker != null) {
+                rsWorker.close();
             }
-
-            if (pstmt != null) {
-                pstmt.close();
+            if (pstmtWorker != null) {
+                pstmtWorker.close();
+            }
+            if (rsMovies != null) {
+                rsMovies.close();
+            }
+            if (pstmtMovies != null) {
+                pstmtMovies.close();
             }
         }
 
-        this.outputParam = movies; // Sets the output parameter that can be retrieved by getOutputParam()
+        // Sets the output parameter that can be retrieved by getOutputParam()
+        this.outputParam = movies;
+    }
+
+    /**
+     * Gets the first name of the retrieved worker.
+     * * @return the worker's name, or null if the worker was not found.
+     */
+    public String getWorkerName() {
+        return workerName;
+    }
+
+    /**
+     * Gets the surname of the retrieved worker.
+     * * @return the worker's surname, or null if the worker was not found.
+     */
+    public String getWorkerSurname() {
+        return workerSurname;
     }
 }

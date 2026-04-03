@@ -37,7 +37,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
   }
 
   @Override
-  protected final void doAccess() throws SQLException {
+  protected void doAccess() throws SQLException {
 
     PreparedStatement pstmt = null;
 
