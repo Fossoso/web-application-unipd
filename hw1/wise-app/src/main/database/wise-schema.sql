@@ -6,10 +6,9 @@ CREATE TYPE transaction_type AS ENUM (
 
 CREATE TABLE AppUser
 (
-    "id"          int PRIMARY KEY,
-    "username"    varchar,
+    "id"          SERIAL PRIMARY KEY,
     "password"    varchar,
-    "email"       varchar,
+    "email"       varchar NOT NULL UNIQUE,
     "first_name"  varchar,
     "last_name"   varchar,
     "role"        int,
