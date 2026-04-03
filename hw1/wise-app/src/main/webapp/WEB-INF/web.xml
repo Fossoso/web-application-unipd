@@ -113,7 +113,7 @@
 
     <servlet-mapping>
         <servlet-name>Person</servlet-name>
-        <url-pattern>/auth/person/*</url-pattern>
+        <url-pattern>/person/*</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
