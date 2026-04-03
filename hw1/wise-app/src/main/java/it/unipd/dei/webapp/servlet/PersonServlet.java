@@ -47,31 +47,21 @@ public class PersonServlet extends AbstractDatabaseServlet {
 
         try {
             // Extract the extra path information after /auth/person
-            String pathInfo = req.getPathInfo();
+            String idParam = req.getParameter("id");
 
             // Handle invalid bare requests (e.g., "/auth/person" or "/auth/person/")
-            if (pathInfo == null || pathInfo.equals("/")) {
+            if (idParam == null || idParam.trim().isEmpty()) {
                 LOGGER.warn("No ID provided in the URL.");
-                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing person ID. Correct format: /auth/person/{id}");
-                return;
-            }
-
-            // Extract the ID by removing the leading slash
-            String idString = pathInfo.substring(1);
-
-            // Prevent URLs with extra sub-paths (e.g., "/auth/person/5/extra")
-            if (idString.contains("/")) {
-                LOGGER.warn("Invalid URL format containing extra slashes: " + pathInfo);
-                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid URL format.");
+                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing person ID. Correct format: /auth/person?id={id}");
                 return;
             }
 
             Long workerId;
             try {
                 // Attempt to parse the ID into a Long object
-                workerId = Long.parseLong(idString);
+                workerId = Long.parseLong(idParam);
             } catch (NumberFormatException e) {
-                LOGGER.warn("The provided ID is not a valid number: " + idString);
+                LOGGER.warn("The provided ID is not a valid number: " + idParam);
                 res.sendError(HttpServletResponse.SC_BAD_REQUEST, "The person ID must be a valid numeric format.");
                 return;
             }
@@ -88,7 +78,8 @@ public class PersonServlet extends AbstractDatabaseServlet {
 
             req.getRequestDispatcher("/WEB-INF/views/person.jsp").forward(req, res);
 
-        } catch (SQLException e) {
+        }
+        catch (SQLException e) {
             LOGGER.error("Error retrieving the filmography for the worker.", e);
             req.setAttribute("message", new Message("Internal database access error.", "E500", e.getMessage()));
 

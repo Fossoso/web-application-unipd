@@ -41,7 +41,7 @@
                 Duration: <c:out value="${movie.runningTime}"/> min<br/>
                 Price: €<c:out value="${movie.basePriceEur}"/><br/>
 
-                <a href="<c:url value='/auth/movie/${movie.id}'/>">View Details</a>
+                <a href="<c:url value='/search-movie-by-id?id=${movie.id}'/>">View Details</a>
             </div>
         </c:forEach>
     </c:otherwise>
