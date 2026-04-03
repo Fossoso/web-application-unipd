@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class CategoryWithMovies {
 
     /**
-     * The category details (id, name, description).
+     * The category details.
      */
     private final Category category;
 
@@ -19,8 +19,8 @@ public class CategoryWithMovies {
     private final List<Movie> movies;
 
     /**
-     * Creates a new CategoryMovies object.
-     * * @param category the category details.
+     * Creates a new CategoryWithMovies object.
+     * @param category the category details.
      * @param movies   the list of movies in this category.
      */
     public CategoryWithMovies(Category category, List<Movie> movies) {

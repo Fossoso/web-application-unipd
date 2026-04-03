@@ -42,13 +42,15 @@ public class Category {
         this(null, name, description);
     }
 
-//    /**
-//     * Creates a category with only name.
-//     *
-//     * @param id   the unique identifier.
-//     * @param name the name.
-//     */
-//    public Category(Long id, String name) { this(null, name, null); }
+    /**
+    * Creates a category with only name.
+     *
+     * @param id   the unique identifier.
+     * @param name the name.
+     */
+    public Category(Long id, String name) { 
+        this(id, name, null); 
+    }
 
     /**
      * Returns the id.
