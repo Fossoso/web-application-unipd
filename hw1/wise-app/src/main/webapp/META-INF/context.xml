@@ -9,7 +9,15 @@
     url="${DB_URL}"
     username="${DB_USER}"
     password="${DB_PASS}"
-    closeMethod="close"
+    maxActive="50"
+    minIdle="10"
+    maxWait="10000"
+    initialSize="5"
+    timeBetweenEvictionRunsMillis="30000"
+    testOnBorrow="true"
+    validationQuery="SELECT 1"
+    removeAbandonedTimeout="60"
+    removeAbandoned="true"
   />
 
   <!-- application file system manager -->
