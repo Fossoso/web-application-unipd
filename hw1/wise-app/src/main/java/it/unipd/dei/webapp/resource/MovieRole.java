@@ -1,9 +1,11 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.core.JsonGenerator;
+
 /**
  * Represents a movie role.
  */
-public class MovieRole {
+public class MovieRole extends AbstractResource {
   /**
    * The unique identifier of the role
    */
@@ -50,5 +52,19 @@ public class MovieRole {
    */
   public String getName() {
     return name;
+  }
+
+  /**
+   * Writes the JSON representation of the movie role.
+   *
+   * @param jg the generator to use for writing.
+   * @throws Exception if an error occurs during JSON writing.
+   */
+  @Override
+  public void writeJSON(JsonGenerator jg) throws Exception {
+    jg.writeStartObject();
+    jg.writeNumberField("id", id);
+    jg.writeStringField("name", name);
+    jg.writeEndObject();
   }
 }

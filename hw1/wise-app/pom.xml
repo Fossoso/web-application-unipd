@@ -27,6 +27,7 @@
         <javadoc.plugin.version>3.6.3</javadoc.plugin.version>
         <jakarta.jstl.version>3.0.0</jakarta.jstl.version>
         <glassfish.jstl.version>3.0.1</glassfish.jstl.version>
+        <jackson.version>2.14.2</jackson.version>
     </properties>
 
     <!-- project dependencies -->
@@ -66,6 +67,12 @@
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
             <version>${glassfish.jstl.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
 
         <!-- Syncs Log4j with Tomcat's lifecycle, preventing memory leaks by safely stopping background threads during local app reloads -->

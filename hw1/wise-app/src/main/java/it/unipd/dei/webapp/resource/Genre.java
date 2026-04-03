@@ -1,9 +1,11 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.core.JsonGenerator;
+
 /**
  * Represents a genre.
  */
-public class Genre {
+public class Genre extends AbstractResource {
   /**
    * The unique identifier of the genre
    */
@@ -16,7 +18,7 @@ public class Genre {
 
   /**
    * Creates a genre with an associated id.
-   * 
+   *
    * @param id the unique identifier.
    * @param name the name.
    */
@@ -27,7 +29,7 @@ public class Genre {
 
   /**
    * Creates a genre.
-   * 
+   *
    * @param name the name.
    */
   public Genre(String name) {
@@ -36,7 +38,7 @@ public class Genre {
 
   /**
    * Returns the id.
-   * 
+   *
    * @return the id.
    */
   public Long getId() {
@@ -45,10 +47,27 @@ public class Genre {
 
   /**
    * Returns the name.
-   * 
+   *
    * @return the name.
    */
   public String getName() {
     return name;
   }
+
+
+
+  /**
+   * Writes the JSON representation of the movie role.
+   *
+   * @param jg the generator to use for writing.
+   * @throws Exception if an error occurs during JSON writing.
+   */
+  @Override
+  public void writeJSON(JsonGenerator jg) throws Exception {
+    jg.writeStartObject();
+    jg.writeNumberField("id", id);
+    jg.writeStringField("name", name);
+    jg.writeEndObject();
+  }
+
 }
