@@ -41,6 +41,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>ViewProfile</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ViewProfileServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
     </servlet>
@@ -69,6 +74,11 @@
     <servlet-mapping>
         <servlet-name>Register</servlet-name>
         <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ViewProfile</servlet-name>
+        <url-pattern>/profile</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
