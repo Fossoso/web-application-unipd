@@ -15,12 +15,12 @@ public class AppUser implements Serializable {
     private String email;
     private String firstName;
     private String lastName;
-    private int role;
+    private Role role;
     private Timestamp created;
     private Timestamp lastUpdate;
     private boolean isActive;
 
-    public AppUser(int id, String password, String email, String firstName, String lastName, int role, Timestamp created, Timestamp lastUpdate, boolean isActive) {
+    public AppUser(int id, String password, String email, String firstName, String lastName, Role role, Timestamp created, Timestamp lastUpdate, boolean isActive) {
         this.id = id;
         this.password = password;
         this.email = email;
@@ -41,7 +41,22 @@ public class AppUser implements Serializable {
     }
 
     public static AppUser fromDBRow(ResultSet rs) throws SQLException {
-        return new UserBuilder().id(rs.getInt("id")).email(rs.getString("email")).password(rs.getString("password")).firstName(rs.getString("first_name")).lastName(rs.getString("last_name")).role(rs.getInt("role")).created(rs.getTimestamp("created")).lastUpdate(rs.getTimestamp("last_update")).isActive(rs.getBoolean("isActive")).build();
+
+        Role userRole = new Role.RoleBuilder()
+                .id(rs.getInt("role"))
+                .description(rs.getString("description"))
+                .build();
+
+        return new UserBuilder()
+                .id(rs.getInt("id"))
+                .email(rs.getString("email"))
+                .password(rs.getString("password"))
+                .firstName(rs.getString("first_name"))
+                .lastName(rs.getString("last_name"))
+                .role(userRole)
+                .created(rs.getTimestamp("created"))
+                .lastUpdate(rs.getTimestamp("last_update"))
+                .isActive(rs.getBoolean("isActive")).build();
     }
 
     @Override
@@ -52,39 +67,30 @@ public class AppUser implements Serializable {
     public int getId() {
         return id;
     }
-
     public String getPassword() {
         return password;
     }
-
     public String getEmail() {
         return email;
     }
-
     public String getFirstName() {
         return firstName;
     }
-
     public String getLastName() {
         return lastName;
     }
-
-    public int getRole() {
+    public Role getRole() {
         return role;
     }
-
     public Timestamp getCreated() {
         return created;
     }
-
     public Timestamp getLastUpdate() {
         return lastUpdate;
     }
-
     public boolean isActive() {
         return isActive;
     }
-
     public void resetPassword() {
         this.password = null;
     }
@@ -95,7 +101,7 @@ public class AppUser implements Serializable {
         private String email;
         private String firstName;
         private String lastName;
-        private int role;
+        private Role role;
         private Timestamp created;
         private Timestamp lastUpdate;
         private boolean isActive;
@@ -107,7 +113,6 @@ public class AppUser implements Serializable {
             this.id = id;
             return this;
         }
-
 
         public UserBuilder password(String password) {
             this.password = password;
@@ -129,7 +134,7 @@ public class AppUser implements Serializable {
             return this;
         }
 
-        public UserBuilder role(int role) {
+        public UserBuilder role(Role role) {
             this.role = role;
             return this;
         }

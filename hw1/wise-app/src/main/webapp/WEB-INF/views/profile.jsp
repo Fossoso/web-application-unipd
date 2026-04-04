@@ -21,7 +21,7 @@
 
         <div>
             <label for="name">Name:</label>
-            <input type="text" id="name" name="fistName" value="<c:out value='${AppUser.firstName}'/>" readonly class="editable" required />
+            <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly class="editable" required />
         </div>
 
         <div>
@@ -31,7 +31,7 @@
 
         <div>
             <label for="role">Role:</label>
-            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role}'/>" readonly />
+            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role.description}'/>" readonly />
         </div>
 
         <br>

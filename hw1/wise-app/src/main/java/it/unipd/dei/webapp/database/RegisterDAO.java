@@ -7,9 +7,16 @@ import java.sql.*;
 public class RegisterDAO extends AbstractDAO<AppUser>{
 
     // TO DO: AGGIUNGERE NELL'INSERT IL RUOLO DELL'UTENTE QUANDO SARà RIEMPITA LA TABELLA USERROLE
+    // Occhio che inserire nome e cognome è opzionale in fase di registrazione
     private static final String STATEMENT =
-            "INSERT INTO appuser (email, password, first_name, last_name,  created, last_update) " +
-                    "VALUES (?, ?, ?, ?,  ?, ?) RETURNING *";
+            "WITH new_user AS (" +
+                    "    INSERT INTO appuser (email, password, first_name, last_name, created, last_update, role) " +
+                    "    VALUES (?, ?, ?, ?, ?, ?, ?) " +
+                    "    RETURNING *" +
+                    ") " +
+                    "SELECT u.*, r.description " +
+                    "FROM new_user u " +
+                    "LEFT JOIN userrole r ON u.role = r.id";
 
 
     private final AppUser newUser;
@@ -42,6 +49,7 @@ public class RegisterDAO extends AbstractDAO<AppUser>{
             pstmt.setString(4, newUser.getLastName());
             pstmt.setTimestamp(5, now);  // created
             pstmt.setTimestamp(6, now);  // last_update
+            pstmt.setInt(7, 0); //User role 0 -> Standard User
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
