@@ -21,12 +21,12 @@
 
         <div>
             <label for="name">Name:</label>
-            <input type="text" id="name" name="name" value="<c:out value='${AppUser.name}'/>" readonly class="editable" required />
+            <input type="text" id="name" name="fistName" value="<c:out value='${AppUser.firstName}'/>" readonly class="editable" required />
         </div>
 
         <div>
             <label for="surname">Surname:</label>
-            <input type="text" id="surname" name="surname" value="<c:out value='${AppUser.surname}'/>" readonly class="editable" required />
+            <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly class="editable" required />
         </div>
 
         <div>
@@ -67,11 +67,16 @@
     function cancelEditMode() {
         document.querySelectorAll('.editable').forEach(input => input.setAttribute('readonly', 'true'));
 
-        document.getElementById('name').value = "<c:out value='${AppUser.name}'/>";
-        document.getElementById('surname').value = "<c:out value='${AppUser.surname}'/>";
+        document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
+        document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
 
         document.getElementById('view-button').style.display = 'block';
         document.getElementById('edit-buttons').style.display = 'none';
+    }
+
+    function onFormSubmit(e) {
+        e.preventDefault();
+        //AJAX
     }
 </script>
 
