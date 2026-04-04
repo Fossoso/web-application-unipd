@@ -25,8 +25,8 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
+            req.setAttribute("AppUser", session.getAttribute("AppUser"));
             req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
-
         } catch (Exception e) {
             LOGGER.error("Unable to load user profile.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An error occurred while loading the profile.");
