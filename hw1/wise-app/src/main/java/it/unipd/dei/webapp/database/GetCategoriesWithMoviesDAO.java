@@ -1,0 +1,100 @@
+package it.unipd.dei.webapp.database;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.unipd.dei.webapp.resource.Category;
+import it.unipd.dei.webapp.resource.CategoryWithMovies;
+import it.unipd.dei.webapp.resource.Movie;
+
+/**
+ * Retrieves a movie catalog from the database.
+ */
+public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMovies>> {
+  /**
+   * The SQL statement(s) to be executed
+   */
+  private static final String STATEMENT_CATEGORIES = "SELECT Category.category_id, Category.name AS category FROM Category INNER JOIN HasCategory ON Category.category_id = HasCategory.category_id GROUP BY Category.category_id, Category.name ORDER BY COUNT(*) DESC, Category.name ASC LIMIT ?";
+  private static final String STATEMENT_MOVIES = "SELECT * FROM Movie INNER JOIN HasCategory ON Movie.movie_id = HasCategory.movie_id WHERE HasCategory.category_id = ? ORDER BY Movie.title ASC LIMIT ?";
+
+  /**
+   * The maximum number of categories to retrieve
+   */
+  private final int category_limit;
+
+  /**
+   * The maximum number of movies to retrieve for each category
+   */
+  private final int movie_limit;
+
+  /**
+   * Creates a new object to get a movie catalog from the database.
+   * 
+   * @param con the database connection.
+   * @param category_limit the number of category rows to return.
+   * @param movie_limit the number of movie rows to return.
+   */
+  public GetCategoriesWithMoviesDAO(final Connection con, int category_limit, int movie_limit) {
+    super(con);
+    this.category_limit = category_limit;
+    this.movie_limit = movie_limit;
+  }
+
+  @Override
+  protected final void doAccess() throws SQLException {
+    List<CategoryWithMovies> collections = new ArrayList<>();
+
+    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_CATEGORIES)) {
+      pstmt.setLong(1, category_limit);
+
+      try (ResultSet rs = pstmt.executeQuery()) {
+        while(rs.next()) {
+          Category category = new Category(rs.getLong("category_id"), rs.getString("category"));
+          
+          List<Movie> movies = getMovies(category);
+
+          collections.add(new CategoryWithMovies(category, movies));
+        }
+
+        LOGGER.info("%d categories have been successfully retrieved (requested limit: %d", collections.size(), category_limit);
+      }
+    }
+
+    this.outputParam = collections;
+  }
+
+  /**
+   * Retrieves the movies associated with the category.
+   * 
+   * @param category the category.
+   * @return the list of movies.
+   * @throws SQLException the exception to throw.
+   */
+  private final List<Movie> getMovies(Category category) throws SQLException {
+    List<Movie> movies = new ArrayList<>();
+
+    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_MOVIES)) {
+      pstmt.setLong(1, category.getId());
+      pstmt.setLong(2, movie_limit);
+
+      try (ResultSet rs = pstmt.executeQuery()) {
+        while(rs.next()) {
+          movies.add(
+            Movie.builder()
+              .withId(rs.getLong("movie_id"))
+              .withTitle(rs.getString("title"))
+              .withBasePriceEur(rs.getDouble("base_price_eur"))
+              .withPosterPic(rs.getString("poster_pic"))
+              .build()
+          );
+        }
+      }
+    }
+
+    return movies;
+  }
+}

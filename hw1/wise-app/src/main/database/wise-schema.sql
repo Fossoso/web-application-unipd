@@ -72,13 +72,13 @@ CREATE TABLE DB_CHECKS
 CREATE TABLE Movie
 (
     movie_id       SERIAL PRIMARY KEY,
-    title          VARCHAR(200) NOT NULL,
-    synopsis       TEXT         NOT NULL,
-    release_year   INT          NOT NULL,
-    running_time   INT          NOT NULL,
-    rating         INT          NOT NULL,
-    base_price_eur REAL         NOT NULL,
-    poster_pic     VARCHAR(150) NOT NULL,
+    title          VARCHAR(200)  NOT NULL,
+    synopsis       TEXT          NOT NULL,
+    release_year   INT           NOT NULL,
+    running_time   INT           NOT NULL,
+    rating         INT           NOT NULL,
+    base_price_eur DECIMAL(10,2) NOT NULL,
+    poster_pic     VARCHAR(150)  NOT NULL,
     trailer        VARCHAR(150)
 );
 

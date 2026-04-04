@@ -16,7 +16,13 @@
     <div>
       <ul>
         <li>
-          <a href="<c:url value="/search-movie-by-id"><c:param name="id" value="1"/></c:url>">See movie details</a>
+          <a href='<c:url value="/register"/>'>Register</a>
+        </li>
+        <li>
+          <a href='<c:url value="/login"/>'>Login</a>
+        </li>
+        <li>
+          <a href='<c:url value="/catalog"/>'>See movie catalog</a>
         </li>
       </ul>
     </div>

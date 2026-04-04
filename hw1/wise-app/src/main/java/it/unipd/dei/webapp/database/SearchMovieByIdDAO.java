@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.Credit;
@@ -53,7 +55,6 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
-          // add general info
           movie = Movie.builder()
             .withId(rs.getLong("movie_id"))
             .withTitle(rs.getString("title"))
@@ -64,13 +65,11 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
             .withBasePriceEur(rs.getDouble("base_price_eur"))
             .withPosterPic(rs.getString("poster_pic"))
             .withTrailer(rs.getString("trailer"))
+            .withGenres(getGenres())
+            .withAudios(getAudios())
+            .withSubtitles(getSubtitles())
+            .withCredits(getCredits())
             .build();
-
-            // fill the lists
-            getGenres(movie);
-            getAudios(movie);
-            getSubtitles(movie);
-            getCredits(movie);
 
             LOGGER.info("Movie with ID %d successfully retrieved", id);
         }
@@ -83,10 +82,11 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
   /**
    * Retrieves the genres associated with the movie.
    * 
-   * @param movie the movie.
+   * @return the list of genres.
    * @throws SQLException the exception to throw.
    */
-  private final void getGenres(Movie movie) throws SQLException {
+  private final List<Genre> getGenres() throws SQLException {
+    List<Genre> genres = new ArrayList<>();
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_GENRES)) {
       pstmt.setLong(1, id);
@@ -94,19 +94,23 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movie.getGenres().add(new Genre(rs.getString("name")));
+          genres.add(new Genre(rs.getString("name")));
         }
       }
     }
+
+    return genres;
   }
 
   /**
    * Retrieves the audio languages associated with the movie.
    * 
-   * @param movie the movie.
+   * @return the list of audio languages.
    * @throws SQLException the exception to throw.
    */
-  private final void getAudios(Movie movie) throws SQLException {
+  private final List<Language> getAudios() throws SQLException {
+    List<Language> audios = new ArrayList<>();
+
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_AUDIOS)) {
       pstmt.setLong(1, id);
@@ -114,19 +118,23 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movie.getAudios().add(new Language(rs.getString("name")));
+          audios.add(new Language(rs.getString("name")));
         }
       }
     }
+
+    return audios;
   }
 
   /**
    * Retrieves the subtitle languages associated with the movie.
    * 
-   * @param movie the movie.
+   * @return the list of subtitle languages.
    * @throws SQLException the exception to throw.
    */
-  private final void getSubtitles(Movie movie) throws SQLException {
+  private final List<Language> getSubtitles() throws SQLException {
+    List<Language> subtitles = new ArrayList<>();
+
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_SUBTITLES)) {
       pstmt.setLong(1, id);
@@ -134,19 +142,23 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movie.getSubtitles().add(new Language(rs.getString("name")));
+          subtitles.add(new Language(rs.getString("name")));
         }
       }
     }
+
+    return subtitles;
   }
 
   /**
    * Retrieves the credits associated with the movie.
    * 
-   * @param movie the movie.
+   * @return the list of credits.
    * @throws SQLException the exception to throw.
    */
-  private final void getCredits(Movie movie) throws SQLException {
+  private final List<Credit> getCredits() throws SQLException {
+    List<Credit> credits = new ArrayList<>();
+
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_CREDITS)) {
       pstmt.setLong(1, id);
@@ -154,12 +166,14 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movie.getCredits().add(new Credit(
+          credits.add(new Credit(
             new Worker(rs.getLong("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
             new MovieRole(rs.getString("role"))
           ));
         }
       }
     }
+
+    return credits;
   }
 }
