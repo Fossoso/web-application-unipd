@@ -18,63 +18,90 @@
     <hr/>
     <c:import url="/jsp/show-message.jsp"/>
     <c:if test='${not empty movie && !message.error}'>
-      <div>
-        <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="200" height="300" alt="Poster of ${movie.title}">
-      </div>
-      <ul>
-        <li>Title: <c:out value="${movie.title}"/></li>
-        <li>Synopsis: <c:out value="${movie.synopsis}"/></li>
-        <li>Release Year: <c:out value="${movie.releaseYear}"/></li>
-        <li>Running Time: <c:out value="${movie.runningTime}"/> minutes</li>
-        <li>Age Classification:</li>
-        <c:set var="ageRating" value="${movie.ageRating}"/>
-        <ul>
-          <li><c:out value="${ageRating.name}"/></li>
-          <li><c:out value="${ageRating.description}"/></li>
-        </ul>
-        <li>Genres:</li>
-        <ul>
-          <c:forEach var="genre" items="${movie.genres}">
-            <li><c:out value="${genre.name}"/></li>
-          </c:forEach>
-        </ul>
-        <li>Audio Languages:</li>
-        <ul>
-          <c:forEach var="audio" items="${movie.audios}">
-            <li><c:out value="${audio.name}"/></li>
-          </c:forEach>
-        </ul>
-        <li>Subtitle Languages:</li>
-        <ul>
-          <c:forEach var="subtitle" items="${movie.subtitles}">
-            <li><c:out value="${subtitle.name}"/></li>
-          </c:forEach>
-        </ul>
-        <li>Director:</li>
-        <ul>
-          <c:forEach var="credit" items="${movie.credits}">
-            <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
-              <c:set var="worker" value="${credit.worker}"/>
-              <li><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></li>
-            </c:if>  
-          </c:forEach>
-        </ul>
-        <li>Cast:</li>
-        <ul>
-          <c:forEach var="credit" items="${movie.credits}">
-            <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
-              <c:set var="worker" value="${credit.worker}"/>
-              <li>
+      <div style="display: flex; gap: 40px;">
+        <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="200" height="300" alt="Poster of ${movie.title}" style="border-radius: 24px;">
+        <ul style="list-style-type: none; padding-inline-start: 0; display: flex; flex-direction: column; gap: 24px; margin: 0;">
+          <li>
+            <h2 style="text-transform: uppercase; margin: 0;"><c:out value="${movie.title}"/></h2>
+          </li>
+          <li>
+            <div>
+              <span><c:out value="${movie.releaseYear}"/>,<span>
+              <span><c:out value="${movie.runningTime}"/> minutes</span>
+            </div>
+            <div>
+              <c:set var="ageRating" value="${movie.ageRating}"/>
+              <span><c:out value="${ageRating.name}"/>:</span>
+              <span><c:out value="${ageRating.description}"/></span>
+            <div>
+            <div>
+              <c:forEach var="genre" varStatus="status" items="${movie.genres}">
+                <span><c:out value="${genre.name}"/></span>
+                <c:if test='${!status.last}'>
+                  <span>, </span>
+                </c:if>
+              </c:forEach>
+            </div>
+          </li>
+          <li>Direction:</li>
+          <ul>
+            <c:set var="firstDirector" value="true"/>
+            <c:forEach var="credit" items="${movie.credits}">
+              <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
+                <c:set var="worker" value="${credit.worker}"/>
+                <c:if test="${!firstDirector}">
+                  <span> ,</span>
+                </c:if>
                 <a href='<c:url value="/person"><c:param name="id" value="${worker.id}"/></c:url>'>
-                  <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
+                  <span><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
                 </a>
-              </li>
-            </c:if>  
-          </c:forEach>
+                <c:set var="firstDirector" value="false"/>
+              </c:if>  
+            </c:forEach>
+          </ul>
+          <li>
+            <strong>Audio: </strong>
+            <c:forEach var="audio" varStatus="status" items="${movie.audios}">
+              <span><c:out value="${audio.name}"/></span>
+              <c:if test='${!status.last}'>
+                <span>, </span>
+              </c:if>
+            </c:forEach>
+          </li>
+          <li>
+            <strong>Subtitles: </strong>
+            <c:forEach var="subtitle" varStatus="status" items="${movie.subtitles}">
+              <span><c:out value="${subtitle.name}"/></span>
+              <c:if test='${!status.last}'>
+                <span>, </span>
+              </c:if>
+            </c:forEach>
+          </li>
+          <li>Base Price: <c:out value="${movie.basePriceEur}"/>€</li>
         </ul>
-        <li>Base Price: <c:out value="${movie.basePriceEur}"/>€</li>
-      </ul>
+      </div>
+      <div>
+        <h3>Synopsis:</h3>
+        <p><c:out value="${movie.synopsis}"/></p>
+      </div>
+      <div>
+        <h3>Cast:</h3>
+        <c:set var="firstActor" value="true"/>
+        <c:forEach var="credit" items="${movie.credits}">
+          <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
+            <c:set var="worker" value="${credit.worker}"/>
+            <c:if test="${!firstDirector}">
+              <span> ,</span>
+            </c:if>
+            <a href='<c:url value="/person"><c:param name="id" value="${worker.id}"/></c:url>'>
+              <span><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
+            </a>
+            <c:set var="firstActor" value="false"/>
+          </c:if>  
+        </c:forEach>
+      </div>
       <c:if test="${not empty movie.trailer}">
+        <h3>Trailer:</h3>
         <iframe width="560" height="315" src="https://www.youtube.com/embed/${movie.trailer}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </c:if>
     </c:if>
