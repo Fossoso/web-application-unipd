@@ -27,7 +27,8 @@
                 </tr>
                 <tr>
                     <td><b>Account Role:</b></td>
-                    <td>${sessionScope.AppUser.role.id == 1 ? 'Administrator' : 'User'}</td>
+                    <td>${sessionScope.AppUser.userRole.id}</td>
+                    <td>${sessionScope.AppUser.userRole.description}</td>
                 </tr>
             </table>
 

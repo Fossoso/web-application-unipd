@@ -15,18 +15,18 @@ public class AppUser implements Serializable {
     private String email;
     private String firstName;
     private String lastName;
-    private Role role;
+    private UserRole userRole;
     private Timestamp created;
     private Timestamp lastUpdate;
     private boolean isActive;
 
-    public AppUser(int id, String password, String email, String firstName, String lastName, Role role, Timestamp created, Timestamp lastUpdate, boolean isActive) {
+    public AppUser(int id, String password, String email, String firstName, String lastName, UserRole userRole, Timestamp created, Timestamp lastUpdate, boolean isActive) {
         this.id = id;
         this.password = password;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.role = role;
+        this.userRole = userRole;
         this.created = created;
         this.lastUpdate = lastUpdate;
         this.isActive = isActive;
@@ -42,7 +42,7 @@ public class AppUser implements Serializable {
 
     public static AppUser fromDBRow(ResultSet rs) throws SQLException {
 
-        Role userRole = new Role.RoleBuilder()
+        UserRole userRole = new UserRole.RoleBuilder()
                 .id(rs.getInt("role"))
                 .description(rs.getString("description"))
                 .build();
@@ -61,7 +61,7 @@ public class AppUser implements Serializable {
 
     @Override
     public String toString() {
-        return "AppUser{" + "id=" + id +  ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + role + ", created=" + created + ", lastUpdate=" + lastUpdate + ", isActive=" + isActive + '}';
+        return "AppUser{" + "id=" + id +  ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + userRole + ", created=" + created + ", lastUpdate=" + lastUpdate + ", isActive=" + isActive + '}';
     }
 
     public int getId() {
@@ -79,8 +79,8 @@ public class AppUser implements Serializable {
     public String getLastName() {
         return lastName;
     }
-    public Role getRole() {
-        return role;
+    public UserRole getUserRole() {
+        return userRole;
     }
     public Timestamp getCreated() {
         return created;
@@ -101,7 +101,7 @@ public class AppUser implements Serializable {
         private String email;
         private String firstName;
         private String lastName;
-        private Role role;
+        private UserRole userRole;
         private Timestamp created;
         private Timestamp lastUpdate;
         private boolean isActive;
@@ -134,8 +134,8 @@ public class AppUser implements Serializable {
             return this;
         }
 
-        public UserBuilder role(Role role) {
-            this.role = role;
+        public UserBuilder role(UserRole userRole) {
+            this.userRole = userRole;
             return this;
         }
 
@@ -155,7 +155,7 @@ public class AppUser implements Serializable {
         }
 
         public AppUser build() {
-            return new AppUser(id,  password, email, firstName, lastName, role, created, lastUpdate, isActive);
+            return new AppUser(id,  password, email, firstName, lastName, userRole, created, lastUpdate, isActive);
         }
     }
 }

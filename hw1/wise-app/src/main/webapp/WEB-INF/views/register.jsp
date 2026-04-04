@@ -35,11 +35,11 @@
   </form>
 
   <c:if test="${not empty param.error}">
-    <p  role="alert">Wrong credential</p>
+    <p  userRole="alert">Wrong credential</p>
   </c:if>
 
   <c:if test="${not empty message}">
-    <p  role="alert">
+    <p  userRole="alert">
       <c:out value="${message.message}"/><br/>
       Code: <c:out value="${message.errorCode}"/><br/>
       Details: <c:out value="${message.errorDetails}"/>

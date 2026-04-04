@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
-public class Role implements Serializable {
+public class UserRole implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -16,7 +16,7 @@ public class Role implements Serializable {
     private Timestamp lastUpdate;
     private boolean isActive;
 
-    public Role(int id, String description, Timestamp created, Timestamp lastUpdate, boolean isActive) {
+    public UserRole(int id, String description, Timestamp created, Timestamp lastUpdate, boolean isActive) {
         this.id = id;
         this.description = description;
         this.created = created;
@@ -24,17 +24,11 @@ public class Role implements Serializable {
         this.isActive = isActive;
     }
 
-    public Role() {
+    public UserRole() {
     }
 
-    public static Role fromDBRow(ResultSet rs) throws SQLException {
-        return new RoleBuilder()
-                .id(rs.getInt("id"))
-                .description(rs.getString("description"))
-                .created(rs.getTimestamp("created"))
-                .lastUpdate(rs.getTimestamp("last_update"))
-                .isActive(rs.getBoolean("isActive"))
-                .build();
+    public static UserRole fromDBRow(ResultSet rs) throws SQLException {
+        return new RoleBuilder().id(rs.getInt("id")).description(rs.getString("description")).created(rs.getTimestamp("created")).lastUpdate(rs.getTimestamp("last_update")).isActive(rs.getBoolean("isActive")).build();
     }
 
     @Override
@@ -97,8 +91,8 @@ public class Role implements Serializable {
             return this;
         }
 
-        public Role build() {
-            return new Role(id, description, created, lastUpdate, isActive);
+        public UserRole build() {
+            return new UserRole(id, description, created, lastUpdate, isActive);
         }
     }
 }
