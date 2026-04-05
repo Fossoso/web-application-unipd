@@ -12,26 +12,28 @@
 <main>
     <h2>Personal Profile Details</h2>
 
-    <form action="<c:url value='/edit-user'/>" method="post">
+    <form id="profile-form">
 
         <div>
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" value="<c:out value='${AppUser.email}'/>" readonly />
+            <input type="email" id="email" name="email" value="<c:out value='${AppUser.email}'/>" readonly/>
         </div>
 
         <div>
             <label for="name">Name:</label>
-            <input type="text" id="name" name="fistName" value="<c:out value='${AppUser.firstName}'/>" readonly class="editable" required />
+            <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
+                   class="editable" required/>
         </div>
 
         <div>
             <label for="surname">Surname:</label>
-            <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly class="editable" required />
+            <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
+                   class="editable" required/>
         </div>
 
         <div>
             <label for="role">Role:</label>
-            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role}'/>" readonly />
+            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role}'/>" readonly/>
         </div>
 
         <br>
@@ -57,6 +59,10 @@
 </main>
 
 <script>
+
+
+
+
     function enableEditMode() {
         document.querySelectorAll('.editable').forEach(input => input.removeAttribute('readonly'));
 
@@ -75,9 +81,25 @@
     }
 
     function onFormSubmit(e) {
-        e.preventDefault();
+        console.log(e)
         //AJAX
+        const form = e.target;
+        const formData = new FormData(form);
+        const jsonData = Object.fromEntries(formData.entries());
+        console.log(jsonData);
+        // fetch("/api/profile", {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json"
+        //     },
+        //     body: JSON.stringify(jsonData)
+        // });
     }
+
+    document.getElementById("profile-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        onFormSubmit(e);
+    });
 </script>
 
 </body>

@@ -50,7 +50,7 @@ public class LoginServlet extends AbstractDatabaseServlet {
             } else {
                 HttpSession session = req.getSession();
                 session.setAttribute("AppUser", loggedUser);
-                res.sendRedirect(req.getContextPath() + "/auth/auth.jsp");
+                res.sendRedirect(req.getContextPath() + "/auth/profile");
             }
         } catch (SQLException e) {
             LOGGER.error("Unable to login user.", e);
