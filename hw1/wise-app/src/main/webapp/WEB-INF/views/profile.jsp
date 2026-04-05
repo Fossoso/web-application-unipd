@@ -33,7 +33,7 @@
 
         <div>
             <label for="role">Role:</label>
-            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role}'/>" readonly/>
+            <input type="text" id="role" name="role" value="<c:out value='${AppUser.userRole}'/>" readonly/>
         </div>
 
         <br>

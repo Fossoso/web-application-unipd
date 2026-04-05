@@ -98,8 +98,9 @@
 
     <servlet-mapping>
         <servlet-name>ViewProfile</servlet-name>
-        <url-pattern>/auth/profile</url-pattern>
+        <url-pattern>/auth/profile/*</url-pattern>
     </servlet-mapping>
+
 
     <servlet-mapping>
         <servlet-name>DBCheckServlet</servlet-name>
