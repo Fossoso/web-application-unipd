@@ -55,7 +55,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
       } else {
         m = new Message("Movie successfully retrieved.");
 
-        LOGGER.info("Movied successfully searched by ID %d", id);
+        LOGGER.info("Movie successfully searched by ID %d", id);
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error
@@ -75,7 +75,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
       req.setAttribute("movie", movie);
       req.setAttribute("message", m);
 
-      req.getRequestDispatcher("jsp/search-movie-by-id-result.jsp").forward(req, res);
+      req.getRequestDispatcher("/WEB-INF/views/search-movie-by-id-result.jsp").forward(req, res);
     } catch (Exception ex) {
       // critical error
       LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", id), ex);

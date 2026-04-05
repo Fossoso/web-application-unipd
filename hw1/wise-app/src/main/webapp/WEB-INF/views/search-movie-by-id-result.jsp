@@ -5,7 +5,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <c:import url="/jsp/include/head.jsp"/>
+    <c:import url="include/head.jsp"/>
     <title>Movie Details</title>
     <meta name="description" content="Wise movie rental app - Movie details page">  
     <style>
@@ -20,7 +20,7 @@
     </header>
     <h1>Movie Details</h1>
     <hr/>
-    <c:import url="/jsp/show-message.jsp"/>
+    <c:import url="include/show-message.jsp"/>
     <c:if test='${not empty movie && !message.error}'>
       <div style="display: flex; gap: 40px; flex-wrap: wrap;">
         <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="200" height="300" alt="Poster of ${movie.title}" style="border-radius: 24px;">
@@ -50,7 +50,7 @@
             <c:forEach var="credit" items="${movie.credits}">
               <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
                 <c:set var="worker" value="${credit.worker}"/>
-                <a href='<c:url value="/person"><c:param name="id" value="${worker.id}"/></c:url>'>
+                <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
                   <span class="prop-item"><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
                 </a>
               </c:if>  
@@ -91,7 +91,7 @@
         <c:forEach var="credit" items="${movie.credits}">
           <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
             <c:set var="worker" value="${credit.worker}"/>
-            <a href='<c:url value="/person"><c:param name="id" value="${worker.id}"/></c:url>'>
+            <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
               <span class="prop-item"><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
             </a>
           </c:if>  
@@ -102,9 +102,6 @@
         <iframe width="560" height="315" src="https://www.youtube.com/embed/${movie.trailer}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </c:if>
     </c:if>
-    <div>
-      <a href='<c:url value="/"/>'>Go back home</a>
-    </div>
     <script type="text/javascript" src='<c:url value="/js/ajax_movie.js"/>'></script>
   </body>
 </html>

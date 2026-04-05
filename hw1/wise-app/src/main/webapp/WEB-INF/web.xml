@@ -10,7 +10,7 @@
 
     <!-- ======================== Welcome Files ========================== -->
     <welcome-file-list>
-        <welcome-file>jsp/index.jsp</welcome-file>
+        <welcome-file>home</welcome-file>
     </welcome-file-list>
 
     <!-- ======================== Filters ================================ -->
@@ -25,6 +25,11 @@
     </filter-mapping>
 
     <!-- ======================== Servlets =============================== -->
+    <servlet>
+        <servlet-name>Home</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.HomeServlet</servlet-class>
+    </servlet>
+
     <servlet>
         <servlet-name>Login</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.LoginServlet</servlet-class>
@@ -72,6 +77,11 @@
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
+        <servlet-name>Home</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
         <servlet-name>Login</servlet-name>
         <url-pattern>/login</url-pattern>
     </servlet-mapping>
@@ -98,22 +108,22 @@
 
     <servlet-mapping>
         <servlet-name>CreateAgeRating</servlet-name>
-        <url-pattern>/create-age-rating</url-pattern>
+        <url-pattern>/auth/create-age-rating</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
         <servlet-name>SearchMovieById</servlet-name>
-        <url-pattern>/movie</url-pattern>
+        <url-pattern>/auth/movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
         <servlet-name>MovieCatalog</servlet-name>
-        <url-pattern>/catalog</url-pattern>
+        <url-pattern>/auth/catalog</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
         <servlet-name>Person</servlet-name>
-        <url-pattern>/person/*</url-pattern>
+        <url-pattern>/auth/person</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

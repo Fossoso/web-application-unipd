@@ -40,16 +40,10 @@
                 Year: <c:out value="${movie.releaseYear}"/><br/>
                 Duration: <c:out value="${movie.runningTime}"/> min<br/>
                 Price: €<c:out value="${movie.basePriceEur}"/><br/>
-                <a href='<c:url value="/movie"><c:param name="id" value="${movie.id}"/></c:url>'>View Details</a>
+                <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'>View Details</a>
             </div>
         </c:forEach>
     </c:otherwise>
 </c:choose>
-
-<div style="clear: both; margin-top: 20px;">
-    <hr/>
-    <a href="<c:url value='/'/>">Back to Home</a>
-</div>
-
 </body>
 </html>

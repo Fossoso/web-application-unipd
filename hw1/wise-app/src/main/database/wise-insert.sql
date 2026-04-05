@@ -86,3 +86,16 @@ INSERT INTO Subtitle (movie_id, lang) VALUES
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'English')),
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Italian')),
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Spanish'));
+
+INSERT INTO UserRole (description, created, last_update, "isActive") VALUES 
+    ('regular user', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
+
+INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, "isActive") VALUES 
+    ('12345678', 'prova@gmail.com', 'prova', 'prova',
+    (SELECT id FROM UserRole WHERE description = 'regular user'),
+    CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
+
+INSERT INTO Likes ("user", movie, hasLiked) VALUES
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), 1),
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Project Hail Mary'), 1),
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Superman'), 1);
