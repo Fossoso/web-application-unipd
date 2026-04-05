@@ -24,7 +24,7 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
         boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
 
         if (loggedIn) {
-            response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");
+            response.sendRedirect(request.getContextPath() + "/auth/profile");
             return;
         }
 

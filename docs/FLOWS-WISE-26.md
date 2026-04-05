@@ -146,4 +146,46 @@ Nota: in caso di implementaziona va modificata la procedura di signIn
 
 ---
 
+# TRANSACTIONS
+
+## ALL USERS
+
+### Rent a film
+
+- L'utente accede alla pagina di dettaglio di un film per cui non ha ancora un noleggio attivo -> Clicca su **noleggia** -> raggiunge la pagina apposita per effettuare la transazione
+- Inserisce il numero di giorni previsti di noleggio e preme "Noleggia"
+- Il sistema:
+    - controlla che il noleggio sia valido
+    - crea un record della tabella Rent
+    - crea un record della tabella RentExpiration
+    - crea un record della tabella Transaction
+- Output:
+    - Errore → avviso in caso di errore o di film già noleggiato
+    - Successo → redirect alla visione del film
+
+---
+
+### Rent extension
+
+- L'utente accede alla pagina di dettaglio di un film per cui ha già un noleggio attivo -> Clicca su **Estendi Noleggio** -> raggiunge la pagina apposita per effettuare la transazione
+- Inserisce il numero di giorni di estensione di noleggio e preme "estendi"
+- Il sistema:
+    - controlla che il noleggio sia valido
+    - crea un record della tabella RentExpiration
+    - crea un record della tabella Transaction
+- Output:
+    - Errore → avviso in caso di errore o di film non noleggiato
+    - Successo → redirect alla visione del film
+
+---
+
+## STAFF
+
+### ...
+
+- ...
+
+
+
+
 
