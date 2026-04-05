@@ -5,7 +5,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <c:import url="/jsp/include/head.jsp"/>
+    <c:import url="include/head.jsp"/>
     <title>Movie Catalog</title>
     <meta name="description" content="Wise movie rental app - Movie catalog page">  
   </head>
@@ -15,7 +15,7 @@
     </header>
     <h1>Movie Catalog</h1>
     <hr/>
-    <c:import url="/jsp/show-message.jsp"/>
+    <c:import url="include/show-message.jsp"/>
     <c:if test='${!message.error}'>
       <ul style="list-style-type: none; padding-inline-start: 0; display: flex; flex-direction: column; gap: 30px;">
         <c:forEach var="collection" items="${collections}">
@@ -31,7 +31,7 @@
             <ul style="list-style-type: none; padding-inline-start: 0; display: flex; gap: 30px; overflow-x: scroll; text-align: center;">
               <c:forEach var="movie" items="${collection.movies}">
                 <li>
-                  <a href='<c:url value="/movie"><c:param name="id" value="${movie.id}"/></c:url>' style="display: block; text-decoration: none; color: black;">
+                  <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>' style="display: block; text-decoration: none; color: black;">
                     <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="150" height="225" alt="Poster of ${movie.title}">
                     <h3><c:out value="${movie.title}"/></h3>
                     <span>Price: <c:out value="${movie.basePriceEur}"/>€</span>
@@ -43,8 +43,5 @@
         </c:forEach>
       </ul>
     </c:if>
-    <div>
-      <a href='<c:url value="/"/>'>Go back home</a>
-    </div>
   </body>
 </html>

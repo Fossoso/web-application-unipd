@@ -60,7 +60,7 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
       req.setAttribute("collections", collections);
       req.setAttribute("message", m);
 
-      req.getRequestDispatcher("jsp/movie-catalog-result.jsp").forward(req, res);
+      req.getRequestDispatcher("/WEB-INF/views/movie-catalog-result.jsp").forward(req, res);
     } catch (Exception ex) {
       // critical error
       LOGGER.error(new StringFormattedMessage("Unable to send response when retrieving a movie catalog"), ex);

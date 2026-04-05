@@ -65,5 +65,7 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
         LOGGER.info("%d movies have been successfully retrieved, starting from offset %d (requested limit: %d", movies.size(), offset, limit);
       }
     }
+
+    this.outputParam = movies;
   }
 }

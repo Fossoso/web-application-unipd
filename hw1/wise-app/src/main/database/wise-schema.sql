@@ -21,7 +21,7 @@ CREATE TABLE Likes
 (
     "user"     int,
     "movie"    int,
-    "hasLiked" int,
+    hasLiked int,
     PRIMARY KEY ("user", "movie")
 );
 
