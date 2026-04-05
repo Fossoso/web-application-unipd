@@ -5,10 +5,10 @@ services:
     # lightweight PostgreSQL image
     image: postgres:17-alpine
     container_name: wise-db
-    hostname: wise-db 
+    hostname: wise-db
     # automatically restart the container unless manually stopped
     restart: unless-stopped
-    ports: 
+    ports:
       - "${PG_PORT}:5432"
     environment:
       # credentials and database configuration
@@ -26,7 +26,7 @@ services:
       - ./data/database:/var/lib/postgresql/data
     healthcheck:
       # verify that the database is actually ready
-      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      test: [ "CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -46,11 +46,12 @@ services:
     environment:
       # special environment variable (used by catalina.sh)
       CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://db:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
+    #      CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://57.131.35.60:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
     # the app only starts when the database has successfully passed the healthcheck
     depends_on:
       db:
         condition: service_healthy
-    volumes: 
+    volumes:
       # copy and rename the generated war file
       - ./target/${APP_ARTIFACT_ID}-${APP_VERSION}.war:/usr/local/tomcat/webapps/ROOT.war
       # volume mapping for logs
