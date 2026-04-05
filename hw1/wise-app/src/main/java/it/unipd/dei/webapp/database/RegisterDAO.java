@@ -8,8 +8,14 @@ public class RegisterDAO extends AbstractDAO<AppUser>{
 
     // TO DO: AGGIUNGERE NELL'INSERT IL RUOLO DELL'UTENTE QUANDO SARà RIEMPITA LA TABELLA USERROLE
     private static final String STATEMENT =
-            "INSERT INTO appuser (email, password, first_name, last_name,  created, last_update) " +
-                    "VALUES (?, ?, ?, ?,  ?, ?) RETURNING *";
+            "WITH inserted_user AS ( " +
+                    "    INSERT INTO appuser (email, password, first_name, last_name, created, last_update, role) " +
+                    "    VALUES (?, ?, ?, ?, ?, ?, 0) " +
+                    "    RETURNING * " +
+                    ") " +
+                    "SELECT iu.*, r.description AS description " +
+                    "FROM inserted_user iu " +
+                    "LEFT JOIN userrole r ON iu.role = r.id;";
 
 
     private final AppUser newUser;

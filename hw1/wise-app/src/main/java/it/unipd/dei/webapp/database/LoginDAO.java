@@ -11,7 +11,11 @@ import java.sql.SQLException;
 
 public final class LoginDAO extends AbstractDAO<AppUser> {
 
-    private static final String STATEMENT = "SELECT * FROM appuser WHERE email = ? AND password = ?";
+    private static final String STATEMENT =
+            "SELECT u.*, r.description " +
+                    "FROM appuser u " +
+                    "JOIN userrole r ON u.role = r.id " +
+                    "WHERE u.email = ? AND u.password = ?";
 
     private final AppUser loginUser;
 
