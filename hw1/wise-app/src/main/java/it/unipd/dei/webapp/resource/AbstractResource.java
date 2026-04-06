@@ -15,7 +15,6 @@ import java.io.OutputStream;
  * the JSON factory and handling standard I/O validation and logging.
  */
 public abstract class AbstractResource implements Resource {
-
     /**
      * A Logger available for all subclasses to track serialization events or errors.
      */
@@ -87,5 +86,5 @@ public abstract class AbstractResource implements Resource {
      * @param jg the generator to use for writing JSON content.
      * @throws Exception if an error occurs during field writing.
      */
-    public abstract void writeJSON(JsonGenerator jg) throws Exception;
+    protected abstract void writeJSON(JsonGenerator jg) throws Exception;
 }

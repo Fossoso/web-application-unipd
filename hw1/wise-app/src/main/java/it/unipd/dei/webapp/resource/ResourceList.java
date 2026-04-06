@@ -9,7 +9,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
  * @param <T> the type of resource contained in the list, must extend {@link AbstractResource}.
  */
 public final class ResourceList<T extends AbstractResource> extends AbstractResource {
-
     /**
      * The list of resources to be serialized.
      */
@@ -19,7 +18,6 @@ public final class ResourceList<T extends AbstractResource> extends AbstractReso
      * Creates a new resource list.
      *
      * @param list the iterable collection of resources.
-     * @throws NullPointerException if the provided list is null.
      */
     public ResourceList(final Iterable<T> list) {
         if (list == null) {
@@ -38,6 +36,7 @@ public final class ResourceList<T extends AbstractResource> extends AbstractReso
      */
     @Override
     public void writeJSON(JsonGenerator jg) throws Exception {
+        // TO-DO: rediscuss this method
         jg.writeStartObject();
         jg.writeArrayFieldStart("resource-list");
 

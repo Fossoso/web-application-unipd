@@ -1,0 +1,118 @@
+package it.unipd.dei.webapp.servlet;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.lang.reflect.Constructor;
+import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+
+import it.unipd.dei.webapp.resource.LogContext;
+import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.rest.RestResource;
+import it.unipd.dei.webapp.rest.SearchMoviesByTitleRR;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+/**
+ * Dispatches HTTP requests to the proper {@link RestResource} based on the URI and method.
+ * The dispatcher uses:
+ * - Regular expressions to find the route.
+ * - Java Reflection to instantiate the required REST resource dynamically.
+ */
+public class RestDispatcherServlet extends AbstractDatabaseServlet {
+  /**
+   * The JSON UTF-8 MIME media type.
+   */
+  private static final String JSON_UTF_8_MEDIA_TYPE = "application/json; charset=utf-8";
+
+  /**
+   * The list of routes.
+   */
+  private static final List<Route> ROUTES = new ArrayList<>();
+  
+  static {
+    /**
+     * REGEX TIPS:
+     * ----------------
+     * 1. [0-9+]      -> Matches one or more digits.
+     * 2. [^/]+       -> Matches any character EXCEPT the slash.
+     * 3. (sub-regex) -> Capturing group.
+     * 4. /?          -> The trailing slash is optional.
+     */
+    ROUTES.add(new Route("POST", "/movie/([0-9+])/like/?", SearchMoviesByTitleRR.class));
+  }
+
+  @Override
+	protected void service(final HttpServletRequest req, final HttpServletResponse res) throws IOException {
+    LogContext.setIPAddress(req.getRemoteAddr());
+    final OutputStream out = res.getOutputStream();
+
+    // all REST responses are JSON
+    res.setContentType(JSON_UTF_8_MEDIA_TYPE);
+
+    try {
+      String path = req.getPathInfo();
+      String method = req.getMethod();
+      Matcher matcher = null;
+      Route machedRoute = null;
+
+      for (Route route : ROUTES) {
+        // create a "comparison engine"
+        matcher = route.getPattern().matcher(path);
+        // check if the method and the COMPLETE URI match the defined route
+        if (route.getMethod().equalsIgnoreCase(method) && matcher.matches()) {
+          machedRoute = route;
+          break;
+        }
+      }
+
+      if (machedRoute != null) {
+        Map<String, String> restParameters = new HashMap<>();
+
+        // extract capturing groups and store them in a map
+        for (int i = 1; i <= matcher.groupCount(); i++) {
+          restParameters.put("param " + i, matcher.group(i));  
+        }
+
+        // make parameters easily accessible for the REST resource
+        req.setAttribute("restParameters", restParameters);
+
+        // dynamically find the constructor
+        Constructor<? extends RestResource> constructor = 
+          machedRoute.getResourceClass().getConstructor(
+            HttpServletRequest.class,
+            HttpServletResponse.class,
+            Connection.class
+          );
+          
+          // instantiate the REST resource
+          RestResource rr = constructor.newInstance(req, res, getConnection()); 
+          // delegate the job
+          rr.serve();
+      } else {
+        LOGGER.warn("Unknown resource requested: %s %s.", method, req.getRequestURI());
+        final Message m = new Message("Unknown resource requested.", "E4A6",
+				  String.format("No route matches %s %s.", method, path));
+				res.setStatus(HttpServletResponse.SC_NOT_FOUND);
+				m.toJSON(out);
+      }
+	  } catch(Throwable t) {
+      LOGGER.error("Unexpected error while processing REST resource.", t);
+			final Message m = new Message("Unexpected error.", "E5A1", t.getMessage());
+			res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+			m.toJSON(out);
+    } finally {
+      // flush and close the output stream
+			if (out != null) {
+				out.flush();
+				out.close();
+			}
+
+			LogContext.removeIPAddress();
+    }
+  }
+}
