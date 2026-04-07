@@ -95,6 +95,16 @@
         <servlet-class>it.unipd.dei.webapp.servlet.ProfilesServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>SearchServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.SearchServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>CategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.CategoryServlet</servlet-class>
+    </servlet>
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>RestDispatcher</servlet-name>
@@ -164,6 +174,16 @@
     <servlet-mapping>
         <servlet-name>Person</servlet-name>
         <url-pattern>/auth/person</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>SearchServlet</servlet-name>
+        <url-pattern>/auth/search</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>CategoryServlet</servlet-name>
+        <url-pattern>/auth/category</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
