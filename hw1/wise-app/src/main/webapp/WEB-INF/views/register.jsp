@@ -14,12 +14,12 @@
 
   <form action="<c:url value="/register"/>" method="post">
     <div>
-      <label for="firstName">First Name:</label>
-      <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
+      <label for="firstName">First Name (Optional):</label>
+      <input type="text" id="firstName" name="firstName" autocomplete="given-name" />
     </div>
     <div>
-      <label for="lastName">Last Name:</label>
-      <input type="text" id="lastName" name="lastName" required autocomplete="family-name" />
+      <label for="lastName">Last Name (Optional):</label>
+      <input type="text" id="lastName" name="lastName" autocomplete="family-name" />
     </div>
     <div>
       <label for="email">Email:</label>
@@ -35,11 +35,11 @@
   </form>
 
   <c:if test="${not empty param.error}">
-    <p  role="alert">Wrong credential</p>
+    <p  userRole="alert">Wrong credential</p>
   </c:if>
 
   <c:if test="${not empty message}">
-    <p  role="alert">
+    <p  userRole="alert">
       <c:out value="${message.message}"/><br/>
       Code: <c:out value="${message.errorCode}"/><br/>
       Details: <c:out value="${message.errorDetails}"/>

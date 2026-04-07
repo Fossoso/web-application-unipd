@@ -56,6 +56,16 @@
     </servlet>
 
     <servlet>
+        <servlet-name>UpdateProfile</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.UpdateProfileServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ChangePassword</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ChangePasswordServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
     </servlet>
@@ -108,7 +118,18 @@
 
     <servlet-mapping>
         <servlet-name>ViewProfile</servlet-name>
-        <url-pattern>/auth/profile</url-pattern>
+        <url-pattern>/auth/profile/*</url-pattern>
+    </servlet-mapping>
+
+
+    <servlet-mapping>
+        <servlet-name>UpdateProfile</servlet-name>
+        <url-pattern>/auth/profile-update</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ChangePassword</servlet-name>
+        <url-pattern>/auth/change-password</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

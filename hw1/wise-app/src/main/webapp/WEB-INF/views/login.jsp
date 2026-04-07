@@ -27,11 +27,11 @@
     </form>
 
     <c:if test="${not empty param.error}">
-        <p style="color:red;" role="alert">Wrong credentials</p>
+        <p style="color:red;" userRole="alert">Wrong credentials</p>
     </c:if>
 
     <c:if test="${not empty message}">
-        <p style="color:red;" role="alert">
+        <p style="color:red;" userRole="alert">
             <c:out value="${message.message}"/><br/>
             Code: <c:out value="${message.errorCode}"/><br/>
             Details: <c:out value="${message.errorDetails}"/>

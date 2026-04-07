@@ -12,7 +12,9 @@
 <main>
     <h2>Personal Profile Details</h2>
 
-    <form id="profile-form">
+    <form id="profile-form" action="${pageContext.request.contextPath}/auth/profile-update" method="POST">
+
+        <input type="hidden" name="id" value="${AppUser.id}"/>
 
         <div>
             <label for="email">Email:</label>
@@ -22,29 +24,57 @@
         <div>
             <label for="name">Name:</label>
             <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
-                   class="editable" required/>
+                   class="editable-profile" required/>
         </div>
 
         <div>
             <label for="surname">Surname:</label>
             <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
-                   class="editable" required/>
+                   class="editable-profile" required/>
         </div>
 
         <div>
             <label for="role">Role:</label>
-            <input type="text" id="role" name="role" value="<c:out value='${AppUser.role}'/>" readonly/>
+            <input type="text" id="role" name="role" value="<c:out value='${AppUser.userRole.description}'/>" readonly/>
         </div>
 
         <br>
 
-        <div id="view-button">
-            <button type="button" onclick="enableEditMode()">Edit Profile</button>
+        <div id="view-profile-button">
+            <button type="button" onclick="enableProfileEditMode()">Edit Profile</button>
         </div>
 
-        <div id="edit-buttons" style="display: none;">
+        <div id="edit-profile-buttons" style="display: none;">
             <button type="submit">Save Changes</button>
-            <button type="button" onclick="cancelEditMode()">Cancel</button>
+            <button type="button" onclick="cancelProfileEditMode()">Cancel</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <h3>Change Password</h3>
+    <form id="password-form" action="${pageContext.request.contextPath}/auth/change-password" method="POST">
+        <input type="hidden" name="id" value="${AppUser.id}"/>
+
+        <div>
+            <label for="password">New Password:</label>
+            <input type="password" id="password" name="password" readonly class="editable-password" required/>
+        </div>
+
+        <div>
+            <label for="confirmPassword">Confirm New Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" readonly class="editable-password" required/>
+        </div>
+
+        <br>
+
+        <div id="view-password-button">
+            <button type="button" onclick="enablePasswordEditMode()">Change Password</button>
+        </div>
+
+        <div id="edit-password-buttons" style="display: none;">
+            <button type="submit">Update Password</button>
+            <button type="button" onclick="cancelPasswordEditMode()">Cancel</button>
         </div>
     </form>
 
@@ -63,43 +93,39 @@
 
 
 
-    function enableEditMode() {
-        document.querySelectorAll('.editable').forEach(input => input.removeAttribute('readonly'));
+    function enableProfileEditMode() {
+        document.querySelectorAll('.editable-profile').forEach(input => input.removeAttribute('readonly'));
 
-        document.getElementById('view-button').style.display = 'none';
-        document.getElementById('edit-buttons').style.display = 'block';
+        document.getElementById('view-profile-button').style.display = 'none';
+        document.getElementById('edit-profile-buttons').style.display = 'block';
     }
 
-    function cancelEditMode() {
-        document.querySelectorAll('.editable').forEach(input => input.setAttribute('readonly', 'true'));
+    function cancelProfileEditMode() {
+        document.querySelectorAll('.editable-profile').forEach(input => input.setAttribute('readonly', 'true'));
 
         document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
         document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
 
-        document.getElementById('view-button').style.display = 'block';
-        document.getElementById('edit-buttons').style.display = 'none';
+        document.getElementById('view-profile-button').style.display = 'block';
+        document.getElementById('edit-profile-buttons').style.display = 'none';
     }
 
-    function onFormSubmit(e) {
-        console.log(e)
-        //AJAX
-        const form = e.target;
-        const formData = new FormData(form);
-        const jsonData = Object.fromEntries(formData.entries());
-        console.log(jsonData);
-        // fetch("/api/profile", {
-        //     method: "POST",
-        //     headers: {
-        //         "Content-Type": "application/json"
-        //     },
-        //     body: JSON.stringify(jsonData)
-        // });
+    function enablePasswordEditMode() {
+        document.querySelectorAll('.editable-password').forEach(input => input.removeAttribute('readonly'));
+
+        document.getElementById('view-password-button').style.display = 'none';
+        document.getElementById('edit-password-buttons').style.display = 'block';
     }
 
-    document.getElementById("profile-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        onFormSubmit(e);
-    });
+    function cancelPasswordEditMode() {
+        document.querySelectorAll('.editable-password').forEach(input => {
+            input.setAttribute('readonly', 'true');
+            input.value = "";
+        });
+
+        document.getElementById('view-password-button').style.display = 'block';
+        document.getElementById('edit-password-buttons').style.display = 'none';
+    }
 </script>
 
 </body>

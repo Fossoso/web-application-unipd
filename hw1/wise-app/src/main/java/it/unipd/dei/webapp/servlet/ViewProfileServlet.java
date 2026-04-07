@@ -1,5 +1,8 @@
 package it.unipd.dei.webapp.servlet;
 
+import it.unipd.dei.webapp.database.GetProfileByIDDAO;
+import it.unipd.dei.webapp.database.LoginDAO;
+import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -7,6 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 public class ViewProfileServlet extends AbstractDatabaseServlet {
 
@@ -21,19 +25,74 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             HttpSession session = req.getSession(false);
 
             if (session == null || session.getAttribute("AppUser") == null) {
-                LOGGER.warn("Unauthorized access attempt to profile. Redirecting to login.");
+                LOGGER.warn("Unauthorized access attempt to profile view. No session or AppUser found.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
-            req.setAttribute("AppUser", session.getAttribute("AppUser"));
+
+            String pathInfo = req.getPathInfo(); // "/users/123"
+
+
+            if (pathInfo != null && !pathInfo.equals("/")) {
+                AppUser currentUser = (AppUser) session.getAttribute("AppUser");
+
+                if (currentUser.getUserRole().getId() < 1) {
+                    LOGGER.warn("Unauthorized access attempt to user profile by user %s (role ID %d).",
+                            currentUser.getEmail(), currentUser.getUserRole().getId());
+                    res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "UNAUTHORIZED");
+                    return;
+                }
+
+                String[] parts = pathInfo.split("/");
+
+                if (parts.length != 2) {
+                    LOGGER.warn("Malformed URL for profile view: %s. Expected /users/{id}.", pathInfo);
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
+                    return;
+                }
+
+                String id = parts[1];
+
+                try {
+                    int value = Integer.parseInt(id);
+
+                    LOGGER.info("Loading profile for user ID %d.", value);
+
+                    AppUser profile = new GetProfileByIDDAO(getConnection(), value).access().getOutputParam();
+                    if (profile == null) {
+                        LOGGER.warn("User profile with ID %d not found.", value);
+                        res.sendError(HttpServletResponse.SC_NOT_FOUND, "USER NOT FOUND");
+                        return;
+                    }
+
+                    LOGGER.info("Profile for user %s (ID %d) successfully loaded.", profile.getEmail(), value);
+
+                    req.setAttribute("AppUser", profile);
+                    req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
+                } catch (NumberFormatException e) {
+                    LOGGER.warn("Malformed URL for profile view: %s. ID is not a valid integer.", pathInfo);
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
+                    return;
+                }
+            }
+
+
+            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
+            LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
+
+            req.setAttribute("AppUser", currentUser);
             req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
         } catch (Exception e) {
-            LOGGER.error("Unable to load user profile.", e);
+            LOGGER.error("Unable to load user profile: unexpected error occurred.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An error occurred while loading the profile.");
-
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
         }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        doGet(req, res);
     }
 }
