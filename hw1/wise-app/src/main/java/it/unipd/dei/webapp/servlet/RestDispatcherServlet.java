@@ -60,9 +60,11 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
     res.setContentType(JSON_UTF_8_MEDIA_TYPE);
 
     try {
+      // retrieves the user session and state
       HttpSession session = req.getSession(false);
       boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
 
+      // checks if the user is logged in (since our operations are under auth)
       if (!loggedIn) {
         LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
         final Message m = new Message("Session expired or user not logged in.", "E4A1", null);

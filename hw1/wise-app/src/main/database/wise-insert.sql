@@ -326,5 +326,5 @@ INSERT INTO Likes (user_id, movie_id) VALUES
                                         ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Project Hail Mary')),
                                         ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Superman')),
                                         ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'The Matrix')),
-                                        ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'The Lord of the Rings: The Fellowship of the Ring'), 1),
+                                        ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'The Lord of the Rings: The Fellowship of the Ring')),
                                         ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Inception'));
