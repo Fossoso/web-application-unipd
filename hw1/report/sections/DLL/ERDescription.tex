@@ -62,7 +62,7 @@ This entity represents a person who works in the film industry (actor, director,
 
 \subsubsection*{MovieRole}
 
-This entity represents the role a \texttt{Worker} is credited for in a \texttt{Movie}. The attributes are \texttt{role\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "actor", "director", and so on. As mentioned previously, there is a ternary relationship (\texttt{Credit}) between \texttt{MovieRole}, \texttt{Worker} and \texttt{Movie}.
+This entity represents the role a \texttt{Worker} is credited for in a \texttt{Movie}. The attributes are \texttt{role\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "actor", "director", and so on. As mentioned previously, there is a ternary relationship (\texttt{Credit}) between \texttt{MovieRole}, \texttt{Worker,,} and \texttt{Movie}.
 
 \vspace{20pt}
 \noindent Here are some particular relations:
@@ -79,3 +79,111 @@ This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, a
 %\texttt{movie\_ID},
 %\texttt{worker\_ID}, and
 %\texttt{role\_ID} as foreign keys.
+
+
+%%%%%%%%%%%%%
+
+\subsubsection*{User}
+
+The \texttt{User} entity represents the users registered on the platform who can browse, like, and rent movies. The attributes include:
+\begin{itemize}
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{first\_name} (type: \texttt{VARCHAR})
+  \item \texttt{last\_name} (type: \texttt{VARCHAR})
+  \item \texttt{email} (type: \texttt{VARCHAR}), which must be unique for authentication purposes
+  \item \texttt{password} (type: \texttt{VARCHAR}), storing the hashed password
+\end{itemize}
+
+Each user must have exactly one role.
+Users can interact with movies in multiple ways:
+\begin{itemize}
+  \item They can like movies through the \texttt{Likes} relationship (M-N)
+  \item They can add movies to a wishlist through the \texttt{Wishlist} relationship (M-N)
+  \item They can rent movies through the \texttt{RENT} relationship (M-N from user to rent)
+\end{itemize}
+
+Additionally, users can request authentication links and authenticate through the \texttt{Request} and \texttt{Verify} relationships with the \texttt{MagicLink} entity.
+
+\subsubsection*{Role}
+
+The \texttt{Role} entity defines the role assigned to a user within the platform (e.g., ``user'', ``admin'', ``staff''). The attributes include:
+\begin{itemize}
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{description} (type: \texttt{VARCHAR})
+\end{itemize}
+
+This entity has a 1-N relationship with \texttt{User}, meaning that each role can be assigned to multiple users, but each user has exactly one role.
+
+\subsubsection*{MagicLink}
+
+The \texttt{MagicLink} entity represents temporary authentication links used for login or verification purposes. The attributes include:
+\begin{itemize}
+  \item TODO TODO TODO(implicit identifier, typically a token or id)
+\end{itemize}
+
+It participates in two relationships with the \texttt{User} entity:
+\begin{itemize}
+  \item \texttt{Request}: a user can request 0-N magic links
+  \item \texttt{Verify}: a user can authenticate using a magic link
+\end{itemize}
+
+This mechanism enables passwordless, assisted authentication and password recovery workflows.
+
+\subsubsection*{Rent}
+
+The \texttt{Rent} entity represents the rental of a movie by a user. It acts as an associative entity between \texttt{User} and \texttt{Movie}, enriched with additional attributes. The attributes include:
+\begin{itemize}
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{user} (type: \texttt{INT}), a foreign key referencing \texttt{User}
+  \item \texttt{movie} (type: \texttt{INT}), a foreign key referencing \texttt{Movie}
+  \item \texttt{checkout} (type: \texttt{DATETIME}), representing when the rental started
+  \item \texttt{isActive} (type: \texttt{BOOLEAN}), indicating whether the rental is currently active
+\end{itemize}
+
+The relationships are defined as:
+\begin{itemize}
+  \item A user can have 0-N rentals
+  \item A movie can be rented 0-N times
+\end{itemize}
+
+Each rental may also be associated with expirations and transactions.
+
+\subsubsection*{Rent\_Expiration}
+
+This entity represents the expiration information of a rental. The attributes include:
+\begin{itemize}
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{rent} (type: \texttt{INT}), a foreign key referencing \texttt{Rent}
+  \item \texttt{expiration} (type: \texttt{DATETIME}), indicating when the rental expires
+  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the expiration record was created
+\end{itemize}
+
+This entity has a 1-N relationship with \texttt{Rent}, as each rental is associated with multiple expiration record.
+
+\subsubsection*{Transactions}
+
+The \texttt{Transactions} entity represents financial operations related to a rental. The attributes include:
+\begin{itemize}
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{rent} (type: \texttt{INT}), a foreign key referencing \texttt{Rent}
+  \item \texttt{amount} (type: \texttt{REAL}), representing the transaction amount
+  \item \texttt{type} (type: \texttt{ENUM}), representing the type of transaction (e.g., payment, refund)
+  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the transaction occurred
+\end{itemize}
+
+This entity has a 1-N relationship with \texttt{Rent}, meaning that each rental can have multiple associated transactions (e.g., initial payment, extensions, and possible refunds).
+
+\subsubsection*{Likes}
+
+The \texttt{Likes} relationship is an associative entity between \texttt{User} and \texttt{Movie}. It represents whether a user has liked a specific movie. The attributes include:
+\begin{itemize}
+  \item \texttt{user} (type: \texttt{INT}), a foreign key referencing \texttt{User}
+  \item \texttt{movie} (type: \texttt{INT}), a foreign key referencing \texttt{Movie}
+  \item \texttt{hasLiked} (type: \texttt{BOOLEAN}), indicating whether the movie is liked or disliked
+\end{itemize}
+
+This is a many-to-many relationship, as:
+\begin{itemize}
+  \item A user can like 0-N movies
+  \item A movie can be liked by 0-N users
+\end{itemize}
