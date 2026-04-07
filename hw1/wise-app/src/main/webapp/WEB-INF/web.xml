@@ -90,6 +90,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.PersonServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>ProfilesServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ProfilesServlet</servlet-class>
+    </servlet>
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>RestDispatcher</servlet-name>
@@ -155,6 +160,11 @@
     <servlet-mapping>
         <servlet-name>Person</servlet-name>
         <url-pattern>/auth/person</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ProfilesServlet</servlet-name>
+        <url-pattern>/auth/profiles</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
