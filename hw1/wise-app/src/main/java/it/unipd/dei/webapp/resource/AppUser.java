@@ -1,12 +1,13 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import java.io.Serial;
 import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
-public class AppUser implements Serializable {
+public class AppUser extends AbstractResource implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -93,6 +94,27 @@ public class AppUser implements Serializable {
     }
     public void resetPassword() {
         this.password = null;
+    }
+
+    @Override
+    public void writeJSON(JsonGenerator jg) throws Exception {
+        jg.writeStartObject();
+        jg.writeNumberField("id", id);
+        jg.writeStringField("email", email);
+        jg.writeStringField("firstName", firstName);
+        jg.writeStringField("lastName", lastName);
+        if (userRole != null) {
+            jg.writeFieldName("userRole");
+            userRole.writeJSON(jg);
+        }
+        if (created != null) {
+            jg.writeStringField("created", created.toString());
+        }
+        if (lastUpdate != null) {
+            jg.writeStringField("lastUpdate", lastUpdate.toString());
+        }
+        jg.writeBooleanField("isActive", isActive);
+        jg.writeEndObject();
     }
 
     public static class UserBuilder {

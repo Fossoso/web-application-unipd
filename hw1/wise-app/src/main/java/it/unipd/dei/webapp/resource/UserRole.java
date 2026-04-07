@@ -1,12 +1,13 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import java.io.Serial;
 import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
-public class UserRole implements Serializable {
+public class UserRole extends AbstractResource implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -54,6 +55,14 @@ public class UserRole implements Serializable {
 
     public boolean isActive() {
         return isActive;
+    }
+
+    @Override
+    public void writeJSON(JsonGenerator jg) throws Exception {
+        jg.writeStartObject();
+        jg.writeNumberField("id", id);
+        jg.writeStringField("description", description);
+        jg.writeEndObject();
     }
 
     public static class RoleBuilder {

@@ -1,0 +1,112 @@
+package it.unipd.dei.webapp.servlet;
+
+import it.unipd.dei.webapp.database.UpdateProfileDAO;
+import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.LogContext;
+import it.unipd.dei.webapp.resource.Message;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+import java.io.IOException;
+import java.sql.Connection;
+
+/**
+ * Updates the profile of a user.
+ *
+ * @author WISE Project Team
+ * @version 1.0
+ */
+public class UpdateProfileServlet extends AbstractDatabaseServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Starting profile update.");
+
+        try {
+            HttpSession session = req.getSession(false);
+            if (session == null || session.getAttribute("AppUser") == null) {
+                LOGGER.warn("User not logged in, but tried to update profile.");
+                res.sendRedirect(req.getContextPath() + "/login");
+                return;
+            }
+
+            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
+
+            String idString = req.getParameter("id");
+            String firstName = req.getParameter("firstName");
+            String lastName = req.getParameter("lastName");
+
+            if (idString == null || firstName == null || lastName == null || firstName.trim().isEmpty() || lastName.trim().isEmpty()) {
+                LOGGER.warn("Missing required fields for profile update: id=%s, firstName=%s, lastName=%s", idString, firstName, lastName);
+                req.setAttribute("message", new Message("First name and last name are required.", "E400", "Missing fields."));
+
+                String redirectUrl = "/auth/profile";
+                if (idString != null && !idString.equals(String.valueOf(currentUser.getId()))) {
+                    redirectUrl += "/" + idString;
+                }
+                req.getRequestDispatcher(redirectUrl).forward(req, res);
+                return;
+            }
+
+            int id = Integer.parseInt(idString);
+//
+//            // Per sicurezza: l'utente può aggiornare solo se stesso o se è admin (ruolo >= 1)
+//            if (currentUser.getId() != id && currentUser.getUserRole().getId() < 1) {
+//                LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.",
+//                        currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
+//                res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not authorized to update this profile.");
+//                return;
+//            }
+
+            if (currentUser.getId() != id) {
+                LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.", currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
+                res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not authorized to update this profile.");
+                return;
+            }
+
+            try (Connection con = getConnection()) {
+                AppUser updatedUser = new UpdateProfileDAO(con, id, firstName.trim(), lastName.trim()).access().getOutputParam();
+
+                if (updatedUser != null) {
+                    // Se l'utente ha aggiornato se stesso, aggiorniamo la sessione
+                    if (currentUser.getId() == id) {
+                        session.setAttribute("AppUser", updatedUser);
+                    }
+
+                    LOGGER.info("Profile for user with ID %d successfully updated.", id);
+
+                    // Redirect back to profile view (the specific profile if it's not the current user)
+                    String redirectUrl = req.getContextPath() + "/auth/profile";
+                    if (currentUser.getId() != id) {
+                        redirectUrl += "/" + id;
+                    }
+                    res.sendRedirect(redirectUrl);
+                } else {
+                    LOGGER.warn("Failed to update profile for user ID %d.", id);
+                    req.setAttribute("message", new Message("Update failed.", "E500", "User not found or database error."));
+                    String redirectUrl = "/auth/profile";
+                    if (currentUser.getId() != id) {
+                        redirectUrl += "/" + id;
+                    }
+                    req.getRequestDispatcher(redirectUrl).forward(req, res);
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            LOGGER.warn("Invalid ID format for profile update: %s", req.getParameter("id"));
+            res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID.");
+        } catch (Exception e) {
+            LOGGER.error("Unable to update user profile: unexpected error occurred.", e);
+            req.setAttribute("message", new Message("An error occurred while updating the profile.", "E500", e.getMessage()));
+            req.getRequestDispatcher("/auth/profile").forward(req, res);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
+        }
+    }
+}
