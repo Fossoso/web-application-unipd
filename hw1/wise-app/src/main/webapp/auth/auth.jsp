@@ -13,7 +13,21 @@
         <td>
             <h1>Login Successful</h1>
             <hr>
-            <h2>Welcome, ${sessionScope.AppUser.firstName} ${sessionScope.AppUser.lastName}!</h2>
+            <h2>
+                <c:choose>
+                    <c:when test="${not empty sessionScope.AppUser.firstName and not empty sessionScope.AppUser.lastName}">
+                        Welcome, <c:out value="${sessionScope.AppUser.firstName}"/> <c:out value="${sessionScope.AppUser.lastName}"/>!
+                    </c:when>
+
+                    <c:when test="${not empty sessionScope.AppUser.firstName and empty sessionScope.AppUser.lastName}">
+                        Welcome, <c:out value="${sessionScope.AppUser.firstName}"/>!
+                    </c:when>
+
+                    <c:otherwise>
+                        Welcome!
+                    </c:otherwise>
+                </c:choose>
+            </h2>
 
             <p>You are now logged into the WISE application.</p>
 
@@ -23,12 +37,11 @@
                 </tr>
                 <tr>
                     <td><b>Email:</b></td>
-                    <td>${sessionScope.AppUser.email}</td>
+                    <td><c:out value="${sessionScope.AppUser.email}"/></td>
                 </tr>
                 <tr>
                     <td><b>Account Role:</b></td>
-                    <td>${sessionScope.AppUser.userRole.id}</td>
-                    <td>${sessionScope.AppUser.userRole.description}</td>
+                    <td><c:out value="${sessionScope.AppUser.userRole.description}"/></td>
                 </tr>
             </table>
 

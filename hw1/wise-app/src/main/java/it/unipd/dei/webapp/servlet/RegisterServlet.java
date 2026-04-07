@@ -44,6 +44,13 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
             String firstName = req.getParameter("firstName");
             String lastName = req.getParameter("lastName");
 
+            if (firstName != null && firstName.trim().isEmpty()) {
+                firstName = null;
+            }
+            if (lastName != null && lastName.trim().isEmpty()) {
+                lastName = null;
+            }
+
             AppUser newUser = new AppUser.UserBuilder()
                     .email(email)
                     .password(password)

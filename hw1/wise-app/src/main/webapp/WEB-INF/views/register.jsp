@@ -14,12 +14,12 @@
 
   <form action="<c:url value="/register"/>" method="post">
     <div>
-      <label for="firstName">First Name:</label>
-      <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
+      <label for="firstName">First Name (Optional):</label>
+      <input type="text" id="firstName" name="firstName" autocomplete="given-name" />
     </div>
     <div>
-      <label for="lastName">Last Name:</label>
-      <input type="text" id="lastName" name="lastName" required autocomplete="family-name" />
+      <label for="lastName">Last Name (Optional):</label>
+      <input type="text" id="lastName" name="lastName" autocomplete="family-name" />
     </div>
     <div>
       <label for="email">Email:</label>
