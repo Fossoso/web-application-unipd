@@ -75,7 +75,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
         final List<Movie> movies = new ArrayList<>();
 
         try {
-            // --- 1. Fetch the Worker's Name and Surname ---
+            // 1. Fetch the Worker's Name and Surname
             pstmtWorker = con.prepareStatement(STATEMENT_WORKER);
             pstmtWorker.setLong(1, workerId);
             rsWorker = pstmtWorker.executeQuery();
@@ -88,7 +88,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
                 // If no worker is found, fields remain null
             }
 
-            // --- 2. Fetch the Movies ---
+            // 2. Fetch the Movies
             pstmtMovies = con.prepareStatement(STATEMENT_MOVIES);
             pstmtMovies.setLong(1, workerId);
             rsMovies = pstmtMovies.executeQuery();

@@ -1,5 +1,5 @@
 -- 0. User Roles
-INSERT INTO userrole (id, description, created, last_update, isActive) VALUES
+INSERT INTO userrole ("id", "description", "created", "last_update", "isActive") VALUES
                                                                            (0, 'Standard User', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (1, 'Staff', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (2, 'Admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
@@ -94,7 +94,7 @@ INSERT INTO Subtitle (movie_id, lang) VALUES
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Spanish'));
 
 INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, "isActive") VALUES 
-    ('12345678', 'prova@gmail.com', 'prova', 'prova',
+    ('12345678', 'c', 'prova', 'prova',
     (SELECT id FROM UserRole WHERE description = 'regular user'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
 

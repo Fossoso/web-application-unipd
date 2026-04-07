@@ -20,7 +20,7 @@ import java.util.List;
  * deployment descriptor. It extracts the worker's ID dynamically from the URL path information.
  * </p>
  */
-public class PersonServlet extends AbstractDatabaseServlet {
+public final class PersonServlet extends AbstractDatabaseServlet {
 
     /**
      * Handles the HTTP {@code GET} request.
