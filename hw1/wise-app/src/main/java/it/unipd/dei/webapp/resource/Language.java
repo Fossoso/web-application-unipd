@@ -9,7 +9,7 @@ public class Language extends AbstractResource {
   /**
    * The unique identifier of the language
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The name of the language
@@ -22,7 +22,7 @@ public class Language extends AbstractResource {
    * @param id the unique identifier.
    * @param name the name.
    */
-  public Language(Long id, String name) {
+  public Language(Integer id, String name) {
     this.id = id;
     this.name = name;
   }
@@ -41,7 +41,7 @@ public class Language extends AbstractResource {
    * 
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 

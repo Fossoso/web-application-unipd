@@ -9,7 +9,7 @@ public class Category extends AbstractResource {
     /**
      * The unique identifier of the category.
      */
-    private final Long id;
+    private final Integer id;
 
     /**
      * The name of the category.
@@ -28,7 +28,7 @@ public class Category extends AbstractResource {
      * @param name        the name.
      * @param description the description.
      */
-    public Category(Long id, String name, String description) {
+    public Category(Integer id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -50,7 +50,7 @@ public class Category extends AbstractResource {
      * @param id   the unique identifier.
      * @param name the name.
      */
-    public Category(Long id, String name) { 
+    public Category(Integer id, String name) { 
         this(id, name, null); 
     }
 
@@ -59,7 +59,7 @@ public class Category extends AbstractResource {
      *
      * @return the id.
      */
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 

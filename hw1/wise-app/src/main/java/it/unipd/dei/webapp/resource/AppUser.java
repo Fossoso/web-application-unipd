@@ -57,7 +57,7 @@ public class AppUser extends AbstractResource implements Serializable {
                 .role(userRole)
                 .created(rs.getTimestamp("created"))
                 .lastUpdate(rs.getTimestamp("last_update"))
-                .isActive(rs.getBoolean("isActive")).build();
+                .isActive(rs.getBoolean("is_active")).build();
     }
 
     @Override

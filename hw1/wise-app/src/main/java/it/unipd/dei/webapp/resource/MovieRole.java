@@ -9,7 +9,7 @@ public class MovieRole extends AbstractResource {
   /**
    * The unique identifier of the role
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The name of the role
@@ -22,7 +22,7 @@ public class MovieRole extends AbstractResource {
    * @param id the unique identifier.
    * @param name the name.
    */
-  public MovieRole(Long id, String name) {
+  public MovieRole(Integer id, String name) {
     this.id = id;
     this.name = name;
   }
@@ -41,7 +41,7 @@ public class MovieRole extends AbstractResource {
    * 
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 

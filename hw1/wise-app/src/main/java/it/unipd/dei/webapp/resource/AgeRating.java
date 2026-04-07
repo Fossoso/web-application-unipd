@@ -10,7 +10,7 @@ public class AgeRating extends AbstractResource {
   /**
    * The unique identifier of the classification
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The name of the classification
@@ -29,7 +29,7 @@ public class AgeRating extends AbstractResource {
    * @param name the name.
    * @param description the description.
    */
-  public AgeRating(Long id, String name, String description) {
+  public AgeRating(Integer id, String name, String description) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -50,7 +50,7 @@ public class AgeRating extends AbstractResource {
    * 
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 

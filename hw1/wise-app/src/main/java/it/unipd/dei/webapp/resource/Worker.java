@@ -9,7 +9,7 @@ public class Worker extends AbstractResource {
   /**
    * The unique identifier of the worker
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The name of the worker
@@ -28,7 +28,7 @@ public class Worker extends AbstractResource {
    * @param name the name.
    * @param surname the surname.
    */
-  public Worker(Long id, String name, String surname) {
+  public Worker(Integer id, String name, String surname) {
     this.id = id;
     this.name = name;
     this.surname = surname;
@@ -49,7 +49,7 @@ public class Worker extends AbstractResource {
    * 
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 

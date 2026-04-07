@@ -1,5 +1,5 @@
 -- 0. User Roles
-INSERT INTO userrole (id, description, created, last_update, isActive) VALUES
+INSERT INTO userrole (id, description, created, last_update, is_active) VALUES
                                                                            (0, 'Standard User', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (1, 'Staff', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (2, 'Admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
@@ -93,12 +93,12 @@ INSERT INTO Subtitle (movie_id, lang) VALUES
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Italian')),
                                           ((SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), (SELECT lang_id FROM Language WHERE name = 'Spanish'));
 
-INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, "isActive") VALUES 
+INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, is_active) VALUES 
     ('12345678', 'prova@gmail.com', 'prova', 'prova',
-    (SELECT id FROM UserRole WHERE description = 'regular user'),
+    (SELECT id FROM UserRole WHERE description = 'Standard User'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
 
-INSERT INTO Likes ("user", movie, hasLiked) VALUES
-    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good'), 1),
-    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Project Hail Mary'), 1),
-    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Superman'), 1);
+INSERT INTO Likes (user_id, movie_id) VALUES
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Wicked: For Good')),
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Project Hail Mary')),
+    ((SELECT id FROM AppUser WHERE email = 'prova@gmail.com'), (SELECT movie_id FROM Movie WHERE title = 'Superman'));

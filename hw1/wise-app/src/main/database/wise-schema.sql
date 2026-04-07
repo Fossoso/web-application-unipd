@@ -6,23 +6,22 @@ CREATE TYPE transaction_type AS ENUM (
 
 CREATE TABLE AppUser
 (
-    "id"          SERIAL PRIMARY KEY,
-    "password"    varchar,
-    "email"       varchar NOT NULL UNIQUE,
-    "first_name"  varchar,
-    "last_name"   varchar,
-    "role"        int,
-    "created"     timestamp,
-    "last_update" timestamp,
-    "isActive"    boolean
+    id          SERIAL PRIMARY KEY,
+    password    varchar,
+    email       varchar NOT NULL UNIQUE,
+    first_name  varchar,
+    last_name   varchar,
+    role        int,
+    created     timestamp,
+    last_update timestamp,
+    is_active    boolean
 );
 
 CREATE TABLE Likes
 (
-    "user"     int,
-    "movie"    int,
-    hasLiked int,
-    PRIMARY KEY ("user", "movie")
+    user_id     int,
+    movie_id    int,
+    PRIMARY KEY (user_id, movie_id)
 );
 
 CREATE TABLE Wishlist
@@ -34,39 +33,38 @@ CREATE TABLE Wishlist
 
 CREATE TABLE UserRole
 (
-    "id"          serial PRIMARY KEY,
-    "description" varchar,
-    "created"     timestamp,
-    "last_update" timestamp,
-    "isActive"    boolean
+    id          serial PRIMARY KEY,
+    description varchar,
+    created     timestamp,
+    last_update timestamp,
+    is_active    boolean
 );
 
 CREATE TABLE Rent
 (
-    "id"       serial PRIMARY KEY,
-    "user"     int,
-    "movie"    int,
-    "checkout" timestamp,
-    "isActive" boolean
+    id       serial PRIMARY KEY,
+    user_id     int,
+    movie_id    int,
+    checkout timestamp,
+    is_active boolean
 );
 
 CREATE TABLE Rent_Expiration
 (
-    "id"         serial PRIMARY KEY,
-    "rent"       int,
-    "expiration" timestamp,
-    "created"    timestamp
+    id         serial PRIMARY KEY,
+    rent       int,
+    expiration timestamp,
+    created    timestamp
 );
 
 CREATE TABLE Transactions
 (
-    "id"      serial PRIMARY KEY,
-    "rent"    int,
-    "amount"  real,
-    "type"    transaction_type,
-    "created" timestamp
+    id      serial PRIMARY KEY,
+    rent    int,
+    amount  real,
+    type    transaction_type,
+    created timestamp
 );
-
 
 -- DRAFT FOR DB CHECK!!!!!
 CREATE TABLE DB_CHECKS
@@ -75,7 +73,6 @@ CREATE TABLE DB_CHECKS
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- MOVIE FLOWS
 CREATE TABLE Movie
 (
     movie_id       SERIAL PRIMARY KEY,
@@ -166,31 +163,31 @@ CREATE TABLE HasCategory
 
 
 ALTER TABLE AppUser
-    ADD FOREIGN KEY ("role") REFERENCES UserRole ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (role) REFERENCES UserRole (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Likes
-    ADD FOREIGN KEY ("user") REFERENCES AppUser ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (user_id) REFERENCES AppUser (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Likes
-    ADD FOREIGN KEY ("movie") REFERENCES Movie ("movie_id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (movie_id) REFERENCES Movie (movie_id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Wishlist
-    ADD FOREIGN KEY (user_id) REFERENCES AppUser ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (user_id) REFERENCES AppUser (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Wishlist
     ADD FOREIGN KEY (movie_id) REFERENCES Movie (movie_id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Rent
-    ADD FOREIGN KEY ("user") REFERENCES AppUser ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (user_id) REFERENCES AppUser (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Rent
-    ADD FOREIGN KEY ("movie") REFERENCES Movie ("movie_id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (movie_id) REFERENCES Movie (movie_id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Rent_Expiration
-    ADD FOREIGN KEY ("rent") REFERENCES Rent ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (rent) REFERENCES Rent (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Transactions
-    ADD FOREIGN KEY ("rent") REFERENCES Rent ("id") DEFERRABLE INITIALLY IMMEDIATE;
+    ADD FOREIGN KEY (rent) REFERENCES Rent (id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Credit
     ADD FOREIGN KEY (role_id) REFERENCES MovieRole (role_id) DEFERRABLE INITIALLY IMMEDIATE;

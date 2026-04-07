@@ -9,7 +9,7 @@ public class Genre extends AbstractResource {
   /**
    * The unique identifier of the genre
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The name of the genre
@@ -22,7 +22,7 @@ public class Genre extends AbstractResource {
    * @param id the unique identifier.
    * @param name the name.
    */
-  public Genre(Long id, String name) {
+  public Genre(Integer id, String name) {
     this.id = id;
     this.name = name;
   }
@@ -41,7 +41,7 @@ public class Genre extends AbstractResource {
    *
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 

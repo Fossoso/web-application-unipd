@@ -17,6 +17,7 @@ import it.unipd.dei.webapp.rest.RemoveFromWishlistRR;
 import it.unipd.dei.webapp.rest.RestResource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * Dispatches HTTP requests to the proper {@link RestResource} based on the URI and method.
@@ -44,8 +45,8 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
      * 3. (sub-regex) -> Capturing group.
      * 4. /?          -> The trailing slash is optional.
      */
-    ROUTES.add(new Route("POST", "/wishlist/movie/([0-9+])/?", AddToWishlistRR.class));
-    ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9+])/?", RemoveFromWishlistRR.class));
+    ROUTES.add(new Route("POST", "/wishlist/movie/([0-9]+)/?", AddToWishlistRR.class));
+    ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9]+)/?", RemoveFromWishlistRR.class));
   }
 
   @Override
@@ -57,6 +58,17 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
     res.setContentType(JSON_UTF_8_MEDIA_TYPE);
 
     try {
+      HttpSession session = req.getSession(false);
+      boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+
+      if (!loggedIn) {
+        LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
+        final Message m = new Message("Session expired or user not logged in.", "E4A1", null);
+        res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        m.toJSON(out);
+        return;
+      }                 
+
       String path = req.getPathInfo();
       String method = req.getMethod();
       Matcher matcher = null;

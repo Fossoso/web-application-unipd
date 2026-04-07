@@ -49,11 +49,11 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
     List<CategoryWithMovies> collections = new ArrayList<>();
 
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_CATEGORIES)) {
-      pstmt.setLong(1, category_limit);
+      pstmt.setInt(1, category_limit);
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          Category category = new Category(rs.getLong("category_id"), rs.getString("category"));
+          Category category = new Category(rs.getInt("category_id"), rs.getString("category"));
           
           List<Movie> movies = getMovies(category);
 
@@ -78,8 +78,8 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
     List<Movie> movies = new ArrayList<>();
 
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_MOVIES)) {
-      pstmt.setLong(1, category.getId());
-      pstmt.setLong(2, movie_limit);
+      pstmt.setInt(1, category.getId());
+      pstmt.setInt(2, movie_limit);
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {

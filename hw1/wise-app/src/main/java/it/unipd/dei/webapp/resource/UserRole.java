@@ -29,7 +29,7 @@ public class UserRole extends AbstractResource implements Serializable {
     }
 
     public static UserRole fromDBRow(ResultSet rs) throws SQLException {
-        return new RoleBuilder().id(rs.getInt("id")).description(rs.getString("description")).created(rs.getTimestamp("created")).lastUpdate(rs.getTimestamp("last_update")).isActive(rs.getBoolean("isActive")).build();
+        return new RoleBuilder().id(rs.getInt("id")).description(rs.getString("description")).created(rs.getTimestamp("created")).lastUpdate(rs.getTimestamp("last_update")).isActive(rs.getBoolean("is_active")).build();
     }
 
     @Override

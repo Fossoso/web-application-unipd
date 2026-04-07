@@ -27,6 +27,8 @@ public final class RemoveFromWishlistDAO extends AbstractDAO<Boolean> {
    * Creates a new object to remove a movie from the wishlist.
    * 
    * @param con the database connection.
+   * @param userId the unique identifier of the user.
+   * @param movieId the unique identifier of the movie.
    */
   public RemoveFromWishlistDAO(final Connection con, final int userId, final int movieId) {
     super(con);
@@ -41,6 +43,7 @@ public final class RemoveFromWishlistDAO extends AbstractDAO<Boolean> {
       pstmt.setInt(1, userId);
       pstmt.setInt(2, movieId);
 
+      // returns the number of rows changed
       int rows = pstmt.executeUpdate();
 
       if (rows > 0) {

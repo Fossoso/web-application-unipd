@@ -47,8 +47,8 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
     List<Movie> movies = new ArrayList<>();
 
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
-      pstmt.setLong(1, limit);
-      pstmt.setLong(2, offset);
+      pstmt.setInt(1, limit);
+      pstmt.setInt(2, offset);
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {

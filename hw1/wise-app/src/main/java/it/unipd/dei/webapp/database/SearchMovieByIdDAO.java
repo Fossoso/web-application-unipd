@@ -31,7 +31,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
   /**
    * The unique identifier of the movie
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * Creates a new object to search for a movie by ID.
@@ -39,7 +39,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
    * @param con the database connection.
    * @param id the id of the movie.
    */
-  public SearchMovieByIdDAO(final Connection con, final Long id) {
+  public SearchMovieByIdDAO(final Connection con, final Integer id) {
     super(con);
     this.id = id;
   }
@@ -50,7 +50,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
-      pstmt.setLong(1, id);
+      pstmt.setInt(1, id);
 
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
@@ -89,7 +89,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
     List<Genre> genres = new ArrayList<>();
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_GENRES)) {
-      pstmt.setLong(1, id);
+      pstmt.setInt(1, id);
 
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
@@ -113,7 +113,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_AUDIOS)) {
-      pstmt.setLong(1, id);
+      pstmt.setInt(1, id);
 
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
@@ -137,7 +137,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_SUBTITLES)) {
-      pstmt.setLong(1, id);
+      pstmt.setInt(1, id);
 
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
@@ -161,13 +161,13 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_CREDITS)) {
-      pstmt.setLong(1, id);
+      pstmt.setInt(1, id);
 
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
           credits.add(new Credit(
-            new Worker(rs.getLong("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
+            new Worker(rs.getInt("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
             new MovieRole(rs.getString("role"))
           ));
         }

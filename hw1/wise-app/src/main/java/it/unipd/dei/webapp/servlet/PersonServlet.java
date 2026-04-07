@@ -56,10 +56,10 @@ public class PersonServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            Long workerId;
+            Integer workerId;
             try {
                 // Attempt to parse the ID into a Long object
-                workerId = Long.parseLong(idParam);
+                workerId = Integer.parseInt(idParam);
             } catch (NumberFormatException e) {
                 LOGGER.warn("The provided ID is not a valid number: " + idParam);
                 res.sendError(HttpServletResponse.SC_BAD_REQUEST, "The person ID must be a valid numeric format.");

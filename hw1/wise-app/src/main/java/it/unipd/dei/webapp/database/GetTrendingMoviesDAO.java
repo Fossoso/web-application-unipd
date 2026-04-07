@@ -16,7 +16,7 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "SELECT Movie.*, COUNT(Likes.movie) AS likes_count FROM Movie LEFT JOIN Likes ON Movie.movie_id = Likes.movie AND Likes.hasLiked = 1 GROUP BY Movie.movie_id ORDER BY Movie.release_year DESC, likes_count DESC LIMIT ?";
+  private static final String STATEMENT = "SELECT Movie.*, COUNT(Likes.movie_id) AS likes_count FROM Movie LEFT JOIN Likes ON Movie.movie_id = Likes.movie_id GROUP BY Movie.movie_id ORDER BY Movie.release_year DESC, likes_count DESC LIMIT ?";
 
   /**
    * The maximum number of movies to retrieve
@@ -39,7 +39,7 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
     List<Movie> movies = new ArrayList<>();
 
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
-      pstmt.setLong(1, limit);
+      pstmt.setInt(1, limit);
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {

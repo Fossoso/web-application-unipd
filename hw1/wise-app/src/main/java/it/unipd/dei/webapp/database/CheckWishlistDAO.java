@@ -28,6 +28,8 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
    * Creates a new object to check if a movie is in the wishlist.
    * 
    * @param con the database connection.
+   * @param userId the unique identifier of the user.
+   * @param movieId the unique identifier of the movie.
    */
   public CheckWishlistDAO(final Connection con, final int userId, final int movieId) {
     super(con);
@@ -43,6 +45,7 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
       pstmt.setInt(2, movieId);
 
       try (ResultSet rs = pstmt.executeQuery()) {
+        // checks if there is data
         outputParam = rs.next();
       }
     }

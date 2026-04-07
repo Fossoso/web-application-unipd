@@ -71,7 +71,7 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
                             .build();
 
                     // Fetch associated lists for each found movie using its specific ID
-                    long currentId = movie.getId();
+                    int currentId = movie.getId();
                     getGenres(movie, currentId);
                     getAudios(movie, currentId);
                     getSubtitles(movie, currentId);
@@ -89,9 +89,9 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
     /**
      * Retrieves the genres associated with a specific movie ID.
      */
-    private final void getGenres(Movie movie, long movieId) throws SQLException {
+    private final void getGenres(Movie movie, int movieId) throws SQLException {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_GENRES)) {
-            pstmt.setLong(1, movieId);
+            pstmt.setInt(1, movieId);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while(rs.next()) {
                     movie.getGenres().add(new Genre(rs.getString("name")));
@@ -103,9 +103,9 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
     /**
      * Retrieves the audio languages associated with a specific movie ID.
      */
-    private final void getAudios(Movie movie, long movieId) throws SQLException {
+    private final void getAudios(Movie movie, int movieId) throws SQLException {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_AUDIOS)) {
-            pstmt.setLong(1, movieId);
+            pstmt.setInt(1, movieId);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while(rs.next()) {
                     movie.getAudios().add(new Language(rs.getString("name")));
@@ -117,9 +117,9 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
     /**
      * Retrieves the subtitle languages associated with a specific movie ID.
      */
-    private final void getSubtitles(Movie movie, long movieId) throws SQLException {
+    private final void getSubtitles(Movie movie, int movieId) throws SQLException {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_SUBTITLES)) {
-            pstmt.setLong(1, movieId);
+            pstmt.setInt(1, movieId);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while(rs.next()) {
                     movie.getSubtitles().add(new Language(rs.getString("name")));
@@ -131,13 +131,13 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
     /**
      * Retrieves the credits associated with a specific movie ID.
      */
-    private final void getCredits(Movie movie, long movieId) throws SQLException {
+    private final void getCredits(Movie movie, int movieId) throws SQLException {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT_CREDITS)) {
-            pstmt.setLong(1, movieId);
+            pstmt.setInt(1, movieId);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while(rs.next()) {
                     movie.getCredits().add(new Credit(
-                            new Worker(rs.getLong("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
+                            new Worker(rs.getInt("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
                             new MovieRole(rs.getString("role"))
                     ));
                 }

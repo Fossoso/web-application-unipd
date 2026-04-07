@@ -89,7 +89,7 @@ public abstract class AbstractRR implements RestResource {
 			throw new NullPointerException("The connection cannot be null.");
         }
         if (action == null || action.isBlank()) {
-            LOGGER.warn("Action is null or empty");
+            LOGGER.warn("Action is null or empty.");
         }
 
         this.action = action;

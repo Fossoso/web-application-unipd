@@ -468,5 +468,4 @@ public class Movie extends AbstractResource {
       return new Movie(this);
     }
   }
-
 }

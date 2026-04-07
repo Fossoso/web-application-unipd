@@ -38,7 +38,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
     LogContext.setAction(Actions.SEARCH_MOVIE_BY_ID);
 
     // request parameters and models
-    Long movieId = null;
+    Integer movieId = null;
 		Movie movie = null;
 		Message m = null;
     Boolean isInWishlist = false;
@@ -46,9 +46,9 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
     // business logic and database access
     try {
       // retrieves the request parameter
-      movieId = Long.parseLong(req.getParameter("id"));
+      movieId = Integer.parseInt(req.getParameter("id"));
 
-      // get the ID of the user from the session
+      // gets the user ID from the session
       final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
       final int userId = user.getId();
 

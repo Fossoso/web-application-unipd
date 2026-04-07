@@ -35,6 +35,14 @@ function wishlistMovie() {
   const button = document.getElementById('wishlist-btn');
   const icon = document.getElementById('wishlist-icon');
 
+  // Guard Clause: avoid repeated requests without control
+  if (button.disabled) return;
+
+  // block further clicks while the request is being processed (with visual feedback)
+  button.disabled = true;
+  button.style.cursor = 'wait';
+  icon.style.opacity = '0.5';
+
   const movieId = button.dataset.movieId;
   console.log("Movie ID: %d.", movieId);
 
@@ -52,6 +60,7 @@ function wishlistMovie() {
     processWishlistResponse(this);
   };
 
+  // if the movie is in the wishlist
   if (icon.dataset.value === 'true') {
     console.log("Performing the HTTP DELETE request.");
     xhr.open("DELETE", url, true);
@@ -69,12 +78,19 @@ function wishlistMovie() {
 }
 
 function processWishlistResponse(xhr) {
-  const icon = document.getElementById('wishlist-icon');
-
+  // it's not finished yet
   if (xhr.readyState !== XMLHttpRequest.DONE) {
     console.log("Request state: %d. [0 = UNSENT; 1 = OPENED; 2 = HEADERS_RECEIVED; 3 = LOADING]", xhr.readyState);
     return;
   }
+
+  const button = document.getElementById('wishlist-btn');
+  const icon = document.getElementById('wishlist-icon');
+
+  // restore user interface
+  button.disabled = false;
+  button.style.cursor = 'pointer';
+  icon.style.opacity = '1';
 
   if (xhr.status !== 200 && xhr.status !== 201) {
     console.log("Request unsuccessfull: HTTP status = %d.", xhr.status);
@@ -82,8 +98,10 @@ function processWishlistResponse(xhr) {
     return;
   }
 
-  console.log(xhr.response);
+  const responseObj = JSON.parse(xhr.responseText);
+  console.log(responseObj.message);
 
+  // change data-* and class attributes
   icon.dataset.value = icon.dataset.value === 'true' ? 'false' : 'true';
   icon.classList.toggle('fa-regular');
   icon.classList.toggle('fa-solid');

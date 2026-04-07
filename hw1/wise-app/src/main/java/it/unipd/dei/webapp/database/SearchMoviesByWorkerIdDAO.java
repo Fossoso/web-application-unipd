@@ -40,7 +40,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
     /**
      * The unique identifier of the worker.
      */
-    private final Long workerId;
+    private final Integer workerId;
 
     /**
      * The retrieved first name of the worker.
@@ -57,7 +57,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
      * * @param con the database connection.
      * @param workerId the ID of the worker.
      */
-    public SearchMoviesByWorkerIdDAO(final Connection con, final Long workerId) {
+    public SearchMoviesByWorkerIdDAO(final Connection con, final Integer workerId) {
         super(con);
         this.workerId = workerId;
     }
@@ -77,7 +77,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
         try {
             // --- 1. Fetch the Worker's Name and Surname ---
             pstmtWorker = con.prepareStatement(STATEMENT_WORKER);
-            pstmtWorker.setLong(1, workerId);
+            pstmtWorker.setInt(1, workerId);
             rsWorker = pstmtWorker.executeQuery();
 
             if (rsWorker.next()) {
@@ -90,7 +90,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
 
             // --- 2. Fetch the Movies ---
             pstmtMovies = con.prepareStatement(STATEMENT_MOVIES);
-            pstmtMovies.setLong(1, workerId);
+            pstmtMovies.setInt(1, workerId);
             rsMovies = pstmtMovies.executeQuery();
 
             while (rsMovies.next()) {
