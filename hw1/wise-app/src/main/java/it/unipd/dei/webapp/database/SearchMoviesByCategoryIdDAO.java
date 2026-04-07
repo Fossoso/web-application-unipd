@@ -63,7 +63,7 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
             while (rs.next()) {
                 // Build the movie object using the provided builder pattern
                 Movie movie = Movie.builder()
-                        .withId(rs.getLong("movie_id"))
+                        .withId(rs.getInt("movie_id"))
                         .withTitle(rs.getString("title"))
                         .withSynopsis(rs.getString("synopsis"))
                         .withReleaseYear(rs.getInt("release_year"))

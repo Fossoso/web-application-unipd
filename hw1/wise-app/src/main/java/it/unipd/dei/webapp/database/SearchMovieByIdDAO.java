@@ -56,7 +56,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
           movie = Movie.builder()
-            .withId(rs.getLong("movie_id"))
+            .withId(rs.getInt("movie_id"))
             .withTitle(rs.getString("title"))
             .withSynopsis(rs.getString("synopsis"))
             .withReleaseYear(rs.getInt("release_year"))

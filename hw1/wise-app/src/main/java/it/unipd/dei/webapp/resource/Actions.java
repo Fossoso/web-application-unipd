@@ -35,6 +35,16 @@ public final class Actions {
   public static final String SEARCH_MOVIES_BY_CATEGORY_ID = "SEARCH_MOVIES_BY_CATEGORY_ID";
 
   /**
+   * Add a movie to the wishlist
+   */
+  public static final String ADD_MOVIE_TO_WISHLIST = "ADD_MOVIE_TO_WISHLIST";
+
+  /**
+   * Remove a movie from the wishlist
+   */
+  public static final String REMOVE_MOVIE_FROM_WISHLIST = "REMOVE_MOVIE_FROM_WISHLIST";
+
+  /**
    * This class can be neither instantiated nor sub-classed.
    */
   private Actions() {

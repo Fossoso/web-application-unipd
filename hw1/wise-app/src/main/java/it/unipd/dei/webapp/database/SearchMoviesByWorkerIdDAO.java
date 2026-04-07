@@ -96,7 +96,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
             while (rsMovies.next()) {
                 // Instantiate a new movie object using the builder pattern
                 Movie movie = Movie.builder()
-                        .withId(rsMovies.getLong("movie_id"))
+                        .withId(rsMovies.getInt("movie_id"))
                         .withTitle(rsMovies.getString("title"))
                         .withSynopsis(rsMovies.getString("synopsis"))
                         .withReleaseYear(rsMovies.getInt("release_year"))

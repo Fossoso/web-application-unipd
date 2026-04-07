@@ -26,6 +26,11 @@
 
     <!-- ======================== Servlets =============================== -->
     <servlet>
+        <servlet-name>RestDispatcher</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RestDispatcherServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>Home</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.HomeServlet</servlet-class>
     </servlet>
@@ -76,6 +81,11 @@
     </servlet>
 
     <!-- ======================== Servlet Mappings ======================= -->
+    <servlet-mapping>
+        <servlet-name>RestDispatcher</servlet-name>
+        <url-pattern>/rest/*</url-pattern>
+    </servlet-mapping>
+
     <servlet-mapping>
         <servlet-name>Home</servlet-name>
         <url-pattern>/home</url-pattern>

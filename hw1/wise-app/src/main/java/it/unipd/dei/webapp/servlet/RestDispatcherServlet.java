@@ -12,8 +12,9 @@ import java.util.regex.Matcher;
 
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.rest.AddToWishlistRR;
+import it.unipd.dei.webapp.rest.RemoveFromWishlistRR;
 import it.unipd.dei.webapp.rest.RestResource;
-import it.unipd.dei.webapp.rest.SearchMoviesByTitleRR;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -43,7 +44,8 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
      * 3. (sub-regex) -> Capturing group.
      * 4. /?          -> The trailing slash is optional.
      */
-    ROUTES.add(new Route("POST", "/movie/([0-9+])/like/?", SearchMoviesByTitleRR.class));
+    ROUTES.add(new Route("POST", "/wishlist/movie/([0-9+])/?", AddToWishlistRR.class));
+    ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9+])/?", RemoveFromWishlistRR.class));
   }
 
   @Override
@@ -75,7 +77,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
 
         // extract capturing groups and store them in a map
         for (int i = 1; i <= matcher.groupCount(); i++) {
-          restParameters.put("param " + i, matcher.group(i));  
+          restParameters.put("param" + i, matcher.group(i));  
         }
 
         // make parameters easily accessible for the REST resource

@@ -45,7 +45,7 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
         while(rs.next()) {
           movies.add(
             Movie.builder()
-              .withId(rs.getLong("movie_id"))
+              .withId(rs.getInt("movie_id"))
               .withTitle(rs.getString("title"))
               .withBasePriceEur(rs.getDouble("base_price_eur"))
               .withPosterPic(rs.getString("poster_pic"))

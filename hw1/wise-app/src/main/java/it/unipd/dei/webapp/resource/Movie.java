@@ -12,7 +12,7 @@ public class Movie extends AbstractResource {
   /**
    * The unique identifier of the movie
    */
-  private final Long id;
+  private final Integer id;
 
   /**
    * The title of the movie (English version)
@@ -100,7 +100,7 @@ public class Movie extends AbstractResource {
    * 
    * @return the id.
    */
-  public Long getId() {
+  public Integer getId() {
     return id;
   }
 
@@ -295,7 +295,7 @@ public class Movie extends AbstractResource {
    * Represents a movie builder.
    */
   public static class MovieBuilder {
-    private Long id;
+    private Integer id;
     private String title;
     private String synopsis;
     private int releaseYear;
@@ -321,7 +321,7 @@ public class Movie extends AbstractResource {
      * @param id the unique identifier.
      * @return the movie builder itself.
      */
-    public MovieBuilder withId(Long id) {
+    public MovieBuilder withId(Integer id) {
       this.id = id;
       return this;
     }

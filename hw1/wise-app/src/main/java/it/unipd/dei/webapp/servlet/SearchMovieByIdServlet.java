@@ -5,8 +5,10 @@ import java.sql.SQLException;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
+import it.unipd.dei.webapp.database.CheckWishlistDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
+import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
@@ -36,33 +38,40 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
     LogContext.setAction(Actions.SEARCH_MOVIE_BY_ID);
 
     // request parameters and models
-    Long id = null;
+    Long movieId = null;
 		Movie movie = null;
 		Message m = null;
+    Boolean isInWishlist = false;
 
     // business logic and database access
     try {
       // retrieves the request parameter
-      id = Long.parseLong(req.getParameter("id"));
+      movieId = Long.parseLong(req.getParameter("id"));
+
+      // get the ID of the user from the session
+      final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
+      final int userId = user.getId();
 
       // perform the operation on the database
-      movie = new SearchMovieByIdDAO(getConnection(), id).access().getOutputParam();
+      movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
       if (movie == null) {
         m = new Message("Nothing retrieved. The ID is not associated with any movie.");
 
-        LOGGER.info("Nothing retrieved. There is no movie with ID %d", id);
+        LOGGER.info("Nothing retrieved. There is no movie with ID %d", movieId);
       } else {
+        isInWishlist = new CheckWishlistDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
+
         m = new Message("Movie successfully retrieved.");
 
-        LOGGER.info("Movie successfully searched by ID %d", id);
+        LOGGER.info("Movie successfully searched by ID %d. Is in wishlist: %b", movieId, isInWishlist);
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error
       m = new Message("Cannot search for a movie. Invalid movie ID. Please provide a valid integer number", "E100", ex.getMessage());
         
       LOGGER.error(
-        new StringFormattedMessage("Cannot search for a movie. The movie ID %d is invalid: it must be an integer", id), ex);
+        new StringFormattedMessage("Cannot search for a movie. The movie ID %d is invalid: it must be an integer", movieId), ex);
     } catch (SQLException ex) {
       // "E200" = generic system/database error
       m = new Message("Cannot search for a movie: unexpected error while accessing the database", "E200", 
@@ -73,12 +82,13 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
     try {
       req.setAttribute("movie", movie);
+      req.setAttribute("isInWishlist", isInWishlist);
       req.setAttribute("message", m);
 
       req.getRequestDispatcher("/WEB-INF/views/search-movie-by-id-result.jsp").forward(req, res);
     } catch (Exception ex) {
       // critical error
-      LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", id), ex);
+      LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", movieId), ex);
       throw ex;
     } finally {
       // final cleaning

@@ -25,6 +25,13 @@ CREATE TABLE Likes
     PRIMARY KEY ("user", "movie")
 );
 
+CREATE TABLE Wishlist
+(
+    user_id     int,
+    movie_id    int,
+    PRIMARY KEY (user_id, movie_id)
+);
+
 CREATE TABLE UserRole
 (
     "id"          serial PRIMARY KEY,
@@ -167,6 +174,11 @@ ALTER TABLE Likes
 ALTER TABLE Likes
     ADD FOREIGN KEY ("movie") REFERENCES Movie ("movie_id") DEFERRABLE INITIALLY IMMEDIATE;
 
+ALTER TABLE Wishlist
+    ADD FOREIGN KEY (user_id) REFERENCES AppUser ("id") DEFERRABLE INITIALLY IMMEDIATE;
+
+ALTER TABLE Wishlist
+    ADD FOREIGN KEY (movie_id) REFERENCES Movie (movie_id) DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE Rent
     ADD FOREIGN KEY ("user") REFERENCES AppUser ("id") DEFERRABLE INITIALLY IMMEDIATE;

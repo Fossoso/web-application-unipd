@@ -83,7 +83,7 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<List<Movie>> {
      */
     private Movie mapRowToMovie(ResultSet rs) throws SQLException {
         return Movie.builder()
-                .withId(rs.getLong("movie_id"))
+                .withId(rs.getInt("movie_id"))
                 .withTitle(rs.getString("title"))
                 .withPosterPic(rs.getString("poster_pic"))
                 .withBasePriceEur(rs.getDouble("base_price_eur"))
