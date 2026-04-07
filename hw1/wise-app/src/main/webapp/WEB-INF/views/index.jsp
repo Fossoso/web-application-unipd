@@ -23,9 +23,9 @@
         <h2 style="margin: 8px;">Trending movies</h2>
         <ul style="list-style-type: none; padding-inline-start: 0; display: flex; gap: 30px; overflow-x: scroll; scroll-behavior: smooth; text-align: center; padding: 8px;">
           <c:forEach var="movie" items="${movies}">
-            <li>
-              <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="150" height="225" alt="Poster of ${movie.title}" style="border-radius: 24px;">
-              <span><c:out value="${movie.title}"/></span>
+            <li style="width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+              <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="150" height="225" alt="Poster of ${movie.title}" style="border-radius: 24px; object-fit: cover;">
+              <span style="word-wrap: break-word; line-height: 1.2;"><c:out value="${movie.title}"/></span>
             </li>
           </c:forEach>
         </ul>
