@@ -35,6 +35,11 @@ public final class Actions {
   public static final String SEARCH_MOVIES_BY_CATEGORY_ID = "SEARCH_MOVIES_BY_CATEGORY_ID";
 
   /**
+   * Searching for movies by a text query
+   */
+  public static final String SEARCH_MOVIES_BY_TEXT = "SEARCH_MOVIES_BY_TEXT";
+
+  /**
    * Add a movie to the wishlist
    */
   public static final String ADD_MOVIE_TO_WISHLIST = "ADD_MOVIE_TO_WISHLIST";

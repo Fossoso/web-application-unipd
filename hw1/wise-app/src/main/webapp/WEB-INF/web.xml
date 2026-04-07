@@ -90,6 +90,21 @@
         <servlet-class>it.unipd.dei.webapp.servlet.PersonServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>ProfilesServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ProfilesServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>SearchServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.SearchServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>CategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.CategoryServlet</servlet-class>
+    </servlet>
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>RestDispatcher</servlet-name>
@@ -121,7 +136,6 @@
         <url-pattern>/auth/profile/*</url-pattern>
     </servlet-mapping>
 
-
     <servlet-mapping>
         <servlet-name>UpdateProfile</servlet-name>
         <url-pattern>/auth/profile-update</url-pattern>
@@ -130,6 +144,11 @@
     <servlet-mapping>
         <servlet-name>ChangePassword</servlet-name>
         <url-pattern>/auth/change-password</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ProfilesServlet</servlet-name>
+        <url-pattern>/auth/profiles</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
@@ -155,6 +174,16 @@
     <servlet-mapping>
         <servlet-name>Person</servlet-name>
         <url-pattern>/auth/person</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>SearchServlet</servlet-name>
+        <url-pattern>/auth/search</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>CategoryServlet</servlet-name>
+        <url-pattern>/auth/category</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

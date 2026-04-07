@@ -6,7 +6,7 @@
 <head>
     <title>Worker Movies</title>
     <style>
-        /* This is the magic bit for horizontal layout */
+        /* For horizontal layout */
         .movie-card {
             display: inline-block;
             vertical-align: top;

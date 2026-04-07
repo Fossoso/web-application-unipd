@@ -278,8 +278,9 @@ public class Movie extends AbstractResource {
           item.writeJSON(jg);
         }
       }
+      jg.writeEndArray();
     }
-    jg.writeEndArray();
+
   }
 
   /**
