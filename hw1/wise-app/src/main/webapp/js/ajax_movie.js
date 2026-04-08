@@ -3,37 +3,45 @@ document.getElementById('rent-btn')
 console.log("Event listener added to Rent Button.");
 
 document.getElementById('like-btn')
-  .addEventListener('click', likeMovie);
+  .addEventListener('click', MovieLikeOrWishlist);
 console.log("Event listener added to Like Button.");
 
 document.getElementById('wishlist-btn')
-  .addEventListener('click', wishlistMovie);
+  .addEventListener('click', MovieLikeOrWishlist);
 console.log("Event listener added to Wishlist Button.");
-
-function toggleFill(empty, full) {
-  if (empty.style.display === 'none') {
-    empty.style.display = 'block';
-    full.style.display = 'none';
-  } else {
-    empty.style.display = 'none';
-    full.style.display = 'block';
-  }
-}
 
 function rentMovie() {
   // TO-DO
 }
 
-function likeMovie() {
-  const empty = document.getElementById('empty-hand');
-  const full = document.getElementById('full-hand');
-
-  toggleFill(empty, full);
+// returns the initialization object for the fetch operation
+function getInitObjForLikeOrWishlist(method) {
+  // if the movie is not liked or not in the wishlist
+  if (method === 'POST') {
+    // POST with body
+    return {
+      method: method,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({})
+    }
+  } else {
+    // DELETE without body
+    return {
+      method: method,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }
+  }
 }
 
-function wishlistMovie() {
-  const button = document.getElementById('wishlist-btn');
-  const icon = document.getElementById('wishlist-icon');
+// dynamically manages "like" or "wishlist" toggle operations
+async function MovieLikeOrWishlist(event) {
+  const button = event.currentTarget;
+  const icon = button.querySelector('[data-type="action-icon"]');
 
   // Guard Clause: avoid repeated requests without control
   if (button.disabled) return;
@@ -43,68 +51,64 @@ function wishlistMovie() {
   button.style.cursor = 'wait';
   icon.style.opacity = '0.5';
 
+  // get movie ID for request
   const movieId = button.dataset.movieId;
-  console.log("Movie ID: %d.", movieId);
+  console.log(`Movie ID: ${movieId}.`);
 
-  const url = `http://localhost:8080/rest/wishlist/movie/${movieId}`;
-  console.log("Request URL: %s.", url);
+  // dynamically choose the URL to make the request to
+  const url = (button.id === 'like-btn')
+    ? `http://localhost:8080/rest/movie/${movieId}/like`
+    : `http://localhost:8080/rest/wishlist/movie/${movieId}`;
+  console.log(`Request URL: ${url}.`);
 
-  const xhr = new XMLHttpRequest();
+  // POST to add, DELETE to remove
+  const method = (icon.dataset.value === 'false') ? 'POST' : 'DELETE';
 
-  if (!xhr) {
-    console.log("Cannot create an XMLHttpRequest instance.");
-    return;
+  try {
+    console.log(`Performing the HTTP ${method} request.`);
+    
+    // send an HTTP request
+    const response = await fetch(url, getInitObjForLikeOrWishlist(method));
+    // read the contents of the server response
+    const result = await response.json(); 
+    // get the 'toast' element to display the message
+    const toast = document.getElementById('toast');
+
+    if (!response.ok) {
+      console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
+      console.log(result);
+      toast.textContent = result.message;
+      toast.style.backgroundColor = '#F8D7DA';
+      toast.style.borderColor = '#721C24';
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+      return;
+    }
+    
+    console.log("Success:", result);
+    toast.textContent = result.message;
+    toast.style.borderColor = '#155724';
+    toast.style.backgroundColor = '#bff3cb';
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 3000);
+
+    // change data-* and class attributes
+    icon.dataset.value = (method === 'POST') ? 'true' : 'false';
+    icon.classList.toggle('fa-regular');
+    icon.classList.toggle('fa-solid');
+
+    console.log(`HTTP ${method} request successfully performed and processed.`);
+  } catch(error) {
+    console.error("Network error:", error);
+  } 
+  finally {
+    // restore user interface
+    button.disabled = false;
+    button.style.cursor = 'pointer';
+    icon.style.opacity = '1';
   }
-
-  xhr.onreadystatechange = function () {
-    processWishlistResponse(this);
-  };
-
-  // if the movie is in the wishlist
-  if (icon.dataset.value === 'true') {
-    console.log("Performing the HTTP DELETE request.");
-    xhr.open("DELETE", url, true);
-    xhr.setRequestHeader("Accept", "application/json");
-    xhr.send();
-    console.log("HTTP DELETE request sent.");
-  } else {
-    console.log("Performing the HTTP POST request.");
-    xhr.open("POST", url, true);
-    xhr.setRequestHeader("Accept", "application/json");
-    xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.send("{}");
-    console.log("HTTP POST request sent.");
-  }
-}
-
-function processWishlistResponse(xhr) {
-  // it's not finished yet
-  if (xhr.readyState !== XMLHttpRequest.DONE) {
-    console.log("Request state: %d. [0 = UNSENT; 1 = OPENED; 2 = HEADERS_RECEIVED; 3 = LOADING]", xhr.readyState);
-    return;
-  }
-
-  const button = document.getElementById('wishlist-btn');
-  const icon = document.getElementById('wishlist-icon');
-
-  // restore user interface
-  button.disabled = false;
-  button.style.cursor = 'pointer';
-  icon.style.opacity = '1';
-
-  if (xhr.status !== 200 && xhr.status !== 201) {
-    console.log("Request unsuccessfull: HTTP status = %d.", xhr.status);
-    console.log(xhr.response);
-    return;
-  }
-
-  const responseObj = JSON.parse(xhr.responseText);
-  console.log(responseObj.message);
-
-  // change data-* and class attributes
-  icon.dataset.value = icon.dataset.value === 'true' ? 'false' : 'true';
-  icon.classList.toggle('fa-regular');
-  icon.classList.toggle('fa-solid');
-
-  console.log("HTTP request successfully performed and processed.");
-}
+} 
