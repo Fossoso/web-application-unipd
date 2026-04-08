@@ -1,94 +1,94 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.SearchMoviesByWorkerIdDAO;
-import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.Actions;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
+import org.apache.logging.log4j.message.StringFormattedMessage;
+
+import it.unipd.dei.webapp.database.SearchMoviesByWorkerIdDAO;
+import it.unipd.dei.webapp.database.SearchWorkerByIdDAO;
+import it.unipd.dei.webapp.resource.Actions;
+import it.unipd.dei.webapp.resource.LogContext;
+import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.Worker;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 /**
- * Servlet that handles the retrieval and display of a single worker's filmography.
- * <p>
- * This servlet is expected to be mapped to {@code /auth/person/*} in the {@code web.xml}
- * deployment descriptor. It extracts the worker's ID dynamically from the URL path information.
- * </p>
+ * Searches for a worker and their associated filmography by the worker's ID.
  */
+@WebServlet(name = "PersonServlet", value = "/person")
 public final class PersonServlet extends AbstractDatabaseServlet {
 
     /**
-     * Handles the HTTP {@code GET} request.
-     * <p>
-     * Extracts the worker ID from the URI path, retrieves the list of movies
-     * associated with that worker from the database, and forwards the data
-     * to the corresponding JSP view.
-     * </p>
-     *
-     * @param req the {@code HttpServletRequest} object that contains the request the client made to the servlet.
-     * @param res the {@code HttpServletResponse} object that contains the response the servlet returns to the client.
-     * @throws ServletException if the request for the GET could not be handled.
-     * @throws IOException if an input or output error occurs while the servlet is handling the GET request.
+     * Searches for a worker and their associated filmography by the worker's ID.
+     * * @param req the HTTP request from the client.
+     * @param res the HTTP response from the server.
+     * * @throws ServletException if a server-side error occurs.
+     * @throws IOException if any error occurs during client/server communication.
      */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-
-        // Set up the logging context with the specific action
+    public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        // setup logging
         LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
         LogContext.setAction(Actions.SEARCH_MOVIES_BY_WORKER_ID);
 
-        LOGGER.info("Accessing person/worker profile.");
+        // request parameters and models
+        Integer workerId = null;
+        Worker worker = null;
+        List<Movie> movies = null;
+        Message m = null;
+
+        // business logic and database access
+        try {
+            // retrieves the request parameter
+            workerId = Integer.parseInt(req.getParameter("id"));
+
+            // perform the operation on the database
+            worker = new SearchWorkerByIdDAO(getConnection(), workerId).access().getOutputParam();
+
+            if (worker == null) {
+                m = new Message("Nothing retrieved. The ID is not associated with any worker.");
+
+                LOGGER.info("Nothing retrieved. There is no worker with ID %d", workerId);
+            } else {
+                // if worker exists, fetch the filmography
+                movies = new SearchMoviesByWorkerIdDAO(getConnection(), workerId).access().getOutputParam();
+
+                m = new Message("Worker profile and filmography successfully retrieved.");
+
+                LOGGER.info("Worker and movies successfully searched by ID %d.", workerId);
+            }
+        } catch (NumberFormatException ex) {
+            // "E100" = validation error
+            m = new Message("Cannot search for a worker. Invalid worker ID. Please provide a valid integer number", "E100", ex.getMessage());
+
+            LOGGER.error(
+                    new StringFormattedMessage("Cannot search for a worker. The worker ID %s is invalid: it must be an integer", req.getParameter("id")), ex);
+        } catch (SQLException ex) {
+            // "E200" = generic system/database error
+            m = new Message("Cannot search for a worker: unexpected error while accessing the database", "E200",
+                    ex.getMessage());
+
+            LOGGER.error("Cannot search for a worker: unexpected error while accessing the database", ex);
+        }
 
         try {
-            // Extract the extra path information after /auth/person
-            String idParam = req.getParameter("id");
-
-            // Handle invalid bare requests (e.g., "/auth/person" or "/auth/person/")
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.warn("No ID provided in the URL.");
-                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing person ID. Correct format: /auth/person?id={id}");
-                return;
-            }
-
-            Integer workerId;
-            try {
-                // Attempt to parse the ID into a Long object
-                workerId = Integer.parseInt(idParam);
-            } catch (NumberFormatException e) {
-                LOGGER.warn("The provided ID is not a valid number: " + idParam);
-                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "The person ID must be a valid numeric format.");
-                return;
-            }
-
-            // Execute the DAO to fetch the movies
-            SearchMoviesByWorkerIdDAO dao = new SearchMoviesByWorkerIdDAO(getConnection(), workerId);
-            List<Movie> movies = dao.access().getOutputParam();
-
-            // Bind the data to the request attributes and forward to the JSP
+            req.setAttribute("worker", worker);
             req.setAttribute("movies", movies);
-            req.setAttribute("workerId", workerId);
-            req.setAttribute("workerName", dao.getWorkerName());
-            req.setAttribute("workerSurname", dao.getWorkerSurname());
+            req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/person.jsp").forward(req, res);
-
-        }
-        catch (SQLException e) {
-            LOGGER.error("Error retrieving the filmography for the worker.", e);
-            req.setAttribute("message", new Message("Internal database access error.", "E500", e.getMessage()));
-
-            // Optional: forward to a generic error page
-            // req.getRequestDispatcher("/WEB-INF/views/error.jsp").forward(req, res);
+        } catch (Exception ex) {
+            // critical error
+            LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a worker by ID %d", workerId), ex);
+            throw ex;
         } finally {
-            // Clean up the logging context to prevent memory leaks or incorrect logs in thread pooling
+            // final cleaning
             LogContext.removeIPAddress();
-            LogContext.removeResource();
             LogContext.removeAction();
         }
     }

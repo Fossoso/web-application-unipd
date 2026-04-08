@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<h1><c:out value="${workerName}"/> <c:out value="${workerSurname}"/></h1>
+<h1><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></h1>
 <p>Filmography:</p>
 <hr/>
 

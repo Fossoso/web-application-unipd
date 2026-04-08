@@ -23,8 +23,8 @@
 </head>
 <body>
 
-<h1><c:out value="${categoryName}"/></h1>
-<h3><c:out value="${categoryDescription}"/></h3>
+<h1><c:out value="${category.name}"/></h1>
+<h3><c:out value="${category.description}"/></h3>
 <hr/>
 
 <c:choose>
