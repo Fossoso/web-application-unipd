@@ -96,6 +96,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>ChangeUserRole</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.ChangeUserRoleServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>SearchServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.SearchServlet</servlet-class>
     </servlet>
@@ -149,6 +154,11 @@
     <servlet-mapping>
         <servlet-name>ProfilesServlet</servlet-name>
         <url-pattern>/auth/profiles</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ChangeUserRole</servlet-name>
+        <url-pattern>/auth/profile/change-role/*</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

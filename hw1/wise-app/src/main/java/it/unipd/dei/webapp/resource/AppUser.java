@@ -19,9 +19,9 @@ public class AppUser extends AbstractResource implements Serializable {
     private UserRole userRole;
     private Timestamp created;
     private Timestamp lastUpdate;
-    private boolean isActive;
+    private boolean active;
 
-    public AppUser(int id, String password, String email, String firstName, String lastName, UserRole userRole, Timestamp created, Timestamp lastUpdate, boolean isActive) {
+    public AppUser(int id, String password, String email, String firstName, String lastName, UserRole userRole, Timestamp created, Timestamp lastUpdate, boolean active) {
         this.id = id;
         this.password = password;
         this.email = email;
@@ -30,7 +30,7 @@ public class AppUser extends AbstractResource implements Serializable {
         this.userRole = userRole;
         this.created = created;
         this.lastUpdate = lastUpdate;
-        this.isActive = isActive;
+        this.active = active;
     }
 
     public AppUser() {
@@ -62,7 +62,7 @@ public class AppUser extends AbstractResource implements Serializable {
 
     @Override
     public String toString() {
-        return "AppUser{" + "id=" + id +  ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + userRole + ", created=" + created + ", lastUpdate=" + lastUpdate + ", isActive=" + isActive + '}';
+        return "AppUser{" + "id=" + id +  ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + userRole + ", created=" + created + ", lastUpdate=" + lastUpdate + ", is_active=" + active + '}';
     }
 
     public int getId() {
@@ -90,7 +90,7 @@ public class AppUser extends AbstractResource implements Serializable {
         return lastUpdate;
     }
     public boolean isActive() {
-        return isActive;
+        return active;
     }
     public void resetPassword() {
         this.password = null;
@@ -113,7 +113,7 @@ public class AppUser extends AbstractResource implements Serializable {
         if (lastUpdate != null) {
             jg.writeStringField("lastUpdate", lastUpdate.toString());
         }
-        jg.writeBooleanField("isActive", isActive);
+        jg.writeBooleanField("is_active", active);
         jg.writeEndObject();
     }
 
@@ -126,7 +126,7 @@ public class AppUser extends AbstractResource implements Serializable {
         private UserRole userRole;
         private Timestamp created;
         private Timestamp lastUpdate;
-        private boolean isActive;
+        private boolean active;
 
         public UserBuilder() {
         }
@@ -171,13 +171,13 @@ public class AppUser extends AbstractResource implements Serializable {
             return this;
         }
 
-        public UserBuilder isActive(boolean isActive) {
-            this.isActive = isActive;
+        public UserBuilder isActive(boolean active) {
+            this.active = active;
             return this;
         }
 
         public AppUser build() {
-            return new AppUser(id,  password, email, firstName, lastName, userRole, created, lastUpdate, isActive);
+            return new AppUser(id,  password, email, firstName, lastName, userRole, created, lastUpdate, active);
         }
     }
 }

@@ -54,7 +54,7 @@
                                 <button type="button">View Profile</button>
                             </a>
                             <c:if test="${sessionScope.AppUser.userRole.id == 2}">
-                                <a href="<c:url value="/auth/profile/${user.id}/set-role"/>">
+                                <a href="<c:url value="/auth/profile/change-role/${user.id}"/>">
                                     <button type="button">Set Role</button>
                                 </a>
                             </c:if>

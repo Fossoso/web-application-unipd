@@ -1,5 +1,5 @@
 -- 0. User Roles
-INSERT INTO userrole (id, description, created, last_update, is_active) VALUES
+INSERT INTO userrole (id, description, created, last_update, isActive) VALUES
                                                                            (0, 'Standard User', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (1, 'Staff', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true),
                                                                            (2, 'Admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
