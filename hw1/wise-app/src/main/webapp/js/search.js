@@ -83,11 +83,11 @@ function renderResults(movies) {
         let html = '<a href="' + CONTEXT_PATH + '/auth/movie?id=' + movie.id + '" style="display: block; text-decoration: none; color: black;">';
 
         // Fix the image path by adding CONTEXT_PATH and /uploads/
-        html += '<img src="' + CONTEXT_PATH + '/uploads/' + movie['poster-pic'] + '" width="150" height="225" alt="Poster of ' + movie.title + '">';
+        html += '<img src="' + CONTEXT_PATH + '/uploads/' + movie['posterPic'] + '" width="150" height="225" alt="Poster of ' + movie.title + '">';
 
         // Use <h3> and <span> just like the JSP
         html += '<h3>' + movie.title + '</h3>';
-        html += '<span>Price: ' + movie['base-price-eur'] + '&euro;</span>';
+        html += '<span>Price: ' + movie['basePriceEur'] + '&euro;</span>';
 
         html += '</a>';
 

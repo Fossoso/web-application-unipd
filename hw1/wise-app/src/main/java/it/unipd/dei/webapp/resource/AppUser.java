@@ -96,26 +96,26 @@ public class AppUser extends AbstractResource implements Serializable {
         this.password = null;
     }
 
-    @Override
-    public void writeJSON(JsonGenerator jg) throws Exception {
-        jg.writeStartObject();
-        jg.writeNumberField("id", id);
-        jg.writeStringField("email", email);
-        jg.writeStringField("firstName", firstName);
-        jg.writeStringField("lastName", lastName);
-        if (userRole != null) {
-            jg.writeFieldName("userRole");
-            userRole.writeJSON(jg);
-        }
-        if (created != null) {
-            jg.writeStringField("created", created.toString());
-        }
-        if (lastUpdate != null) {
-            jg.writeStringField("lastUpdate", lastUpdate.toString());
-        }
-        jg.writeBooleanField("is_active", active);
-        jg.writeEndObject();
-    }
+//    @Override
+//    public void writeJSON(JsonGenerator jg) throws Exception {
+//        jg.writeStartObject();
+//        jg.writeNumberField("id", id);
+//        jg.writeStringField("email", email);
+//        jg.writeStringField("firstName", firstName);
+//        jg.writeStringField("lastName", lastName);
+//        if (userRole != null) {
+//            jg.writeFieldName("userRole");
+//            userRole.writeJSON(jg);
+//        }
+//        if (created != null) {
+//            jg.writeStringField("created", created.toString());
+//        }
+//        if (lastUpdate != null) {
+//            jg.writeStringField("lastUpdate", lastUpdate.toString());
+//        }
+//        jg.writeBooleanField("is_active", active);
+//        jg.writeEndObject();
+//    }
 
     public static class UserBuilder {
         private int id;

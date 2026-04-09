@@ -51,19 +51,19 @@ public class Credit extends AbstractResource{
    * @param jg the generator to use for writing.
    * @throws Exception if an error occurs during JSON writing.
    */
-  @Override
-  public void writeJSON(JsonGenerator jg) throws Exception {
-    jg.writeStartObject();
-
-    // Handling Worker
-    jg.writeFieldName("worker");
-    jg.writeFieldName("worker");
-    worker.writeJSON(jg);
-
-    // Handling Role
-    jg.writeFieldName("role");
-    role.writeJSON(jg);
-
-    jg.writeEndObject();
-  }
+//  @Override
+//  public void writeJSON(JsonGenerator jg) throws Exception {
+//    jg.writeStartObject();
+//
+//    // Handling Worker
+//    jg.writeFieldName("worker");
+//    jg.writeFieldName("worker");
+//    worker.writeJSON(jg);
+//
+//    // Handling Role
+//    jg.writeFieldName("role");
+//    role.writeJSON(jg);
+//
+//    jg.writeEndObject();
+//  }
 }

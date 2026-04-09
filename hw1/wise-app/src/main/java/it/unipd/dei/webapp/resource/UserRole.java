@@ -1,6 +1,8 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.JsonGenerator;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.sql.ResultSet;
@@ -10,6 +12,8 @@ import java.sql.Timestamp;
 public class UserRole extends AbstractResource implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
+
+//    private static final ObjectMapper MAPPER = new ObjectMapper();
 
     private int id;
     private String description;
@@ -57,13 +61,10 @@ public class UserRole extends AbstractResource implements Serializable {
         return is_active;
     }
 
-    @Override
-    public void writeJSON(JsonGenerator jg) throws Exception {
-        jg.writeStartObject();
-        jg.writeNumberField("id", id);
-        jg.writeStringField("description", description);
-        jg.writeEndObject();
-    }
+//    @Override
+//    public void writeJSON(JsonGenerator jg) throws Exception {
+//        MAPPER.writeValue(jg, this);
+//    }
 
     public static class RoleBuilder {
         private int id;

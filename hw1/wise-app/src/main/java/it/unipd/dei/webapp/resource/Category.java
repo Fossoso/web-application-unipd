@@ -87,12 +87,12 @@ public class Category extends AbstractResource {
      * @param jg the generator to use for writing.
      * @throws Exception if an error occurs during JSON writing.
      */
-    @Override
-    public void writeJSON(JsonGenerator jg) throws Exception {
-        jg.writeStartObject();
-        jg.writeNumberField("id", id);
-        jg.writeStringField("name", name);
-        jg.writeStringField("description", description);
-        jg.writeEndObject();
-    }
+//    @Override
+//    public void writeJSON(JsonGenerator jg) throws Exception {
+//        jg.writeStartObject();
+//        jg.writeNumberField("id", id);
+//        jg.writeStringField("name", name);
+//        jg.writeStringField("description", description);
+//        jg.writeEndObject();
+//    }
 }

@@ -28,6 +28,8 @@ public final class SearchMoviesByTitleRR extends AbstractRR {
         // 1. Extract the search parameter from the query string
         String query = req.getParameter("q");
 
+        LOGGER.info("Searching for movies with title: " + query);
+
         // If query is null, default to an empty string to show the whole catalog
         if (query == null) {
             query = "";
@@ -37,8 +39,11 @@ public final class SearchMoviesByTitleRR extends AbstractRR {
             // 2. Execute the DAO
             List<Movie> movies = new SearchMoviesByTextDAO(con, query).access().getOutputParam();
 
+
             // 3. Send the response
             if (movies != null) {
+                LOGGER.info("Found " + movies.size() + " movies.");
+
                 res.setStatus(HttpServletResponse.SC_OK);
                 // ResourceList dynamically converts the List<Movie> into JSON array format
                 new ResourceList<>(movies).toJSON(res.getOutputStream());
