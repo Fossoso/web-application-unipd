@@ -41,6 +41,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>LoginHelp</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.PasswordlessLoginServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>Logout</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.LogoutServlet</servlet-class>
     </servlet>
@@ -124,6 +129,11 @@
     <servlet-mapping>
         <servlet-name>Login</servlet-name>
         <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>LoginHelp</servlet-name>
+        <url-pattern>/login-help</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
