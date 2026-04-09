@@ -50,6 +50,16 @@ public final class Actions {
   public static final String REMOVE_MOVIE_FROM_WISHLIST = "REMOVE_MOVIE_FROM_WISHLIST";
 
   /**
+   * Add 'I like' to a movie
+   */
+  public static final String ADD_LIKE_TO_MOVIE = "ADD_LIKE_TO_MOVIE";
+
+  /**
+   * Remove 'I like' from a movie
+   */
+  public static final String REMOVE_LIKE_FROM_MOVIE = "REMOVE_LIKE_FROM_MOVIE";
+
+  /**
    * This class can be neither instantiated nor sub-classed.
    */
   private Actions() {

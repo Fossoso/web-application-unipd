@@ -72,8 +72,7 @@
           <button id="rent-btn" style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">Rent for <c:out value="${movie.basePriceEur}"/>€</button>
           <div style="display: flex; gap: 30px;">
             <button id="like-btn" data-movie-id="${movie.id}" style="cursor: pointer; display: flex; align-items: center; font-size: 30px; padding: 0; background-color: transparent; border: none;">
-              <!-- <i id="like-icon" class="${isLiked ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}" data-value="${isLiked}"></i> -->
-              <i id="like-icon" class="fa-regular fa-thumbs-up" data-type="action-icon" data-value="false"></i>
+              <i id="like-icon" class="${isLiked ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}" data-type="action-icon" data-value="${isLiked}"></i>
             </button>
             <button id="wishlist-btn" data-movie-id="${movie.id}" style="cursor: pointer; display: flex; align-items: center; font-size: 30px; padding: 0; background-color: transparent; border: none;">
               <i id="wishlist-icon" class="${isInWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}" data-type="action-icon" data-value="${isInWishlist}"></i>

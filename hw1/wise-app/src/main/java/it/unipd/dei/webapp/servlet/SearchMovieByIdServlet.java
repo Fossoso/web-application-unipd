@@ -5,6 +5,7 @@ import java.sql.SQLException;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
+import it.unipd.dei.webapp.database.CheckLikeDAO;
 import it.unipd.dei.webapp.database.CheckWishlistDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
@@ -41,6 +42,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
     Integer movieId = null;
 		Movie movie = null;
 		Message m = null;
+    Boolean isLiked = false;
     Boolean isInWishlist = false;
 
     // business logic and database access
@@ -60,11 +62,12 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
         LOGGER.info("Nothing retrieved. There is no movie with ID %d", movieId);
       } else {
+        isLiked = new CheckLikeDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
         isInWishlist = new CheckWishlistDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
 
         m = new Message("Movie successfully retrieved.");
 
-        LOGGER.info("Movie successfully searched by ID %d. Is in wishlist: %b", movieId, isInWishlist);
+        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b.", movieId, isLiked, isInWishlist);
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error
@@ -82,6 +85,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
     try {
       req.setAttribute("movie", movie);
+      req.setAttribute("isLiked", isLiked);
       req.setAttribute("isInWishlist", isInWishlist);
       req.setAttribute("message", m);
 
