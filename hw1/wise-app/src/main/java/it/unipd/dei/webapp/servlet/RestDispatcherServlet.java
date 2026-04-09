@@ -29,112 +29,106 @@ import jakarta.servlet.http.HttpSession;
  * - Java Reflection to instantiate the required REST resource dynamically.
  */
 public class RestDispatcherServlet extends AbstractDatabaseServlet {
-  /**
-   * The JSON UTF-8 MIME media type.
-   */
-  private static final String JSON_UTF_8_MEDIA_TYPE = "application/json; charset=utf-8";
-
-  /**
-   * The list of routes.
-   */
-  private static final List<Route> ROUTES = new ArrayList<>();
-  
-  static {
     /**
-     * REGEX TIPS:
-     * ----------------
-     * 1. [0-9+]      -> Matches one or more digits.
-     * 2. [^/]+       -> Matches any character EXCEPT the slash.
-     * 3. (sub-regex) -> Capturing group.
-     * 4. /?          -> The trailing slash is optional.
+     * The JSON UTF-8 MIME media type.
      */
-    ROUTES.add(new Route("POST", "/wishlist/movie/([0-9]+)/?", AddToWishlistRR.class));
-    ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9]+)/?", RemoveFromWishlistRR.class));
-    ROUTES.add(new Route("POST", "/movie/([0-9]+)/like/?", AddLikeRR.class));
-    ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/like/?", RemoveLikeRR.class));
-    ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTitleRR.class));
-  }
+    private static final String JSON_UTF_8_MEDIA_TYPE = "application/json; charset=utf-8";
 
-  @Override
-	protected void service(final HttpServletRequest req, final HttpServletResponse res) throws IOException {
-    LogContext.setIPAddress(req.getRemoteAddr());
-    final OutputStream out = res.getOutputStream();
+    /**
+     * The list of routes.
+     */
+    private static final List<Route> ROUTES = new ArrayList<>();
 
-    // all REST responses are JSON
-    res.setContentType(JSON_UTF_8_MEDIA_TYPE);
-
-    try {
-      // retrieves the user session and state
-      HttpSession session = req.getSession(false);
-      boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
-
-      // checks if the user is logged in (since our operations are under auth)
-      if (!loggedIn) {
-        LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
-        final Message m = new Message("Session expired or user not logged in.", "E4A1", null);
-        res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        m.toJSON(out);
-        return;
-      }                 
-
-      String path = req.getPathInfo();
-      String method = req.getMethod();
-      Matcher matcher = null;
-      Route machedRoute = null;
-
-      for (Route route : ROUTES) {
-        // create a "comparison engine"
-        matcher = route.getPattern().matcher(path);
-        // check if the method and the COMPLETE URI match the defined route
-        if (route.getMethod().equalsIgnoreCase(method) && matcher.matches()) {
-          machedRoute = route;
-          break;
-        }
-      }
-
-      if (machedRoute != null) {
-        Map<String, String> restParameters = new HashMap<>();
-
-        // extract capturing groups and store them in a map
-        for (int i = 1; i <= matcher.groupCount(); i++) {
-          restParameters.put("param" + i, matcher.group(i));  
-        }
-
-        // make parameters easily accessible for the REST resource
-        req.setAttribute("restParameters", restParameters);
-
-        // dynamically find the constructor
-        Constructor<? extends RestResource> constructor = 
-          machedRoute.getResourceClass().getConstructor(
-            HttpServletRequest.class,
-            HttpServletResponse.class,
-            Connection.class
-          );
-          
-          // instantiate the REST resource
-          RestResource rr = constructor.newInstance(req, res, getConnection()); 
-          // delegate the job
-          rr.serve();
-      } else {
-        LOGGER.warn("Unknown resource requested: %s %s.", method, req.getRequestURI());
-        final Message m = new Message("Unknown resource requested.", "E4A6",
-				  String.format("No route matches %s %s.", method, path));
-				res.setStatus(HttpServletResponse.SC_NOT_FOUND);
-				m.toJSON(out);
-      }
-	  } catch(Throwable t) {
-      LOGGER.error("Unexpected error while processing REST resource.", t);
-			final Message m = new Message("Unexpected error.", "E5A1", t.getMessage());
-			res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-			m.toJSON(out);
-    } finally {
-      // flush and close the output stream
-			if (out != null) {
-				out.flush();
-				out.close();
-			}
-
-			LogContext.removeIPAddress();
+    static {
+        /**
+         * REGEX TIPS:
+         * ----------------
+         * 1. [0-9+]      -> Matches one or more digits.
+         * 2. [^/]+       -> Matches any character EXCEPT the slash.
+         * 3. (sub-regex) -> Capturing group.
+         * 4. /?          -> The trailing slash is optional.
+         */
+        ROUTES.add(new Route("POST", "/wishlist/movie/([0-9]+)/?", AddToWishlistRR.class));
+        ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9]+)/?", RemoveFromWishlistRR.class));
+        ROUTES.add(new Route("POST", "/movie/([0-9]+)/like/?", AddLikeRR.class));
+        ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/like/?", RemoveLikeRR.class));
+        ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTitleRR.class));
     }
-  }
+
+    @Override
+    protected void service(final HttpServletRequest req, final HttpServletResponse res) throws IOException {
+        LogContext.setIPAddress(req.getRemoteAddr());
+        final OutputStream out = res.getOutputStream();
+
+        // all REST responses are JSON
+        res.setContentType(JSON_UTF_8_MEDIA_TYPE);
+
+        try {
+            // retrieves the user session and state
+            HttpSession session = req.getSession(false);
+            boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+
+            // checks if the user is logged in (since our operations are under auth)
+            if (!loggedIn) {
+                LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
+                final Message m = new Message("Session expired or user not logged in.", "E4A1", null);
+                res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                m.toJSON(out);
+                return;
+            }
+
+            String path = req.getPathInfo();
+            String method = req.getMethod();
+            Matcher matcher = null;
+            Route machedRoute = null;
+
+            for (Route route : ROUTES) {
+                // create a "comparison engine"
+                matcher = route.getPattern().matcher(path);
+                // check if the method and the COMPLETE URI match the defined route
+                if (route.getMethod().equalsIgnoreCase(method) && matcher.matches()) {
+                    machedRoute = route;
+                    break;
+                }
+            }
+
+            if (machedRoute != null) {
+                Map<String, String> restParameters = new HashMap<>();
+
+                // extract capturing groups and store them in a map
+                for (int i = 1; i <= matcher.groupCount(); i++) {
+                    restParameters.put("param" + i, matcher.group(i));
+                }
+
+                // make parameters easily accessible for the REST resource
+                req.setAttribute("restParameters", restParameters);
+
+                // dynamically find the constructor
+                Constructor<? extends RestResource> constructor = machedRoute.getResourceClass().getConstructor(HttpServletRequest.class, HttpServletResponse.class, Connection.class);
+
+                // instantiate the REST resource
+                RestResource rr = constructor.newInstance(req, res, getConnection());
+                // delegate the job
+                rr.serve();
+            } else {
+                LOGGER.warn("Unknown resource requested: %s %s.", method, req.getRequestURI());
+                final Message m = new Message("Unknown resource requested.", "E4A6", String.format("No route matches %s %s.", method, path));
+                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                m.toJSON(out);
+            }
+        } catch (Throwable t) {
+            LOGGER.error("Unexpected error while processing REST resource.", t);
+            final Message m = new Message("Unexpected error.", "E5A1", t.getMessage());
+            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            m.toJSON(out);
+        } finally {
+            // flush and close the output stream
+            if (out != null) {
+                out.flush();
+                out.close();
+            }
+
+            LogContext.removeIPAddress();
+        }
+    }
 }

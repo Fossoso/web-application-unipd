@@ -28,6 +28,7 @@
         <jakarta.jstl.version>3.0.0</jakarta.jstl.version>
         <glassfish.jstl.version>3.0.1</glassfish.jstl.version>
         <jackson.version>2.14.2</jackson.version>
+        <jackson-databind.version>2.14.2</jackson-databind.version>
     </properties>
 
     <!-- project dependencies -->
@@ -73,6 +74,12 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
             <version>${jackson.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson-databind.version}</version>
         </dependency>
 
         <!-- Syncs Log4j with Tomcat's lifecycle, preventing memory leaks by safely stopping background threads during local app reloads -->

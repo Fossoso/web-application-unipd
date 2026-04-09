@@ -1,7 +1,9 @@
 package it.unipd.dei.webapp.resource;
+
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.message.StringFormatterMessageFactory;
@@ -18,8 +20,10 @@ public abstract class AbstractResource implements Resource {
     /**
      * A Logger available for all subclasses to track serialization events or errors.
      */
-    protected static final Logger LOGGER = LogManager.getLogger(AbstractResource.class,
-            StringFormatterMessageFactory.INSTANCE);
+    protected static final Logger LOGGER = LogManager.getLogger(AbstractResource.class, StringFormatterMessageFactory.INSTANCE);
+
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
 
     /**
      * The JSON factory used to create JSON generators and parsers.
@@ -73,18 +77,12 @@ public abstract class AbstractResource implements Resource {
      * @throws Exception if any error occurs during the specific serialization logic.
      */
     protected void writeJSON(OutputStream out) throws Exception {
+        LOGGER.warn("Serializing resource to JSON...");
         try (JsonGenerator jg = JSON_FACTORY.createGenerator(out)) {
-            writeJSON(jg);
+            MAPPER.writeValue(jg, this);
+            LOGGER.warn("Exported JSON: %s", MAPPER.writeValueAsString(this));
+
             jg.flush();
         }
     }
-
-    /**
-     * Writes the fields of this resource to an existing {@link JsonGenerator}.
-     * This method is public to allow for nested serialization (e.g., a list of resources).
-     *
-     * @param jg the generator to use for writing JSON content.
-     * @throws Exception if an error occurs during field writing.
-     */
-    protected abstract void writeJSON(JsonGenerator jg) throws Exception;
 }
