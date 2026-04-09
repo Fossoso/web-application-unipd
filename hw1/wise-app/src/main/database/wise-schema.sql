@@ -17,6 +17,15 @@ CREATE TABLE AppUser
     is_active    boolean
 );
 
+CREATE TABLE MagicLinks
+(
+    id          serial PRIMARY KEY,
+    user_id     int,
+    token       varchar UNIQUE,
+    created     timestamp,
+    exp         timestamp
+);
+
 CREATE TABLE Likes
 (
     user_id     int,
@@ -230,3 +239,6 @@ ALTER TABLE Subtitle
 
 ALTER TABLE Subtitle
     ADD FOREIGN KEY (lang) REFERENCES Language (lang_id) DEFERRABLE INITIALLY IMMEDIATE;
+
+ALTER TABLE MagicLinks
+    ADD FOREIGN KEY (user_id) REFERENCES AppUser (id) DEFERRABLE INITIALLY IMMEDIATE;
