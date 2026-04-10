@@ -115,6 +115,12 @@
         <servlet-class>it.unipd.dei.webapp.servlet.CategoryServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>PaymentServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.PaymentServlet</servlet-class>
+    </servlet>
+
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>RestDispatcher</servlet-name>
@@ -204,6 +210,11 @@
     <servlet-mapping>
         <servlet-name>CategoryServlet</servlet-name>
         <url-pattern>/auth/category</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>PaymentServlet</servlet-name>
+        <url-pattern>/auth/payment</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

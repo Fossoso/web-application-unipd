@@ -12,12 +12,7 @@ import java.util.regex.Matcher;
 
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.rest.AddLikeRR;
-import it.unipd.dei.webapp.rest.AddToWishlistRR;
-import it.unipd.dei.webapp.rest.RemoveFromWishlistRR;
-import it.unipd.dei.webapp.rest.RemoveLikeRR;
-import it.unipd.dei.webapp.rest.SearchMoviesByTextRR;
-import it.unipd.dei.webapp.rest.RestResource;
+import it.unipd.dei.webapp.rest.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;

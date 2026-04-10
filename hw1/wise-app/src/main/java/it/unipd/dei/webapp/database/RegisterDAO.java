@@ -6,7 +6,7 @@ import java.sql.*;
 
 public class RegisterDAO extends AbstractDAO<AppUser>{
 
-    // TO DO: AGGIUNGERE NELL'INSERT IL RUOLO DELL'UTENTE QUANDO SARà RIEMPITA LA TABELLA USERROLE
+
     private static final String STATEMENT =
             "WITH inserted_user AS ( " +
                     "    INSERT INTO appuser (email, password, first_name, last_name, created, last_update, role) " +

@@ -69,5 +69,65 @@
 
 </main>
 
+<script>
+    const CONTEXT_PATH = '${pageContext.request.contextPath}';
+    // Add event listener to the search input
+    // document.getElementById('searchInput').addEventListener('input', handleTyping);
+    // console.log("Event listener added to Search Input.");
+
+    // Variables for the typing timer
+    // let typingTimer;
+    // let doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
+
+    // This function runs every single time a key is pressed
+    // function handleTyping() {
+    //     const query = document.getElementById('searchInput').value;
+    //
+    //     // Clear the previous timer
+    //     clearTimeout(typingTimer);
+    //
+    //     // Start a new timer. When the timer finishes, it runs searchMovies()
+    //     typingTimer = setTimeout(function () {
+    //         searchMovies(query);
+    //     }, doneTypingInterval);
+    // }
+
+    const query = "fil"
+    searchUsers(query);
+
+    // Make AJAX call to backend
+    function searchUsers(query) {
+        console.log("Searching database for: " + query);
+        //
+        // const resultsContainer = document.getElementById('resultsContainer');
+        // resultsContainer.innerHTML = '<p>Loading...</p>';
+
+        const url = '/rest/profiles?q=' + encodeURIComponent(query);
+
+        // Using standard fetch for the AJAX request
+        fetch(url, {
+            method: 'GET',
+            headers: {
+                // AbstractRR requires this header to validate the request!
+                'Accept': 'application/json'
+            }
+        })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                console.log("Search successful. Passing data to render function.");
+                console.log(data['resource-list']);
+            })
+            .catch(function (error) {
+                console.log("Error during search: " + error);
+                // resultsContainer.innerHTML = '<p>Network error occurred or no movies found.</p>';
+            });
+    }
+</script>
+
 </body>
 </html>
