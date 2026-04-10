@@ -1,6 +1,5 @@
 package it.unipd.dei.webapp.resource;
 
-import com.fasterxml.jackson.core.JsonGenerator;
 import java.util.List;
 import java.util.ArrayList;
 

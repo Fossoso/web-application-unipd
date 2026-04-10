@@ -1,106 +1,132 @@
-// Add event listener to the search input
-document.getElementById('searchInput').addEventListener('input', handleTyping);
+// Add event listeners
+document.getElementById('search-input').addEventListener('input', handleTyping);
 console.log("Event listener added to Search Input.");
+document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
+console.log("Event listener added to Load More Button.");
+
+let query = '';
+const limit = 20;
 
 // Variables for the typing timer
 let typingTimer;
-let doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
+const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
 // This function runs every single time a key is pressed
-function handleTyping() {
-    const query = document.getElementById('searchInput').value;
+function handleTyping(event) {
+    query = event.currentTarget.value;
 
     // Clear the previous timer
     clearTimeout(typingTimer);
 
     // Start a new timer. When the timer finishes, it runs searchMovies()
-    typingTimer = setTimeout(function() {
-        searchMovies(query);
+    typingTimer = setTimeout(() => {
+        searchMovies(query, 0);
     }, doneTypingInterval);
 }
 
+// Set parameters lo load other movies
+function handleLoadMore() {
+    const offset = document.querySelectorAll('#movie-list > li').length;
+    searchMovies(query, offset);
+}
+
 // Make AJAX call to backend
-function searchMovies(query) {
-    console.log("Searching database for: " + query);
+async function searchMovies(query, offset) {
+    console.log("Searching for: " + query);
 
-    const resultsContainer = document.getElementById('resultsContainer');
-    resultsContainer.innerHTML = '<p>Loading...</p>';
+    // Get the elements needed to manage the search operation
+    const movieList = document.getElementById('movie-list');
+    const statusContainer = document.getElementById('status-container');
+    const statusMessage = document.getElementById('status-message');
+    const loadMoreBtn = document.getElementById('load-more-btn');
 
-    const url = '/rest/search?q=' + encodeURIComponent(query);
+    // Clear previous results
+    if (offset == 0) movieList.innerHTML = '';
 
-    // Using standard fetch for the AJAX request
-    fetch(url, {
-        method: 'GET',
-        headers: {
-            // AbstractRR requires this header to validate the request!
-            'Accept': 'application/json'
-        }
-    })
-        .then(function(response) {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+    // Display loading status
+    statusMessage.textContent = 'Loading...';
+    statusContainer.style.display = 'block';
+    // Always remove the button (safety)
+    loadMoreBtn.style.display = 'none';
+
+    const url = `/rest/search?q=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`;
+
+    try {
+        // Send an HTTP request
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
             }
-            return response.json();
-        })
-        .then(function(data) {
-            console.log("Search successful. Passing data to render function.");
-            // Make sure data.movies matches exactly how ResourceList formats your JSON
-            renderResults(data['resource-list']);
-        })
-        .catch(function(error) {
-            console.log("Error during search: " + error);
-            resultsContainer.innerHTML = '<p>Network error occurred or no movies found.</p>';
         });
+
+        // Read the contents of the server response
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
+            throw new Error(data);
+        }
+
+        // Extract information
+        const movies = data.movies;
+        const totalCount = data.totalCount;
+
+        // Check if no movies were found
+        if (!movies || movies.length === 0) {
+            statusMessage.textContent = (offset === 0) ? 'No movies found.' : 'No more movies to load.';
+            return;
+        }
+
+        console.log("Search successful. Rendering data...");
+        statusContainer.style.display = 'none';
+        renderResults(movies);
+        
+        // Show button if the are more movies
+        if (offset + movies.length < totalCount) {
+            loadMoreBtn.style.display = 'block';
+        }
+    } catch (error) {
+        console.log("Error during search:", error);
+        statusMessage.textContent = 'Network error occurred or no movies found.';
+    }
 }
 
-// Take the JSON data and update the HTML page
+// Create a 'Movie' element ready for rendering
+function createMovieCard(movie) {
+    // Create the <li> tag
+    const item = document.createElement('li');
+    item.style.flex = '0 1 200px';
 
-// Take the JSON data and update the HTML page
+    // HTML-style
+    item.innerHTML = `
+        <a href="${CONTEXT_PATH}/auth/movie?id=${movie.id}" style="display: block; text-decoration: none; color: black;">
+            <img src="${CONTEXT_PATH}/uploads/${movie.posterPic}" width="150" height="225" alt="">
+            <h3></h3>
+            <span>Price: ${movie.basePriceEur} &euro;</span>
+        </a>
+    `;
+
+    // Safe insert of potentially risky values
+    item.querySelector('h3').textContent = movie.title;
+    item.querySelector('img').alt = `Poster of ${movie.title}`;
+
+    return item;
+}
+
+// Update the DOM-side movie list
 function renderResults(movies) {
-    const resultsContainer = document.getElementById('resultsContainer');
+    const movieList = document.getElementById('movie-list');
 
-    // Clear the loading text or previous results
-    resultsContainer.innerHTML = '';
+    // Loop through the movie array
+    movies.forEach(movie => {
+        const item = createMovieCard(movie);
 
-    // Check if the database returned nothing
-    if (movies == null || movies.length === 0) {
-        resultsContainer.innerHTML = '<p>No movies found.</p>';
-        return;
-    }
-
-    // Create a flexible container similar to your JSP page layout
-    const listContainer = document.createElement('ul');
-    listContainer.style.cssText = 'list-style-type: none; padding-inline-start: 0; display: flex; flex-wrap: wrap; gap: 30px; text-align: center;';
-
-    // Loop through the movies array
-    for (let i = 0; i < movies.length; i++) {
-        const movie = movies[i];
-
-        // Create the <li> tag for each movie
-        const listItem = document.createElement('li');
-
-        // Build the HTML using the exact same structure and classes as your JSP
-        let html = '<a href="' + CONTEXT_PATH + '/auth/movie?id=' + movie.id + '" style="display: block; text-decoration: none; color: black;">';
-
-        // Fix the image path by adding CONTEXT_PATH and /uploads/
-        html += '<img src="' + CONTEXT_PATH + '/uploads/' + movie['posterPic'] + '" width="150" height="225" alt="Poster of ' + movie.title + '">';
-
-        // Use <h3> and <span> just like the JSP
-        html += '<h3>' + movie.title + '</h3>';
-        html += '<span>Price: ' + movie['basePriceEur'] + '&euro;</span>';
-
-        html += '</a>';
-
-        listItem.innerHTML = html;
-
-        // Add the list item to the <ul> container
-        listContainer.appendChild(listItem);
-    }
-
-    // Add the entire list to the DOM at once
-    resultsContainer.appendChild(listContainer);
+        // Add the item to the container
+        movieList.appendChild(item);
+    });
 }
 
-// Run an initial search when the page first loads to show the whole catalog
+// Run an initial search when the page first loads
 console.log("Running initial catalog load...");
-searchMovies('');
+searchMovies(query, 0);

@@ -16,7 +16,7 @@ import it.unipd.dei.webapp.rest.AddLikeRR;
 import it.unipd.dei.webapp.rest.AddToWishlistRR;
 import it.unipd.dei.webapp.rest.RemoveFromWishlistRR;
 import it.unipd.dei.webapp.rest.RemoveLikeRR;
-import it.unipd.dei.webapp.rest.SearchMoviesByTitleRR;
+import it.unipd.dei.webapp.rest.SearchMoviesByTextRR;
 import it.unipd.dei.webapp.rest.RestResource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -52,7 +52,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9]+)/?", RemoveFromWishlistRR.class));
         ROUTES.add(new Route("POST", "/movie/([0-9]+)/like/?", AddLikeRR.class));
         ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/like/?", RemoveLikeRR.class));
-        ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTitleRR.class));
+        ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTextRR.class));
     }
 
     @Override

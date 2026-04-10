@@ -1,7 +1,5 @@
 package it.unipd.dei.webapp.resource;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-
 /**
  * Represents a movie credit.
  */
