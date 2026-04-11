@@ -10,6 +10,7 @@
 <body>
 
 <main>
+    <c:import url="include/header.jsp"/>
     <h2>Change Role for User ID: <c:out value="${targetUserId}"/></h2>
 
     <c:if test="${not empty message}">

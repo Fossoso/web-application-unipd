@@ -1,4 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,10 +10,12 @@
 </head>
 <body>
 
-<header id="search-header">
+<c:import url="include/header.jsp"/>
+
+<div>
     <h1>Search in the catalog</h1>
     <input type="text" id="search-input" placeholder="Search Movie by title, actor or genre..." autocomplete="off" autofocus>
-</header>
+</div>
 
 <hr>
 

@@ -10,6 +10,7 @@
 <body>
 
 <main>
+    <c:import url="include/header.jsp"/>
     <h2>Personal Profile Details</h2>
 
     <form id="profile-form" action="${pageContext.request.contextPath}/auth/profile-update" method="POST">

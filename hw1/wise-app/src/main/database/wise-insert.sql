@@ -315,7 +315,13 @@ INSERT INTO Subtitle (movie_id, lang)
 SELECT movie_id, (SELECT lang_id FROM Language WHERE name = 'Spanish') FROM Movie WHERE running_time < 150;
 
 -- 13. AppUser
-INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, is_active) VALUES 
+INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, is_active) VALUES
+    ('12345678', 'admin@gmail.com', 'admin', 'admin',
+    (SELECT id FROM UserRole WHERE description = 'Admin'),
+    CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true), 
+    ('12345678', 'staff@gmail.com', 'staff', 'staff',
+    (SELECT id FROM UserRole WHERE description = 'Staff'),
+    CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true), 
     ('12345678', 'prova@gmail.com', 'prova', 'prova',
     (SELECT id FROM UserRole WHERE description = 'Standard User'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
