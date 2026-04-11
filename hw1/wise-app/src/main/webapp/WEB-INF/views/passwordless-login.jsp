@@ -20,6 +20,10 @@
         <div>
             <button type="submit">Richiedi un link</button>
         </div>
+        <p>
+            <a href="<c:url value='/login'/>">Prefer to log in with a password? Click here.</a>
+        </p>
+
     </form>
 
     <c:if test="${not empty message}">
