@@ -1,8 +1,5 @@
 package it.unipd.dei.webapp.resource;
 
-
-import com.fasterxml.jackson.core.JsonGenerator;
-
 /**
  * Represents an age classification.
  */

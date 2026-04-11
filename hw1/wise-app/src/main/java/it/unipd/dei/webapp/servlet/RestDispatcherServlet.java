@@ -45,7 +45,9 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
          */
         ROUTES.add(new Route("POST", "/wishlist/movie/([0-9]+)/?", AddToWishlistRR.class));
         ROUTES.add(new Route("DELETE", "/wishlist/movie/([0-9]+)/?", RemoveFromWishlistRR.class));
-        ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTitleRR.class));
+        ROUTES.add(new Route("POST", "/movie/([0-9]+)/like/?", AddLikeRR.class));
+        ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/like/?", RemoveLikeRR.class));
+        ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTextRR.class));
     }
 
     @Override

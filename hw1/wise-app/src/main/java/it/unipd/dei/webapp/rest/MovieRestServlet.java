@@ -21,7 +21,7 @@ public class MovieRestServlet extends AbstractRestRouterServlet {
 
             // Endpoint: GET /api/movie/search?q=keyword
             if (method.equals("GET") && pathInfo.equals("/search")) {
-                new SearchMoviesByTitleRR(req, res, con).serve();
+                new SearchMoviesByTextRR(req, res, con).serve();
                 return true;
             }
 

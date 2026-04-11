@@ -2,7 +2,6 @@ package it.unipd.dei.webapp.resource;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.fasterxml.jackson.core.JsonGenerator;
 
 /**
  * Represents a movie.
