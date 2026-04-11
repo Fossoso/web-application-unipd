@@ -24,7 +24,17 @@
         <div>
             <button type="submit">Login</button>
         </div>
+        <p>
+            <a href="<c:url value='/login-help'/>">Forgot your password?</a>
+        </p>
+        <p>
+            <a href="<c:url value='/register'/>">Don't have an account? Register here.</a>
+        </p>
+
     </form>
+    
+    
+    
 
     <c:if test="${not empty param.error}">
         <p style="color:red;" userRole="alert">Wrong credentials</p>
@@ -37,6 +47,8 @@
             Details: <c:out value="${message.errorDetails}"/>
         </p>
     </c:if>
+
+
 </main>
 
 </body>

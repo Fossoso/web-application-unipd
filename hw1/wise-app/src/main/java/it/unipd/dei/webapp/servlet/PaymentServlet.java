@@ -82,7 +82,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             //insert into 'transaction' table
             new TransactionDAO(getConnection(), rentExpirationId, total, "rent").access();
 
-            res.sendRedirect(req.getContextPath() + "/auth/profile");
+            res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 
         } catch (Exception e) {
             e.printStackTrace();
