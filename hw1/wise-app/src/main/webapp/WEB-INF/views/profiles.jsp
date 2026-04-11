@@ -22,7 +22,7 @@
 
 <main>
 
-    <h2>Registered Users</h2>
+<%--    <h2>Registered Users</h2>--%>
 
     <c:if test="${not empty message}">
         <p role="alert">
