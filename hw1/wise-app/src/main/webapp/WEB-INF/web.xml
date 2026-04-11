@@ -81,6 +81,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>AgeRatings</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAgeRatingsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>SearchMovieById</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
     </servlet>
@@ -186,6 +191,12 @@
         <servlet-name>CreateAgeRating</servlet-name>
         <url-pattern>/auth/create-age-rating</url-pattern>
     </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AgeRatings</servlet-name>
+        <url-pattern>/auth/age-ratings</url-pattern>
+    </servlet-mapping>
+
 
     <servlet-mapping>
         <servlet-name>SearchMovieById</servlet-name>
