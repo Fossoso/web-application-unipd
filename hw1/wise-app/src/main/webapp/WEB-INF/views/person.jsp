@@ -23,6 +23,7 @@
 </head>
 <body>
 
+<c:import url="include/header.jsp"/>
 <h1><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></h1>
 <p>Filmography:</p>
 <hr/>

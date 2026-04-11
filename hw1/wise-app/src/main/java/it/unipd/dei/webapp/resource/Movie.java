@@ -26,12 +26,12 @@ public class Movie extends AbstractResource {
   /**
    * The release year of the movie (in the United States)
    */
-  private final int releaseYear;
+  private final Integer releaseYear;
 
   /**
    * The duration of the movie (in minutes)
    */
-  private final int runningTime;
+  private final Integer runningTime;
   
   /**
    * The age classification of the movie
@@ -41,7 +41,7 @@ public class Movie extends AbstractResource {
   /**
    * The basic price of the movie
    */
-  private final double basePriceEur;
+  private final Double basePriceEur;
 
   /**
    * The path of the poster image
@@ -126,7 +126,7 @@ public class Movie extends AbstractResource {
    * 
    * @return the release year.
    */
-  public int getReleaseYear() {
+  public Integer getReleaseYear() {
     return releaseYear;
   }
 
@@ -135,7 +135,7 @@ public class Movie extends AbstractResource {
    * 
    * @return the running time.
    */
-  public int getRunningTime() {
+  public Integer getRunningTime() {
     return runningTime;
   }
   
@@ -153,7 +153,7 @@ public class Movie extends AbstractResource {
    * 
    * @return the base price.
    */
-  public double getBasePriceEur() {
+  public Double getBasePriceEur() {
     return basePriceEur;
   }
 
@@ -228,10 +228,10 @@ public class Movie extends AbstractResource {
     private Integer id;
     private String title;
     private String synopsis;
-    private int releaseYear;
-    private int runningTime;
+    private Integer releaseYear;
+    private Integer runningTime;
     private AgeRating ageRating;
-    private double basePriceEur;
+    private Double basePriceEur;
     private String posterPic;
     private String trailer;
     private List<Genre> genres = new ArrayList<>();
@@ -284,7 +284,7 @@ public class Movie extends AbstractResource {
      * @param releaseYear the release year.
      * @return the movie builder itself.
      */
-    public MovieBuilder withReleaseYear(int releaseYear) {
+    public MovieBuilder withReleaseYear(Integer releaseYear) {
       this.releaseYear = releaseYear;
       return this;
     }
@@ -295,7 +295,7 @@ public class Movie extends AbstractResource {
      * @param runningTime the duration.
      * @return the movie builder itself.
      */
-    public MovieBuilder withRunningTime(int runningTime) {
+    public MovieBuilder withRunningTime(Integer runningTime) {
       this.runningTime = runningTime;
       return this;
     }
@@ -317,7 +317,7 @@ public class Movie extends AbstractResource {
      * @param basePriceEur the base price.
      * @return the movie builder itself.
      */
-    public MovieBuilder withBasePriceEur(double basePriceEur) {
+    public MovieBuilder withBasePriceEur(Double basePriceEur) {
       this.basePriceEur = basePriceEur;
       return this;
     }

@@ -10,6 +10,7 @@
 <body>
 
 <main>
+    <c:import url="include/header.jsp"/>
     <h2>Registered Users</h2>
 
     <c:if test="${not empty message}">

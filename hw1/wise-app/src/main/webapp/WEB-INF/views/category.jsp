@@ -22,7 +22,7 @@
     </style>
 </head>
 <body>
-
+<c:import url="include/header.jsp"/>
 <h1><c:out value="${category.name}"/></h1>
 <h3><c:out value="${category.description}"/></h3>
 <hr/>

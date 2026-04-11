@@ -1,5 +1,6 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
@@ -14,7 +15,7 @@ import java.io.OutputStream;
 /**
  * Abstract base class for all REST resources in the application.
  * It provides the common infrastructure for JSON serialization, setting up
- * the JSON factory and handling standard I/O validation and logging.
+ * the JSON factory and Object Mapper, and handling standard I/O validation and logging.
  */
 public abstract class AbstractResource implements Resource {
     /**
@@ -22,8 +23,11 @@ public abstract class AbstractResource implements Resource {
      */
     protected static final Logger LOGGER = LogManager.getLogger(AbstractResource.class, StringFormatterMessageFactory.INSTANCE);
 
+    /**
+     * A central MAPPER used to bridge Java objects and JSON data.
+     * Configured to skip empty or null fields.
+     */
     private static final ObjectMapper MAPPER = new ObjectMapper();
-
 
     /**
      * The JSON factory used to create JSON generators and parsers.
@@ -32,6 +36,9 @@ public abstract class AbstractResource implements Resource {
     protected static final JsonFactory JSON_FACTORY;
 
     static {
+        // Configure the mapper to skip empty or null fields
+        MAPPER.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
+
         // Set up the JSON factory
         JSON_FACTORY = new JsonFactory();
 
@@ -42,7 +49,7 @@ public abstract class AbstractResource implements Resource {
         // Prevent the parser from automatically closing the underlying source (InputStream)
         JSON_FACTORY.disable(JsonParser.Feature.AUTO_CLOSE_SOURCE);
 
-        LOGGER.debug("JSON factory successfully setup.");
+        LOGGER.debug("JSON factory and ObjectMapper successfully setup with NON_EMPTY inclusion.");
     }
 
     /**
