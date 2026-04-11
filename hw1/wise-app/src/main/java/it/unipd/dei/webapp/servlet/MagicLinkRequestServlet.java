@@ -1,13 +1,11 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.CreateMagiclinkDao;
-import it.unipd.dei.webapp.database.LoginDAO;
 import it.unipd.dei.webapp.database.SearchUserByEmailDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.utils.EmailSender;
-import it.unipd.dei.webapp.utils.TokenGenerator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -17,7 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 
-public class PasswordlessLoginServlet extends AbstractDatabaseServlet {
+public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -48,12 +46,9 @@ public class PasswordlessLoginServlet extends AbstractDatabaseServlet {
             LOGGER.info("Received: %s!", retrievedUser);
 
             if (retrievedUser != null) {
-                //TODO: send email with magic link
                 String token = new CreateMagiclinkDao(getConnection(), retrievedUser.getId()).access().getOutputParam();
-                String link = "http://localhost:8080/magic/" + token;
-
+                String link = "http://localhost:8080/login-help-validation/" + token;
                 EmailSender.sendEmail(retrievedUser.getEmail(), "Your Magic Login Link", "Click here to login: %s".formatted(link));
-
             }
             req.setAttribute("message", new Message("Se esiste un account legato alla mail inserita riceverai un link per accedere senza password", "E200", ""));
             req.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(req, res);
