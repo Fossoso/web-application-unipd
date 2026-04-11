@@ -4,6 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <c:import url="include/head.jsp"/>
     <title>Category Movies</title>
     <style>
         /* This is the magic bit for horizontal layout */

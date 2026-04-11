@@ -5,9 +5,16 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 
+/**
+ * DAO used to verify if a user has a currently active and valid rental for a specific movie.
+ * It queries the database to find the latest expiration date for a given user and movie,
+ * ensuring the rental has not been manually deactivated and the expiration date is still in the future.
+ */
 public final class CheckActiveRentDAO extends AbstractDAO<Timestamp> {
 
-    // Retrieves the expiration date if the rent is active and hasn't expired yet
+    /**
+     * The SQL statement to be executed.
+     */
     private static final String STATEMENT =
             "SELECT re.expiration " +
                     "FROM rent r " +
@@ -15,33 +22,58 @@ public final class CheckActiveRentDAO extends AbstractDAO<Timestamp> {
                     "WHERE r.user_id = ? AND r.movie_id = ? AND r.is_active = true AND re.expiration > ? " +
                     "ORDER BY re.expiration DESC LIMIT 1";
 
+    /**
+     * The ID of the user whose rental status is being checked.
+     */
     private final int userId;
+
+    /**
+     * The ID of the movie being checked for an active rental.
+     */
     private final int movieId;
 
+    /**
+     * Creates a new DAO to check for an active rental.
+     *
+     * @param conn    the database connection.
+     * @param userId  the ID of the user.
+     * @param movieId the ID of the movie.
+     */
     public CheckActiveRentDAO(final Connection conn, final int userId, final int movieId) {
         super(conn);
         this.userId = userId;
         this.movieId = movieId;
     }
 
+    /**
+     * Executes the database query to retrieve the active rental's expiration date.
+     *
+     * @throws Exception if an error occurs during database access.
+     */
     @Override
     protected void doAccess() throws Exception {
+        // capture the exact current time to compare against the expiration column
         Timestamp now = new Timestamp(System.currentTimeMillis());
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
+            // bind the parameters to the SQL query
             pstmt.setInt(1, userId);
             pstmt.setInt(2, movieId);
             pstmt.setTimestamp(3, now);
 
+            // execute the query and process the results
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
+                    // an active, future-dated rental was found; extract the expiration date
                     this.outputParam = rs.getTimestamp("expiration");
                 } else {
-                    this.outputParam = null; // No active rent found
+                    // no valid rental found
+                    this.outputParam = null;
                 }
             }
         }
 
+        // log the successful discovery of an active rent
         if (this.outputParam != null) {
             LOGGER.info("Active rent found for user %d, movie %d. Expires at: %s", userId, movieId, this.outputParam.toString());
         }

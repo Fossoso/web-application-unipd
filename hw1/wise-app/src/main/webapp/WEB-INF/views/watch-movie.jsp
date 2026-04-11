@@ -1,0 +1,33 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <c:import url="include/head.jsp"/>
+    <title>Watching: <c:out value="${movie.title}"/></title>
+</head>
+<body>
+<header>
+    <h1><c:out value="${movie.title}"/></h1>
+    <p>Rental expires: <c:out value="${expiration}"/></p>
+    <a href="<c:url value='/auth/movie'><c:param name='id' value='${movie.id}'/></c:url>">
+        &larr; Go Back
+    </a>
+</header>
+
+<hr/>
+
+<main>
+    <iframe
+            width="800"
+            height="450"
+            src="https://www.youtube.com/embed/${movie.trailer}?autoplay=1"
+            title="<c:out value='${movie.title}'/> Player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+    </iframe>
+</main>
+</body>
+</html>

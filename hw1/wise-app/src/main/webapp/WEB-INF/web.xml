@@ -18,10 +18,21 @@
         <filter-name>AuthFilter</filter-name>
         <filter-class>it.unipd.dei.webapp.filters.AuthFilter</filter-class>
     </filter>
+
+    <filter>
+        <filter-name>StaffFilter</filter-name>
+        <filter-class>it.unipd.dei.webapp.filters.StaffFilter</filter-class>
+    </filter>
+
     <!-- ======================== Filter Mappings ======================== -->
     <filter-mapping>
         <filter-name>AuthFilter</filter-name>
         <url-pattern>/auth/*</url-pattern>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>StaffFilter</filter-name>
+        <url-pattern>/auth/staff/*</url-pattern>
     </filter-mapping>
 
     <!-- ======================== Servlets =============================== -->
@@ -86,6 +97,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>AgeRatings</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAgeRatingsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>SearchMovieById</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
     </servlet>
@@ -130,6 +146,30 @@
         <servlet-class>it.unipd.dei.webapp.servlet.WishlistServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>WatchMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.WatchMovieServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Workers</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffWorkersServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AddWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddWorkerServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>EditWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditWorkerServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeleteWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
+    </servlet>
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -199,7 +239,32 @@
 
     <servlet-mapping>
         <servlet-name>CreateAgeRating</servlet-name>
-        <url-pattern>/auth/create-age-rating</url-pattern>
+        <url-pattern>/auth/staff/create-age-rating</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AgeRatings</servlet-name>
+        <url-pattern>/auth/staff/age-ratings</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Workers</servlet-name>
+        <url-pattern>/auth/staff/workers</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AddWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/add-worker</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>EditWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/edit-worker</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeleteWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/delete-worker</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
@@ -235,6 +300,11 @@
     <servlet-mapping>
         <servlet-name>WishlistServlet</servlet-name>
         <url-pattern>/auth/wishlist</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>WatchMovie</servlet-name>
+        <url-pattern>/auth/watch/*</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

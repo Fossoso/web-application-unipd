@@ -15,10 +15,9 @@
     </style>
   </head>
   <body>
-    <header>
-      <img src="<c:url value="/assets/logo.svg"/>" width="150" alt="logo Wise app"/>
-    </header>
-    <h1>Movie Details</h1>
+    <c:import url="include/header.jsp"/>
+
+  <h1>Movie Details</h1>
     <hr/>
     <c:import url="include/show-message.jsp"/>
     <c:if test='${not empty movie && !message.error}'>
@@ -73,7 +72,7 @@
             <c:choose>
 
               <c:when test="${not empty activeRentExpiration}">
-                <a href="<c:url value='/auth/watch'><c:param name='id' value='${movie.id}'/></c:url>"
+                <a href="<c:url value='/auth/watch/${movie.id}'/>"
                    style="cursor: pointer; background-color: #000; color: #fff; padding: 10px 40px; border-radius: 24px; text-decoration: none; font-weight: bold; text-align: center;">
                   Watch Now
                 </a>
@@ -83,12 +82,13 @@
               </c:when>
 
               <c:otherwise>
+                <span>Price per day: <strong><c:out value="${movie.basePriceEur}"/>€</strong></span>
                 <label for="rent-days">Days:</label>
                 <input type="number" id="rent-days" min="1" max="30" value="1"
                        style="width: 60px; text-align: center; padding: 5px; border-radius: 8px; border: 2px solid #000;"/>
                 <button id="rent-btn" data-movie-id="${movie.id}" data-price="${movie.basePriceEur}"
                         style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">
-                  Rent for <c:out value="${movie.basePriceEur}"/>€
+                  Rent for <span id="total-price"><c:out value="${movie.basePriceEur}"/></span>€
                 </button>
               </c:otherwise>
             </c:choose>

@@ -4,6 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <c:import url="include/head.jsp"/>
     <title>Worker Movies</title>
     <style>
         /* For horizontal layout */

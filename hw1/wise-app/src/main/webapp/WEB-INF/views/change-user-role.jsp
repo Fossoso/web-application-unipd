@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <c:import url="include/head.jsp"/>
     <title>Change User Role</title>
 </head>
 <body>
