@@ -79,8 +79,8 @@ async function MovieLikeOrWishlist(event) {
 
   // dynamically choose the URL to make the request to
   const url = (button.id === 'like-btn')
-    ? `http://localhost:8080/rest/movie/${movieId}/like`
-    : `http://localhost:8080/rest/wishlist/movie/${movieId}`;
+    ? `/rest/movie/${movieId}/like`
+    : `/rest/wishlist/movie/${movieId}`;
   console.log(`Request URL: ${url}.`);
 
   // POST to add, DELETE to remove
@@ -133,8 +133,4 @@ async function MovieLikeOrWishlist(event) {
     button.style.cursor = 'pointer';
     icon.style.opacity = '1';
   }
-
-
-
-
 } 

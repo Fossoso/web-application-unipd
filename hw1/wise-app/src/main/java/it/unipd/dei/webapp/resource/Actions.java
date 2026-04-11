@@ -40,6 +40,11 @@ public final class Actions {
   public static final String SEARCH_MOVIES_BY_TEXT = "SEARCH_MOVIES_BY_TEXT";
 
   /**
+   * The extraction of the wishlist
+   */
+  public static final String GET_WISHLIST = "GET_WISHLIST";
+
+  /**
    * Add a movie to the wishlist
    */
   public static final String ADD_MOVIE_TO_WISHLIST = "ADD_MOVIE_TO_WISHLIST";

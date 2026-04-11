@@ -96,6 +96,7 @@ async function searchMovies(query, offset) {
 function createMovieCard(movie) {
     // Create the <li> tag
     const item = document.createElement('li');
+    item.dataset.movieId = movie.id;
     item.style.flex = '0 1 200px';
 
     // HTML-style
@@ -116,15 +117,25 @@ function createMovieCard(movie) {
 
 // Update the DOM-side movie list
 function renderResults(movies) {
+    // The real container of the movie list
     const movieList = document.getElementById('movie-list');
+
+    // Create a fragment and attach it to the live DOM when ready (just one reflow and render)
+    const fragment = document.createDocumentFragment();
 
     // Loop through the movie array
     movies.forEach(movie => {
-        const item = createMovieCard(movie);
+        // Avoid duplicates (safety)
+        if (!movieList.querySelector(`[data-movie-id="${movie.id}"]`)) {
+            const item = createMovieCard(movie);
 
-        // Add the item to the container
-        movieList.appendChild(item);
+            // Add the item to the fragment
+            fragment.appendChild(item);
+        }
     });
+
+    // Attach the fragment to the live DOM
+    movieList.appendChild(fragment);
 }
 
 // Run an initial search when the page first loads

@@ -10,7 +10,7 @@
     <a href='<c:url value="/auth/search"/>' style="text-decoration: none; color: #000;">
       <i class="fa-solid fa-magnifying-glass"></i>
     </a>
-    <a href='<c:url value=""/>' style="text-decoration: none; color: #000;">
+    <a href='<c:url value="/auth/wishlist"/>' style="text-decoration: none; color: #000;">
       <i class="fa-regular fa-heart"></i>
     </a>
     <c:if test="${sessionScope.AppUser.userRole.id >= 1}">
