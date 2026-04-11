@@ -1,14 +1,29 @@
-document.getElementById('rent-btn')
-  .addEventListener('click', rentMovie);
-console.log("Event listener added to Rent Button.");
 
-document.getElementById('like-btn')
-  .addEventListener('click', MovieLikeOrWishlist);
-console.log("Event listener added to Like Button.");
+document.addEventListener('DOMContentLoaded', function() {
 
-document.getElementById('wishlist-btn')
-  .addEventListener('click', MovieLikeOrWishlist);
-console.log("Event listener added to Wishlist Button.");
+  document.getElementById('rent-btn')
+    .addEventListener('click', rentMovie);
+  console.log("Event listener added to Rent Button.");
+
+  document.getElementById('like-btn')
+    .addEventListener('click', MovieLikeOrWishlist);
+  console.log("Event listener added to Like Button.");
+
+  document.getElementById('wishlist-btn')
+    .addEventListener('click', MovieLikeOrWishlist);
+  console.log("Event listener added to Wishlist Button.");
+
+    document.getElementById('rent-days').addEventListener('input', updateTotalPrice);
+    updateTotalPrice();
+});
+
+// Dunction to dynamically update the total price displayed within the button based on the number of days selected
+function updateTotalPrice() {
+  const days = parseInt(document.getElementById('rent-days').value) || 1;
+  const basePrice = parseFloat(document.getElementById('rent-btn').dataset.price);
+  const total = (days * basePrice).toFixed(2);
+  document.getElementById('total-price').textContent = total;
+}
 
 // Function to rent movies
 async function rentMovie() {
@@ -118,4 +133,8 @@ async function MovieLikeOrWishlist(event) {
     button.style.cursor = 'pointer';
     icon.style.opacity = '1';
   }
+
+
+
+
 } 
