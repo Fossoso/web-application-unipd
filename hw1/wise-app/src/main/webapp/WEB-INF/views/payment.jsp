@@ -27,6 +27,7 @@
         <form action="<c:url value="/auth/payment"/>" method="post">
             <input type="hidden" name="movieId" value="${movie.id}"/>
             <input type="hidden" name="total" value="${total}"/>
+            <input type="hidden" name="days" value="${days}"/>
             <button type="submit">Confirm Payment</button>
         </form>
     </c:if>

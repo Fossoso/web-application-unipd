@@ -1,7 +1,9 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.RentDAO;
+import it.unipd.dei.webapp.database.RentExpirationDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
+import it.unipd.dei.webapp.database.TransactionDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
@@ -27,12 +29,11 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
-
-
         try {
             String movieId = req.getParameter("movieId");
             Movie movie = new SearchMovieByIdDAO(getConnection(), Integer.parseInt(movieId)).access().getOutputParam();
             String total = req.getParameter("total");
+            String days = req.getParameter("days");
 
             if (movieId == null || total == null) {
                 req.setAttribute("message", new Message("Invalid payment request.", "E400", null));
@@ -41,6 +42,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             }
             req.setAttribute("movie", movie);
             req.setAttribute("total", total);
+            req.setAttribute("days", days);
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
@@ -68,15 +70,25 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
             int movieId = Integer.parseInt(req.getParameter("movieId"));
+            int days = Integer.parseInt(req.getParameter("days"));
+            double total = Double.parseDouble(req.getParameter("total"));
 
-            new RentDAO(getConnection(), userId, movieId).access();
+            // insert in 'rent' table
+            int rentId = new RentDAO(getConnection(), userId, movieId).access().getOutputParam();
+
+            //insert in 'rent_expiration' table
+            int rentExpirationId = new RentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
+
+            //insert into 'transaction' table
+            new TransactionDAO(getConnection(), rentExpirationId, total, "rent").access();
 
             res.sendRedirect(req.getContextPath() + "/auth/profile");
 
         } catch (Exception e) {
+            e.printStackTrace();
             LOGGER.error("Unable to process payment.", e);
-            req.setAttribute("message", new Message("An error occurred while processing payment.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/auth/payment.jsp").forward(req, res);
+            req.setAttribute("message", new Message("An error occurred while processing payment .", "E500", e.getMessage()));
+            req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } finally {
             LogContext.removeIPAddress();
