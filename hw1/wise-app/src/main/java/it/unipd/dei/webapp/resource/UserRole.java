@@ -16,26 +16,32 @@ public class UserRole extends AbstractResource implements Serializable {
     private String description;
     private Timestamp created;
     private Timestamp lastUpdate;
-    private boolean is_active;
+    private boolean active;
 
-    public UserRole(int id, String description, Timestamp created, Timestamp lastUpdate, boolean isActive) {
+    public UserRole(int id, String description, Timestamp created, Timestamp lastUpdate, boolean active) {
         this.id = id;
         this.description = description;
         this.created = created;
         this.lastUpdate = lastUpdate;
-        this.is_active = is_active;
+        this.active = active;
     }
 
     public UserRole() {
     }
 
     public static UserRole fromDBRow(ResultSet rs) throws SQLException {
-        return new RoleBuilder().id(rs.getInt("id")).description(rs.getString("description")).created(rs.getTimestamp("created")).lastUpdate(rs.getTimestamp("last_update")).is_active(rs.getBoolean("is_active")).build();
+        return new RoleBuilder()
+                .id(rs.getInt("id"))
+                .description(rs.getString("description"))
+                .created(rs.getTimestamp("created"))
+                .lastUpdate(rs.getTimestamp("last_update"))
+                .isActive(rs.getBoolean("is_active"))
+                .build();
     }
 
     @Override
     public String toString() {
-        return "Role{" + "id=" + id + ", description='" + description + '\'' + ", created=" + created + ", lastUpdate=" + lastUpdate + ", is_active=" + is_active + '}';
+        return "Role{" + "id=" + id + ", description='" + description + '\'' + ", created=" + created + ", lastUpdate=" + lastUpdate + ", active=" + active + '}';
     }
 
     public int getId() {
@@ -55,7 +61,7 @@ public class UserRole extends AbstractResource implements Serializable {
     }
 
     public boolean isActive() {
-        return is_active;
+        return active;
     }
 
 //    @Override
@@ -68,7 +74,7 @@ public class UserRole extends AbstractResource implements Serializable {
         private String description;
         private Timestamp created;
         private Timestamp lastUpdate;
-        private boolean is_active;
+        private boolean active;
 
         public RoleBuilder() {
         }
@@ -93,13 +99,13 @@ public class UserRole extends AbstractResource implements Serializable {
             return this;
         }
 
-        public RoleBuilder is_active(boolean is_active) {
-            this.is_active = is_active;
+        public RoleBuilder isActive(boolean active) {
+            this.active = active;
             return this;
         }
 
         public UserRole build() {
-            return new UserRole(id, description, created, lastUpdate, is_active);
+            return new UserRole(id, description, created, lastUpdate, active);
         }
     }
 }

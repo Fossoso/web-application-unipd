@@ -2,6 +2,7 @@ package it.unipd.dei.webapp.servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
@@ -17,6 +18,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import it.unipd.dei.webapp.database.CheckActiveRentDAO;
 
 /**
  * Searches for a movie by its ID.
@@ -65,9 +67,13 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
         isLiked = new CheckLikeDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
         isInWishlist = new CheckWishlistDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
 
+        // check for active rental
+        Timestamp activeRentExpiration = new CheckActiveRentDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
+        req.setAttribute("activeRentExpiration", activeRentExpiration);
+
         m = new Message("Movie successfully retrieved.");
 
-        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b.", movieId, isLiked, isInWishlist);
+        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b. Has active rent: %b.", movieId, isLiked, (activeRentExpiration != null));
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error

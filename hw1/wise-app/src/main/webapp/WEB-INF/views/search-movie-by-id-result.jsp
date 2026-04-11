@@ -70,13 +70,28 @@
         </ul>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; align-self: center;">
           <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-            <label for="rent-days">Days:</label>
-            <input type="number" id="rent-days" min="1" max="30" value="1"
-                   style="width: 60px; text-align: center; padding: 5px; border-radius: 8px; border: 2px solid #000;"/>
-            <button id="rent-btn" data-movie-id="${movie.id}" data-price="${movie.basePriceEur}"
-                    style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">
-              Rent for <c:out value="${movie.basePriceEur}"/>€
-            </button>
+            <c:choose>
+
+              <c:when test="${not empty activeRentExpiration}">
+                <a href="<c:url value='/auth/watch'><c:param name='id' value='${movie.id}'/></c:url>"
+                   style="cursor: pointer; background-color: #000; color: #fff; padding: 10px 40px; border-radius: 24px; text-decoration: none; font-weight: bold; text-align: center;">
+                  Watch Now
+                </a>
+                <span style="font-size: 0.85em; color: #555;">
+                  Expires: <strong><c:out value="${activeRentExpiration}"/></strong>
+                </span>
+              </c:when>
+
+              <c:otherwise>
+                <label for="rent-days">Days:</label>
+                <input type="number" id="rent-days" min="1" max="30" value="1"
+                       style="width: 60px; text-align: center; padding: 5px; border-radius: 8px; border: 2px solid #000;"/>
+                <button id="rent-btn" data-movie-id="${movie.id}" data-price="${movie.basePriceEur}"
+                        style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">
+                  Rent for <c:out value="${movie.basePriceEur}"/>€
+                </button>
+              </c:otherwise>
+            </c:choose>
           </div>
           <div style="display: flex; gap: 30px;">
             <button id="like-btn" data-movie-id="${movie.id}" style="cursor: pointer; display: flex; align-items: center; font-size: 30px; padding: 0; background-color: transparent; border: none;">
