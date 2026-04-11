@@ -60,6 +60,21 @@ public final class Actions {
   public static final String REMOVE_LIKE_FROM_MOVIE = "REMOVE_LIKE_FROM_MOVIE";
 
   /**
+   * Creation of a new worker (actor/director)
+   */
+  public static final String CREATE_WORKER = "CREATE_WORKER";
+
+  /**
+   * Modification of an existing worker
+   */
+  public static final String EDIT_WORKER = "EDIT_WORKER";
+
+  /**
+   * The deletion of an existing worker
+   */
+  public static final String DELETE_WORKER = "DELETE_WORKER";
+
+  /**
    * This class can be neither instantiated nor sub-classed.
    */
   private Actions() {

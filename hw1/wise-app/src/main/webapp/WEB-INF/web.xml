@@ -146,6 +146,25 @@
         <servlet-class>it.unipd.dei.webapp.servlet.WatchMovieServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>Workers</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffWorkersServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AddWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddWorkerServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>EditWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditWorkerServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeleteWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
+    </servlet>
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -221,6 +240,26 @@
     <servlet-mapping>
         <servlet-name>AgeRatings</servlet-name>
         <url-pattern>/auth/staff/age-ratings</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Workers</servlet-name>
+        <url-pattern>/auth/staff/workers</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AddWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/add-worker</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>EditWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/edit-worker</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeleteWorker</servlet-name>
+        <url-pattern>/auth/staff/workers/delete-worker</url-pattern>
     </servlet-mapping>
 
 
