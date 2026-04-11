@@ -29,29 +29,48 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
-        try {
-            String movieId = req.getParameter("movieId");
-            Movie movie = new SearchMovieByIdDAO(getConnection(), Integer.parseInt(movieId)).access().getOutputParam();
-            String total = req.getParameter("total");
-            String days = req.getParameter("days");
 
-            if (movieId == null || total == null) {
-                req.setAttribute("message", new Message("Invalid payment request.", "E400", null));
+        try {
+            String movieIdStr = req.getParameter("movieId");
+            String daysStr = req.getParameter("days");
+
+            if (movieIdStr == null || daysStr == null || movieIdStr.isBlank() || daysStr.isBlank()) {
+                req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E400", null));
                 req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
                 return;
             }
+
+            int movieId = Integer.parseInt(movieIdStr);
+            int days = Integer.parseInt(daysStr);
+
+            // fetch the movie to get the actual base price
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+
+            if (movie == null) {
+                req.setAttribute("message", new Message("Movie not found.", "E404", null));
+                req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+                return;
+            }
+
+            // do a secure, server-side calculation of the price to be payed
+            double realTotal = movie.getBasePriceEur() * days;
+
             req.setAttribute("movie", movie);
-            req.setAttribute("total", total);
+            req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
+            req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+
+        } catch (NumberFormatException e) {
+            req.setAttribute("message", new Message("Invalid number format provided.", "E400", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
-
-
-        LogContext.removeIPAddress();
-        LogContext.removeResource();
     }
 
 
@@ -71,16 +90,15 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             int userId = loggedUser.getId();
             int movieId = Integer.parseInt(req.getParameter("movieId"));
             int days = Integer.parseInt(req.getParameter("days"));
-            double total = Double.parseDouble(req.getParameter("total"));
 
-            // insert in 'rent' table
+            // compute the real total price server-side (avoid security issues)
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            double serverCalculatedTotal = movie.getBasePriceEur() * days;
+
+            // insert in 'rent', 'rent_expiration' and 'transaction' table
             int rentId = new RentDAO(getConnection(), userId, movieId).access().getOutputParam();
-
-            //insert in 'rent_expiration' table
             int rentExpirationId = new RentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
-
-            //insert into 'transaction' table
-            new TransactionDAO(getConnection(), rentExpirationId, total, "rent").access();
+            new TransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
 
             res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 

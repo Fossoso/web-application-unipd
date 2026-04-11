@@ -130,6 +130,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.PaymentServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>WatchMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.WatchMovieServlet</servlet-class>
+    </servlet>
+
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -236,6 +241,11 @@
     <servlet-mapping>
         <servlet-name>PaymentServlet</servlet-name>
         <url-pattern>/auth/payment</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>WatchMovie</servlet-name>
+        <url-pattern>/auth/watch/*</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
