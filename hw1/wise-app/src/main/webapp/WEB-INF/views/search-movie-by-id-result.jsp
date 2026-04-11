@@ -83,12 +83,13 @@
               </c:when>
 
               <c:otherwise>
+                <span>Price per day: <strong><c:out value="${movie.basePriceEur}"/>€</strong></span>
                 <label for="rent-days">Days:</label>
                 <input type="number" id="rent-days" min="1" max="30" value="1"
                        style="width: 60px; text-align: center; padding: 5px; border-radius: 8px; border: 2px solid #000;"/>
                 <button id="rent-btn" data-movie-id="${movie.id}" data-price="${movie.basePriceEur}"
                         style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">
-                  Rent for <c:out value="${movie.basePriceEur}"/>€
+                  Rent for <span id="total-price"><c:out value="${movie.basePriceEur}"/></span>€
                 </button>
               </c:otherwise>
             </c:choose>
