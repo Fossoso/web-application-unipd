@@ -15,9 +15,7 @@
     </style>
   </head>
   <body>
-    <header>
-      <img src="<c:url value="/assets/logo.svg"/>" width="150" alt="logo Wise app"/>
-    </header>
+    <c:import url="include/header.jsp"/>
     <h1>Movie Details</h1>
     <hr/>
     <c:import url="include/show-message.jsp"/>

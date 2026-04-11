@@ -10,6 +10,7 @@
 <body>
 
 <main>
+    <c:import url="include/header.jsp"/>
     <h1>Payment</h1>
     <hr/>
 
