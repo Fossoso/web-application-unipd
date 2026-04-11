@@ -6,6 +6,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <c:import url="include/head.jsp"/>
     <title>Movie Search</title>
 </head>
 <body>

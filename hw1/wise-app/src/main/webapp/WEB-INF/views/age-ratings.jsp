@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <c:import url="include/head.jsp"/>
   <title>Manage Age Ratings</title>
 </head>
 <body>
@@ -71,7 +72,7 @@
   </c:choose>
 
   <hr/>
-  <p><a href="<c:url value="/auth/dashboard"/>">Back to Dashboard</a></p>
+  <p><a href="<c:url value="/auth/staff/dashboard"/>">Back to Dashboard</a></p>
 
 </main>
 
