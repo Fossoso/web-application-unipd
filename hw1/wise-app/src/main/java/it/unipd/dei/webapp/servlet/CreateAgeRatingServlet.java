@@ -9,11 +9,14 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 import it.unipd.dei.webapp.database.CreateAgeRatingDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.AgeRating;
+import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * Creates a new age rating in the database.
@@ -21,16 +24,17 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet(name = "CreateAgeRating", value = "/create-age-rating")
 public final class CreateAgeRatingServlet extends AbstractDatabaseServlet {
 
-  /**
-   * Creates a new age rating in the database.
-   * 
-   * @param req the HTTP request from the client.
-	 * @param res the HTTP response from the server.
-   * 
-   * @throws IOException if any error occurs during client/server communication.
-   */
+  @Override
+  protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+    LogContext.setIPAddress(req.getRemoteAddr());
+
+    if (!verifyRoleAccess(req, res)) return;
+
+    req.getRequestDispatcher("/WEB-INF/views/create-age-rating.jsp").forward(req, res);
+  }
+
+  @Override
   public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
-    // setup logging
     LogContext.setIPAddress(req.getRemoteAddr());
     LogContext.setAction(Actions.CREATE_AGE_RATING);
 
@@ -40,23 +44,28 @@ public final class CreateAgeRatingServlet extends AbstractDatabaseServlet {
 		AgeRating ar = null;
 		Message m = null;
 
-    // business logic and database access
     try {
-      // hardcoded data
-      name = "PG-13";
-      description = "Some material may be inappropriate for children under 13.";
+      name = req.getParameter("name");
+      LOGGER.info("Name%sName", name);
+      name = (name != null) ? name.trim() : "";
+      description = req.getParameter("description");
+      description = (description != null) ? description.trim() : "";
 
-      // update log context
       LogContext.setResource(name);
 
       ar = new AgeRating(name, description);
 
-      // perform the operation on the database
-      new CreateAgeRatingDAO(getConnection(), ar).access();
+      m = validateInput(ar);
 
-      m = new Message(String.format("Age rating %s created successfully", name));
+      ar = new CreateAgeRatingDAO(getConnection(), new AgeRating(name, description)).access().getOutputParam();
 
-      LOGGER.info("Age rating %s created successfully in the database", name);
+      if (ar == null) {
+
+      } else {
+        m = new Message(String.format("Age rating %s created successfully", ar.getId()));
+        LOGGER.info("Age rating %s created successfully in the database", ar.getId());
+        res.sendRedirect(req.getContextPath() + "/auth/profile");
+      } 
     } catch (SQLException ex) {
       // "23505" = Unique Violation
       if ("23505".equals(ex.getSQLState())) {
@@ -74,59 +83,32 @@ public final class CreateAgeRatingServlet extends AbstractDatabaseServlet {
 
         LOGGER.error("Cannot create the age rating: unexpected error while accessing the database", ex);
       }
-    }
-
-    // generating the HTML response
-    try {
-      res.setContentType("text/html; charset=utf-8");
-
-      // get a stream to write the response
-      PrintWriter out = res.getWriter();
-
-      out.printf("<!DOCTYPE html>%n");
-
-      out.printf("<html lang=\"en\">%n");
-      out.printf("<head>%n");
-      out.printf("<meta charset=\"utf-8\">%n");
-      out.printf("<title>Create Age Rating</title>%n");
-      out.printf("</head>%n");
-
-      out.printf("<body>%n");
-      out.printf("<h1>Create Age Rating</h1>%n");
-      out.printf("<hr>%n");
-
-      if (m.isError()) {
-        out.printf("<ul>%n");
-        out.printf("<li>Error code: %s</li>%n", m.getErrorCode());
-        out.printf("<li>Message: %s</li>%n", m.getMessage());
-        out.printf("<li>Details: %s</li>%n", m.getErrorDetails());
-        out.printf("</ul>%n");
-      } else {
-        out.printf("<p>%s</p>%n", m.getMessage());
-        out.printf("<ul>%n");
-        out.printf("<li>Name: %s</li>%n", ar.getName());
-        out.printf("<li>Description: %s</li>%n", ar.getDescription());
-        out.printf("</ul>%n");
-      }
-      
-      out.printf("</body>%n");
-
-      out.printf("</html>%n");
-
-      // flush the output stream buffer
-      out.flush();
-      
-      // close the output stream
-      out.close();
-    } catch (IOException ex) {
-      // critical error
-      LOGGER.error(new StringFormattedMessage("Unable to send response when creating the age rating %s", name), ex);
-      throw ex;
     } finally {
-      // final cleaning
       LogContext.removeIPAddress();
       LogContext.removeAction();
       LogContext.removeResource();
     }
+  }
+
+  private boolean verifyRoleAccess(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+    HttpSession session = req.getSession(false);
+    AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
+    if (loggedUser.getUserRole().getId() < 1) {
+      res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
+      return false;
+    }
+    return true;
+  }
+
+  private Message validateInput(AgeRating ar) {
+    if (ar.getName().isEmpty()) {
+      return new Message("Name missing.", "E400", null);
+    }
+    
+    if (ar.getDescription().isEmpty()) {
+      return new Message("Description missing.", "E400", null);
+    }
+
+    return null;
   }
 }

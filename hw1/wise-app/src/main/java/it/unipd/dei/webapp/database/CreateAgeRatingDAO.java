@@ -3,6 +3,7 @@ package it.unipd.dei.webapp.database;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 
 import it.unipd.dei.webapp.resource.AgeRating;
 
@@ -13,7 +14,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "INSERT INTO AgeRating (name, description) VALUES (?, ?)";
+  private static final String STATEMENT = "INSERT INTO AgeRating (name, description) VALUES (?, ?) RETURNING *";
 
   /**
    * The age rating to be stored in the database
@@ -39,20 +40,21 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
   @Override
   protected void doAccess() throws SQLException {
 
-    PreparedStatement pstmt = null;
+    AgeRating returningAgeRating= null;
 
-    try {
-      pstmt = con.prepareStatement(STATEMENT);
+    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT) ) {
       pstmt.setString(1, ageRating.getName());
       pstmt.setString(2, ageRating.getDescription());
 
-      pstmt.execute();
+      try (ResultSet rs = pstmt.executeQuery()) {
+        if (rs.next()) {
+          returningAgeRating = new AgeRating(rs.getInt("rating_id"), rs.getString("name"), rs.getString("description"));
 
-      LOGGER.info("Age rating %s successfully stored in the database", ageRating.getName());
-    } finally {
-      if (pstmt != null) {
-        pstmt.close();
+          LOGGER.info("Age rating %s successfully stored in the database", ageRating.getId());
+        }
       }
     }
+
+    outputParam = returningAgeRating;
   }
 }
