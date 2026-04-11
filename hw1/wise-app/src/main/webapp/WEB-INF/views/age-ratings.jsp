@@ -43,11 +43,11 @@
             <td><c:out value="${rating.description}"/></td>
             <td>
               <div style="display: flex; gap: 5px;">
-                <a href="<c:url value="/auth/age-rating/view/${rating.id}"/>">
+                <a href="<c:url value="/auth/staff/age-rating/view/${rating.id}"/>">
                   <button type="button">Edit</button>
                 </a>
 
-                <form action="<c:url value="/auth/age-ratings"/>" method="POST" style="display:inline;">
+                <form action="<c:url value="/auth/staff/age-rating"/>" method="POST" style="display:inline;">
                   <input type="hidden" name="ratingIds" value="${rating.id}">
                   <button type="submit" onclick="return confirm('Are you sure you want to delete this rating?')">
                     Delete
@@ -63,7 +63,7 @@
       <br/>
 
       <div>
-        <a href="<c:url value="/auth/create-age-rating"/>">
+        <a href="<c:url value="/auth/staff/create-age-rating"/>">
           <button type="button">Add New Age Rating</button>
         </a>
       </div>

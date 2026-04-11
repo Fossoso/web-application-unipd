@@ -2,13 +2,11 @@ package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetAllAgeRatingsDAO;
 import it.unipd.dei.webapp.resource.AgeRating;
-import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -26,8 +24,6 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         try {
-            // Check if the user has administrative privileges
-            if (!verifyRoleAccess(req, res)) return;
 
             // Database Access: Fetch the ratings
             List<AgeRating> ratings = new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam();
@@ -46,23 +42,5 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
             LogContext.removeIPAddress();
             LogContext.removeResource();
         }
-    }
-
-    /**
-     * Verifies if the logged-in user has administrative permissions (Role ID = 2).
-     * * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @return {@code true} if the user is an admin, {@code false} otherwise.
-     * @throws IOException if an error occurs while sending the error response.
-     */
-    private boolean verifyRoleAccess(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        // We assume session and AppUser are present because of the /auth filter
-        HttpSession session = req.getSession(false);
-        AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
-        if (loggedUser.getUserRole().getId() < 1) {
-            res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
-            return false;
-        }
-        return true;
     }
 }

@@ -18,10 +18,21 @@
         <filter-name>AuthFilter</filter-name>
         <filter-class>it.unipd.dei.webapp.filters.AuthFilter</filter-class>
     </filter>
+
+    <filter>
+        <filter-name>StaffFilter</filter-name>
+        <filter-class>it.unipd.dei.webapp.filters.StaffFilter</filter-class>
+    </filter>
+
     <!-- ======================== Filter Mappings ======================== -->
     <filter-mapping>
         <filter-name>AuthFilter</filter-name>
         <url-pattern>/auth/*</url-pattern>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>StaffFilter</filter-name>
+        <url-pattern>/auth/staff/*</url-pattern>
     </filter-mapping>
 
     <!-- ======================== Servlets =============================== -->
@@ -199,12 +210,12 @@
 
     <servlet-mapping>
         <servlet-name>CreateAgeRating</servlet-name>
-        <url-pattern>/auth/create-age-rating</url-pattern>
+        <url-pattern>/auth/staff/create-age-rating</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
         <servlet-name>AgeRatings</servlet-name>
-        <url-pattern>/auth/age-ratings</url-pattern>
+        <url-pattern>/auth/staff/age-ratings</url-pattern>
     </servlet-mapping>
 
 
