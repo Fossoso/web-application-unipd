@@ -9,12 +9,31 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 
+/**
+ * Retrieves a user profile from the database by their ID.
+ *
+ * @author Filippo Tiberio
+ * @version 1.00
+ * @since 1.00
+ */
 public final class GetProfileByIDDAO extends AbstractDAO<AppUser> {
 
+    /**
+     * The SQL statement to be executed.
+     */
     private static final String STATEMENT = "SELECT u.*, r.description " + "FROM appuser u " + "JOIN userrole r ON u.role = r.id " + "WHERE u.id = ?";
 
+    /**
+     * The ID of the user to retrieve.
+     */
     private final Integer ID;
 
+    /**
+     * Creates a new DAO for retrieving a user profile by ID.
+     *
+     * @param con the connection to the database.
+     * @param ID  the ID of the user.
+     */
     public GetProfileByIDDAO(final Connection con, final Integer ID) {
         super(con);
 
@@ -30,6 +49,8 @@ public final class GetProfileByIDDAO extends AbstractDAO<AppUser> {
     protected final void doAccess() throws SQLException {
         AppUser returningUser = null;
 
+        LOGGER.info("Retrieving user profile for ID: %d", ID);
+
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             pstmt.setInt(1, ID);
 
@@ -37,16 +58,16 @@ public final class GetProfileByIDDAO extends AbstractDAO<AppUser> {
                 if (rs.next()) {
                     returningUser = AppUser.fromDBRow(rs);
                     returningUser.resetPassword();
+                    LOGGER.info("User %s (ID %d) successfully retrieved from the database.", returningUser.getEmail(), ID);
+                } else {
+                    LOGGER.warn("User with ID %d not found in the database.", ID);
                 }
             }
-
-            if (returningUser != null) {
-                LOGGER.info("User %s (ID %d) successfully retrieved from the database.", returningUser.getEmail(), ID);
-            } else {
-                LOGGER.warn("User with ID %d not found in the database.", ID);
-            }
-
-            this.outputParam = returningUser;
+        } catch (SQLException e) {
+            LOGGER.error("Unable to retrieve user profile for ID: %d", ID, e);
+            throw e;
         }
+
+        this.outputParam = returningUser;
     }
 }

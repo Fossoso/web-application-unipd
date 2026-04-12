@@ -12,14 +12,29 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.Arrays;
 
+/**
+ * Displays the profile of a user.
+ *
+ * @author Filippo Tiberio
+ * @version 1.00
+ * @since 1.00
+ */
 public class ViewProfileServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Displays the profile of a user.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs.
+     * @throws IOException      if any error occurs.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Accessing personal profile view.");
+        LOGGER.info("Accessing profile view.");
 
         try {
             HttpSession session = req.getSession(false);
@@ -30,14 +45,14 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            String pathInfo = req.getPathInfo(); // "/users/123"
-
+            String pathInfo = req.getPathInfo();
 
             if (pathInfo != null && !pathInfo.equals("/")) {
                 AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
+                // Check if the user is authorized to view other profiles (role ID >= 1)
                 if (currentUser.getUserRole().getId() < 1) {
-                    LOGGER.warn("Unauthorized access attempt to user profile by user %s (role ID %d).",
+                    LOGGER.warn("Unauthorized access attempt to another user's profile by user %s (role ID %d).",
                             currentUser.getEmail(), currentUser.getUserRole().getId());
                     res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "UNAUTHORIZED");
                     return;
@@ -46,7 +61,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 String[] parts = pathInfo.split("/");
 
                 if (parts.length != 2) {
-                    LOGGER.warn("Malformed URL for profile view: %s. Expected /users/{id}.", pathInfo);
+                    LOGGER.warn("Malformed URL for profile view: %s. Expected /auth/profile/{id}.", pathInfo);
                     res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
                     return;
                 }
@@ -69,6 +84,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
                     req.setAttribute("AppUser", profile);
                     req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
+                    return; // Added return to prevent double forward
                 } catch (NumberFormatException e) {
                     LOGGER.warn("Malformed URL for profile view: %s. ID is not a valid integer.", pathInfo);
                     res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
@@ -76,7 +92,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 }
             }
 
-
+            // Default: show personal profile
             AppUser currentUser = (AppUser) session.getAttribute("AppUser");
             LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
 

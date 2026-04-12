@@ -14,6 +14,7 @@
     <c:import url="include/header.jsp"/>
     <h2>Personal Profile Details</h2>
 
+    <!-- Form for updating user profile information -->
     <form id="profile-form" action="${pageContext.request.contextPath}/auth/profile-update" method="POST">
 
         <input type="hidden" name="id" value="${AppUser.id}"/>
@@ -55,6 +56,7 @@
     <hr>
 
     <h3>Change Password</h3>
+    <!-- Form for changing user password -->
     <form id="password-form" action="${pageContext.request.contextPath}/auth/change-password" method="POST">
         <input type="hidden" name="id" value="${AppUser.id}"/>
 

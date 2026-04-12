@@ -6,6 +6,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
+/**
+ * Represents a user of the application.
+ *
+ * @author Filippo Tiberio
+ * @version 1.00
+ * @since 1.00
+ */
 public class AppUser extends AbstractResource implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
