@@ -17,14 +17,7 @@
     <input type="text" id="searchInput" placeholder="Search Users by ..." autocomplete="off" autofocus>
 </header>
 
-<%--<main id="resultsContainer">--%>
-<%--    <p>Loading catalog...</p>--%>
-<%--</main>--%>
-
 <main>
-
-<%--    <h2>Registered Users</h2>--%>
-
     <c:if test="${not empty message}">
         <p role="alert">
             <c:out value="${message.message}"/><br/>
@@ -34,56 +27,8 @@
     </c:if>
 
     <div id="resultsContainer">
-
+        <!-- Search results will be loaded here via AJAX -->
     </div>
-
-    <%--    <c:choose>--%>
-    <%--        <c:when test="${empty users}">--%>
-    <%--            <p>No users registered yet.</p>--%>
-    <%--        </c:when>--%>
-    <%--        <c:otherwise>--%>
-    <%--            <table border="1">--%>
-    <%--                <thead>--%>
-    <%--                <tr>--%>
-    <%--                    <th>ID</th>--%>
-    <%--                    <th>Email</th>--%>
-    <%--                    <th>First Name</th>--%>
-    <%--                    <th>Last Name</th>--%>
-    <%--                    <th>Role</th>--%>
-    <%--                    <th>Created</th>--%>
-    <%--                    <th>Last Update</th>--%>
-    <%--                    <th>Active</th>--%>
-    <%--                </tr>--%>
-    <%--                </thead>--%>
-    <%--                <tbody>--%>
-    <%--                <c:forEach var="user" items="${users}">--%>
-    <%--                    <tr>--%>
-    <%--                        <td><c:out value="${user.id}"/></td>--%>
-    <%--                        <td><c:out value="${user.email}"/></td>--%>
-    <%--                        <td><c:out value="${user.firstName}"/></td>--%>
-    <%--                        <td><c:out value="${user.lastName}"/></td>--%>
-    <%--                        <td><c:out value="${user.userRole.description}"/></td>--%>
-    <%--                        <td><c:out value="${user.created}"/></td>--%>
-    <%--                        <td><c:out value="${user.lastUpdate}"/></td>--%>
-    <%--                        <td><c:out value="${user.active}"/></td>--%>
-    <%--                        <td>--%>
-    <%--                            <a href="<c:url value="/auth/profile/${user.id}"/>">--%>
-    <%--                                <button type="button">View Profile</button>--%>
-    <%--                            </a>--%>
-    <%--                            <c:if test="${sessionScope.AppUser.userRole.id == 2}">--%>
-    <%--                                <a href="<c:url value="/auth/profile/change-role/${user.id}"/>">--%>
-    <%--                                    <button type="button">Set Role</button>--%>
-    <%--                                </a>--%>
-    <%--                            </c:if>--%>
-
-    <%--                        </td>--%>
-    <%--                    </tr>--%>
-    <%--                </c:forEach>--%>
-    <%--                </tbody>--%>
-    <%--            </table>--%>
-    <%--        </c:otherwise>--%>
-    <%--    </c:choose>--%>
-
 </main>
 
 <script>

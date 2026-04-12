@@ -16,6 +16,10 @@ import java.io.OutputStream;
  * Abstract base class for all REST resources in the application.
  * It provides the common infrastructure for JSON serialization, setting up
  * the JSON factory and Object Mapper, and handling standard I/O validation and logging.
+ *
+ * @author WISE Project Team
+ * @version 1.00
+ * @since 1.00
  */
 public abstract class AbstractResource implements Resource {
     /**
@@ -49,7 +53,7 @@ public abstract class AbstractResource implements Resource {
         // Prevent the parser from automatically closing the underlying source (InputStream)
         JSON_FACTORY.disable(JsonParser.Feature.AUTO_CLOSE_SOURCE);
 
-        LOGGER.debug("JSON factory and ObjectMapper successfully setup with NON_EMPTY inclusion.");
+        LOGGER.info("JSON factory and ObjectMapper successfully setup with NON_EMPTY inclusion.");
     }
 
     /**
@@ -84,10 +88,12 @@ public abstract class AbstractResource implements Resource {
      * @throws Exception if any error occurs during the specific serialization logic.
      */
     protected void writeJSON(OutputStream out) throws Exception {
-        LOGGER.warn("Serializing resource to JSON...");
+        LOGGER.debug("Serializing resource to JSON...");
         try (JsonGenerator jg = JSON_FACTORY.createGenerator(out)) {
             MAPPER.writeValue(jg, this);
-            LOGGER.warn("Exported JSON: %s", MAPPER.writeValueAsString(this));
+            if (LOGGER.isDebugEnabled()) {
+                LOGGER.debug("Exported JSON: %s", MAPPER.writeValueAsString(this));
+            }
 
             jg.flush();
         }

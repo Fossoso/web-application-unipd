@@ -11,10 +11,21 @@ import java.io.IOException;
 import java.sql.Connection;
 
 /**
- * A REST resource for searching Movies by title via AJAX.
+ * A REST resource for searching movies by title via AJAX.
+ *
+ * @author WISE Project Team
+ * @version 1.00
+ * @since 1.00
  */
 public final class SearchMoviesByTextRR extends AbstractRR {
 
+    /**
+     * Creates a new REST resource for searching movies by text.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param con the connection to the database.
+     */
     public SearchMoviesByTextRR(final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
         super(Actions.SEARCH_MOVIES_BY_TEXT, req, res, con);
     }

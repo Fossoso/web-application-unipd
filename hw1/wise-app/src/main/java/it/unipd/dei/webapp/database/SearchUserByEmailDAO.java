@@ -10,29 +10,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * xxx
+ * Searches for a user in the database by their email address.
+ *
+ * @author WISE Project Team
+ * @version 1.00
+ * @since 1.00
  */
 public final class SearchUserByEmailDAO extends AbstractDAO<AppUser> {
     /**
-     * The SQL statement(s) to be executed
+     * The SQL statement to be executed.
      */
     private static final String STATEMENT = "SELECT u.*, r.description FROM Appuser u JOIN userrole r ON u.role = r.id WHERE email = ?";
 
     /**
-     * The xxxx
+     * The email of the user to search for.
      */
     private final String email;
 
     /**
-     * Creates a new object to search xxxx
+     * Creates a new DAO for searching a user by email.
      *
-     * @param con the database connection.
+     * @param con   the database connection.
+     * @param email the email of the user.
      */
     public SearchUserByEmailDAO(final Connection con, final String email) {
         super(con);
         if (email == null) {
-            LOGGER.error("The login user cannot be null!");
-            throw new NullPointerException("The login user cannot be null!");
+            LOGGER.error("The email cannot be null!");
+            throw new NullPointerException("The email cannot be null!");
         }
 
         this.email = email;
@@ -41,6 +46,8 @@ public final class SearchUserByEmailDAO extends AbstractDAO<AppUser> {
     @Override
     protected final void doAccess() throws SQLException {
         AppUser retrievedUser = null;
+
+        LOGGER.info("Searching for user with email: %s", email);
 
         // try-with-resources
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
@@ -51,9 +58,14 @@ public final class SearchUserByEmailDAO extends AbstractDAO<AppUser> {
                 if (rs.next()) {
                     retrievedUser = AppUser.fromDBRow(rs);
                     retrievedUser.resetPassword();
-                    LOGGER.info("User with email %s successfully retrieved", email);
+                    LOGGER.info("User with email %s successfully retrieved (ID: %d)", email, retrievedUser.getId());
+                } else {
+                    LOGGER.info("No user found with email: %s", email);
                 }
             }
+        } catch (SQLException e) {
+            LOGGER.error("Unable to search for user with email: %s", email, e);
+            throw e;
         }
 
         this.outputParam = retrievedUser;

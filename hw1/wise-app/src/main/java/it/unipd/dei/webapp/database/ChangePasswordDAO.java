@@ -7,7 +7,8 @@ import java.sql.*;
  * Updates the password of a user in the database.
  * 
  * @author WISE Project Team
- * @version 1.0
+ * @version 1.00
+ * @since 1.00
  */
 public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
 
@@ -37,8 +38,8 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
     /**
      * Creates a new DAO for updating a user password.
      * 
-     * @param con the connection to the database.
-     * @param id the ID of the user.
+     * @param con      the connection to the database.
+     * @param id       the ID of the user.
      * @param password the new password.
      */
     public ChangePasswordDAO(final Connection con, final int id, final String password) {
@@ -49,6 +50,8 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
 
     @Override
     protected final void doAccess() throws Exception {
+        LOGGER.info("Updating password for user ID: %d", id);
+
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             int i = 1;
             pstmt.setString(i++, password);
@@ -59,14 +62,14 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
                 if (rs.next()) {
                     outputParam = AppUser.fromDBRow(rs);
                     outputParam.resetPassword();
+                    LOGGER.info("Password for user with ID %d successfully updated.", id);
+                } else {
+                    LOGGER.warn("User with ID %d not found or password not updated.", id);
                 }
             }
-        }
-
-        if (outputParam != null) {
-            LOGGER.info("Password for user with ID %d successfully updated.", id);
-        } else {
-            LOGGER.warn("User with ID %d not found or password not updated.", id);
+        } catch (SQLException e) {
+            LOGGER.error("Unable to update password for user ID: %d", id, e);
+            throw e;
         }
     }
 }

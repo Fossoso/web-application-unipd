@@ -11,13 +11,23 @@ import java.sql.Connection;
 import java.util.List;
 
 /**
- * A REST resource for searching Movies by title via AJAX.
+ * A REST resource for searching users by text via AJAX.
+ *
+ * @author WISE Project Team
+ * @version 1.00
+ * @since 1.00
  */
 public final class SearchUsersByTextRR extends AbstractRR {
 
+    /**
+     * Creates a new REST resource for searching users by text.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param con the connection to the database.
+     */
     public SearchUsersByTextRR(final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
-        // Ensure Actions.SEARCH_MOVIE_BY_ID (or whichever constant you use) exists in your Actions class
-        super(Actions.SEARCH_MOVIE_BY_ID, req, res, con); //TODO change action
+        super(Actions.SEARCH_USERS_BY_TEXT, req, res, con);
     }
 
     @Override

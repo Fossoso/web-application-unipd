@@ -3,6 +3,10 @@ document.getElementById('searchInput').addEventListener('input', handleTyping);
 let typingTimer;
 let doneTypingInterval = 300;
 
+/**
+ * Handles the typing event in the search input field.
+ * Implements a debounce mechanism to avoid excessive API calls.
+ */
 function handleTyping() {
     const query = document.getElementById('searchInput').value;
     clearTimeout(typingTimer);
@@ -11,43 +15,49 @@ function handleTyping() {
     }, doneTypingInterval);
 }
 
+/**
+ * Searches for users by sending an AJAX request to the REST API.
+ * 
+ * @param {string} query The search query.
+ */
 function searchUsers(query) {
-    console.log("Searching database for: " + query);
+    console.info("Searching users for: " + query);
 
     const resultsContainer = document.getElementById('resultsContainer');
     resultsContainer.innerHTML = '<p>Loading...</p>';
 
-    const url = '/rest/profiles?q=' + encodeURIComponent(query);
+    const url = CONTEXT_PATH + '/rest/profiles?q=' + encodeURIComponent(query);
 
     // Using standard fetch for the AJAX request
     fetch(url, {
-        method: 'GET', headers: {
+        method: 'GET',
+        headers: {
             // AbstractRR requires this header to validate the request!
             'Accept': 'application/json'
         }
     })
         .then(function (response) {
             if (!response.ok) {
+                console.error("Network response was not ok: " + response.status);
                 throw new Error('Network response was not ok');
             }
             return response.json();
         })
         .then(function (data) {
-            console.log("Search successful. Passing data to render function.");
-            // Make sure data.movies matches exactly how ResourceList formats your JSON
+            console.info("Search successful. Rendering " + (data['resource-list'] ? data['resource-list'].length : 0) + " users.");
             renderResults(data['resource-list']);
-            console.log(data['resource-list']);
-            // resultsContainer.innerHTML = JSON.stringify(data['resource-list'], null, 2);
-
-
         })
         .catch(function (error) {
-            console.log("Error during search: " + error);
+            console.error("Error during user search: " + error);
             resultsContainer.innerHTML = '<p>Network error occurred or no users found.</p>';
         });
 }
 
-// Take the JSON data and update the HTML page
+/**
+ * Renders the search results in a table.
+ * 
+ * @param {Array} users The list of users to render.
+ */
 function renderResults(users) {
     const resultsContainer = document.getElementById('resultsContainer');
 
@@ -160,5 +170,5 @@ function renderResults(users) {
     resultsContainer.appendChild(table);
 }
 
-console.log("Running initial catalog load...");
+console.info("Initial load of users catalog.");
 searchUsers('');

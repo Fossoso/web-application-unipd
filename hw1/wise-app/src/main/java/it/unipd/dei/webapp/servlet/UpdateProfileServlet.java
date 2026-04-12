@@ -16,10 +16,19 @@ import java.sql.Connection;
  * Updates the profile of a user.
  *
  * @author WISE Project Team
- * @version 1.0
+ * @version 1.00
+ * @since 1.00
  */
 public class UpdateProfileServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Processes the profile update request.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs.
+     * @throws IOException      if any error occurs.
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());

@@ -89,6 +89,31 @@ public final class Actions {
    */
   public static final String DELETE_AGE_RATING = "DELETE_AGE_RATING";
 
+  /*
+   * Requesting a magic login link
+   */
+  public static final String REQUEST_MAGIC_LINK = "REQUEST_MAGIC_LINK";
+
+  /**
+   * Validating a magic login link
+   */
+  public static final String VALIDATE_MAGIC_LINK = "VALIDATE_MAGIC_LINK";
+
+  /**
+   * Searching for users by a text query
+   */
+  public static final String SEARCH_USERS_BY_TEXT = "SEARCH_USERS_BY_TEXT";
+
+  /**
+   * Updating the user profile
+   */
+  public static final String UPDATE_PROFILE = "UPDATE_PROFILE";
+
+  /**
+   * Changing the user password
+   */
+  public static final String CHANGE_PASSWORD = "CHANGE_PASSWORD";
+
   /**
    * This class can be neither instantiated nor sub-classed.
    */

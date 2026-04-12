@@ -7,7 +7,8 @@ import java.sql.*;
  * Updates the profile of a user in the database.
  * 
  * @author WISE Project Team
- * @version 1.0
+ * @version 1.00
+ * @since 1.00
  */
 public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
 
@@ -42,10 +43,10 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
     /**
      * Creates a new DAO for updating a user profile.
      * 
-     * @param con the connection to the database.
-     * @param id the ID of the user.
+     * @param con       the connection to the database.
+     * @param id        the ID of the user.
      * @param firstName the new first name.
-     * @param lastName the new last name.
+     * @param lastName  the new last name.
      */
     public UpdateProfileDAO(final Connection con, final int id, final String firstName, final String lastName) {
         super(con);
@@ -56,6 +57,8 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
 
     @Override
     protected final void doAccess() throws Exception {
+        LOGGER.info("Updating profile for user ID: %d", id);
+
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             int i = 1;
             pstmt.setString(i++, firstName);
@@ -67,14 +70,14 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
                 if (rs.next()) {
                     outputParam = AppUser.fromDBRow(rs);
                     outputParam.resetPassword();
+                    LOGGER.info("User with ID %d successfully updated.", id);
+                } else {
+                    LOGGER.warn("User with ID %d not found or not updated.", id);
                 }
             }
-        }
-
-        if (outputParam != null) {
-            LOGGER.info("User with ID %d successfully updated.", id);
-        } else {
-            LOGGER.warn("User with ID %d not found or not updated.", id);
+        } catch (SQLException e) {
+            LOGGER.error("Unable to update profile for user ID: %d", id, e);
+            throw e;
         }
     }
 }
