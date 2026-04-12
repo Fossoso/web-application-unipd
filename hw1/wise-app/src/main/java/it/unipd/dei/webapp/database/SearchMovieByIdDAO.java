@@ -22,7 +22,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
   /**
    * The SQL statement(s) to be executed
    */
-  private static final String STATEMENT = "SELECT *, AgeRating.name AS rating_name, AgeRating.description AS rating_description FROM Movie INNER JOIN AgeRating ON Movie.rating = AgeRating.rating_id WHERE Movie.movie_id = ?";
+  private static final String STATEMENT = "SELECT *, AgeRating.name AS rating_name, AgeRating.description AS rating_description, AgeRating.is_restricted AS rating_restriction FROM Movie INNER JOIN AgeRating ON Movie.rating = AgeRating.rating_id WHERE Movie.movie_id = ?";
   private static final String STATEMENT_GENRES = "SELECT Genre.name FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
   private static final String STATEMENT_AUDIOS = "SELECT Language.name FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
   private static final String STATEMENT_SUBTITLES = "SELECT Language.name FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";
@@ -61,7 +61,11 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
             .withSynopsis(rs.getString("synopsis"))
             .withReleaseYear(rs.getInt("release_year"))
             .withRunningTime(rs.getInt("running_time"))
-            .withAgeRating(new AgeRating(rs.getString("rating_name"), rs.getString("description")))
+            .withAgeRating(new AgeRating(
+              rs.getString("rating_name"), 
+              rs.getString("description"),
+              rs.getBoolean("rating_restriction")
+              ))
             .withBasePriceEur(rs.getDouble("base_price_eur"))
             .withPosterPic(rs.getString("poster_pic"))
             .withTrailer(rs.getString("trailer"))

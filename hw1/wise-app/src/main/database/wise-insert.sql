@@ -5,12 +5,12 @@ INSERT INTO userrole (id, description, created, last_update, is_active) VALUES
                                                                            (2, 'Admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
 
 -- 1. Age Ratings
-INSERT INTO AgeRating (name, description) VALUES
-                                              ('T', 'Suitable for all'),
-                                              ('6+', 'Suitable for children aged 6 and over'),
-                                              ('12+', 'Suitable for children aged 12 and over'),
-                                              ('15+', 'Suitable for people aged 15 and over'),
-                                              ('18+', 'Adults only');
+INSERT INTO AgeRating (name, description, is_restricted) VALUES
+                                              ('T', 'Suitable for all', false),
+                                              ('6+', 'Suitable for children aged 6 and over', false),
+                                              ('12+', 'Suitable for children aged 12 and over', false),
+                                              ('15+', 'Suitable for people aged 15 and over', false),
+                                              ('18+', 'Adults only', true);
 
 -- 2. Genres
 INSERT INTO Genre (name) VALUES

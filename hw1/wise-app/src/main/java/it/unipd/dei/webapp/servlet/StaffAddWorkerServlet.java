@@ -65,7 +65,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
             // Track the resource being acted upon in the logs
             LogContext.setResource(name + " " + surname);
 
-            worker = new Worker(-1, name, surname);
+            worker = new Worker(name, surname);
 
             // Strict server-side validation
             m = validateInput(worker);
@@ -91,7 +91,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
             }
 
             // 2. If the worker does not exist, proceed with the insertion
-            worker = new CreateWorkerDAO(getConnection(), new Worker(-1, name, surname)).access().getOutputParam();
+            worker = new CreateWorkerDAO(getConnection(), worker).access().getOutputParam();
 
             if (worker == null) {
                 m = new Message("Cannot create the worker: unknown error.", "E200", null);

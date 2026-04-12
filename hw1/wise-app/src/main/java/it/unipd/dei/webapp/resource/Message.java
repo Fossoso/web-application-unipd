@@ -85,7 +85,7 @@ public class Message extends AbstractResource{
     /**
      * Indicates whether the message is about an error or not.
      *
-     * @return {@code true} is the message is about an error, {@code false} otherwise.
+     * @return {@code true} if the message is about an error, {@code false} otherwise.
      */
     public final boolean isError() {
         return isError;

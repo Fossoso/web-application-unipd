@@ -20,16 +20,23 @@ public class AgeRating extends AbstractResource {
   private final String description;
 
   /**
+   * A flag indicating whether a warning is required before viewing
+   */
+  private final boolean restricted;
+
+  /**
    * Creates an age classification with an associated id.
    * 
    * @param id the unique identifier.
    * @param name the name.
    * @param description the description.
+   * @param restricted the restriction flag.
    */
-  public AgeRating(Integer id, String name, String description) {
+  public AgeRating(Integer id, String name, String description, boolean restricted) {
     this.id = id;
     this.name = name;
     this.description = description;
+    this.restricted = restricted;
   }
 
   /**
@@ -37,9 +44,10 @@ public class AgeRating extends AbstractResource {
    * 
    * @param name the name.
    * @param description the description.
+   * @param restricted the restriction flag.
    */
-  public AgeRating(String name, String description) {
-    this(null, name, description);
+  public AgeRating(String name, String description, boolean restricted) {
+    this(null, name, description, restricted);
   }
 
   /**
@@ -70,17 +78,11 @@ public class AgeRating extends AbstractResource {
   }
 
   /**
-   * Writes the JSON representation of the movie role.
-   *
-   * @param jg the generator to use for writing.
-   * @throws Exception if an error occurs during JSON writing.
+   * Indicates whether a warning is needed or not.
+   * 
+   * @return {@code true} if a warning is needed, {@code false} otherwise.
    */
-//  @Override
-//  public void writeJSON(JsonGenerator jg) throws Exception {
-//    jg.writeStartObject();
-//    jg.writeNumberField("id", id);
-//    jg.writeStringField("name", name);
-//    jg.writeStringField("description", description);
-//    jg.writeEndObject();
-//  }
+  public boolean isRestricted() {
+    return restricted;
+  }
 }

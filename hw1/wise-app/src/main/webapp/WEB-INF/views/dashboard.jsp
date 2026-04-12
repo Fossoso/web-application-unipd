@@ -1,0 +1,28 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <c:import url="include/head.jsp"/>
+    <title>WISE - Dashboard</title>
+    <meta name="description" content="Wise movie rental app - Dashboard">  
+</head>
+<body>
+
+<main>
+    <c:import url="include/header.jsp"/>
+    <h2>Dashboard</h2>
+    <hr>
+    <h2>User</h2>
+    <a href='<c:url value="/auth/profiles"/>'>Profiles</a>
+    <hr>
+    <h2>Movie</h2>
+    <div style="display: flex; gap: 30px;">
+        <a href='<c:url value="/auth/staff/workers"/>'>Workers</a>
+        <a href='<c:url value="/auth/staff/age-ratings"/>'>Age Ratings</a>
+    </div>
+</main>
+
+</body>
+</html>

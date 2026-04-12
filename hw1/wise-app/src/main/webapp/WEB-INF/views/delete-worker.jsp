@@ -13,11 +13,11 @@
 
 <p>Warning: Permanent deletion.</p>
 
-<p>
-    ID: <c:out value="${worker.id}"/><br>
-    Name: <c:out value="${worker.name}"/><br>
-    Surname: <c:out value="${worker.surname}"/>
-</p>
+<ul>
+    <li>ID: <c:out value="${worker.id}"/></li>
+    <li>Name: <c:out value="${worker.name}"/></li>
+    <li>Surname: <c:out value="${worker.surname}"/></li>
+</ul>
 
 <p>Are you sure?</p>
 

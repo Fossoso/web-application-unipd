@@ -18,14 +18,6 @@ import java.util.List;
  */
 public class StaffWorkersServlet extends AbstractDatabaseServlet {
 
-    /**
-     * Handles the HTTP <code>GET</code> method.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
-     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
@@ -48,7 +40,7 @@ public class StaffWorkersServlet extends AbstractDatabaseServlet {
                     successParam = "Operation completed successfully.";
                 }
                 // Pass the custom success string to the JSP
-                req.setAttribute("successMessage", successParam);
+                req.setAttribute("message", new Message(successParam));
             }
 
             // 2. Database Access: Fetch the list of all workers using the DAO
@@ -65,9 +57,8 @@ public class StaffWorkersServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/workers.jsp").forward(req, res);
 
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while processing workers request.", e);
+            LOGGER.error("Unexpected error occurred retrieving workers.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
-
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();

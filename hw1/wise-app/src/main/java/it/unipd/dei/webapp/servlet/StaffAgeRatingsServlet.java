@@ -24,6 +24,22 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         try {
+            // 1. Process potential alerts from previous redirects (PRG pattern)
+            String errorParam = req.getParameter("error");
+            if (errorParam != null && !errorParam.trim().isEmpty()) {
+                // If there's an error in the URL, attach it as a standard Message resource
+                req.setAttribute("message", new Message(errorParam, "E400", null));
+            }
+
+            String successParam = req.getParameter("success");
+            if (successParam != null && !successParam.trim().isEmpty()) {
+                // If the param is literally just "true" from an older implementation, translate it
+                if ("true".equals(successParam)) {
+                    successParam = "Operation completed successfully.";
+                }
+                // Pass the custom success string to the JSP
+                req.setAttribute("message", new Message(successParam));
+            }
 
             // Database Access: Fetch the ratings
             List<AgeRating> ratings = new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam();
@@ -33,10 +49,10 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/age-ratings.jsp").forward(req, res);
 
         } catch (SQLException e) {
-            LOGGER.error("Unable to fetch age ratings.", e);
+            LOGGER.error("Unable to fetch age ratings from the database.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while processing age ratings request.", e);
+            LOGGER.error("Unexpected error occurred while retrieving age ratings.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();

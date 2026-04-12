@@ -92,12 +92,17 @@
     </servlet>
 
     <servlet>
-        <servlet-name>CreateAgeRating</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.CreateAgeRatingServlet</servlet-class>
+        <servlet-name>StaffAddAgeRatingServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddAgeRatingServlet</servlet-class>
     </servlet>
 
     <servlet>
-        <servlet-name>AgeRatings</servlet-name>
+        <servlet-name>StaffDeleteAgeRatingServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteAgeRatingServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffAgeRatingsServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffAgeRatingsServlet</servlet-class>
     </servlet>
 
@@ -167,8 +172,18 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffEditAgeRatingServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditAgeRatingServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DeleteWorker</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.DashboardServlet</servlet-class>
     </servlet>
 
     <!-- ======================== Servlet Mappings ======================= -->
@@ -238,12 +253,22 @@
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>CreateAgeRating</servlet-name>
-        <url-pattern>/auth/staff/create-age-rating</url-pattern>
+        <servlet-name>StaffAddAgeRatingServlet</servlet-name>
+        <url-pattern>/auth/staff/age-ratings/add-age-rating</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>AgeRatings</servlet-name>
+        <servlet-name>StaffEditAgeRatingServlet</servlet-name>
+        <url-pattern>/auth/staff/age-ratings/edit-age-rating</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffDeleteAgeRatingServlet</servlet-name>
+        <url-pattern>/auth/staff/age-ratings/delete-age-rating</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffAgeRatingsServlet</servlet-name>
         <url-pattern>/auth/staff/age-ratings</url-pattern>
     </servlet-mapping>
 
@@ -305,6 +330,11 @@
     <servlet-mapping>
         <servlet-name>WatchMovie</servlet-name>
         <url-pattern>/auth/watch/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/auth/staff/dashboard</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

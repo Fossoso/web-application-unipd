@@ -112,7 +112,8 @@ CREATE TABLE AgeRating
 (
     rating_id   SERIAL PRIMARY KEY,
     name        VARCHAR(50) UNIQUE NOT NULL,
-    description TEXT               NOT NULL
+    description TEXT               NOT NULL,
+    is_restricted BOOLEAN          NOT NULL
 );
 
 CREATE TABLE Language

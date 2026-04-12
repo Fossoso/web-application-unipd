@@ -19,7 +19,7 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
      * The SQL statement to retrieve the worker's personal information.
      */
     private static final String STATEMENT =
-            "SELECT name, surname FROM Worker WHERE worker_id = ?";
+            "SELECT worker_id, name, surname FROM Worker WHERE worker_id = ?";
 
     /**
      * The unique identifier of the worker.
@@ -51,12 +51,12 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     worker = new Worker(
-                            id,
+                            rs.getInt("worker_id"),
                             rs.getString("name"),
                             rs.getString("surname")
                     );
 
-                    LOGGER.info("Worker with ID {} successfully found.", id);
+                    LOGGER.info("Worker with ID {} successfully found.", worker.getId());
                 } else {
                     LOGGER.warn("Worker with ID {} not found in the database.", id);
                 }

@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
   <c:import url="include/head.jsp"/>
   <title>Manage Workers</title>
 </head>
@@ -16,27 +15,35 @@
 
   <h2>Manage Workers</h2>
 
-  <%-- Display error messages (intercepted by the Servlet from the URL or database exceptions) --%>
   <c:if test="${not empty message}">
-    <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
-      <strong><c:out value="${message.message}"/></strong><br/>
-      <c:if test="${not empty message.errorDetails}">
-        <small>Details: <c:out value="${message.errorDetails}"/></small>
-      </c:if>
-    </p>
+    <c:choose>
+      <c:when test="${message.error}">
+        <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
+          <strong><c:out value="${message.message}"/></strong><br/>
+          <c:if test="${not empty message.errorDetails}">
+            <small>Details: <c:out value="${message.errorDetails}"/></small>
+          </c:if>
+        </p>
+      </c:when>
+      <c:otherwise>
+        <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
+          <strong><c:out value="${message.message}"/></strong>
+        </p>
+      </c:otherwise>
+    </c:choose>
   </c:if>
 
-  <%-- Display dynamic success messages (intercepted by the Servlet) --%>
-  <c:if test="${not empty successMessage}">
-    <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
-      <strong><c:out value="${successMessage}"/></strong>
-    </p>
-  </c:if>
+  <%-- Navigation to create a new worker entry --%>
+  <div style="margin: 10px 0;">
+    <a href="<c:url value='/auth/staff/workers/add-worker'/>">
+      Add New Worker
+    </a>
+  </div>
 
   <c:choose>
     <%-- Check if the workers list retrieved by the servlet is empty --%>
     <c:when test="${empty workers}">
-      <p>No workers found in the database.</p>
+      <p>No workers found.</p>
     </c:when>
     <c:otherwise>
       <%-- Table displaying worker details based on the database schema --%>
@@ -56,15 +63,15 @@
             <td><c:out value="${worker.name}"/></td>
             <td><strong><c:out value="${worker.surname}"/></strong></td>
             <td>
-              <div style="display: flex; gap: 5px;">
-                  <%-- Action: Edit --%>
+              <div style="display: flex; gap: 15px;">
+                <%-- Action: Edit --%>
                 <a href="<c:url value='/auth/staff/workers/edit-worker'><c:param name='id' value='${worker.id}'/></c:url>">
-                  <button type="button">Edit</button>
+                  Edit
                 </a>
 
-                  <%-- Action: Delete --%>
+                <%-- Action: Delete --%>
                 <a href="<c:url value='/auth/staff/workers/delete-worker'><c:param name='id' value='${worker.id}'/></c:url>">
-                  <button type="button">Delete</button>
+                  Delete
                 </a>
               </div>
             </td>
@@ -74,20 +81,6 @@
       </table>
     </c:otherwise>
   </c:choose>
-
-  <br/>
-
-  <%-- Navigation to create a new worker entry --%>
-  <div>
-    <a href="<c:url value='/auth/staff/workers/add-worker'/>">
-      <button type="button">Add New Worker</button>
-    </a>
-  </div>
-
-  <hr/>
-  <%-- Return link to the administrative dashboard --%>
-  <p><a href="<c:url value='/auth/staff/dashboard'/>">Back to Dashboard</a></p>
-
 </main>
 
 </body>

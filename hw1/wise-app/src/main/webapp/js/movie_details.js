@@ -1,9 +1,11 @@
 
 document.addEventListener('DOMContentLoaded', function() {
 
-  document.getElementById('rent-btn')
-    .addEventListener('click', rentMovie);
-  console.log("Event listener added to Rent Button.");
+  const rentBtn = document.getElementById('rent-btn');
+  if (rentBtn) {
+    rentBtn.addEventListener('click', rentMovie);
+    console.log("Event listener added to Rent Button.");
+  }
 
   document.getElementById('like-btn')
     .addEventListener('click', MovieLikeOrWishlist);

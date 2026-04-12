@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
   <c:import url="include/head.jsp"/>
   <title>Manage Age Ratings</title>
 </head>
@@ -12,15 +11,31 @@
 
 <main>
   <c:import url="include/header.jsp"/>
-
   <h2>Manage Age Ratings</h2>
 
   <c:if test="${not empty message}">
-    <p role="alert" style="color: red;">
-      <strong><c:out value="${message.message}"/></strong><br/>
-      Details: <c:out value="${message.errorDetails}"/>
-    </p>
+    <c:choose>
+      <c:when test="${message.error}">
+        <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
+          <strong><c:out value="${message.message}"/></strong><br/>
+          <c:if test="${not empty message.errorDetails}">
+            <small>Details: <c:out value="${message.errorDetails}"/></small>
+          </c:if>
+        </p>
+      </c:when>
+      <c:otherwise>
+        <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
+          <strong><c:out value="${message.message}"/></strong>
+        </p>
+      </c:otherwise>
+    </c:choose>
   </c:if>
+
+  <div style="margin: 10px 0;">
+    <a href="<c:url value='/auth/staff/age-ratings/add-age-rating'/>">
+      Add New Age Rating
+    </a>
+  </div>
 
   <c:choose>
     <c:when test="${empty ratings}">
@@ -43,37 +58,24 @@
             <td><strong><c:out value="${rating.name}"/></strong></td>
             <td><c:out value="${rating.description}"/></td>
             <td>
-              <div style="display: flex; gap: 5px;">
-                <a href="<c:url value="/auth/staff/age-rating/view/${rating.id}"/>">
-                  <button type="button">Edit</button>
+              <div style="display: flex; gap: 15px;">
+                <%-- Action: Edit --%>
+                <a href="<c:url value='/auth/staff/age-ratings/edit-age-rating'><c:param name='id' value='${rating.id}'/></c:url>">
+                  Edit
                 </a>
 
-                <form action="<c:url value="/auth/staff/age-rating"/>" method="POST" style="display:inline;">
-                  <input type="hidden" name="ratingIds" value="${rating.id}">
-                  <button type="submit" onclick="return confirm('Are you sure you want to delete this rating?')">
-                    Delete
-                  </button>
-                </form>
+                <%-- Action: Delete --%>
+                <a href="<c:url value='/auth/staff/age-ratings/delete-age-rating'><c:param name='id' value='${rating.id}'/></c:url>">
+                  Delete
+                </a>
               </div>
             </td>
           </tr>
         </c:forEach>
         </tbody>
       </table>
-
-      <br/>
-
-      <div>
-        <a href="<c:url value="/auth/staff/create-age-rating"/>">
-          <button type="button">Add New Age Rating</button>
-        </a>
-      </div>
     </c:otherwise>
   </c:choose>
-
-  <hr/>
-  <p><a href="<c:url value="/auth/staff/dashboard"/>">Back to Dashboard</a></p>
-
 </main>
 
 </body>

@@ -75,9 +75,19 @@ public final class Actions {
   public static final String EDIT_WORKER = "EDIT_WORKER";
 
   /**
+   * Modification of an existing age rating
+   */
+  public static final String EDIT_AGE_RATING = "EDIT_AGE_RATING";
+
+  /**
    * The deletion of an existing worker
    */
   public static final String DELETE_WORKER = "DELETE_WORKER";
+
+  /**
+   * The deletion of an existing age rating
+   */
+  public static final String DELETE_AGE_RATING = "DELETE_AGE_RATING";
 
   /**
    * This class can be neither instantiated nor sub-classed.

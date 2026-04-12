@@ -14,7 +14,7 @@
       <i class="fa-regular fa-heart"></i>
     </a>
     <c:if test="${sessionScope.AppUser.userRole.id >= 1}">
-      <a href='<c:url value="/auth/profiles"/>' style="text-decoration: none; color: #000;">Profiles</a>
+      <a href='<c:url value="/auth/staff/dashboard"/>' style="text-decoration: none; color: #000;">Admin Page</a>
     </c:if>
     <a href='<c:url value="/auth/profile"/>' style="text-decoration: none; color: #000;">Profile</a>
     <a href='<c:url value="/logout"/>' style="text-decoration: none; color: #000;">Logout</a>
