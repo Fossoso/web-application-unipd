@@ -18,7 +18,7 @@ import java.sql.SQLException;
 /**
  * Validates a magic link and logs the user in if the link is valid and not expired.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

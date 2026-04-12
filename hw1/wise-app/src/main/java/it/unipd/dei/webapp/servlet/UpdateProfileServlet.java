@@ -15,7 +15,7 @@ import java.sql.Connection;
 /**
  * Updates the profile of a user.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

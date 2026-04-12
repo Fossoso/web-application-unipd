@@ -12,7 +12,7 @@ import java.sql.SQLException;
 /**
  * Retrieves a user profile from the database by their ID.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

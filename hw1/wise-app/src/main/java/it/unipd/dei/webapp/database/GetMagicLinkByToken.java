@@ -7,7 +7,7 @@ import java.sql.*;
 /**
  * Retrieves a magic link from the database by its token.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

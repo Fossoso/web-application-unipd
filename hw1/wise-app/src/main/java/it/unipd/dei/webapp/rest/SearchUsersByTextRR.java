@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * A REST resource for searching users by text via AJAX.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

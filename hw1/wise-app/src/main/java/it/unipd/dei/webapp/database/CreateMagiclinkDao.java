@@ -11,7 +11,7 @@ import java.sql.*;
 /**
  * Creates a new magic link in the database.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

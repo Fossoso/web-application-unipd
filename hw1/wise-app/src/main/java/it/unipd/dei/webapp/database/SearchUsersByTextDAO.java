@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Searches for users in the database by a text query.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

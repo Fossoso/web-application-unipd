@@ -17,7 +17,7 @@ import java.io.OutputStream;
  * It provides the common infrastructure for JSON serialization, setting up
  * the JSON factory and Object Mapper, and handling standard I/O validation and logging.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

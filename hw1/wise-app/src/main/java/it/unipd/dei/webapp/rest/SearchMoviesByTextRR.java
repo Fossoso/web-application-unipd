@@ -13,7 +13,7 @@ import java.sql.Connection;
 /**
  * A REST resource for searching movies by title via AJAX.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

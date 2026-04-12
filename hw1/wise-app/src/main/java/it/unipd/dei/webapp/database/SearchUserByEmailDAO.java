@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Searches for a user in the database by their email address.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

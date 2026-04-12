@@ -7,7 +7,7 @@ import java.util.Base64;
 /**
  * Utility class for generating secure tokens.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */

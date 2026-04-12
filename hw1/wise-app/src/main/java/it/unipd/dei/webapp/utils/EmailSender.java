@@ -13,7 +13,7 @@ import org.apache.logging.log4j.message.StringFormatterMessageFactory;
 /**
  * Utility class for sending emails.
  *
- * @author Filippo Tiberio
+ * @author WISE Project Team
  * @version 1.00
  * @since 1.00
  */
