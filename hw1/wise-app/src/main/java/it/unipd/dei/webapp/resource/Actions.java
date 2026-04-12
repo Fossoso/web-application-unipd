@@ -89,6 +89,36 @@ public final class Actions {
    */
   public static final String DELETE_AGE_RATING = "DELETE_AGE_RATING";
 
+  /**
+   * Action for creating a new genre.
+   */
+  public static final String CREATE_GENRE = "CREATE_GENRE";
+
+  /**
+   * Action for updating an existing genre.
+   */
+  public static final String EDIT_GENRE = "EDIT_GENRE";
+
+  /**
+   * Action for deleting a genre.
+   */
+  public static final String DELETE_GENRE = "DELETE_GENRE";
+
+  /**
+   * Action for creating a new language.
+   */
+  public static final String CREATE_LANGUAGE = "CREATE_LANGUAGE";
+
+  /**
+   * Action for updating an existing language.
+   */
+  public static final String EDIT_LANGUAGE = "EDIT_LANGUAGE";
+
+  /**
+   * Action for deleting a language.
+   */
+  public static final String DELETE_LANGUAGE = "DELETE_LANGUAGE";
+
   /*
    * Requesting a magic login link
    */

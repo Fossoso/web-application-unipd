@@ -21,6 +21,8 @@
     <div style="display: flex; gap: 30px;">
         <a href='<c:url value="/auth/staff/workers"/>'>Workers</a>
         <a href='<c:url value="/auth/staff/age-ratings"/>'>Age Ratings</a>
+        <a href='<c:url value="/auth/staff/languages"/>'>Languages</a>
+        <a href='<c:url value="/auth/staff/genres"/>'>Genres</a>
     </div>
 </main>
 

@@ -97,6 +97,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffEditAgeRatingServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditAgeRatingServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>StaffDeleteAgeRatingServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteAgeRatingServlet</servlet-class>
     </servlet>
@@ -172,13 +177,48 @@
     </servlet>
 
     <servlet>
-        <servlet-name>StaffEditAgeRatingServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditAgeRatingServlet</servlet-class>
+        <servlet-name>DeleteWorker</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
     </servlet>
 
     <servlet>
-        <servlet-name>DeleteWorker</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
+        <servlet-name>Genres</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffGenresServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AddGenre</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddGenreServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>EditGenre</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditGenreServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeleteGenre</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteGenreServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Languages</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffLanguagesServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>AddLanguage</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddLanguageServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>EditLanguage</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditLanguageServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeleteLanguage</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteLanguageServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -290,6 +330,46 @@
     <servlet-mapping>
         <servlet-name>DeleteWorker</servlet-name>
         <url-pattern>/auth/staff/workers/delete-worker</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Genres</servlet-name>
+        <url-pattern>/auth/staff/genres</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AddGenre</servlet-name>
+        <url-pattern>/auth/staff/genres/add-genre</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>EditGenre</servlet-name>
+        <url-pattern>/auth/staff/genres/edit-genre</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeleteGenre</servlet-name>
+        <url-pattern>/auth/staff/genres/delete-genre</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>Languages</servlet-name>
+        <url-pattern>/auth/staff/languages</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AddLanguage</servlet-name>
+        <url-pattern>/auth/staff/languages/add-language</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>EditLanguage</servlet-name>
+        <url-pattern>/auth/staff/languages/edit-language</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeleteLanguage</servlet-name>
+        <url-pattern>/auth/staff/languages/delete-language</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

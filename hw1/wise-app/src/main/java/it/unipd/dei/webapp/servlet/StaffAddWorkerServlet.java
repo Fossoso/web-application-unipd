@@ -47,7 +47,6 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
-
         LogContext.setAction(Actions.CREATE_WORKER);
 
         String name = null;
