@@ -54,6 +54,39 @@
     </form>
 
     <hr>
+    <h3>Rentals History</h3>
+
+    <c:choose>
+        <c:when test="${empty rents}">
+            <p>No rentals yet.</p>
+        </c:when>
+        <c:otherwise>
+            <table border="1">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Movie</th>
+                    <th>Checkout</th>
+                    <th>Expiration</th>
+                    <th>Active</th>
+                </tr>
+                </thead>
+                <tbody>
+                <c:forEach var="rent" items="${rents}">
+                    <tr>
+                        <td><c:out value="${rent.id}"/></td>
+                        <td><c:out value="${rent.movieTitle}"/></td>
+                        <td><c:out value="${rent.checkout}"/></td>
+                        <td><c:out value="${rent.expiration}"/></td>
+                        <td><c:out value="${rent.active}"/></td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </c:otherwise>
+    </c:choose>
+
+    <hr>
 
     <h3>Change Password</h3>
     <!-- Form for changing user password -->

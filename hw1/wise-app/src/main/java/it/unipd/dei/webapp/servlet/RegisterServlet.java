@@ -15,7 +15,14 @@ import java.sql.SQLException;
 
 
 public class RegisterServlet  extends AbstractDatabaseServlet  {
-
+    /**
+     * Displays the register page.
+     *
+     * @param request the HTTP request.
+     * @param response the HTTP response.
+     * @throws ServletException if any error occurs.
+     * @throws IOException      if any error occurs.
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
