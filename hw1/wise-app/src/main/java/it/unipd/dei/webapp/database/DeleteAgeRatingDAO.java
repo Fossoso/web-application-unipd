@@ -43,7 +43,7 @@ public final class DeleteAgeRatingDAO extends AbstractDAO<AgeRating> {
                         rs.getInt("rating_id"),
                         rs.getString("name"),
                         rs.getString("description"),
-                        rs.getBoolean("is_restricted")
+                        rs.getInt("age")
                     );
                     LOGGER.info("Age Rating %s (ID: %d) was successfully deleted.", this.outputParam.getName(), this.outputParam.getId());
                 } else {

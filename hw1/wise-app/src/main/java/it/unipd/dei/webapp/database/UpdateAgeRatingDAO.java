@@ -14,7 +14,7 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**
      * The SQL statement to be executed.
      */
-    private static final String STATEMENT = "UPDATE AgeRating SET name = ?, description = ?, is_restricted = ? WHERE rating_id = ? RETURNING *";
+    private static final String STATEMENT = "UPDATE AgeRating SET name = ?, description = ?, age = ? WHERE rating_id = ? RETURNING *";
 
     /**
      * The age rating data to be updated.
@@ -44,7 +44,7 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
             int i = 1;
             pstmt.setString(i++, ageRating.getName());
             pstmt.setString(i++, ageRating.getDescription());
-            pstmt.setBoolean(i++, ageRating.isRestricted());
+            pstmt.setInt(i++, ageRating.getAge());
             pstmt.setInt(i++, ageRating.getId());
 
             try (ResultSet rs = pstmt.executeQuery()) {
@@ -53,7 +53,7 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
                         rs.getInt("rating_id"),
                         rs.getString("name"),
                         rs.getString("description"),
-                        rs.getBoolean("is_restricted")
+                        rs.getInt("age")
                     );
 
                     LOGGER.info("Age Rating %s (ID: %d) successfully updated.",

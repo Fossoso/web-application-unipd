@@ -20,34 +20,34 @@ public class AgeRating extends AbstractResource {
   private final String description;
 
   /**
-   * A flag indicating whether a warning is required before viewing
+   * The minimum age required or recommended for viewing
    */
-  private final boolean restricted;
+  private final int age;
 
   /**
    * Creates an age classification with an associated id.
    * 
-   * @param id the unique identifier.
-   * @param name the name.
+   * @param id          the unique identifier.
+   * @param name        the name.
    * @param description the description.
-   * @param restricted the restriction flag.
+   * @param age         the minimum age.
    */
-  public AgeRating(Integer id, String name, String description, boolean restricted) {
+  public AgeRating(Integer id, String name, String description, int age) {
     this.id = id;
     this.name = name;
     this.description = description;
-    this.restricted = restricted;
+    this.age = age;
   }
 
   /**
-   * Creates an age classification.
+   * Creates an age classification without an associated id.
    * 
-   * @param name the name.
+   * @param name        the name.
    * @param description the description.
-   * @param restricted the restriction flag.
+   * @param age         the minimum age.
    */
-  public AgeRating(String name, String description, boolean restricted) {
-    this(null, name, description, restricted);
+  public AgeRating(String name, String description, int age) {
+    this(null, name, description, age);
   }
 
   /**
@@ -78,11 +78,11 @@ public class AgeRating extends AbstractResource {
   }
 
   /**
-   * Indicates whether a warning is needed or not.
+   * Returns the minimum age.
    * 
-   * @return {@code true} if a warning is needed, {@code false} otherwise.
+   * @return the minimum age.
    */
-  public boolean isRestricted() {
-    return restricted;
+  public int getAge() {
+    return age;
   }
 }

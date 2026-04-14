@@ -26,8 +26,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
 
         try {
             // Parse the ID from the URL parameter
-            String idParam = req.getParameter("id");
-            int ageRatingId = Integer.parseInt(idParam);
+            int ageRatingId = Integer.parseInt(req.getParameter("id"));
 
             // 2. Fetch the age rating from the database
             AgeRating ageRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
@@ -58,25 +57,32 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setAction(Actions.EDIT_AGE_RATING);
 
         // request parameters and models
-        String idParam = null;
+        int ageRatingId;
         String name = null;
         String description = null;
-        boolean isRestricted = false;
+        int age;
 		AgeRating ar = null;
 		Message m = null;
 
         try {
-            idParam = req.getParameter("id");
-            int ageRatingId = Integer.parseInt(idParam);
+            // check the ID first
+            try {
+                ageRatingId = Integer.parseInt(req.getParameter("id"));
+            } catch (NumberFormatException ex) {
+                LOGGER.error("Invalid number format during update attempt", ex);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+ID");
+                return;
+            }
+
             name = req.getParameter("name");
             name = (name != null) ? name.trim() : "";
             description = req.getParameter("description");
             description = (description != null) ? description.trim() : "";
-            isRestricted = "true".equals(req.getParameter("isRestricted"));
+            age = Integer.parseInt(req.getParameter("age"));
 
             LogContext.setResource(name);
 
-            ar = new AgeRating(ageRatingId, name, description, isRestricted);
+            ar = new AgeRating(ageRatingId, name, description, age);
 
             // Server-side validation
             m = validateInput(ar);
@@ -98,8 +104,9 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=true");
             }
         } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during update attempt", ex);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+ID");
+            LOGGER.error("Cannot update the age rating: wrong number format(s)", ex);
+            m = new Message("Cannot update the age rating: wrong number format(s).", "E400", ex.getMessage());
+            forwardWithError(req, res, ar, m);
         } catch (SQLException ex) {
             // "23505" = Unique Violation
             if ("23505".equals(ex.getSQLState())) {
@@ -147,6 +154,10 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
     
     if (ar.getDescription().isEmpty()) {
       return new Message("Description missing.", "E400", null);
+    }
+
+    if (ar.getAge() < 0 || ar.getAge() > 18) {
+      return new Message("Age must be between 0 and 18.", "E400", null);
     }
 
     return null;

@@ -5,12 +5,12 @@ INSERT INTO userrole (id, description, created, last_update, is_active) VALUES
                                                                            (2, 'Admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
 
 -- 1. Age Ratings
-INSERT INTO AgeRating (name, description, is_restricted) VALUES
-                                              ('T', 'Suitable for all', false),
-                                              ('6+', 'Suitable for children aged 6 and over', false),
-                                              ('12+', 'Suitable for children aged 12 and over', false),
-                                              ('15+', 'Suitable for people aged 15 and over', false),
-                                              ('18+', 'Adults only', true);
+INSERT INTO AgeRating (name, description, age) VALUES
+                                              ('T', 'Suitable for all', 0),
+                                              ('6+', 'Suitable for children aged 6 and over', 6),
+                                              ('12+', 'Suitable for children aged 12 and over', 12),
+                                              ('15+', 'Suitable for people aged 15 and over', 15),
+                                              ('18+', 'Adults only', 18);
 
 -- 2. Genres
 INSERT INTO Genre (name) VALUES
@@ -23,13 +23,14 @@ INSERT INTO MovieRole (name) VALUES
                                  ('Actor'), ('Director');
 
 -- 4. Categories
-INSERT INTO Category (name, description) VALUES
-                                             ('Home Premiere', 'Straight from the Cinema to your home.'),
-                                             ('Most Popular', 'The trending titles everyone is watching right now.'),
-                                             ('Movie Deals', 'Great films at a special discounted price.'),
-                                             ('Kids & Family', 'Entertainment for the little ones and the whole family.'),
-                                             ('Must-See', 'Critics choice and award-winning masterpieces.'),
-                                             ('Cult Classics', 'Movies that shaped the history of cinema.');
+INSERT INTO Category (name, description, is_active) VALUES
+                                             ('Home Premiere', 'Straight from the Cinema to your home.', true),
+                                             ('Most Popular', 'The trending titles everyone is watching right now.', true),
+                                             ('Movie Deals', 'Great films at a special discounted price.', true),
+                                             ('Kids & Family', 'Entertainment for the little ones and the whole family.', true),
+                                             ('Must-See', 'Critics choice and award-winning masterpieces.', true),
+                                             ('Cult Classics', 'Movies that shaped the history of cinema.', true),
+                                             ('Oscars 2025', 'Movies nominated for the 97th Academy Awards.', true);
 
 -- 5. Languages
 INSERT INTO Language (name) VALUES
@@ -139,6 +140,9 @@ SELECT movie_id, (SELECT category_id FROM Category WHERE name = 'Cult Classics')
 
 INSERT INTO HasCategory (movie_id, category_id)
 SELECT movie_id, (SELECT category_id FROM Category WHERE name = 'Most Popular') FROM Movie WHERE title IN ('Barbie', 'Avengers: Endgame', 'The Dark Knight', 'Interstellar');
+
+INSERT INTO HasCategory (movie_id, category_id)
+SELECT movie_id, (SELECT category_id FROM Category WHERE name = 'Oscars 2025') FROM Movie WHERE title IN ('Dune: Part Two');
 
 -- 9. Link Credits (Directors and Actors)
 INSERT INTO Credit (movie_id, worker_id, role_id) VALUES

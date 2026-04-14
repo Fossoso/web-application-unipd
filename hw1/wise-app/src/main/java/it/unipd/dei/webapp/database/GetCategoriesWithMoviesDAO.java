@@ -18,7 +18,7 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
   /**
    * The SQL statement(s) to be executed
    */
-  private static final String STATEMENT_CATEGORIES = "SELECT Category.category_id, Category.name AS category FROM Category INNER JOIN HasCategory ON Category.category_id = HasCategory.category_id GROUP BY Category.category_id, Category.name ORDER BY COUNT(*) DESC, Category.name ASC LIMIT ?";
+  private static final String STATEMENT_CATEGORIES = "SELECT c.category_id, c.name, c.description, c.is_active FROM Category AS c INNER JOIN HasCategory ON c.category_id = HasCategory.category_id WHERE c.is_active = true GROUP BY c.category_id, c.name, c.description, c.is_active ORDER BY COUNT(*) DESC, c.name ASC LIMIT ?";
   private static final String STATEMENT_MOVIES = "SELECT * FROM Movie INNER JOIN HasCategory ON Movie.movie_id = HasCategory.movie_id WHERE HasCategory.category_id = ? ORDER BY Movie.title ASC LIMIT ?";
 
   /**
@@ -53,7 +53,12 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          Category category = new Category(rs.getInt("category_id"), rs.getString("category"));
+          Category category = new Category(
+            rs.getInt("category_id"), 
+            rs.getString("name"),
+            rs.getString("description"),
+            rs.getBoolean("is_active")
+          );
           
           List<Movie> movies = getMovies(category);
 

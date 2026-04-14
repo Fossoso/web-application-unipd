@@ -113,7 +113,7 @@ CREATE TABLE AgeRating
     rating_id   SERIAL PRIMARY KEY,
     name        VARCHAR(50) UNIQUE NOT NULL,
     description TEXT               NOT NULL,
-    is_restricted BOOLEAN          NOT NULL
+    age         INT                NOT NULL
 );
 
 CREATE TABLE Language
@@ -161,7 +161,8 @@ CREATE TABLE Category
 (
     category_id SERIAL PRIMARY KEY,
     name        VARCHAR(100) UNIQUE NOT NULL,
-    description TEXT                NOT NULL
+    description TEXT                NOT NULL,
+    is_active   BOOLEAN             NOT NULL
 );
 
 CREATE TABLE HasCategory

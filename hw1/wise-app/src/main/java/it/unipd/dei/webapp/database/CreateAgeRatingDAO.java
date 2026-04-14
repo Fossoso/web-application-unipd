@@ -14,7 +14,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "INSERT INTO AgeRating (name, description, is_restricted) VALUES (?, ?, ?) RETURNING *";
+  private static final String STATEMENT = "INSERT INTO AgeRating (name, description, age) VALUES (?, ?, ?) RETURNING *";
 
   /**
    * The age rating to be stored in the database
@@ -23,6 +23,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
 
   /**
    * Creates a new object to store an age rating in the database.
+   * 
    * @param con the database connection.
    * @param ageRating the age rating to be stored in the database. 
    */
@@ -45,7 +46,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT) ) {
       pstmt.setString(1, ageRating.getName());
       pstmt.setString(2, ageRating.getDescription());
-      pstmt.setBoolean(3, ageRating.isRestricted());
+      pstmt.setInt(3, ageRating.getAge());
 
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
@@ -53,7 +54,7 @@ public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
             rs.getInt("rating_id"), 
             rs.getString("name"), 
             rs.getString("description"),
-            rs.getBoolean("is_restricted"));
+            rs.getInt("age"));
 
           LOGGER.info("Age rating %s successfully stored in the database", ageRating.getId());
         }

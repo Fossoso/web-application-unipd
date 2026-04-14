@@ -143,6 +143,16 @@ public final class Actions {
    * Changing the user password
    */
   public static final String CHANGE_PASSWORD = "CHANGE_PASSWORD";
+  
+  /**
+   * Action for creating a category.
+   */
+  public static final String CREATE_CATEGORY = "CREATE_CATEGORY";
+
+  /**
+   * Action for updating an existing category.
+   */
+  public static final String EDIT_CATEGORY = "EDIT_CATEGORY";
 
   /**
    * This class can be neither instantiated nor sub-classed.

@@ -222,6 +222,21 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffCategoriesServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffAddCategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddCategoryServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffEditCategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditCategoryServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DashboardServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DashboardServlet</servlet-class>
     </servlet>
@@ -410,6 +425,21 @@
     <servlet-mapping>
         <servlet-name>WatchMovie</servlet-name>
         <url-pattern>/auth/watch/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCategoriesServlet</servlet-name>
+        <url-pattern>/auth/staff/categories</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffAddCategoryServlet</servlet-name>
+        <url-pattern>/auth/staff/categories/add-category</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffEditCategoryServlet</servlet-name>
+        <url-pattern>/auth/staff/categories/edit-category</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

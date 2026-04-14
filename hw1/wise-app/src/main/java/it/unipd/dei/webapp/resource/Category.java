@@ -20,36 +20,33 @@ public class Category extends AbstractResource {
     private final String description;
 
     /**
+     * Whether the category is active.
+     */
+    private final Boolean isActive;
+
+    /**
      * Creates a category with an associated id.
      *
      * @param id          the unique identifier.
      * @param name        the name.
      * @param description the description.
+     * @param isActive    whether the category is active.
      */
-    public Category(Integer id, String name, String description) {
+    public Category(Integer id, String name, String description, Boolean isActive) {
         this.id = id;
         this.name = name;
         this.description = description;
+        this.isActive = isActive;
     }
 
     /**
      * Creates a category without an associated id.
      *
      * @param name        the name.
-     * @param description the description.
+     * @param description the description.  
      */
     public Category(String name, String description) {
-        this(null, name, description);
-    }
-
-    /**
-    * Creates a category with only name.
-     *
-     * @param id   the unique identifier.
-     * @param name the name.
-     */
-    public Category(Integer id, String name) { 
-        this(id, name, null); 
+        this(null, name, description, null);
     }
 
     /**
@@ -80,17 +77,11 @@ public class Category extends AbstractResource {
     }
 
     /**
-     * Writes the JSON representation of the movie role.
+     * Returns whether the category is active.
      *
-     * @param jg the generator to use for writing.
-     * @throws Exception if an error occurs during JSON writing.
+     * @return {@code true} if the category is active, {@code false} otherwise.
      */
-//    @Override
-//    public void writeJSON(JsonGenerator jg) throws Exception {
-//        jg.writeStartObject();
-//        jg.writeNumberField("id", id);
-//        jg.writeStringField("name", name);
-//        jg.writeStringField("description", description);
-//        jg.writeEndObject();
-//    }
+    public Boolean getActive() {
+        return isActive;
+    }
 }

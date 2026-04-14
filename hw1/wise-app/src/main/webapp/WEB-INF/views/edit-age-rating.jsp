@@ -24,22 +24,21 @@
 
   <form action="<c:url value='/auth/staff/age-ratings/edit-age-rating'/>" method="post">
 
-    <%-- Hidden input to maintain the worker ID across requests --%>
-    <input type="hidden" name="id" value="<c:out value='${ageRating.id}'/>"/>
+    <input type="hidden" name="id" value="<c:out value='${not empty ageRating ? ageRating.id : param.id}'/>"/>
 
     <div style="margin-bottom: 10px;">
       <label for="name">Name:</label><br/>
       <input type="text" id="name" name="name" required
              maxlength="50"
-             value="<c:out value='${ageRating.name}'/>"/>
+             value="<c:out value='${not empty ageRating ? ageRating.name : param.name}'/>"/>
     </div>
     <div style="margin-bottom: 10px;">
       <label for="description">Description:</label>
-      <textarea id="description" name="description" required rows="4" cols="50"><c:out value='${ageRating.description}'/></textarea>
+      <textarea id="description" name="description" required rows="4" cols="50"><c:out value='${not empty ageRating ? ageRating.description : param.description}'/></textarea>
     </div>
     <div style="margin-bottom: 10px;">
-      <input type="checkbox" id="isRestricted" name="isRestricted" value="true" ${ageRating.restricted ? 'checked' : ''}>
-      <label for="isRestricted">Is a warning required before viewing?</label>
+      <label for="age">Age (between 0 and 18):</label>
+      <input type="number" id="age" name="age" required min="0" max="18" value="<c:out value='${not empty ageRating ? ageRating.age : param.age}'/>">
     </div>
     <div style="display: flex; gap: 10px;">
       <button type="submit">Update</button>

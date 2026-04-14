@@ -17,8 +17,7 @@ public class GetAllAgeRatingsDAO extends AbstractDAO<List<AgeRating>> {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT =
-            "SELECT * FROM AgeRating ORDER BY rating_id";
+    private static final String STATEMENT = "SELECT * FROM AgeRating ORDER BY rating_id";
 
     /**
      * Creates a new object for listing all age ratings.
@@ -38,14 +37,14 @@ public class GetAllAgeRatingsDAO extends AbstractDAO<List<AgeRating>> {
         List<AgeRating> ratings = new ArrayList<>();
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
-             ResultSet rs = pstmt.executeQuery()) {
+            ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 ratings.add(new AgeRating(
                     rs.getInt("rating_id"),
                     rs.getString("name"),
                     rs.getString("description"),
-                    rs.getBoolean("is_restricted")
+                    rs.getInt("age")
                 ));
             }
 

@@ -45,7 +45,7 @@ public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
                         rs.getInt("rating_id"),
                         rs.getString("name"),
                         rs.getString("description"),
-                        rs.getBoolean("is_restricted")
+                        rs.getInt("age")
                     );
 
                     LOGGER.info("Age Rating with ID {} successfully found.", ageRating.getId());

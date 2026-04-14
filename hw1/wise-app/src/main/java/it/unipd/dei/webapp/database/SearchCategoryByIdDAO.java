@@ -17,8 +17,7 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
     /**
      * The SQL statement to retrieve the category information.
      */
-    private static final String STATEMENT =
-            "SELECT name, description FROM Category WHERE category_id = ?";
+    private static final String STATEMENT = "SELECT * FROM Category WHERE category_id = ?";
 
     /**
      * The unique identifier of the category.
@@ -27,7 +26,8 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
     /**
      * Creates a new object to search for a category's info.
-     * * @param con the database connection.
+     * 
+     * @param con the database connection.
      * @param categoryId the ID of the category.
      */
     public SearchCategoryByIdDAO(final Connection con, final Integer categoryId) {
@@ -50,9 +50,10 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     category = new Category(
-                            categoryId,
+                            rs.getInt("category_id"),
                             rs.getString("name"),
-                            rs.getString("description")
+                            rs.getString("description"),
+                            rs.getBoolean("is_active")
                     );
 
                     LOGGER.info("Category with ID {} successfully found.", categoryId);

@@ -32,7 +32,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
     // request parameters and models
     String name = null;
     String description = null;
-    boolean isRestricted = false;
+    int age;
 		AgeRating ar = null;
 		Message m = null;
 
@@ -41,11 +41,11 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
       name = (name != null) ? name.trim() : "";
       description = req.getParameter("description");
       description = (description != null) ? description.trim() : "";
-      isRestricted = "true".equals(req.getParameter("isRestricted"));
+      age = Integer.parseInt(req.getParameter("age"));
 
       LogContext.setResource(name);
 
-      ar = new AgeRating(name, description, isRestricted);
+      ar = new AgeRating(name, description, age);
 
       // Server-side validation
       m = validateInput(ar);
@@ -65,6 +65,10 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
         LOGGER.info("Age rating %s (ID: %d) created successfully in the database", ar.getName(), ar.getId());
         res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=true");
       } 
+    } catch (NumberFormatException ex) {
+      LOGGER.error("Cannot create the age rating: wrong number format(s)", ex);
+      m = new Message("Cannot create the age rating: wrong number format(s).", "E400", ex.getMessage());
+      forwardWithError(req, res, m);
     } catch (SQLException ex) {
       // "23505" = Unique Violation
       if ("23505".equals(ex.getSQLState())) {
@@ -120,6 +124,10 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
       return new Message("Description missing.", "E400", null);
     }
 
+    if (ar.getAge() < 0 || ar.getAge() > 18) {
+      return new Message("Age must be between 0 and 18.", "E400", null);
+    }
+ 
     return null;
   }
 }
