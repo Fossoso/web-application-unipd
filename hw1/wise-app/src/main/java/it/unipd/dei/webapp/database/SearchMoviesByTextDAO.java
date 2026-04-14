@@ -1,6 +1,7 @@
 package it.unipd.dei.webapp.database;
 
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 import it.unipd.dei.webapp.resource.PaginatedMovieList;
 
 import java.sql.Connection;
@@ -18,30 +19,40 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList>
     /**
      * The SQL statement to be executed
      */
-    private static final String QUERY =
-        "SELECT movie_id, title, poster_pic, base_price_eur, MIN(rank) as best_rank, " +
-            "COUNT(*) OVER() AS total_count " +
-            "FROM (" +
-            "    /* Rank 1: Title matches */ " +
-            "    SELECT movie_id, title, poster_pic, base_price_eur, 1 AS rank FROM Movie WHERE title ILIKE ? " +
-            "    UNION ALL " +
-            "    /* Rank 2: Worker matches (Name, Surname, or Full Name) */ " +
-            "    SELECT m.movie_id, m.title, m.poster_pic, m.base_price_eur, 2 AS rank " +
-            "    FROM Movie m JOIN Credit c ON m.movie_id = c.movie_id " +
-            "    JOIN Worker w ON c.worker_id = w.worker_id " +
-            "    WHERE w.name ILIKE ? " +
-            "       OR w.surname ILIKE ? " +
-            "       OR (w.name || ' ' || w.surname) ILIKE ? " +
-            "       OR (w.surname || ' ' || w.name) ILIKE ? " +
-            "    UNION ALL " +
-            "    /* Rank 3: Genre matches */ " +
-            "    SELECT m.movie_id, m.title, m.poster_pic, m.base_price_eur, 3 AS rank " +
-            "    FROM Movie m JOIN HasGenre hg ON m.movie_id = hg.movie_id " +
-            "    JOIN Genre g ON hg.genre_id = g.genre_id WHERE g.name ILIKE ? " +
-            ") AS combined_results " +
-            "GROUP BY movie_id, title, poster_pic, base_price_eur " +
-            "ORDER BY best_rank ASC, title ASC " +
-            "LIMIT ? OFFSET ?"; // Sort by rank, then alphabetically
+    private static final String QUERY = 
+        "SELECT m.*, " +
+        "ar.name AS rating_name, " +
+        "ar.description AS rating_description, " +
+        "ar.age AS rating_age, " +
+        "combined.best_rank, " +
+        "COUNT(*) OVER() AS total_count " +
+        "FROM Movie AS m " + 
+        "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+        "INNER JOIN (" +
+        "   SELECT movie_id, MIN(rank) as best_rank " +
+        "   FROM (" +
+        "       /* Rank 1: Title matches */ " +
+        "       SELECT movie_id, 1 AS rank FROM Movie WHERE title ILIKE ? " +
+        "       UNION ALL " +
+        "       /* Rank 2: Worker matches (Name, Surname, or Full Name) */ " +
+        "       SELECT m.movie_id, 2 AS rank " +
+        "       FROM Movie m JOIN Credit c ON m.movie_id = c.movie_id " +
+        "       INNER JOIN Worker w ON c.worker_id = w.worker_id " +
+        "       WHERE " +
+        "           w.name ILIKE ? OR " +
+        "           w.surname ILIKE ? OR " +
+        "           (w.name || ' ' || w.surname) ILIKE ? OR " +
+        "           (w.surname || ' ' || w.name) ILIKE ? " +
+        "       UNION ALL " +
+        "       /* Rank 3: Genre matches */ " +
+        "       SELECT m.movie_id, 3 AS rank " +
+        "       FROM Movie m JOIN HasGenre hg ON m.movie_id = hg.movie_id " +
+        "       INNER JOIN Genre g ON hg.genre_id = g.genre_id WHERE g.name ILIKE ? " +
+        "   ) AS all_ranks " +
+        "   GROUP BY movie_id " +
+        "   ) AS combined ON m.movie_id = combined.movie_id " + 
+        "ORDER BY combined.best_rank ASC, m.title ASC " +
+        "LIMIT ? OFFSET ?"; // Sort by rank, then alphabetically
     
     /**
      * Search terms used to filter movies.
@@ -103,23 +114,10 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList>
                     if (movies.isEmpty()) {
                         totalCount = rs.getInt("total_count");
                     }
-                    movies.add(mapRowToMovie(rs));
+                    movies.add(MovieFactory.fromDBRow(rs));
                 }
             }
         }
         this.outputParam = new PaginatedMovieList(movies, totalCount);
-    }
-
-    /**
-     * Helper method to map a ResultSet row to a Movie object.
-     * Note: Only populates fields returned by the search queries.
-     */
-    private Movie mapRowToMovie(ResultSet rs) throws SQLException {
-        return Movie.builder()
-            .withId(rs.getInt("movie_id"))
-            .withTitle(rs.getString("title"))
-            .withPosterPic(rs.getString("poster_pic"))
-            .withBasePriceEur(rs.getDouble("base_price_eur"))
-            .build();
     }
 }

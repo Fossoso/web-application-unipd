@@ -1,11 +1,8 @@
 package it.unipd.dei.webapp.resource;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Represents a movie.
- * Since this is a very complex object, the Builder pattern helps you construct it (by providing a Fluent API).
+ * Since this is a complex object, the Builder pattern helps you construct it (by providing a Fluent API).
  */
 public class Movie extends AbstractResource {
   /**
@@ -54,26 +51,6 @@ public class Movie extends AbstractResource {
   private final String trailer;
 
   /**
-   * The list of genres
-   */
-  private final List<Genre> genres;
-
-  /**
-   * The list of audio languages
-   */
-  private final List<Language> audios;
-
-  /**
-   * The list of subtitle languages
-   */
-  private final List<Language> subtitles;
-
-  /**
-   * The list of credits
-   */
-  private final List<Credit> credits;
-
-  /**
    * Creates a movie with the help of {@link MovieBuilder}.
    * 
    * @param builder the builder containing the movie configuration.
@@ -88,10 +65,6 @@ public class Movie extends AbstractResource {
     this.basePriceEur = builder.basePriceEur;
     this.posterPic = builder.posterPic;
     this.trailer = builder.trailer;
-    this.genres = List.copyOf(builder.genres);
-    this.audios = List.copyOf(builder.audios);
-    this.subtitles = List.copyOf(builder.subtitles);
-    this.credits = List.copyOf(builder.credits);
   }
 
   /**
@@ -176,43 +149,6 @@ public class Movie extends AbstractResource {
   }
 
   /**
-   * Returns the list of genres.
-   * 
-   * @return the list of genres.
-   */
-  public List<Genre> getGenres() {
-    return genres;
-  }
-
-  /**
-   * Returns the list of audio languages.
-   * 
-   * @return the list of audio languages.
-   */
-  public List<Language> getAudios() {
-    return audios;
-  }
-
-  /**
-   * Returns the list of subtitle languages.
-   * 
-   * @return the list of subtitle languages.
-   */
-  public List<Language> getSubtitles() {
-    return subtitles;
-  }
-
-  /**
-   * Returns the list of credits.
-   * 
-   * @return the list of credits.
-   */
-  public List<Credit> getCredits() {
-    return credits;
-  }
-
-
-  /**
    * Returns a movie builder to construct a {@link Movie}.
    * 
    * @return a new movie builder instance.
@@ -234,10 +170,6 @@ public class Movie extends AbstractResource {
     private Double basePriceEur;
     private String posterPic;
     private String trailer;
-    private List<Genre> genres = new ArrayList<>();
-    private List<Language> audios = new ArrayList<>();
-    private List<Language> subtitles = new ArrayList<>();
-    private List<Credit> credits = new ArrayList<>();
 
     /**
      * Creates a movie builder.
@@ -345,56 +277,11 @@ public class Movie extends AbstractResource {
     }
 
     /**
-     * Sets the list of genres.
-     * 
-     * @param genres list of genres.
-     * @return the movie builder itself.
-     */
-    public MovieBuilder withGenres(List<Genre> genres) {
-      this.genres = genres;
-      return this;
-    }
-
-    /**
-     * Sets the list of audio languages.
-     * 
-     * @param audios the list of audio languages.
-     * @return the movie builder itself.
-     */
-    public MovieBuilder withAudios(List<Language> audios) {
-      this.audios = audios;
-      return this;
-    }
-
-    /**
-     * Sets the list of subtitle languages.
-     * 
-     * @param subtitles the list of subtitle languages.
-     * @return the movie builder itself.
-     */
-    public MovieBuilder withSubtitles(List<Language> subtitles) {
-      this.subtitles = subtitles;
-      return this;
-    }
-
-    /**
-     * Sets the list of credits.
-     * 
-     * @param credits the list of credits.
-     * @return the movie builder itself.
-     */
-    public MovieBuilder withCredits(List<Credit> credits) {
-      this.credits = credits;
-      return this;
-    }
-
-    /**
      * Performs field validation and construction.
      * 
      * @return a new {@link Movie} instance.
      */
     public Movie build() {
-      /* validation */
       return new Movie(this);
     }
   }

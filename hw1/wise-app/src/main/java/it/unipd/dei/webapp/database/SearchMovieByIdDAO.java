@@ -7,22 +7,30 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.Genre;
 import it.unipd.dei.webapp.resource.Language;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
+import it.unipd.dei.webapp.resource.MovieFactory;
 import it.unipd.dei.webapp.resource.MovieRole;
 import it.unipd.dei.webapp.resource.Worker;
 
 /**
  * Search a movie by its unique identifier.
  */
-public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
+public final class SearchMovieByIdDAO extends AbstractDAO<MovieDetails> {
   /**
    * The SQL statement(s) to be executed
    */
-  private static final String STATEMENT = "SELECT *, AgeRating.name AS rating_name, AgeRating.description AS rating_description, AgeRating.age AS rating_age FROM Movie INNER JOIN AgeRating ON Movie.rating = AgeRating.rating_id WHERE Movie.movie_id = ?";
+  private static final String STATEMENT = 
+    "SELECT m.*, " +
+    "ar.name AS rating_name, " +
+    "ar.description AS rating_description, " +
+    "ar.age AS rating_age " +
+    "FROM Movie AS m " +
+    "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+    "WHERE m.movie_id = ?";
   private static final String STATEMENT_GENRES = "SELECT Genre.name FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
   private static final String STATEMENT_AUDIOS = "SELECT Language.name FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
   private static final String STATEMENT_SUBTITLES = "SELECT Language.name FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";
@@ -46,7 +54,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
   @Override
   protected final void doAccess() throws SQLException {
-    Movie movie = null;
+    MovieDetails movieDetails = null;
 
     // try-with-resources
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
@@ -55,32 +63,22 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
       // try-with-resources
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
-          movie = Movie.builder()
-            .withId(rs.getInt("movie_id"))
-            .withTitle(rs.getString("title"))
-            .withSynopsis(rs.getString("synopsis"))
-            .withReleaseYear(rs.getInt("release_year"))
-            .withRunningTime(rs.getInt("running_time"))
-            .withAgeRating(new AgeRating(
-              rs.getString("rating_name"), 
-              rs.getString("description"),
-              rs.getInt("rating_age")
-              ))
-            .withBasePriceEur(rs.getDouble("base_price_eur"))
-            .withPosterPic(rs.getString("poster_pic"))
-            .withTrailer(rs.getString("trailer"))
+          Movie movie = MovieFactory.fromDBRow(rs);
+
+          movieDetails = MovieDetails.builder()
+            .withMovie(movie)
             .withGenres(getGenres())
             .withAudios(getAudios())
             .withSubtitles(getSubtitles())
             .withCredits(getCredits())
             .build();
 
-            LOGGER.info("Movie with ID %d successfully retrieved", id);
+          LOGGER.info("Movie details with ID %d successfully retrieved", id);
         }
       }
     }
 
-    this.outputParam = movie;
+    this.outputParam = movieDetails;
   }
 
   /**

@@ -112,8 +112,8 @@
     </servlet>
 
     <servlet>
-        <servlet-name>SearchMovieById</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
+        <servlet-name>GetMovieDetailsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.GetMovieDetailsServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -388,7 +388,7 @@
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>SearchMovieById</servlet-name>
+        <servlet-name>GetMovieDetailsServlet</servlet-name>
         <url-pattern>/auth/movie</url-pattern>
     </servlet-mapping>
 

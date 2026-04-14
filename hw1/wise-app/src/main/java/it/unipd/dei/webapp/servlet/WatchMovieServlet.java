@@ -6,6 +6,7 @@ import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -73,17 +74,17 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
             }
 
             // fetch the movie details to get the stream link
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movie == null || movie.getTrailer() == null || movie.getTrailer().isBlank()) {
+            if (movieDetails == null || movieDetails.getMovie().getTrailer() == null || movieDetails.getMovie().getTrailer().isBlank()) {
                 // the movie exists and was rented, but the media link is missing
                 req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/search-movie-by-id-result.jsp").forward(req, res);
+                req.getRequestDispatcher("/WEB-INF/views/movie-details.jsp").forward(req, res);
                 return;
             }
 
             // pass the validated data to the viewing page
-            req.setAttribute("movie", movie);
+            req.setAttribute("movieDetails", movieDetails);
             req.setAttribute("expiration", activeRentExpiration);
             req.getRequestDispatcher("/WEB-INF/views/watch-movie.jsp").forward(req, res);
 

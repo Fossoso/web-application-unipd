@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Gets all the movies in the database.
@@ -16,7 +17,14 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "SELECT * FROM Movie LIMIT ? OFFSET ?";
+  private static final String STATEMENT = 
+    "SELECT m.*, " +
+    "ar.name AS rating_name, " +
+    "ar.description AS rating_description, " +
+    "ar.age AS rating_age " +
+    "FROM Movie AS m " +
+    "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+    "LIMIT ? OFFSET ?";
 
   /**
    * The maximum number of movies to retrieve
@@ -52,14 +60,7 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movies.add(
-            Movie.builder()
-              .withId(rs.getInt("movie_id"))
-              .withTitle(rs.getString("title"))
-              .withBasePriceEur(rs.getDouble("base_price_eur"))
-              .withPosterPic(rs.getString("poster_pic"))
-              .build()
-          );
+          movies.add(MovieFactory.fromDBRow(rs));
         }
 
         LOGGER.info("%d movies have been successfully retrieved, starting from offset %d (requested limit: %d", movies.size(), offset, limit);

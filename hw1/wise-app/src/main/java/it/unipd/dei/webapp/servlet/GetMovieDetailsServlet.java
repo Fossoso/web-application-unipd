@@ -14,8 +14,8 @@ import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import it.unipd.dei.webapp.database.CheckActiveRentDAO;
@@ -23,8 +23,7 @@ import it.unipd.dei.webapp.database.CheckActiveRentDAO;
 /**
  * Searches for a movie by its ID.
  */
-@WebServlet(name = "SearchMovieById", value = "/movie")
-public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
+public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
 
   /**
    * Searches for a movie by its ID.
@@ -42,7 +41,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
     // request parameters and models
     Integer movieId = null;
-		Movie movie = null;
+		MovieDetails movieDetails = null;
 		Message m = null;
     Boolean isLiked = false;
     Boolean isInWishlist = false;
@@ -57,13 +56,14 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
       final int userId = user.getId();
 
       // perform the operation on the database
-      movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+      movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-      if (movie == null) {
+      if (movieDetails == null) {
         m = new Message("Nothing retrieved. The ID is not associated with any movie.");
 
         LOGGER.info("Nothing retrieved. There is no movie with ID %d", movieId);
       } else {
+        Movie movie = movieDetails.getMovie();
         isLiked = new CheckLikeDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
         isInWishlist = new CheckWishlistDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
 
@@ -90,12 +90,12 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
     }
 
     try {
-      req.setAttribute("movie", movie);
+      req.setAttribute("movieDetails", movieDetails);
       req.setAttribute("isLiked", isLiked);
       req.setAttribute("isInWishlist", isInWishlist);
       req.setAttribute("message", m);
 
-      req.getRequestDispatcher("/WEB-INF/views/search-movie-by-id-result.jsp").forward(req, res);
+      req.getRequestDispatcher("/WEB-INF/views/movie-details.jsp").forward(req, res);
     } catch (Exception ex) {
       // critical error
       LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", movieId), ex);

@@ -22,12 +22,12 @@
         </p>
     </c:if>
 
-    <c:if test="${not empty movie}">
-        <p>Movie: <c:out value="${movie.title}"/></p>
+    <c:if test="${not empty movieDetails}">
+        <p>Movie: <c:out value="${movieDetails.movie.title}"/></p>
         <p>Total: <c:out value="${total}"/>€</p>
 
         <form action="<c:url value="/auth/payment"/>" method="post">
-            <input type="hidden" name="movieId" value="${movie.id}"/>
+            <input type="hidden" name="movieId" value="${movieDetails.movie.id}"/>
             <input type="hidden" name="total" value="${total}"/>
             <input type="hidden" name="days" value="${days}"/>
             <button type="submit">Confirm Payment</button>

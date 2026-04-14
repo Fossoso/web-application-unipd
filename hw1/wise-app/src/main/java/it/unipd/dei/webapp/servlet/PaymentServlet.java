@@ -7,7 +7,7 @@ import it.unipd.dei.webapp.database.TransactionDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.utils.EmailSender;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -54,18 +54,18 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             int days = Integer.parseInt(daysStr);
 
             // fetch the movie to get the actual base price
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movie == null) {
+            if (movieDetails == null) {
                 req.setAttribute("message", new Message("Movie not found.", "E404", null));
                 req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
                 return;
             }
 
             // do a secure, server-side calculation of the price to be payed
-            double realTotal = movie.getBasePriceEur() * days;
+            double realTotal = movieDetails.getMovie().getBasePriceEur() * days;
 
-            req.setAttribute("movie", movie);
+            req.setAttribute("movie", movieDetails);
             req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
@@ -102,8 +102,8 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             int days = Integer.parseInt(req.getParameter("days"));
 
             // compute the real total price server-side (avoid security issues)
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
-            double serverCalculatedTotal = movie.getBasePriceEur() * days;
+            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            double serverCalculatedTotal = movieDetails.getMovie().getBasePriceEur() * days;
 
             // insert in 'rent', 'rent_expiration' and 'transaction' table
             int rentId = new RentDAO(getConnection(), userId, movieId).access().getOutputParam();
