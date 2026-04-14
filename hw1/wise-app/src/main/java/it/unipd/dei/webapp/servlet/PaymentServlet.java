@@ -65,7 +65,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             // do a secure, server-side calculation of the price to be payed
             double realTotal = movieDetails.getMovie().getBasePriceEur() * days;
 
-            req.setAttribute("movie", movieDetails);
+            req.setAttribute("movieDetails", movieDetails);
             req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
