@@ -265,7 +265,8 @@ INSERT INTO Credit (movie_id, worker_id, role_id) VALUES
 ((SELECT movie_id FROM Movie WHERE title = 'Blade Runner 2049'), (SELECT worker_id FROM Worker WHERE surname = 'Gosling'), (SELECT role_id FROM MovieRole WHERE name = 'Actor')),
 ((SELECT movie_id FROM Movie WHERE title = 'The Social Network'), (SELECT worker_id FROM Worker WHERE surname = 'Eisenberg'), (SELECT role_id FROM MovieRole WHERE name = 'Actor')),
 ((SELECT movie_id FROM Movie WHERE title = 'Arrival'), (SELECT worker_id FROM Worker WHERE surname = 'Adams'), (SELECT role_id FROM MovieRole WHERE name = 'Actor')),
-((SELECT movie_id FROM Movie WHERE title = 'La La Land'), (SELECT worker_id FROM Worker WHERE surname = 'Stone'), (SELECT role_id FROM MovieRole WHERE name = 'Actor'));
+((SELECT movie_id FROM Movie WHERE title = 'La La Land'), (SELECT worker_id FROM Worker WHERE surname = 'Stone'), (SELECT role_id FROM MovieRole WHERE name = 'Actor')),
+((SELECT movie_id FROM Movie WHERE title = 'Pulp Fiction'), (SELECT worker_id FROM Worker WHERE surname = 'Tarantino'), (SELECT role_id FROM MovieRole WHERE name = 'Actor'));
 
 -- 10. Genres
 INSERT INTO HasGenre (movie_id, genre_id)

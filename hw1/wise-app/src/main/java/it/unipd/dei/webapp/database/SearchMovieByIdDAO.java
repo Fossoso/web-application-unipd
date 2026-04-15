@@ -23,14 +23,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<MovieDetails> {
   /**
    * The SQL statement(s) to be executed
    */
-  private static final String STATEMENT = 
-    "SELECT m.*, " +
-    "ar.name AS rating_name, " +
-    "ar.description AS rating_description, " +
-    "ar.age AS rating_age " +
-    "FROM Movie AS m " +
-    "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
-    "WHERE m.movie_id = ?";
+  private static final String STATEMENT = "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ?";
   private static final String STATEMENT_GENRES = "SELECT Genre.name FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
   private static final String STATEMENT_AUDIOS = "SELECT Language.name FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
   private static final String STATEMENT_SUBTITLES = "SELECT Language.name FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";

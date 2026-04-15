@@ -90,26 +90,4 @@ public class Message extends AbstractResource{
     public final boolean isError() {
         return isError;
     }
-
-    /**
-     * Writes the JSON representation of the movie role.
-     *
-     * @param jg the generator to use for writing.
-     * @throws Exception if an error occurs during JSON writing.
-     */
-//    @Override
-//    public void writeJSON(JsonGenerator jg) throws Exception {
-//        jg.writeStartObject();
-//        jg.writeStringField("message", message);
-//
-//        if (errorCode != null) {
-//            jg.writeStringField("error-code", errorCode);
-//        }
-//
-//        if (errorDetails != null) {
-//            jg.writeStringField("error-details", errorDetails);
-//        }
-//
-//        jg.writeEndObject();
-//    }
 }

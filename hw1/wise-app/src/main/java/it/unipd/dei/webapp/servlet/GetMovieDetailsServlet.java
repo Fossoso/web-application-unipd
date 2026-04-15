@@ -71,22 +71,22 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
         Timestamp activeRentExpiration = new CheckActiveRentDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
         req.setAttribute("activeRentExpiration", activeRentExpiration);
 
-        m = new Message("Movie successfully retrieved.");
+        m = new Message("Movie details successfully retrieved.");
 
-        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b. Has active rent: %b.", movieId, isLiked, isInWishlist, (activeRentExpiration != null));
+        LOGGER.info("Movie details successfully retrieved by ID %d. Is movie liked: %b. Is movie in wishlist: %b. Has movie an active rent: %b.", movieId, isLiked, isInWishlist, (activeRentExpiration != null));
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error
-      m = new Message("Cannot search for a movie. Invalid movie ID. Please provide a valid integer number", "E100", ex.getMessage());
+      m = new Message("Cannot search for movie details. Invalid movie ID. Please provide a valid integer number", "E100", ex.getMessage());
         
       LOGGER.error(
-        new StringFormattedMessage("Cannot search for a movie. The movie ID %d is invalid: it must be an integer", movieId), ex);
+        new StringFormattedMessage("Cannot search for movie details. The movie ID %d is invalid: it must be an integer", movieId), ex);
     } catch (SQLException ex) {
       // "E200" = generic system/database error
-      m = new Message("Cannot search for a movie: unexpected error while accessing the database", "E200", 
+      m = new Message("Cannot search for movie details: unexpected error while accessing the database", "E200", 
         ex.getMessage());
 
-      LOGGER.error("Cannot search for a movie: unexpected error while accessing the database", ex);
+      LOGGER.error("Cannot search for movie details: unexpected error while accessing the database", ex);
     }
 
     try {
@@ -98,7 +98,7 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
       req.getRequestDispatcher("/WEB-INF/views/movie-details.jsp").forward(req, res);
     } catch (Exception ex) {
       // critical error
-      LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a movie by ID %d", movieId), ex);
+      LOGGER.error(new StringFormattedMessage("Unable to send response when searching for movie details by ID %d", movieId), ex);
       throw ex;
     } finally {
       // final cleaning

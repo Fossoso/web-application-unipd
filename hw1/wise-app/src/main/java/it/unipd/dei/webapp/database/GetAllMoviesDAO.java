@@ -18,12 +18,8 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
    * The SQL statement to be executed
    */
   private static final String STATEMENT = 
-    "SELECT m.*, " +
-    "ar.name AS rating_name, " +
-    "ar.description AS rating_description, " +
-    "ar.age AS rating_age " +
-    "FROM Movie AS m " +
-    "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+    "SELECT m.* " +
+    "FROM movie_with_rating AS m " +
     "LIMIT ? OFFSET ?";
 
   /**

@@ -20,13 +20,7 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
      * Using ILIKE for case-insensitive partial matching.
      */
     private static final String STATEMENT = 
-        "SELECT m.*, " +
-        "ar.name AS rating_name, " +
-        "ar.description AS rating_description " +
-        "ar.description AS rating_age " + 
-        "FROM Movie AS m " +
-        "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
-        "WHERE m.title ILIKE ? ORDER BY m.title ASC";
+        "SELECT * FROM movie_with_rating WHERE title ILIKE ? ORDER BY title ASC";
 
     /**
      * The title string to search for.

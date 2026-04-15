@@ -172,6 +172,14 @@ CREATE TABLE HasCategory
     PRIMARY KEY (movie_id, category_id)
 );
 
+-- VIEWS
+CREATE VIEW movie_with_rating AS
+SELECT m.*,
+    ar.name AS rating_name,
+    ar.description AS rating_description,
+    ar.age AS rating_age
+FROM Movie AS m
+INNER JOIN Agerating AS ar ON m.rating = ar.rating_id;
 
 ALTER TABLE AppUser
     ADD FOREIGN KEY (role) REFERENCES UserRole (id) DEFERRABLE INITIALLY IMMEDIATE;

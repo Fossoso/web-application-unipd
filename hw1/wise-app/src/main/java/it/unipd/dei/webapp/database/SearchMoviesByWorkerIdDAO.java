@@ -20,12 +20,8 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
      * Joins Movie with Credit to filter by the worker's unique identifier.
      */
     private static final String STATEMENT =
-        "SELECT DISTINCT m.*, " +
-        "ar.name AS rating_name, " +
-        "ar.description AS rating_description, " +
-        "ar.age AS rating_age " +
-        "FROM Movie AS m " +
-        "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+        "SELECT DISTINCT m.* " +
+        "FROM movie_with_rating AS m " +
         "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
         "WHERE c.worker_id = ?";
 

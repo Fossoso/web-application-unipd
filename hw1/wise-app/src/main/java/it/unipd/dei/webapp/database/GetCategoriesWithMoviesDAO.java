@@ -10,6 +10,7 @@ import java.util.List;
 import it.unipd.dei.webapp.resource.Category;
 import it.unipd.dei.webapp.resource.CategoryWithMovies;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Retrieves a movie catalog from the database.
@@ -18,8 +19,20 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
   /**
    * The SQL statement(s) to be executed
    */
-  private static final String STATEMENT_CATEGORIES = "SELECT c.category_id, c.name, c.description, c.is_active FROM Category AS c INNER JOIN HasCategory ON c.category_id = HasCategory.category_id WHERE c.is_active = true GROUP BY c.category_id, c.name, c.description, c.is_active ORDER BY COUNT(*) DESC, c.name ASC LIMIT ?";
-  private static final String STATEMENT_MOVIES = "SELECT * FROM Movie INNER JOIN HasCategory ON Movie.movie_id = HasCategory.movie_id WHERE HasCategory.category_id = ? ORDER BY Movie.title ASC LIMIT ?";
+  private static final String STATEMENT_CATEGORIES = 
+    "SELECT c.category_id, c.name, c.description, c.is_active " +
+    "FROM Category AS c INNER JOIN HasCategory AS hc ON c.category_id = hc.category_id " +
+    "WHERE c.is_active = true " +
+    "GROUP BY c.category_id, c.name, c.description, c.is_active " +
+    "ORDER BY COUNT(*) DESC, c.name ASC " +
+    "LIMIT ?";
+  private static final String STATEMENT_MOVIES = 
+    "SELECT m.* " +
+    "FROM movie_with_rating AS m " +
+    "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
+    "WHERE hc.category_id = ? " +
+    "ORDER BY m.title ASC " +
+    "LIMIT ?";
 
   /**
    * The maximum number of categories to retrieve
@@ -88,14 +101,7 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movies.add(
-            Movie.builder()
-              .withId(rs.getInt("movie_id"))
-              .withTitle(rs.getString("title"))
-              .withBasePriceEur(rs.getDouble("base_price_eur"))
-              .withPosterPic(rs.getString("poster_pic"))
-              .build()
-          );
+          movies.add(MovieFactory.fromDBRow(rs));
         }
       }
     }

@@ -21,13 +21,9 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList>
      */
     private static final String QUERY = 
         "SELECT m.*, " +
-        "ar.name AS rating_name, " +
-        "ar.description AS rating_description, " +
-        "ar.age AS rating_age, " +
         "combined.best_rank, " +
         "COUNT(*) OVER() AS total_count " +
-        "FROM Movie AS m " + 
-        "INNER JOIN AgeRating AS ar ON m.rating = ar.rating_id " +
+        "FROM movie_with_rating AS m " + 
         "INNER JOIN (" +
         "   SELECT movie_id, MIN(rank) as best_rank " +
         "   FROM (" +
