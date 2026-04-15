@@ -99,6 +99,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
 
                 // make parameters easily accessible for the REST resource
                 req.setAttribute("restParameters", restParameters);
+                req.setAttribute("AppUser", loggedUser);
 
                 // dynamically find the constructor
                 Constructor<? extends RestResource> constructor = machedRoute.getResourceClass().getConstructor(HttpServletRequest.class, HttpServletResponse.class, Connection.class);
