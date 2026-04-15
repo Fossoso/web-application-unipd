@@ -40,26 +40,44 @@ async function rentMovie() {
 
 // returns the initialization object for the fetch operation
 function getInitObjForLikeOrWishlist(method) {
+  const token = getCookie('JWT_TOKEN');
+  const headers = {
+    'Accept': 'application/json'
+  };
+
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
+
   // if the movie is not liked or not in the wishlist
   if (method === 'POST') {
     // POST with body
+    headers['Content-Type'] = 'application/json';
     return {
       method: method,
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
+      headers: headers,
       body: JSON.stringify({})
     }
   } else {
     // DELETE without body
     return {
       method: method,
-      headers: {
-        'Accept': 'application/json'
-      }
+      headers: headers
     }
   }
+}
+
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
 }
 
 // dynamically manages "like" or "wishlist" toggle operations

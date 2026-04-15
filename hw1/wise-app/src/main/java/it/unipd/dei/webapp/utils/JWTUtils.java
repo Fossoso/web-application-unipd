@@ -53,6 +53,7 @@ public class JWTUtils {
 
     /**
      * Generates a JWT and sets it in a cookie.
+     * Also sets a non-HttpOnly cookie for JS access if needed.
      *
      * @param user the user for whom the token is generated.
      * @param req the HTTP request.
@@ -62,6 +63,7 @@ public class JWTUtils {
     public static void setJWTCookie(AppUser user, HttpServletRequest req, HttpServletResponse res) throws JOSEException {
         String token = generateToken(user);
 
+        // HttpOnly cookie for server-side security
         Cookie jwtCookie = new Cookie("JWT_TOKEN", token);
         jwtCookie.setHttpOnly(true);
         jwtCookie.setPath(req.getContextPath().isEmpty() ? "/" : req.getContextPath());
@@ -138,6 +140,27 @@ public class JWTUtils {
             LOGGER.error("Error validating JWT: {}", e.getMessage());
         }
         return null;
+    }
+
+    /**
+     * Retrieves the user from the JWT token in the cookies or Authorization header of the given request.
+     *
+     * @param req the HTTP request.
+     * @return the AppUser if a valid token is present, null otherwise.
+     */
+    public static AppUser getUser(HttpServletRequest req) {
+        // 1. Try Authorization header (Bearer token)
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            AppUser user = validateToken(token);
+            if (user != null) {
+                return user;
+            }
+        }
+
+        // 2. Fallback to cookies
+        return getUserFromCookies(req);
     }
 
     /**

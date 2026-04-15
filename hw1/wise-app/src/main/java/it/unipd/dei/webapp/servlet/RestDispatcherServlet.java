@@ -62,8 +62,8 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         res.setContentType(JSON_UTF_8_MEDIA_TYPE);
 
         try {
-            // retrieves the user from the JWT cookie
-            AppUser loggedUser = JWTUtils.getUserFromCookies(req);
+            // retrieves the user from the JWT header (or cookies as fallback)
+            AppUser loggedUser = JWTUtils.getUser(req);
             boolean loggedIn = (loggedUser != null);
 
             // checks if the user is logged in (since our operations are under auth)

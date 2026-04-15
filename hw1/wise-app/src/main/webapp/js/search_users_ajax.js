@@ -28,13 +28,20 @@ function searchUsers(query) {
 
     const url = CONTEXT_PATH + '/rest/profiles?q=' + encodeURIComponent(query);
 
+    // Get the JWT token from the non-HttpOnly cookie
+    const token = getCookie('JWT_TOKEN');
+    const headers = {
+        'Accept': 'application/json'
+    };
+
+    if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+    }
+
     // Using standard fetch for the AJAX request
     fetch(url, {
         method: 'GET',
-        headers: {
-            // AbstractRR requires this header to validate the request!
-            'Accept': 'application/json'
-        }
+        headers: headers
     })
         .then(function (response) {
             if (!response.ok) {
@@ -51,6 +58,19 @@ function searchUsers(query) {
             console.error("Error during user search: " + error);
             resultsContainer.innerHTML = '<p>Network error occurred or no users found.</p>';
         });
+}
+
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
 }
 
 /**

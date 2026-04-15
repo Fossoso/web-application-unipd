@@ -13,17 +13,12 @@ import java.io.IOException;
 public class LogoutServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        HttpSession session = request.getSession(false);
-//        if (session != null) {
-//            session.invalidate();
-//        }
-
-        // Remove JWT Cookie
         Cookie jwtCookie = new Cookie("JWT_TOKEN", "");
         jwtCookie.setHttpOnly(true);
-        jwtCookie.setPath("/");
+        jwtCookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
         jwtCookie.setMaxAge(0);
         response.addCookie(jwtCookie);
+
 
         response.sendRedirect(request.getContextPath() + "/login");
     }
