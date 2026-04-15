@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 
-public final class RentExpirationDAO extends AbstractDAO<Integer> {
+public final class InsertRentExpirationDAO extends AbstractDAO<Integer> {
 
     private static final String STATEMENT =
             "INSERT INTO rent_expiration (rent, expiration, created) VALUES (?, ?, ?) RETURNING id";
@@ -13,7 +13,7 @@ public final class RentExpirationDAO extends AbstractDAO<Integer> {
     private final int rentId;
     private final int days;
 
-    public RentExpirationDAO(final Connection con, final int rentId, final int days) {
+    public InsertRentExpirationDAO(final Connection con, final int rentId, final int days) {
         super(con);
         this.rentId = rentId;
         this.days = days;
