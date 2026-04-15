@@ -62,6 +62,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
             .withReleaseYear(rs.getInt("release_year"))
             .withRunningTime(rs.getInt("running_time"))
             .withAgeRating(new AgeRating(
+              rs.getInt("rating"),
               rs.getString("rating_name"), 
               rs.getString("description"),
               rs.getInt("rating_age")
@@ -73,6 +74,7 @@ public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
             .withAudios(getAudios())
             .withSubtitles(getSubtitles())
             .withCredits(getCredits())
+            .withIsActive(rs.getBoolean("is_active"))
             .build();
 
             LOGGER.info("Movie with ID %d successfully retrieved", id);

@@ -32,7 +32,7 @@ public class Movie extends AbstractResource {
    * The duration of the movie (in minutes)
    */
   private final Integer runningTime;
-  
+
   /**
    * The age classification of the movie
    */
@@ -47,11 +47,16 @@ public class Movie extends AbstractResource {
    * The path of the poster image
    */
   private final String posterPic;
-  
+
   /**
    * The YouTube link of the trailer
    */
   private final String trailer;
+
+  /**
+   * Indicates whether the movie is currently active or available
+   */
+  private final boolean active;
 
   /**
    * The list of genres
@@ -75,8 +80,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Creates a movie with the help of {@link MovieBuilder}.
-   * 
-   * @param builder the builder containing the movie configuration.
+   * * @param builder the builder containing the movie configuration.
    */
   private Movie(MovieBuilder builder) {
     this.id = builder.id;
@@ -88,6 +92,7 @@ public class Movie extends AbstractResource {
     this.basePriceEur = builder.basePriceEur;
     this.posterPic = builder.posterPic;
     this.trailer = builder.trailer;
+    this.active = builder.active;
     this.genres = List.copyOf(builder.genres);
     this.audios = List.copyOf(builder.audios);
     this.subtitles = List.copyOf(builder.subtitles);
@@ -96,8 +101,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the id.
-   * 
-   * @return the id.
+   * * @return the id.
    */
   public Integer getId() {
     return id;
@@ -105,8 +109,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the title.
-   * 
-   * @return the title.
+   * * @return the title.
    */
   public String getTitle() {
     return title;
@@ -114,8 +117,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the synopsis.
-   * 
-   * @return the synopsis.
+   * * @return the synopsis.
    */
   public String getSynopsis() {
     return synopsis;
@@ -123,8 +125,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the release year.
-   * 
-   * @return the release year.
+   * * @return the release year.
    */
   public Integer getReleaseYear() {
     return releaseYear;
@@ -132,17 +133,15 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the running time.
-   * 
-   * @return the running time.
+   * * @return the running time.
    */
   public Integer getRunningTime() {
     return runningTime;
   }
-  
+
   /**
    * Returns the age rating.
-   * 
-   * @return the age rating.
+   * * @return the age rating.
    */
   public AgeRating getAgeRating() {
     return ageRating;
@@ -150,8 +149,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the base price.
-   * 
-   * @return the base price.
+   * * @return the base price.
    */
   public Double getBasePriceEur() {
     return basePriceEur;
@@ -159,26 +157,31 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the poster path.
-   * 
-   * @return the poster path.
+   * * @return the poster path.
    */
   public String getPosterPic() {
     return posterPic;
   }
-  
+
   /**
    * Returns the trailer link.
-   * 
-   * @return the trailer link.
+   * * @return the trailer link.
    */
   public String getTrailer() {
     return trailer;
   }
 
   /**
+   * Checks if the movie is active.
+   * * @return {@code true} if active, {@code false} otherwise.
+   */
+  public boolean isActive() {
+    return active;
+  }
+
+  /**
    * Returns the list of genres.
-   * 
-   * @return the list of genres.
+   * * @return the list of genres.
    */
   public List<Genre> getGenres() {
     return genres;
@@ -186,8 +189,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the list of audio languages.
-   * 
-   * @return the list of audio languages.
+   * * @return the list of audio languages.
    */
   public List<Language> getAudios() {
     return audios;
@@ -195,8 +197,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the list of subtitle languages.
-   * 
-   * @return the list of subtitle languages.
+   * * @return the list of subtitle languages.
    */
   public List<Language> getSubtitles() {
     return subtitles;
@@ -204,8 +205,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns the list of credits.
-   * 
-   * @return the list of credits.
+   * * @return the list of credits.
    */
   public List<Credit> getCredits() {
     return credits;
@@ -214,8 +214,7 @@ public class Movie extends AbstractResource {
 
   /**
    * Returns a movie builder to construct a {@link Movie}.
-   * 
-   * @return a new movie builder instance.
+   * * @return a new movie builder instance.
    */
   public static MovieBuilder builder() {
     return new MovieBuilder();
@@ -234,6 +233,7 @@ public class Movie extends AbstractResource {
     private Double basePriceEur;
     private String posterPic;
     private String trailer;
+    private boolean active;
     private List<Genre> genres = new ArrayList<>();
     private List<Language> audios = new ArrayList<>();
     private List<Language> subtitles = new ArrayList<>();
@@ -247,8 +247,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the unique identifier of the movie.
-     * 
-     * @param id the unique identifier.
+     * * @param id the unique identifier.
      * @return the movie builder itself.
      */
     public MovieBuilder withId(Integer id) {
@@ -258,8 +257,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the title of the movie.
-     * 
-     * @param title the title.
+     * * @param title the title.
      * @return the movie builder itself.
      */
     public MovieBuilder withTitle(String title) {
@@ -269,8 +267,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the plot of the movie.
-     * 
-     * @param synopsis the plot.
+     * * @param synopsis the plot.
      * @return the movie builder itself.
      */
     public MovieBuilder withSynopsis(String synopsis) {
@@ -280,8 +277,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the release year of the movie.
-     * 
-     * @param releaseYear the release year.
+     * * @param releaseYear the release year.
      * @return the movie builder itself.
      */
     public MovieBuilder withReleaseYear(Integer releaseYear) {
@@ -291,8 +287,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the duration of the movie.
-     * 
-     * @param runningTime the duration.
+     * * @param runningTime the duration.
      * @return the movie builder itself.
      */
     public MovieBuilder withRunningTime(Integer runningTime) {
@@ -302,8 +297,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the age classification of the movie.
-     * 
-     * @param ageRating the age classification.
+     * * @param ageRating the age classification.
      * @return the movie builder itself.
      */
     public MovieBuilder withAgeRating(AgeRating ageRating) {
@@ -313,8 +307,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the base price of the movie.
-     * 
-     * @param basePriceEur the base price.
+     * * @param basePriceEur the base price.
      * @return the movie builder itself.
      */
     public MovieBuilder withBasePriceEur(Double basePriceEur) {
@@ -324,8 +317,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the path of the poster image.
-     * 
-     * @param posterPic the poster path.
+     * * @param posterPic the poster path.
      * @return the movie builder itself.
      */
     public MovieBuilder withPosterPic(String posterPic) {
@@ -335,8 +327,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the link of the trailer.
-     * 
-     * @param trailer the trailer link.
+     * * @param trailer the trailer link.
      * @return the movie builder itself.
      */
     public MovieBuilder withTrailer(String trailer) {
@@ -345,9 +336,18 @@ public class Movie extends AbstractResource {
     }
 
     /**
+     * Sets the active status of the movie.
+     * * @param active the active status.
+     * @return the movie builder itself.
+     */
+    public MovieBuilder withIsActive(boolean active) {
+      this.active = active;
+      return this;
+    }
+
+    /**
      * Sets the list of genres.
-     * 
-     * @param genres list of genres.
+     * * @param genres list of genres.
      * @return the movie builder itself.
      */
     public MovieBuilder withGenres(List<Genre> genres) {
@@ -357,8 +357,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the list of audio languages.
-     * 
-     * @param audios the list of audio languages.
+     * * @param audios the list of audio languages.
      * @return the movie builder itself.
      */
     public MovieBuilder withAudios(List<Language> audios) {
@@ -368,8 +367,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the list of subtitle languages.
-     * 
-     * @param subtitles the list of subtitle languages.
+     * * @param subtitles the list of subtitle languages.
      * @return the movie builder itself.
      */
     public MovieBuilder withSubtitles(List<Language> subtitles) {
@@ -379,8 +377,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Sets the list of credits.
-     * 
-     * @param credits the list of credits.
+     * * @param credits the list of credits.
      * @return the movie builder itself.
      */
     public MovieBuilder withCredits(List<Credit> credits) {
@@ -390,8 +387,7 @@ public class Movie extends AbstractResource {
 
     /**
      * Performs field validation and construction.
-     * 
-     * @return a new {@link Movie} instance.
+     * * @return a new {@link Movie} instance.
      */
     public Movie build() {
       /* validation */

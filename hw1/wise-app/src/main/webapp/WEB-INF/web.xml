@@ -222,6 +222,22 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffMovies</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffMoviesServlet</servlet-class>
+    </servlet>
+
+
+    <servlet>
+        <servlet-name>SaveMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffSaveMovieServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeactivateMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeactivateMovieServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>StaffCategoriesServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesServlet</servlet-class>
     </servlet>
@@ -385,6 +401,21 @@
     <servlet-mapping>
         <servlet-name>DeleteLanguage</servlet-name>
         <url-pattern>/auth/staff/languages/delete-language</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffMovies</servlet-name>
+        <url-pattern>/auth/staff/movies</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>SaveMovie</servlet-name>
+        <url-pattern>/auth/staff/movies/save-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeactivateMovie</servlet-name>
+        <url-pattern>/auth/staff/movies/deactivate-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
