@@ -119,6 +119,21 @@ public final class Actions {
    */
   public static final String DELETE_LANGUAGE = "DELETE_LANGUAGE";
 
+  /**
+   * Action for creating a new movie.
+   */
+  public static final String CREATE_MOVIE = "CREATE_MOVIE";
+
+  /**
+   * Action for updating an existing movie.
+   */
+  public static final String EDIT_MOVIE = "EDIT_MOVIE";
+
+  /**
+   * Action for deactivating a movie.
+   */
+  public static final String DEACTIVATE_MOVIE = "DEACTIVATE_MOVIE";
+
   /*
    * Requesting a magic login link
    */

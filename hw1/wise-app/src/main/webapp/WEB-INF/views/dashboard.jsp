@@ -24,6 +24,7 @@
         <a href='<c:url value="/auth/staff/age-ratings"/>'>Age Ratings</a>
         <a href='<c:url value="/auth/staff/languages"/>'>Languages</a>
         <a href='<c:url value="/auth/staff/genres"/>'>Genres</a>
+        <a href='<c:url value="/auth/staff/movies"/>'>Movies</a>
     </div>
 </main>
 
