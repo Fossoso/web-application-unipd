@@ -226,7 +226,6 @@
         <servlet-class>it.unipd.dei.webapp.servlet.StaffMoviesServlet</servlet-class>
     </servlet>
 
-
     <servlet>
         <servlet-name>SaveMovie</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffSaveMovieServlet</servlet-class>
@@ -250,6 +249,11 @@
     <servlet>
         <servlet-name>StaffEditCategoryServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffEditCategoryServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffMovieGenresStatusServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffMovieGenresStatusServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -471,6 +475,11 @@
     <servlet-mapping>
         <servlet-name>StaffEditCategoryServlet</servlet-name>
         <url-pattern>/auth/staff/categories/edit-category</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffMovieGenresStatusServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-genres-to-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

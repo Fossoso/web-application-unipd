@@ -3,7 +3,7 @@ package it.unipd.dei.webapp.resource;
 /**
  * Represents a genre.
  */
-public class Genre extends AbstractResource {
+public class Genre extends Selectable {
   /**
    * The unique identifier of the genre
    */
@@ -21,6 +21,20 @@ public class Genre extends AbstractResource {
    * @param name the name.
    */
   public Genre(Integer id, String name) {
+    super(null);
+    this.id = id;
+    this.name = name;
+  }
+
+  /**
+   * Creates a genre with an associated id.
+   * 
+   * @param id
+   * @param name
+   * @param isSelected
+   */
+  public Genre(Integer id, String name, Boolean isSelected) {
+    super(isSelected);
     this.id = id;
     this.name = name;
   }

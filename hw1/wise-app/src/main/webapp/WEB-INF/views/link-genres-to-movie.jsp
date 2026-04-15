@@ -1,0 +1,57 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <c:import url="include/head.jsp"/>
+    <title>Link Genres to Movie</title>
+</head>
+<body>
+
+<main>
+    <c:import url="include/header.jsp"/>
+    <h2>Link Genres to Movie</h2>
+
+    <c:if test="${not empty message}">
+        <div role="alert" style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
+            <strong><c:out value="${message.message}"/></strong>
+        </div>
+    </c:if>
+
+    <c:choose>
+        <c:when test="${empty genres}">
+            <p>No genres found.</p>
+        </c:when>
+        <c:otherwise>
+            <table border="1" id="genres-table" data-movie-id="${movieId}">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Genre Name</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <c:forEach var="genre" items="${genres}">
+                    <tr class="genre-row" data-genre-id="${genre.id}">
+                        <td><c:out value="${genre.id}"/></td>
+                        <td><strong><c:out value="${genre.name}"/></strong></td>
+                        <td>
+                            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;">
+                                <button type="button" class="action-button" style="color: ${genre.selected ? '#665f5f' : '#000'}; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;">
+                                   <i class="action-icon ${genre.selected ? 'fa-solid fa-circle-minus' : 'fa-solid fa-circle-plus'}" data-type="action-icon" data-value="${genre.selected}"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </c:otherwise>
+    </c:choose>
+</main>
+<c:import url="include/toast.jsp"/>
+<script type="text/javascript" src='<c:url value="/js/link_genres_to_movie.js"/>'></script>
+</body>
+</html>

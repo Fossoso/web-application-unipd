@@ -65,6 +65,17 @@ public final class Actions {
   public static final String REMOVE_LIKE_FROM_MOVIE = "REMOVE_LIKE_FROM_MOVIE";
 
   /**
+   * Add a genre to a movie
+   */
+  public static final String ADD_GENRE_TO_MOVIE = "ADD_GENRE_TO_MOVIE";
+
+  /**
+   * Remove a genre from a movie
+   */
+  public static final String REMOVE_GENRE_FROM_MOVIE = "REMOVE_GENRE_FROM_MOVIE";
+  
+
+  /**
    * Creation of a new worker (actor/director)
    */
   public static final String CREATE_WORKER = "CREATE_WORKER";
