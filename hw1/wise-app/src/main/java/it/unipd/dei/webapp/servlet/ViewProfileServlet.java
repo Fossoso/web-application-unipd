@@ -2,18 +2,16 @@ package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetProfileByIDDAO;
 import it.unipd.dei.webapp.database.GetRefundableAmountsByUserDAO;
-import it.unipd.dei.webapp.database.GetRentsByUserDAO;
-import it.unipd.dei.webapp.database.LoginDAO;
+import it.unipd.dei.webapp.database.GetRentalsByUserDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Rent;
+import it.unipd.dei.webapp.resource.Rental;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -88,7 +86,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     LOGGER.info("Profile for user %s (ID %d) successfully loaded.", profile.getEmail(), value);
 
                     // get all the rents for the user
-                    List<Rent> rents = new GetRentsByUserDAO(getConnection(), value).access().getOutputParam();
+                    List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), value).access().getOutputParam();
 
                     // get the refund status of each rent
                     Map<Integer, Double> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), value).access().getOutputParam();
@@ -96,7 +94,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
 
                     req.setAttribute("AppUser", profile);
-                    req.setAttribute("rents", rents);
+                    req.setAttribute("rentals", rentals);
                     req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
                     return; // Added return to prevent double forward
                 } catch (NumberFormatException e) {
@@ -111,10 +109,10 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
 
             // Get the rentals history for the user
-            List<Rent> rents = new GetRentsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
+            List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
 
             req.setAttribute("AppUser", currentUser);
-            req.setAttribute("rents", rents);
+            req.setAttribute("rentals", rentals);
             req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unable to load user profile: unexpected error occurred.", e);

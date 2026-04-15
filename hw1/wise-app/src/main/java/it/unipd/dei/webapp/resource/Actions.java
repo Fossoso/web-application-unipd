@@ -155,6 +155,11 @@ public final class Actions {
   public static final String EDIT_CATEGORY = "EDIT_CATEGORY";
 
   /**
+   * Searching for rentals by a text
+   */
+  public static final String SEARCH_RENTS_BY_TEXT = "SEARCH_RENTS_BY_TEXT";
+
+  /**
    * This class can be neither instantiated nor sub-classed.
    */
   private Actions() {

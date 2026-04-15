@@ -73,7 +73,7 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
 
         m = new Message("Movie successfully retrieved.");
 
-        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b. Has active rent: %b.", movieId, isLiked, isInWishlist, (activeRentExpiration != null));
+        LOGGER.info("Movie successfully searched by ID %d. Is liked: %b. Is in wishlist: %b. Has active rent: %b.", movieId, isLiked, (activeRentExpiration != null));
       }
     } catch(NumberFormatException ex) {
       // "E100" = validation error

@@ -1,0 +1,110 @@
+document.getElementById('searchInput').addEventListener('input', handleTyping);
+document.getElementById('checkEmail').addEventListener('change', handleTyping);
+document.getElementById('checkTitle').addEventListener('change', handleTyping);
+
+let typingTimer;
+let doneTypingInterval = 300;
+
+/**
+ * Handles the typing event in the search input field.
+ * Implements a debounce mechanism to avoid excessive API calls.
+ */
+function handleTyping() {
+    const query = document.getElementById('searchInput').value;
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(function () {
+        searchRents(query);
+    }, doneTypingInterval);
+}
+
+/**
+ * Searches for rentals by sending an AJAX request to the REST API.
+ *
+ * @param {string} query The search query.
+ */
+function searchRents(query) {
+
+    const searchEmail = document.getElementById('checkEmail').checked;
+    const searchTitle = document.getElementById('checkTitle').checked;
+
+    // check that at least one of the two checkbox should be checked
+    if (!searchEmail && !searchTitle) {
+        document.getElementById('resultsContainer').innerHTML = '<p>Check at least one option for searching.</p>';
+        return;
+    }
+
+    const resultsContainer = document.getElementById('resultsContainer');
+    resultsContainer.innerHTML = '<p>Loading...</p>';
+
+    const url = CONTEXT_PATH + '/rest/rentals?q=' + encodeURIComponent(query)+
+        '&searchEmail=' + searchEmail +
+        '&searchTitle=' + searchTitle;
+
+    fetch(url, {
+        method: 'GET',
+        headers: {
+            // AbstractRR requires this header to validate the request!
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => response.json())
+        .then(data => {
+            renderResults(data['resource-list']);
+        })
+        .catch(error => {
+            resultsContainer.innerHTML = '<p>Error loading rentals.</p>';
+        });
+}
+
+/**
+ * Renders the search results in a table.
+ *
+ * @param {Array} rents The list of users to render.
+ */
+function renderResults(rents) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    resultsContainer.innerHTML = '';
+
+    if (!rents || rents.length === 0) {
+        resultsContainer.innerHTML = '<p>No rentals found.</p>';
+        return;
+    }
+
+    const table = document.createElement('table');
+    table.setAttribute('border', '1');
+
+    // Header for Rent
+    const headers = ['ID', 'User Email', 'First Name', 'Last Name', 'Movie Title', 'Checkout'];
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    headers.forEach(text => {
+        const th = document.createElement('th');
+        th.textContent = text;
+        headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    // Loop through the rents array
+    rents.forEach(rent => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+            <td>${rent.id}</td>
+            <td>${rent.email}</td>
+            <td>${rent.firstName}</td>
+            <td>${rent.lastName}</td>
+            <td>${rent.movieTitle}</td>
+            <td>${rent.checkout ? new Date(rent.checkout).toLocaleString() : ''}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    resultsContainer.appendChild(table);
+}
+
+console.info("Initial load of users catalog.");
+searchUsers('');

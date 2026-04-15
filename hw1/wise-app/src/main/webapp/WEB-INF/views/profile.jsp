@@ -57,7 +57,7 @@
     <h3>Rentals History</h3>
 
     <c:choose>
-        <c:when test="${empty rents}">
+        <c:when test="${empty rentals}">
             <p>No rentals yet.</p>
         </c:when>
         <c:otherwise>
@@ -72,7 +72,7 @@
                     <th>Refunded</th> </tr>
                 </thead>
                 <tbody>
-                <c:forEach var="rent" items="${rents}">
+                <c:forEach var="rent" items="${rentals}">
 
                     <c:set var="maxRefundable" value="${refundableAmounts[rent.id]}" />
 
