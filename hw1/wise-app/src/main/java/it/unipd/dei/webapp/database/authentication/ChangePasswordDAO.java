@@ -1,5 +1,6 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import java.sql.*;
 
@@ -26,12 +27,12 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
             "JOIN userrole r ON u.role = r.id;";
 
     /**
-     * The ID of the user to be updated.
+     * The ID of the user whose password is to be updated.
      */
     private final int id;
 
     /**
-     * The new password of the user.
+     * The new password for the user.
      */
     private final String password;
 
@@ -69,6 +70,9 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
             }
         } catch (SQLException e) {
             LOGGER.error("Unable to update password for user ID: %d", id, e);
+            throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while updating password for user ID: %d", id, e);
             throw e;
         }
     }

@@ -1,13 +1,12 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Searches for a user in the database by their email address.
@@ -66,6 +65,9 @@ public final class SearchUserByEmailDAO extends AbstractDAO<AppUser> {
         } catch (SQLException e) {
             LOGGER.error("Unable to search for user with email: %s", email, e);
             throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while searching for user with email: %s", email, e);
+            throw new SQLException(e);
         }
 
         this.outputParam = retrievedUser;

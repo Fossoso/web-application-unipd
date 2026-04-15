@@ -1,18 +1,15 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.GetProfileByIDDAO;
+import it.unipd.dei.webapp.database.authentication.GetProfileByIDDAO;
 import it.unipd.dei.webapp.database.GetRentsByUserDAO;
-import it.unipd.dei.webapp.database.LoginDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Rent;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 /**

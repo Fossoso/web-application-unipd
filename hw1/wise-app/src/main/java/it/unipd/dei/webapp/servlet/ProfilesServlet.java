@@ -1,13 +1,12 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.GetAllProfilesDAO;
+import it.unipd.dei.webapp.database.authentication.GetAllProfilesDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;

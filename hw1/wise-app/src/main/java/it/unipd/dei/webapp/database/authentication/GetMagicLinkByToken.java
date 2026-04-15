@@ -1,5 +1,6 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.MagicLink;
 
 import java.sql.*;
@@ -59,6 +60,9 @@ public class GetMagicLinkByToken extends AbstractDAO<MagicLink> {
             this.outputParam = returning;
         } catch (SQLException e) {
             LOGGER.error("Unable to retrieve magic link for token: %s", token, e);
+            throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while retrieving magic link for token: %s", token, e);
             throw e;
         }
     }

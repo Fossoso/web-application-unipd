@@ -1,6 +1,7 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 
 import java.sql.Connection;
@@ -66,6 +67,9 @@ public final class GetProfileByIDDAO extends AbstractDAO<AppUser> {
         } catch (SQLException e) {
             LOGGER.error("Unable to retrieve user profile for ID: %d", ID, e);
             throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while retrieving user profile for ID: %d", ID, e);
+            throw new SQLException(e);
         }
 
         this.outputParam = returningUser;
