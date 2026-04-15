@@ -48,27 +48,27 @@
 
     <servlet>
         <servlet-name>Login</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.LoginServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.LoginServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>MagicLinkRequestServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.MagicLinkRequestServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.MagicLinkRequestServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>MagicLinkValidationServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.MagicLinkValidationServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.MagicLinkValidationServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Logout</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.LogoutServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.LogoutServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Register</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.RegisterServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.RegisterServlet</servlet-class>
     </servlet>
 
     <servlet>
