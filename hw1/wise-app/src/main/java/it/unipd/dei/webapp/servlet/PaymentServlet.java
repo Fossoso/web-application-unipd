@@ -1,9 +1,9 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.RentDAO;
-import it.unipd.dei.webapp.database.RentExpirationDAO;
+import it.unipd.dei.webapp.database.InsertRentDAO;
+import it.unipd.dei.webapp.database.InsertRentExpirationDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
-import it.unipd.dei.webapp.database.TransactionDAO;
+import it.unipd.dei.webapp.database.InsertTransactionDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
@@ -106,9 +106,9 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             double serverCalculatedTotal = movie.getBasePriceEur() * days;
 
             // insert in 'rent', 'rent_expiration' and 'transaction' table
-            int rentId = new RentDAO(getConnection(), userId, movieId).access().getOutputParam();
-            int rentExpirationId = new RentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
-            new TransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
+            int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();
+            int rentExpirationId = new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
+            new InsertTransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
 
             // send the email to the user as confirmation of its rent
             //EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");
