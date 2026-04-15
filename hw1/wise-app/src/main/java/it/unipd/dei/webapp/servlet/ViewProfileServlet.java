@@ -1,6 +1,7 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetProfileByIDDAO;
+import it.unipd.dei.webapp.database.GetRefundableAmountsByUserDAO;
 import it.unipd.dei.webapp.database.GetRentsByUserDAO;
 import it.unipd.dei.webapp.database.LoginDAO;
 import it.unipd.dei.webapp.resource.AppUser;
@@ -14,6 +15,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Displays the profile of a user.
@@ -87,6 +89,10 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
                     // get all the rents for the user
                     List<Rent> rents = new GetRentsByUserDAO(getConnection(), value).access().getOutputParam();
+
+                    // get the refund status of each rent
+                    Map<Integer, Double> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), value).access().getOutputParam();
+                    req.setAttribute("refundableAmounts", refundableAmounts);
 
 
                     req.setAttribute("AppUser", profile);

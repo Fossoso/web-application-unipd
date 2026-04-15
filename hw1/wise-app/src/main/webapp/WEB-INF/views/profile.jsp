@@ -69,22 +69,40 @@
                     <th>Checkout</th>
                     <th>Expiration</th>
                     <th>Active</th>
-                </tr>
+                    <th>Refunded</th> </tr>
                 </thead>
                 <tbody>
                 <c:forEach var="rent" items="${rents}">
+
+                    <c:set var="maxRefundable" value="${refundableAmounts[rent.id]}" />
+
                     <tr>
                         <td><c:out value="${rent.id}"/></td>
                         <td><c:out value="${rent.movieTitle}"/></td>
                         <td><c:out value="${rent.checkout}"/></td>
                         <td><c:out value="${rent.expiration}"/></td>
                         <td><c:out value="${rent.active}"/></td>
+
+                        <td>
+                            <c:choose>
+                                <c:when test="${maxRefundable <= 0.0}">Yes</c:when>
+                                <c:otherwise>No</c:otherwise>
+                            </c:choose>
+                        </td>
                     </tr>
                 </c:forEach>
                 </tbody>
             </table>
         </c:otherwise>
     </c:choose>
+
+    <hr>
+
+    <h3>Refunds</h3>
+    <p>
+        Do you need a refund?<br>
+        Write an email to <a href="mailto:admin@wise.com">admin@wise.com</a> specifying the rental ID and your motivations for the request.
+    </p>
 
     <hr>
 
