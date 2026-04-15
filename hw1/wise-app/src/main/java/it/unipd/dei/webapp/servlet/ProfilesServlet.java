@@ -20,14 +20,13 @@ public class ProfilesServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        // check that the useRole is not a normal user
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        // check that the user is logged in and has appropriate role
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
         if (loggedUser.getUserRole().getId() < 1) {
             res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
             return;

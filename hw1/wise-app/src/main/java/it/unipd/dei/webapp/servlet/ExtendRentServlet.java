@@ -24,8 +24,8 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         // check the authentication
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
@@ -79,14 +79,13 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
         try {
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
             int movieId = Integer.parseInt(req.getParameter("movieId"));
             int days = Integer.parseInt(req.getParameter("days"));

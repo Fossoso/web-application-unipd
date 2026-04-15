@@ -8,11 +8,14 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.GetTrendingMoviesDAO;
 import it.unipd.dei.webapp.resource.Actions;
+import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -34,10 +37,9 @@ public final class HomeServlet extends AbstractDatabaseServlet {
    */
   public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
     // check if the user is already logged in: if so, I don't want him to see the welcome page
-    HttpSession session = req.getSession(false);
-    boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+    AppUser loggedUser = JWTUtils.getUserFromCookies(req);
 
-    if (loggedIn) {
+    if (loggedUser != null) {
       res.sendRedirect(req.getContextPath() + "/auth/catalog");
       return;
     }

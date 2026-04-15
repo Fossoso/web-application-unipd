@@ -5,6 +5,7 @@ import it.unipd.dei.webapp.database.RegisterDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,9 +27,9 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        HttpSession session = request.getSession(false);
+        AppUser loggedUser = JWTUtils.getUserFromCookies(request);
 
-        boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+        boolean loggedIn = (loggedUser != null);
 
         if (loggedIn) {
             response.sendRedirect(request.getContextPath() + "/auth/profile");
@@ -76,9 +77,12 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
                 }
                 req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
             } else {
-                HttpSession session = req.getSession();
-                session.setAttribute("AppUser", registeredUser);
-                res.sendRedirect(req.getContextPath() + "/auth/auth.jsp");
+                try {
+                    JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/auth.jsp");
+                } catch (Exception e) {
+                    LOGGER.error("Unable to generate JWT after registration.", e);
+                    res.sendRedirect(req.getContextPath() + "/login");
+                }
             }
 
         } catch (SQLException e) {

@@ -4,6 +4,7 @@ import it.unipd.dei.webapp.database.LoginDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,9 +19,9 @@ public class LoginServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        HttpSession session = request.getSession(false);
+        AppUser loggedUser = JWTUtils.getUserFromCookies(request);
 
-        boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+        boolean loggedIn = (loggedUser != null);
 
         if (loggedIn) {
             response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");
@@ -48,9 +49,13 @@ public class LoginServlet extends AbstractDatabaseServlet {
 //                res.sendRedirect(req.getContextPath() + "/login.jsp?error=true");
                 req.getRequestDispatcher("/WEB-INF/views/login.jsp?error=true").forward(req, res);
             } else {
-                HttpSession session = req.getSession();
-                session.setAttribute("AppUser", loggedUser);
-                res.sendRedirect(req.getContextPath() + "/auth/profile");
+                try {
+                    JWTUtils.setJWTCookieAndRedirect(loggedUser, req, res, req.getContextPath() + "/auth/profile");
+                } catch (Exception e) {
+                    LOGGER.error("Unable to generate JWT.", e);
+                    req.setAttribute("message", new Message("An error occurred while generating the authentication token.", "E500", e.getMessage()));
+                    req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
+                }
             }
         } catch (SQLException e) {
             LOGGER.error("Unable to login user.", e);

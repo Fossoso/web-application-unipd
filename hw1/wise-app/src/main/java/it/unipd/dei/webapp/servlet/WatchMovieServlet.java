@@ -37,15 +37,14 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        // ensure the user has an active session
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        // ensure the user is authenticated via JWT
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
         try {
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
 
             // extract the movie ID from the RESTful path

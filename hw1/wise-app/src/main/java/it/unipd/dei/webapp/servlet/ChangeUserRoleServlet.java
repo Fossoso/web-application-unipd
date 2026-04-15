@@ -23,7 +23,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
             if (!verifyAdminAccess(req, res)) return;
 
             int targetUserId = extractUserId(req.getRequestURI());
-            AppUser loggedUser = (AppUser) req.getSession().getAttribute("AppUser");
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
             if (targetUserId == loggedUser.getId()) {
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, "Action denied: You cannot change your own role.");
@@ -51,7 +51,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
             if (!verifyAdminAccess(req, res)) return;
 
             int targetUserId = extractUserId(req.getRequestURI());
-            AppUser loggedUser = (AppUser) req.getSession().getAttribute("AppUser");
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
             if (targetUserId == loggedUser.getId()) {
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, "Action denied: You cannot change your own role.");
@@ -81,13 +81,12 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
 
     private boolean verifyAdminAccess(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return false;
         }
 
-        AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
         if (loggedUser.getUserRole().getId() != 2) { // 2 = Admin
             res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
             return false;

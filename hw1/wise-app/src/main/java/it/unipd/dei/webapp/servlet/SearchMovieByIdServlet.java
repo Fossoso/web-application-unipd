@@ -52,8 +52,8 @@ public final class SearchMovieByIdServlet extends AbstractDatabaseServlet {
       // retrieves the request parameter
       movieId = Integer.parseInt(req.getParameter("id"));
 
-      // gets the user ID from the session
-      final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
+      // gets the user ID from the request attribute (set by AuthFilter)
+      final AppUser user = (AppUser) req.getAttribute("AppUser");
       final int userId = user.getId();
 
       // perform the operation on the database

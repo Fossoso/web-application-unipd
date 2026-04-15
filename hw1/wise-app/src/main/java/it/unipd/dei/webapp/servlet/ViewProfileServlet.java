@@ -40,9 +40,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
         LOGGER.info("Accessing profile view.");
 
         try {
-            HttpSession session = req.getSession(false);
+            AppUser currentUser = (AppUser) req.getAttribute("AppUser");
 
-            if (session == null || session.getAttribute("AppUser") == null) {
+            if (currentUser == null) {
                 LOGGER.warn("Unauthorized access attempt to profile view. No session or AppUser found.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
@@ -51,7 +51,6 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             String pathInfo = req.getPathInfo();
 
             if (pathInfo != null && !pathInfo.equals("/")) {
-                AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
                 // Check if the user is authorized to view other profiles (role ID >= 1)
                 if (currentUser.getUserRole().getId() < 1) {
@@ -101,7 +100,6 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             }
 
             // Default: show personal profile
-            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
             LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
 
             // Get the rentals history for the user

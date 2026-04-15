@@ -10,9 +10,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 
+import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.rest.*;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -60,9 +62,9 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         res.setContentType(JSON_UTF_8_MEDIA_TYPE);
 
         try {
-            // retrieves the user session and state
-            HttpSession session = req.getSession(false);
-            boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+            // retrieves the user from the JWT cookie
+            AppUser loggedUser = JWTUtils.getUserFromCookies(req);
+            boolean loggedIn = (loggedUser != null);
 
             // checks if the user is logged in (since our operations are under auth)
             if (!loggedIn) {

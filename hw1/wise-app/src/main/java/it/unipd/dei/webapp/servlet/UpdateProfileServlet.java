@@ -4,6 +4,7 @@ import it.unipd.dei.webapp.database.UpdateProfileDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -37,14 +38,12 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
         LOGGER.info("Starting profile update.");
 
         try {
-            HttpSession session = req.getSession(false);
-            if (session == null || session.getAttribute("AppUser") == null) {
+            AppUser currentUser = (AppUser) req.getAttribute("AppUser");
+            if (currentUser == null) {
                 LOGGER.warn("User not logged in, but tried to update profile.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
-
-            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
             String idString = req.getParameter("id");
             String firstName = req.getParameter("firstName");
@@ -82,11 +81,6 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                 AppUser updatedUser = new UpdateProfileDAO(con, id, firstName.trim(), lastName.trim()).access().getOutputParam();
 
                 if (updatedUser != null) {
-                    // Se l'utente ha aggiornato se stesso, aggiorniamo la sessione
-                    if (currentUser.getId() == id) {
-                        session.setAttribute("AppUser", updatedUser);
-                    }
-
                     LOGGER.info("Profile for user with ID %d successfully updated.", id);
 
                     // Redirect back to profile view (the specific profile if it's not the current user)
@@ -94,6 +88,18 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                     if (currentUser.getId() != id) {
                         redirectUrl += "/" + id;
                     }
+
+                    // Se l'utente ha aggiornato se stesso, emettiamo un nuovo JWT e reindirizziamo
+                    if (currentUser.getId() == id) {
+                        try {
+                            JWTUtils.setJWTCookieAndRedirect(updatedUser, req, res, redirectUrl);
+                            return; // Importante per non fare un secondo redirect sotto
+                        } catch (Exception e) {
+                            LOGGER.error("Unable to generate JWT after profile update.", e);
+                            // Se fallisce il JWT, proviamo comunque il redirect normale
+                        }
+                    }
+
                     res.sendRedirect(redirectUrl);
                 } else {
                     LOGGER.warn("Failed to update profile for user ID %d.", id);

@@ -13,7 +13,7 @@
     <a href='<c:url value="/auth/wishlist"/>' style="text-decoration: none; color: #000;">
       <i class="fa-regular fa-heart"></i>
     </a>
-    <c:if test="${sessionScope.AppUser.userRole.id >= 1}">
+    <c:if test="${AppUser.userRole.id >= 1}">
       <a href='<c:url value="/auth/staff/dashboard"/>' style="text-decoration: none; color: #000;">Dashboard</a>
     </c:if>
     <a href='<c:url value="/auth/profile"/>' style="text-decoration: none; color: #000;">Profile</a>

@@ -6,6 +6,7 @@ import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.MagicLink;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -62,11 +63,10 @@ public class MagicLinkValidationServlet extends AbstractDatabaseServlet {
                 req.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(req, res);
             } else {
                 LOGGER.info("Magic link valid for user ID: %d. Logging in.", magicLink.getUser_id());
-                HttpSession session = req.getSession();
                 AppUser loggedUser = new GetProfileByIDDAO(getConnection(), magicLink.getUser_id()).access().getOutputParam();
-                session.setAttribute("AppUser", loggedUser);
+
                 LOGGER.info("User %s successfully logged in via magic link.", loggedUser.getEmail());
-                res.sendRedirect(req.getContextPath() + "/auth/profile");
+                JWTUtils.setJWTCookieAndRedirect(loggedUser, req, res, req.getContextPath() + "/auth/profile");
             }
         } catch (SQLException e) {
             LOGGER.error("Database error during magic link validation.", e);

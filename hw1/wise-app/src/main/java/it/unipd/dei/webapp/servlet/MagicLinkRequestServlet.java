@@ -6,6 +6,7 @@ import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.utils.EmailSender;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -41,9 +42,9 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing passwordless login form.");
 
         try {
-            HttpSession session = request.getSession(false);
+            AppUser loggedUser = JWTUtils.getUserFromCookies(request);
 
-            boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+            boolean loggedIn = (loggedUser != null);
 
             if (loggedIn) {
                 response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");
