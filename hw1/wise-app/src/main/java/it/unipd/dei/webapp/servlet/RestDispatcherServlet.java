@@ -10,14 +10,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.rest.*;
 import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 /**
  * Dispatches HTTP requests to the proper {@link RestResource} based on the URI and method.

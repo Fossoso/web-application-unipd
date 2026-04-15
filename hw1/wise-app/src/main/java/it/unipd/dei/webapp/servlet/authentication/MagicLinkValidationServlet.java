@@ -2,9 +2,9 @@ package it.unipd.dei.webapp.servlet.authentication;
 
 import it.unipd.dei.webapp.database.authentication.GetMagicLinkByToken;
 import it.unipd.dei.webapp.database.authentication.GetProfileByIDDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.MagicLink;
+import it.unipd.dei.webapp.resource.authentication.MagicLink;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.JWTUtils;

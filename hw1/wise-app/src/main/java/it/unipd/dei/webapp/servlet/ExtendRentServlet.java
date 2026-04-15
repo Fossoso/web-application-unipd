@@ -4,14 +4,13 @@ import it.unipd.dei.webapp.database.InsertRentDAO;
 import it.unipd.dei.webapp.database.InsertRentExpirationDAO;
 import it.unipd.dei.webapp.database.InsertTransactionDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;

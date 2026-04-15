@@ -1,7 +1,7 @@
 package it.unipd.dei.webapp.database.authentication;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import java.sql.*;
 
 /**

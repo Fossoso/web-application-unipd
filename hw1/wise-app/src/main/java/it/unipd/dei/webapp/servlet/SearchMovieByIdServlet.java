@@ -10,7 +10,7 @@ import it.unipd.dei.webapp.database.CheckLikeDAO;
 import it.unipd.dei.webapp.database.CheckWishlistDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;

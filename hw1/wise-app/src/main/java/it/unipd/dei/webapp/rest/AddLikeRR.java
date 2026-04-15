@@ -7,7 +7,7 @@ import java.util.Map;
 
 import it.unipd.dei.webapp.database.AddLikeDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.http.HttpServletRequest;

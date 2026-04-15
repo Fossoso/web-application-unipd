@@ -2,7 +2,7 @@ package it.unipd.dei.webapp.servlet.authentication;
 
 import it.unipd.dei.webapp.database.authentication.CreateMagiclinkDao;
 import it.unipd.dei.webapp.database.authentication.SearchUserByEmailDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
