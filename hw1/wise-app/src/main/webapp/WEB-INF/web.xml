@@ -237,6 +237,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffToggleCategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffToggleCategoryServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>StaffCategoriesServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesServlet</servlet-class>
     </servlet>
@@ -436,6 +441,11 @@
     <servlet-mapping>
         <servlet-name>DeactivateMovie</servlet-name>
         <url-pattern>/auth/staff/movies/deactivate-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffToggleCategoryServlet</servlet-name>
+        <url-pattern>/auth/staff/categories/toggle-category</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

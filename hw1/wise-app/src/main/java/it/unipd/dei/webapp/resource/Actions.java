@@ -154,6 +154,11 @@ public final class Actions {
    */
   public static final String DEACTIVATE_MOVIE = "DEACTIVATE_MOVIE";
 
+  /**
+   * Toggle a category.
+   */
+  public static final String TOGGLE_CATEGORY = "TOGGLE_CATEGORY";
+
   /*
    * Requesting a magic login link
    */
