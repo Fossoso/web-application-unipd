@@ -9,7 +9,7 @@ import java.sql.SQLException;
  */
 public final class RemoveGenreFromMovieDAO extends AbstractDAO<Boolean> {
   /**
-   * The SQL statement to be executed
+   * The SQL statement to be executed.
    */
   private static final String STATEMENT = "DELETE FROM HasGenre WHERE movie_id = ? AND genre_id = ?";
 
@@ -24,11 +24,11 @@ public final class RemoveGenreFromMovieDAO extends AbstractDAO<Boolean> {
   private final int genreId;
 
   /**
-   * Creates a new object to remove a movie from the wishlist.
+   * Creates a new object to remove a genre from a movie.
    * 
    * @param con the database connection.
-   * @param userId the unique identifier of the user.
    * @param movieId the unique identifier of the movie.
+   * @param genreId the unique identifier of the genre. 
    */
   public RemoveGenreFromMovieDAO(final Connection con, final int movieId, final int genreId) {
     super(con);
@@ -48,9 +48,10 @@ public final class RemoveGenreFromMovieDAO extends AbstractDAO<Boolean> {
 
       if (rows > 0) {
         outputParam = true;
-        LOGGER.info("Genre %d successfully removed from the movie %d.", genreId, movieId);
+        LOGGER.info("Genre %d successfully removed from movie %d.", genreId, movieId);
       } else {
         outputParam = false;
+        LOGGER.warn("Failed to remove genre %d from movie %d.", genreId, movieId);
       }
     }
   }

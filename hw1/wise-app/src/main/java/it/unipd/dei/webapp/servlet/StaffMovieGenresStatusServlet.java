@@ -1,10 +1,10 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.GetAllGenresDAO;
-import it.unipd.dei.webapp.database.GetMovieGenresStatusDAO;
+import it.unipd.dei.webapp.database.GetMovieGenresWithStatusDAO;
 import it.unipd.dei.webapp.resource.Genre;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.Selectable;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Manages the retrieval and display of genres.
+ * Manages the retrieval and display of all genres, with their selection status.
  * Access is restricted to staff and administrators.
  */
 public class StaffMovieGenresStatusServlet extends AbstractDatabaseServlet {
@@ -30,7 +30,7 @@ public class StaffMovieGenresStatusServlet extends AbstractDatabaseServlet {
             movieId = Integer.parseInt(req.getParameter("id"));
 
             // Database Access: Fetch the genres
-            List<Genre> genres = new GetMovieGenresStatusDAO(getConnection(), movieId).access().getOutputParam();
+            List<Selectable<Genre>> genres = new GetMovieGenresWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
             // Success: set attributes and forward to the view
             req.setAttribute("movieId", movieId);

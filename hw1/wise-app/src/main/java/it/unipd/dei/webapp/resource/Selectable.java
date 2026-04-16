@@ -1,28 +1,49 @@
 package it.unipd.dei.webapp.resource;
 
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
+
 /**
- * An abstract resource that adds a selection state.
+ * Represents a resource with a selection status.
  */
-public class Selectable extends AbstractResource {
+public class Selectable<T extends Resource> extends AbstractResource {
 
-    /**
-     * The selection state of the resource.
-     */
-    protected final Boolean isSelected;
+  /**
+   * The selectable resource
+   */
+  @JsonUnwrapped
+  private final T resource;
 
-    /**
-     * Initializes the selectable resource.
-     * @param selected the selection state.
-     */
-    public Selectable(final Boolean isSelected) {
-      this.isSelected = isSelected;
-    }
+  /**
+   * The selection status of the resource.
+   */
+  protected final boolean isSelected;
 
-    /**
-     * Checks if the resource is selected.
-     * @return {@code true} if selected, {@code false} otherwise.
-     */
-    public final Boolean getSelected() {
-      return isSelected;
-    }
+  /**
+   * Creates a selectable resource.
+   * 
+   * @param resource the resource.
+   * @param isSelected the selection status.
+   */
+  public Selectable(final T resource, final boolean isSelected) {
+    this.resource = resource;
+    this.isSelected = isSelected;
+  }
+
+  /**
+   * Returns the resource.
+   * 
+   * @return the resource.
+   */
+  public final T getResource() {
+    return resource;
+  }
+
+  /**
+   * Checks if the resource is selected.
+   * 
+   * @return {@code true} if selected, {@code false} otherwise.
+   */
+  public final boolean isSelected() {
+    return isSelected;
+  }
 }

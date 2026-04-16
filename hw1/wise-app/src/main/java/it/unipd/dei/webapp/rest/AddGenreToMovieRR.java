@@ -7,7 +7,6 @@ import java.util.Map;
 
 import it.unipd.dei.webapp.database.AddGenreToMovieDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,6 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * A REST resource to add a genre to a movie.
  */
 public class AddGenreToMovieRR extends AbstractRR {
+  
   /**
    * Creates a new REST resource to add a genre to a movie.
    * 

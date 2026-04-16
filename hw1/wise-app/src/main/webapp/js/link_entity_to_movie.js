@@ -1,24 +1,24 @@
 
 document.addEventListener('DOMContentLoaded', function() {
-  const genresTable = document.getElementById('genres-table');
-  if (genresTable) {
-    genresTable.addEventListener('click', handleGenresTableClick);
-    console.log("Event listener added to Genres Table.");
+  const entityTable = document.getElementById('entity-table');
+  if (entityTable) {
+    entityTable.addEventListener('click', handleEntityTableClick);
+    console.log("Event listener added to Entity Table.");
   }
 });
 
 // Handle clicks in the table
-function handleGenresTableClick(event) {
+function handleEntityTableClick(event) {
   const target = event.target;
-  // Check if the action add/delete button has been clicked
+  // Check if the add/delete button has been clicked
   if (target.closest('.action-button')) {
-    toggleGenres(event);
+    toggleEntity(event);
   }
 }
 
 // returns the initialization object for the fetch operation
-function getInitObjForToggleGenres(method) {
-  // if the genre is associated or not with the movie
+function getInitObjForToggleEntity(method) {
+  // if the entity is associated or not with the movie
   if (method === 'POST') {
     // POST with body
     return {
@@ -40,12 +40,13 @@ function getInitObjForToggleGenres(method) {
   }
 }
 
-async function toggleGenres(event) {
+// manages the toggle operation
+async function toggleEntity(event) {
   const target = event.target;
   const button = target.closest('.action-button');
+  const table = document.getElementById('entity-table');
+  const row = button.closest('.entity-row'); 
   const icon = button.querySelector('[data-type="action-icon"]');
-  const genresTable = document.getElementById('genres-table');
-  const genreRow = button.closest('.genre-row'); 
 
   // Guard Clause: avoid repeated requests without control
   if (button.disabled) return;
@@ -56,57 +57,44 @@ async function toggleGenres(event) {
   icon.style.opacity = '0.5';
 
   // get movie ID for request
-  const movieId = genresTable.dataset.movieId;
+  const movieId = table.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
-  // get genre ID for request
-  const genreId = genreRow.dataset.genreId;
-  console.log(`Genre ID: ${genreId}.`);
+  const entityType = table.dataset.entityType;
 
-  // dynamically choose the URL to make the request to
-  const url = (icon.dataset.value === 'false')
-    ? `/rest/movie/${movieId}/genre/${genreId}`
-    : `/rest/movie/${movieId}/genre/${genreId}`;
+  // get entity ID for request
+  const entityId = row.dataset.entityId;
+  console.log(`${entityType.charAt(0).toUpperCase() + entityType.slice(1)} ID: ${entityId}.`);
+
+  const url = `/rest/movie/${movieId}/${entityType}/${entityId}`;
   console.log(`Request URL: ${url}.`);
 
+  const isLinked = icon.dataset.value === 'true';
+
   // POST to add, DELETE to remove
-  const method = (icon.dataset.value === 'false') ? 'POST' : 'DELETE';
+  const method = !isLinked ? 'POST' : 'DELETE';
 
   try {
     console.log(`Performing the HTTP ${method} request.`);
     
     // send an HTTP request
-    const response = await fetch(url, getInitObjForToggleGenres(method));
+    const response = await fetch(url, getInitObjForToggleEntity(method));
     // read the contents of the server response
     const result = await response.json(); 
-    // get the 'toast' element to display the message
-    const toast = document.getElementById('toast');
 
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-      console.log(result);
-      toast.textContent = result.message;
-      toast.style.backgroundColor = '#F8D7DA';
-      toast.style.borderColor = '#721C24';
-      toast.style.display = 'block';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 3000);
+      console.log("Error:", result);
+      showToast(result.message, true);
       return;
     }
     
     console.log("Success:", result);
-    toast.textContent = result.message;
-    toast.style.borderColor = '#155724';
-    toast.style.backgroundColor = '#bff3cb';
-    toast.style.display = 'block';
-    setTimeout(() => {
-      toast.style.display = 'none';
-    }, 3000);
+    showToast(result.message, false);
 
     // change data-* and class attributes
-    button.style.color = (method === 'POST') ? '#665f5f' : '#000';
-    icon.dataset.value = (method === 'POST') ? 'true' : 'false';
+    button.style.color = !isLinked ? '#665f5f' : '#000';
+    icon.dataset.value = !isLinked ? 'true' : 'false';
     icon.classList.toggle('fa-circle-minus');
     icon.classList.toggle('fa-circle-plus');
 
@@ -121,3 +109,16 @@ async function toggleGenres(event) {
     icon.style.opacity = '1';
   }
 } 
+
+// Helper function to show the toast
+function showToast(message, isError) {
+  // Get the 'toast' element to display the message
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.borderColor = isError ? '#721C24' : '#155724';
+  toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
+  toast.style.display = 'block';
+  setTimeout(() => {
+    toast.style.display = 'none';
+  }, 3000);
+}

@@ -1,6 +1,7 @@
 package it.unipd.dei.webapp.database;
 
 import it.unipd.dei.webapp.resource.Genre;
+import it.unipd.dei.webapp.resource.Selectable;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,12 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Lists all the genres available in the database.
+ * Lists all genres available in the database, with their selection status.
  */
-public class GetMovieGenresStatusDAO extends AbstractDAO<List<Genre>> {
+public class GetMovieGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre>>> {
 
     /**
-     * The SQL statement to be executed to retrieve all genres with status, ordered alphabetically by status and name.
+     * The SQL statement to be executed.
      */
     private static final String STATEMENT =
         "SELECT g.*, " +
@@ -33,10 +34,10 @@ public class GetMovieGenresStatusDAO extends AbstractDAO<List<Genre>> {
     /**
      * Creates a new object for listing all genres with status.
      *
-     * @param con the connection to the database.
+     * @param con the database connection.
      * @param movieId the unique identifier of the movie.
      */
-    public GetMovieGenresStatusDAO(final Connection con, final int movieId) {
+    public GetMovieGenresWithStatusDAO(final Connection con, final int movieId) {
         super(con);
         this.movieId = movieId;
     }
@@ -44,29 +45,24 @@ public class GetMovieGenresStatusDAO extends AbstractDAO<List<Genre>> {
     @Override
     protected final void doAccess() throws SQLException {
 
-        // List to store the retrieved genres
-        List<Genre> genres = new ArrayList<>();
+        List<Selectable<Genre>> genres = new ArrayList<>();
 
-        // Use try-with-resources to ensure the PreparedStatement and ResultSet are properly closed
+        // try-with-resources
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             pstmt.setInt(1, movieId);
 
             try (ResultSet rs = pstmt.executeQuery()) {
-                // Iterate through the result set and create a new Genre object for each row
                 while (rs.next()) {
-                    genres.add(new Genre(
-                        rs.getInt("genre_id"),
-                        rs.getString("name"),
+                    genres.add(new Selectable<>(
+                        new Genre(rs.getInt("genre_id"), rs.getString("name")),
                         rs.getBoolean("is_selected")
                     ));
                 }
 
-                // Log the success of the operation
                 LOGGER.info("%d genres have been successfully retrieved.", genres.size());
             }
         }
 
-        // Set the output parameter to be returned by the DAO
         this.outputParam = genres;
     }
 }

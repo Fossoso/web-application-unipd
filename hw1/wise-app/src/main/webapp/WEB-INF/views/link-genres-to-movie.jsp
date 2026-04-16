@@ -24,7 +24,7 @@
             <p>No genres found.</p>
         </c:when>
         <c:otherwise>
-            <table border="1" id="genres-table" data-movie-id="${movieId}">
+            <table border="1" id="entity-table" data-movie-id="${movieId}" data-entity-type="genre">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -34,9 +34,10 @@
                 </thead>
                 <tbody>
                 <c:forEach var="genre" items="${genres}">
-                    <tr class="genre-row" data-genre-id="${genre.id}">
-                        <td><c:out value="${genre.id}"/></td>
-                        <td><strong><c:out value="${genre.name}"/></strong></td>
+                    <c:set var="resource" value="${genre.resource}"/>
+                    <tr class="entity-row" data-entity-id="${resource.id}">
+                        <td><c:out value="${resource.id}"/></td>
+                        <td><strong><c:out value="${resource.name}"/></strong></td>
                         <td>
                             <div style="display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;">
                                 <button type="button" class="action-button" style="color: ${genre.selected ? '#665f5f' : '#000'}; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;">
@@ -52,6 +53,6 @@
     </c:choose>
 </main>
 <c:import url="include/toast.jsp"/>
-<script type="text/javascript" src='<c:url value="/js/link_genres_to_movie.js"/>'></script>
+<script type="text/javascript" src='<c:url value="/js/link_entity_to_movie.js"/>'></script>
 </body>
 </html>
