@@ -28,7 +28,7 @@
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Genre Name</th>
+                    <th>Name</th>
                     <th>Actions</th>
                 </tr>
                 </thead>

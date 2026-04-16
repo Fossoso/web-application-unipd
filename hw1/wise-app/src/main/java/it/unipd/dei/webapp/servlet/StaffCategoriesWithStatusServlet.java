@@ -1,7 +1,7 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.GetMovieGenresWithStatusDAO;
-import it.unipd.dei.webapp.resource.Genre;
+import it.unipd.dei.webapp.database.GetAllCategoriesWithStatusDAO;
+import it.unipd.dei.webapp.resource.Category;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Selectable;
@@ -14,10 +14,10 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Manages the retrieval and display of all genres, with their selection status.
+ * Manages the retrieval and display of all categories, with their selection status.
  * Access is restricted to staff and administrators.
  */
-public class StaffMovieGenresStatusServlet extends AbstractDatabaseServlet {
+public class StaffCategoriesWithStatusServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -29,23 +29,23 @@ public class StaffMovieGenresStatusServlet extends AbstractDatabaseServlet {
         try {
             movieId = Integer.parseInt(req.getParameter("id"));
 
-            // Database Access: Fetch the genres
-            List<Selectable<Genre>> genres = new GetMovieGenresWithStatusDAO(getConnection(), movieId).access().getOutputParam();
+            // Database Access: Fetch the categories
+            List<Selectable<Category>> categories = new GetAllCategoriesWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
             // Success: set attributes and forward to the view
             req.setAttribute("movieId", movieId);
-            req.setAttribute("genres", genres);
-            req.getRequestDispatcher("/WEB-INF/views/link-genres-to-movie.jsp").forward(req, res);
+            req.setAttribute("categories", categories);
+            req.getRequestDispatcher("/WEB-INF/views/link-categories-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the movie genres with status. Wrong format for the movie ID.");
+            LOGGER.error("Cannot retrieve the movie categories with status. Wrong format for the movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
         } catch (SQLException e) {
-            LOGGER.error("Unable to fetch movie genres with status from the database.", e);
+            LOGGER.error("Unable to fetch movie categories with status from the database.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/link-genres-to-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/WEB-INF/views/link-categories-to-movie.jsp").forward(req, res);
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while retrieving movie genres with status.", e);
+            LOGGER.error("Unexpected error occurred while retrieving movie categories with status.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();

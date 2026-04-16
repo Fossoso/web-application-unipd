@@ -70,10 +70,19 @@ public final class Actions {
   public static final String ADD_GENRE_TO_MOVIE = "ADD_GENRE_TO_MOVIE";
 
   /**
+   * Add a category to a movie
+   */
+  public static final String ADD_CATEGORY_TO_MOVIE = "ADD_CATEGORY_TO_MOVIE";
+
+  /**
    * Remove a genre from a movie
    */
   public static final String REMOVE_GENRE_FROM_MOVIE = "REMOVE_GENRE_FROM_MOVIE";
   
+  /**
+   * Remove a category from a movie
+   */
+  public static final String REMOVE_CATEGORY_FROM_MOVIE = "REMOVE_CATEGORY_FROM_MOVIE";
 
   /**
    * Creation of a new worker (actor/director)

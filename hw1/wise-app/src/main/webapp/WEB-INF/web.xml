@@ -252,8 +252,13 @@
     </servlet>
 
     <servlet>
-        <servlet-name>StaffMovieGenresStatusServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffMovieGenresStatusServlet</servlet-class>
+        <servlet-name>StaffGenresWithStatusServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffGenresWithStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesWithStatusServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -489,8 +494,13 @@
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>StaffMovieGenresStatusServlet</servlet-name>
+        <servlet-name>StaffGenresWithStatusServlet</servlet-name>
         <url-pattern>/auth/staff/movies/link-genres-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-categories-to-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Lists all genres available in the database, with their selection status.
  */
-public class GetMovieGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre>>> {
+public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre>>> {
 
     /**
      * The SQL statement to be executed.
@@ -37,7 +37,7 @@ public class GetMovieGenresWithStatusDAO extends AbstractDAO<List<Selectable<Gen
      * @param con the database connection.
      * @param movieId the unique identifier of the movie.
      */
-    public GetMovieGenresWithStatusDAO(final Connection con, final int movieId) {
+    public GetAllGenresWithStatusDAO(final Connection con, final int movieId) {
         super(con);
         this.movieId = movieId;
     }

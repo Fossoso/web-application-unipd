@@ -84,8 +84,9 @@
             <td>
               <div style="display: flex; flex-direction: column; gap: 5px;">
                 <a href="<c:url value='/auth/staff/movies/link-genres-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Genres</a>
-                <a href="<c:url value='/auth/staff/movies/edit-movie-audios'><c:param name='id' value='${movie.id}'/></c:url>">Audios</a>
-                <a href="<c:url value='/auth/staff/movies/edit-movie-subtitles'><c:param name='id' value='${movie.id}'/></c:url>">Subtitles</a>
+                <a href="<c:url value='/auth/staff/movies/link-audios-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Audios</a>
+                <a href="<c:url value='/auth/staff/movies/link-subtitles-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Subtitles</a>
+                <a href="<c:url value='/auth/staff/movies/link-categories-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Categories</a>
               </div>
             </td>
             <td>
