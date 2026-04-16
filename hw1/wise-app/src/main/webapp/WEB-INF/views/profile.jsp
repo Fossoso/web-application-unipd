@@ -14,7 +14,6 @@
     <c:import url="include/header.jsp"/>
     <h2>Personal Profile Details</h2>
 
-    <!-- Form for updating user profile information -->
     <form id="profile-form" action="${pageContext.request.contextPath}/auth/profile-update" method="POST">
 
         <input type="hidden" name="id" value="${AppUser.id}"/>
@@ -54,10 +53,11 @@
     </form>
 
     <hr>
+
     <h3>Rentals History</h3>
 
     <c:choose>
-        <c:when test="${empty rents}">
+        <c:when test="${empty rentals}">
             <p>No rentals yet.</p>
         </c:when>
         <c:otherwise>
@@ -69,12 +69,26 @@
                     <th>Checkout</th>
                     <th>Expiration</th>
                     <th>Active</th>
-                    <th>Refunded</th> </tr>
+                    <th>Refunded</th>
+
+                        <%--
+                          only show the 'Actions' column header if the logged-in user
+                          is staff/admin and they are looking at someone else's profile
+                        --%>
+                    <c:if test="${sessionScope.AppUser.userRole.id >=1 && sessionScope.AppUser.id != AppUser.id}">
+                        <th>Actions</th>
+                    </c:if>
+                </tr>
                 </thead>
                 <tbody>
-                <c:forEach var="rent" items="${rents}">
+                <c:forEach var="rent" items="${rentals}">
 
-                    <c:set var="maxRefundable" value="${refundableAmounts[rent.id]}" />
+                    <%--
+                      retrieve the Double[] array passed from ViewProfileServlet.
+                    --%>
+                    <c:set var="financialData" value="${refundableAmounts[rent.id]}" />
+                    <c:set var="maxRefundable" value="${not empty financialData ? financialData[0] : 0.0}" />
+                    <c:set var="totalRefunded" value="${not empty financialData ? financialData[1] : 0.0}" />
 
                     <tr>
                         <td><c:out value="${rent.id}"/></td>
@@ -85,16 +99,44 @@
 
                         <td>
                             <c:choose>
-                                <c:when test="${maxRefundable <= 0.0}">Yes</c:when>
+                                <%-- if any money has been refunded, mark as 'Yes' --%>
+                                <c:when test="${totalRefunded > 0.0}">Yes</c:when>
                                 <c:otherwise>No</c:otherwise>
                             </c:choose>
                         </td>
+
+                        <c:if test="${sessionScope.AppUser.userRole.id >= 1 && sessionScope.AppUser.id != AppUser.id}">
+                            <td>
+                                    <%-- show the 'Refund' button only if there is still money that can be refunded --%>
+                                <c:if test="${maxRefundable > 0.0}">
+                                    <button type="button" onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AppUser.id})">Refund</button>
+                                </c:if>
+                            </td>
+                        </c:if>
                     </tr>
                 </c:forEach>
                 </tbody>
             </table>
         </c:otherwise>
     </c:choose>
+
+    <div id="refundOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px;">
+            <h3>Issue Refund</h3>
+
+            <form action="${pageContext.request.contextPath}/auth/refund-rent" method="POST">
+                <input type="hidden" name="targetUserId" id="modalTargetUserId" value=""/>
+                <input type="hidden" name="rentId" id="modalRentId" value=""/>
+
+                <label>Amount to Refund:</label><br>
+                <input type="number" step="0.01" name="amount" id="refundAmount" min="0.01" required/>
+                <br><br>
+
+                <button type="submit">Confirm Refund</button>
+                <button type="button" onclick="document.getElementById('refundOverlay').style.display='none'">Cancel</button>
+            </form>
+        </div>
+    </div>
 
     <hr>
 
@@ -107,7 +149,6 @@
     <hr>
 
     <h3>Change Password</h3>
-    <!-- Form for changing user password -->
     <form id="password-form" action="${pageContext.request.contextPath}/auth/change-password" method="POST">
         <input type="hidden" name="id" value="${AppUser.id}"/>
 
@@ -144,20 +185,22 @@
 </main>
 
 <script>
-
-
-
-
+    /**
+     * Enables profile editing by removing the 'readonly' attribute
+     * from designated inputs and swapping the action buttons.
+     */
     function enableProfileEditMode() {
         document.querySelectorAll('.editable-profile').forEach(input => input.removeAttribute('readonly'));
-
         document.getElementById('view-profile-button').style.display = 'none';
         document.getElementById('edit-profile-buttons').style.display = 'block';
     }
 
+    /**
+     * Cancels profile editing, restores the 'readonly' state,
+     * and resets the input values back to their original state using JSTL.
+     */
     function cancelProfileEditMode() {
         document.querySelectorAll('.editable-profile').forEach(input => input.setAttribute('readonly', 'true'));
-
         document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
         document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
 
@@ -165,22 +208,50 @@
         document.getElementById('edit-profile-buttons').style.display = 'none';
     }
 
+    /**
+     * Enables password editing mode.
+     */
     function enablePasswordEditMode() {
         document.querySelectorAll('.editable-password').forEach(input => input.removeAttribute('readonly'));
-
         document.getElementById('view-password-button').style.display = 'none';
         document.getElementById('edit-password-buttons').style.display = 'block';
     }
 
+    /**
+     * Cancels password editing, restores 'readonly', and clears the typed passwords.
+     */
     function cancelPasswordEditMode() {
         document.querySelectorAll('.editable-password').forEach(input => {
             input.setAttribute('readonly', 'true');
-            input.value = "";
+            input.value = ""; // Clear out any typed text for security
         });
 
         document.getElementById('view-password-button').style.display = 'block';
         document.getElementById('edit-password-buttons').style.display = 'none';
     }
+
+    /**
+     * Opens the Refund Modal and populates the hidden fields and max limits.
+     * * @param rentId The ID of the rental being refunded.
+     * @param maxAmount The maximum available limit for this specific rental.
+     * @param targetUserId The ID of the user receiving the refund.
+     */
+    function openRefundModal(rentId, maxAmount, targetUserId) {
+        document.getElementById('modalRentId').value = rentId;
+        document.getElementById('modalTargetUserId').value = targetUserId;
+
+        var amountInput = document.getElementById('refundAmount');
+
+        // .toFixed(2) solves floating-point precision issues
+        var formattedAmount = maxAmount.toFixed(2);
+
+        // bound the input field so the user cannot type a higher number
+        amountInput.max = formattedAmount;
+        amountInput.value = formattedAmount;
+
+        document.getElementById('refundOverlay').style.display = 'block';
+    }
+
 </script>
 
 </body>

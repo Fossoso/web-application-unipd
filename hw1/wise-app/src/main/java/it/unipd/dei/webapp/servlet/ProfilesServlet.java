@@ -14,7 +14,14 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class ProfilesServlet extends AbstractDatabaseServlet {
-
+    /**
+     * Displays the profiles page.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs.
+     * @throws IOException      if any error occurs.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());

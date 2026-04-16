@@ -2,37 +2,35 @@ package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetProfileByIDDAO;
 import it.unipd.dei.webapp.database.GetRefundableAmountsByUserDAO;
-import it.unipd.dei.webapp.database.GetRentsByUserDAO;
-import it.unipd.dei.webapp.database.LoginDAO;
+import it.unipd.dei.webapp.database.GetRentalsByUserDAO;
 import it.unipd.dei.webapp.resource.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Rent;
+import it.unipd.dei.webapp.resource.Rental;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Displays the profile of a user.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * Servlet responsible for rendering the user profile page.
+ * This servlet handles two distinct paths:
+ * 1. "/auth/profile" -> Renders the logged-in user's personal profile.
+ * 2. "/auth/profile/{id}" -> Renders the profile of the specified user ID
+ * (Restricted to Staff and Admins only).
  */
 public class ViewProfileServlet extends AbstractDatabaseServlet {
 
     /**
-     * Displays the profile of a user.
+     * Processes the HTTP GET requests to retrieve and display user profiles.
      *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if any error occurs.
-     * @throws IOException      if any error occurs.
+     * @param req the HTTP request containing session data and potential path parameters.
+     * @param res the HTTP response used to forward to the JSP or return HTTP error codes.
+     * @throws ServletException if a servlet-specific error occurs during JSP forwarding.
+     * @throws IOException      if an I/O error occurs during request handling.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -42,20 +40,22 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
         LOGGER.info("Accessing profile view.");
 
         try {
+            // verify that an active session exists and the user is logged in
             HttpSession session = req.getSession(false);
-
             if (session == null || session.getAttribute("AppUser") == null) {
                 LOGGER.warn("Unauthorized access attempt to profile view. No session or AppUser found.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
 
+            // determine if the user is trying to view their own profile or someone else's
             String pathInfo = req.getPathInfo();
 
+            // check if there is extra path information (e.g., "/123")
             if (pathInfo != null && !pathInfo.equals("/")) {
                 AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
-                // Check if the user is authorized to view other profiles (role ID >= 1)
+                // block standard users from viewing other people's profiles.
                 if (currentUser.getUserRole().getId() < 1) {
                     LOGGER.warn("Unauthorized access attempt to another user's profile by user %s (role ID %d).",
                             currentUser.getEmail(), currentUser.getUserRole().getId());
@@ -63,8 +63,8 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     return;
                 }
 
+                // parse the requested user ID from the URL path
                 String[] parts = pathInfo.split("/");
-
                 if (parts.length != 2) {
                     LOGGER.warn("Malformed URL for profile view: %s. Expected /auth/profile/{id}.", pathInfo);
                     res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
@@ -75,9 +75,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
                 try {
                     int value = Integer.parseInt(id);
-
                     LOGGER.info("Loading profile for user ID %d.", value);
 
+                    // fetch the target user's basic profile details
                     AppUser profile = new GetProfileByIDDAO(getConnection(), value).access().getOutputParam();
                     if (profile == null) {
                         LOGGER.warn("User profile with ID %d not found.", value);
@@ -87,18 +87,20 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
                     LOGGER.info("Profile for user %s (ID %d) successfully loaded.", profile.getEmail(), value);
 
-                    // get all the rents for the user
-                    List<Rent> rents = new GetRentsByUserDAO(getConnection(), value).access().getOutputParam();
+                    // fetch the target user's rental history
+                    List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), value).access().getOutputParam();
 
-                    // get the refund status of each rent
-                    Map<Integer, Double> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), value).access().getOutputParam();
+                    // fetch the refund statuses for the target user's rentals
+                    Map<Integer, Double[]> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), value).access().getOutputParam();
+
+                    // attach all retrieved data to the request to be rendered by the JSP
                     req.setAttribute("refundableAmounts", refundableAmounts);
-
-
                     req.setAttribute("AppUser", profile);
-                    req.setAttribute("rents", rents);
+                    req.setAttribute("rentals", rentals);
                     req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
-                    return; // Added return to prevent double forward
+
+                    return;
+
                 } catch (NumberFormatException e) {
                     LOGGER.warn("Malformed URL for profile view: %s. ID is not a valid integer.", pathInfo);
                     res.sendError(HttpServletResponse.SC_BAD_REQUEST, "MALFORMED URL");
@@ -106,25 +108,36 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 }
             }
 
-            // Default: show personal profile
+            // if there is no extra path info, load the data for the currently logged-in user
             AppUser currentUser = (AppUser) session.getAttribute("AppUser");
             LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
 
-            // Get the rentals history for the user
-            List<Rent> rents = new GetRentsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
+            // fetch personal rental history
+            List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
 
+            // fetch personal refund statuses
+            Map<Integer, Double[]> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
+            req.setAttribute("refundableAmounts", refundableAmounts);
+
+            // attach personal data to the request and forward to the JSP
             req.setAttribute("AppUser", currentUser);
-            req.setAttribute("rents", rents);
+            req.setAttribute("rentals", rentals);
             req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
+
         } catch (Exception e) {
             LOGGER.error("Unable to load user profile: unexpected error occurred.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An error occurred while loading the profile.");
+
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
         }
     }
 
+    /**
+     * Handles HTTP POST requests by delegating them to the doGet method.
+     * This allows forms that submit via POST to safely reload the profile view.
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         doGet(req, res);

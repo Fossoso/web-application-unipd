@@ -261,6 +261,17 @@
         <servlet-class>it.unipd.dei.webapp.servlet.DashboardServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>RentalsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RentalsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>RefundRent</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RefundRentServlet</servlet-class>
+    </servlet>
+
+
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
         <servlet-name>RestDispatcher</servlet-name>
@@ -485,6 +496,16 @@
     <servlet-mapping>
         <servlet-name>DashboardServlet</servlet-name>
         <url-pattern>/auth/staff/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RentalsServlet</servlet-name>
+        <url-pattern>/auth/rentals</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RefundRent</servlet-name>
+        <url-pattern>/auth/refund-rent</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->
