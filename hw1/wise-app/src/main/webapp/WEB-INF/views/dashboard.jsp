@@ -6,7 +6,7 @@
 <head>
     <c:import url="include/head.jsp"/>
     <title>WISE - Dashboard</title>
-    <meta name="description" content="Wise movie rental app - Dashboard">  
+    <meta name="description" content="Wise movie rental app - Dashboard">
 </head>
 <body>
 

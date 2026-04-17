@@ -36,7 +36,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
      * @param req the HTTP request.
      * @param res the HTTP response.
      * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -49,7 +49,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
      * @param req the HTTP request.
      * @param res the HTTP response.
      * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException      if an I/O error occurs.
      */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -107,9 +107,9 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @param m the message Object.
+     * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
@@ -119,6 +119,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
     /**
      * Validates the inputs to prevent injection and ensure data integrity.
      * * @param language the object to validate.
+     *
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Language language) {

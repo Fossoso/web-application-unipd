@@ -28,8 +28,9 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
 
     /**
      * Creates a new object to search for a worker's info.
+     *
      * @param con the database connection.
-     * @param id the ID of the worker.
+     * @param id  the ID of the worker.
      */
     public SearchWorkerByIdDAO(final Connection con, final Integer id) {
         super(con);

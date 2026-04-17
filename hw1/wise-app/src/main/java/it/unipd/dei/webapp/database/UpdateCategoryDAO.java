@@ -24,7 +24,7 @@ public final class UpdateCategoryDAO extends AbstractDAO<Category> {
     /**
      * Creates a new object to update a category in the database.
      *
-     * @param con    the database connection.
+     * @param con      the database connection.
      * @param category the category containing the updated data.
      */
     public UpdateCategoryDAO(final Connection con, final Category category) {
@@ -49,14 +49,14 @@ public final class UpdateCategoryDAO extends AbstractDAO<Category> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     this.outputParam = new Category(
-                        rs.getInt("category_id"),
-                        rs.getString("name"),
-                        rs.getString("description"),
-                        rs.getBoolean("is_active")
+                            rs.getInt("category_id"),
+                            rs.getString("name"),
+                            rs.getString("description"),
+                            rs.getBoolean("is_active")
                     );
 
                     LOGGER.info("Category %s (ID: %d) successfully updated.",
-                        this.outputParam.getName(), this.outputParam.getId());
+                            this.outputParam.getName(), this.outputParam.getId());
                 } else {
                     LOGGER.warn("Category with ID %d not found for update.", category.getId());
                     this.outputParam = null;

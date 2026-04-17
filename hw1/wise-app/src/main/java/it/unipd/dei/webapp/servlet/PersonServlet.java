@@ -27,8 +27,9 @@ public final class PersonServlet extends AbstractDatabaseServlet {
     /**
      * Searches for a worker and their associated filmography by the worker's ID.
      * * @param req the HTTP request from the client.
+     *
      * @param res the HTTP response from the server.
-     * * @throws ServletException if a server-side error occurs.
+     *            * @throws ServletException if a server-side error occurs.
      * @throws IOException if any error occurs during client/server communication.
      */
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

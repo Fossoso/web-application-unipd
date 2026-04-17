@@ -30,7 +30,7 @@ public class RentalsServlet extends AbstractDatabaseServlet {
      * @throws ServletException if any error occurs.
      * @throws IOException      if any error occurs.
      */
-   @Override
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());

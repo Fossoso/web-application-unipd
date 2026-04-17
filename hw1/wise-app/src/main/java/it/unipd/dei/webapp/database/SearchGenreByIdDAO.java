@@ -27,6 +27,7 @@ public final class SearchGenreByIdDAO extends AbstractDAO<Genre> {
 
     /**
      * Creates a new object to search for a genre.
+     *
      * @param con the database connection.
      * @param id  the ID of the genre.
      */

@@ -36,7 +36,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
      * @param req the HTTP request.
      * @param res the HTTP response.
      * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -77,7 +77,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
      * @param req the HTTP request.
      * @param res the HTTP response.
      * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException      if an I/O error occurs.
      */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
@@ -138,12 +138,12 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
     /**
      * Utility method for forwarding errors back to the edit form.
      *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
+     * @param req      the HTTP request.
+     * @param res      the HTTP response.
      * @param language the Language object.
-     * @param m the message Object.
+     * @param m        the message Object.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Language language, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);

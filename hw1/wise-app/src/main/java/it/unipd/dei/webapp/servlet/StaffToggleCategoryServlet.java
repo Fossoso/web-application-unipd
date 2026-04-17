@@ -2,6 +2,7 @@ package it.unipd.dei.webapp.servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
+
 import it.unipd.dei.webapp.database.SearchCategoryByIdDAO;
 import it.unipd.dei.webapp.database.ToggleCategoryStatusDAO;
 import it.unipd.dei.webapp.resource.Actions;

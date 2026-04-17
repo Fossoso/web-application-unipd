@@ -14,7 +14,8 @@
     <h2>Manage Genres</h2>
 
     <c:if test="${not empty message}">
-        <div role="alert" style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
+        <div role="alert"
+             style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
             <strong><c:out value="${message.message}"/></strong>
         </div>
     </c:if>

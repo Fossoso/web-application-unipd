@@ -3,6 +3,7 @@ package it.unipd.dei.webapp.resource.rentals;
 import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.sql.Timestamp;
+
 /**
  * Represents a rental for the application.
  *
@@ -19,7 +20,7 @@ public class Rental extends AbstractResource {
     /**
      * The email of the user.
      */
-    private  String email;
+    private String email;
     /**
      * The first name of the user.
      */
@@ -55,10 +56,10 @@ public class Rental extends AbstractResource {
      *
      * @param id         the ID of the rent.
      * @param movieId    the id of the movie.
-     * @param movieTitle      the title of the movie.
-     * @param checkout  the date of the purchase.
+     * @param movieTitle the title of the movie.
+     * @param checkout   the date of the purchase.
      * @param isActive   the status of the movie.
-     * @param expiration   the date of the expiration of the rent.
+     * @param expiration the date of the expiration of the rent.
      */
 
     public Rental(int id, int movieId, String movieTitle, Timestamp checkout, boolean isActive, Timestamp expiration) {
@@ -74,14 +75,14 @@ public class Rental extends AbstractResource {
      * Creates a new rent for the general page view
      *
      * @param id         the ID of the rent.
-     * @param userId         the ID of the user.
-     * @param email the user email
-     * @param firstName     the user first name.
-     * @param lastName  the user last name
+     * @param userId     the ID of the user.
+     * @param email      the user email
+     * @param firstName  the user first name.
+     * @param lastName   the user last name
      * @param movieId    the id of the movie.
-     * @param movieTitle      the title of the movie.
-     * @param checkout  the date of the purchase.
-     * @param expiration   the date of the expiration of the rent.
+     * @param movieTitle the title of the movie.
+     * @param checkout   the date of the purchase.
+     * @param expiration the date of the expiration of the rent.
      */
 
     public Rental(int id, int userId, String email, String firstName, String lastName, int movieId, String movieTitle, Timestamp checkout, Timestamp expiration) {
@@ -101,60 +102,88 @@ public class Rental extends AbstractResource {
      *
      * @return the ID of the rent.
      */
-    public int getId() { return id; }
+    public int getId() {
+        return id;
+    }
+
     /**
      * Returns the ID of the user.
      *
      * @return the ID of the user.
      */
-    public int getUserId() { return userId; }
+    public int getUserId() {
+        return userId;
+    }
+
     /**
      * Returns the user email.
      *
      * @return the user email.
      */
-    public String getEmail() { return email; }
+    public String getEmail() {
+        return email;
+    }
+
     /**
      * Returns the first name of the user.
      *
      * @return the first name of the user.
      */
-    public String getFirstName() { return firstName; }
+    public String getFirstName() {
+        return firstName;
+    }
+
     /**
      * Returns the last name of the user.
      *
      * @return the last name of the user.
      */
-    public String getLastName() { return lastName; }
+    public String getLastName() {
+        return lastName;
+    }
 
     /**
      * Returns the ID of the movie.
      *
      * @return the ID of the movie.
      */
-    public int getMovieId() { return movieId; }
+    public int getMovieId() {
+        return movieId;
+    }
+
     /**
      * Returns the movie title.
      *
      * @return the movie title.
      */
-    public String getMovieTitle() { return movieTitle; }
+    public String getMovieTitle() {
+        return movieTitle;
+    }
+
     /**
      * Returns the date of the purchase.
      *
      * @return the date of the purchase.
      */
-    public Timestamp getCheckout() { return checkout; }
+    public Timestamp getCheckout() {
+        return checkout;
+    }
+
     /**
      * Returns the status of the movie.
      *
      * @return the status of the movie.
      */
-    public boolean isActive() { return isActive; }
+    public boolean isActive() {
+        return isActive;
+    }
+
     /**
      * Returns the date of the expiration of the rent.
      *
      * @return the date of the expiration of the rent
      */
-    public Timestamp getExpiration() { return expiration; }
+    public Timestamp getExpiration() {
+        return expiration;
+    }
 }

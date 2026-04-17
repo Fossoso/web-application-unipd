@@ -2,11 +2,12 @@ package it.unipd.dei.webapp.database.authentication;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
+
 import java.sql.*;
 
 /**
  * Updates the password of a user in the database.
- * 
+ *
  * @author WISE Project Team
  * @version 1.00
  * @since 1.00
@@ -16,15 +17,15 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
     /**
      * The SQL statement to be executed.
      */
-    private static final String STATEMENT = 
+    private static final String STATEMENT =
             "WITH updated_user AS ( " +
-            "    UPDATE appuser SET password = ?, last_update = ? " +
-            "    WHERE id = ? " +
-            "    RETURNING * " +
-            ") " +
-            "SELECT u.*, r.description " +
-            "FROM updated_user u " +
-            "JOIN userrole r ON u.role = r.id;";
+                    "    UPDATE appuser SET password = ?, last_update = ? " +
+                    "    WHERE id = ? " +
+                    "    RETURNING * " +
+                    ") " +
+                    "SELECT u.*, r.description " +
+                    "FROM updated_user u " +
+                    "JOIN userrole r ON u.role = r.id;";
 
     /**
      * The ID of the user whose password is to be updated.
@@ -38,7 +39,7 @@ public final class ChangePasswordDAO extends AbstractDAO<AppUser> {
 
     /**
      * Creates a new DAO for updating a user password.
-     * 
+     *
      * @param con      the connection to the database.
      * @param id       the ID of the user.
      * @param password the new password.

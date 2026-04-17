@@ -39,7 +39,8 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/add-genre.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
-        }    }
+        }
+    }
 
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -98,9 +99,9 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @param m the message Object.
+     * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
@@ -110,6 +111,7 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
     /**
      * Validates the genre inputs to prevent injection and ensure data integrity.
      * * @param genre the object to validate.
+     *
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Genre genre) {

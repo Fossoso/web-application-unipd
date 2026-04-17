@@ -19,8 +19,8 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
      * The SQL statement(s) to be executed.
      * Using ILIKE for case-insensitive partial matching.
      */
-    private static final String STATEMENT = 
-        "SELECT * FROM movie_with_rating WHERE title ILIKE ? ORDER BY title ASC";
+    private static final String STATEMENT =
+            "SELECT * FROM movie_with_rating WHERE title ILIKE ? ORDER BY title ASC";
 
     /**
      * The title string to search for.
@@ -29,7 +29,8 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
 
     /**
      * Creates a new object to search for movies by title.
-     * @param con the database connection.
+     *
+     * @param con   the database connection.
      * @param title the title (or keyword) of the movie.
      */
     public SearchMoviesByTitleDAO(final Connection con, final String title) {

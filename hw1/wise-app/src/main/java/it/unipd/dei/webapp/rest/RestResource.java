@@ -8,6 +8,7 @@ import java.io.IOException;
 public interface RestResource {
     /**
      * Serves the REST request.
+     *
      * @throws IOException if any error occurs during the client/server communication.
      */
     void serve() throws IOException;

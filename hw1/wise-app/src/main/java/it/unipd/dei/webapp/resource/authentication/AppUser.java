@@ -134,7 +134,7 @@ public class AppUser extends AbstractResource implements Serializable {
 
     @Override
     public String toString() {
-        return "AppUser{" + "id=" + id +  ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + userRole + ", created=" + created + ", lastUpdate=" + lastUpdate + ", active=" + active + '}';
+        return "AppUser{" + "id=" + id + ", password='" + (password != null ? "****" : "null") + '\'' + ", email='" + email + '\'' + ", firstName='" + firstName + '\'' + ", lastName='" + lastName + '\'' + ", role=" + userRole + ", created=" + created + ", lastUpdate=" + lastUpdate + ", active=" + active + '}';
     }
 
     /**
@@ -406,7 +406,7 @@ public class AppUser extends AbstractResource implements Serializable {
          * @return the user.
          */
         public AppUser build() {
-            return new AppUser(id,  password, email, firstName, lastName, userRole, created, lastUpdate, active);
+            return new AppUser(id, password, email, firstName, lastName, userRole, created, lastUpdate, active);
         }
     }
 }

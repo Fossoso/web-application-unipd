@@ -4,51 +4,51 @@ package it.unipd.dei.webapp.resource;
  * Represents a movie role.
  */
 public class MovieRole extends AbstractResource {
-  /**
-   * The unique identifier of the role
-   */
-  private final Integer id;
+    /**
+     * The unique identifier of the role
+     */
+    private final Integer id;
 
-  /**
-   * The name of the role
-   */
-  private final String name;
+    /**
+     * The name of the role
+     */
+    private final String name;
 
-  /**
-   * Creates a role with an associated id.
-   * 
-   * @param id the unique identifier.
-   * @param name the name.
-   */
-  public MovieRole(Integer id, String name) {
-    this.id = id;
-    this.name = name;
-  }
+    /**
+     * Creates a role with an associated id.
+     *
+     * @param id   the unique identifier.
+     * @param name the name.
+     */
+    public MovieRole(Integer id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 
-  /**
-   * Creates a movie role.
-   * 
-   * @param name the name.
-   */
-  public MovieRole(String name) {
-    this(null, name);
-  }
+    /**
+     * Creates a movie role.
+     *
+     * @param name the name.
+     */
+    public MovieRole(String name) {
+        this(null, name);
+    }
 
-  /**
-   * Returns the id.
-   * 
-   * @return the id.
-   */
-  public Integer getId() {
-    return id;
-  }
+    /**
+     * Returns the id.
+     *
+     * @return the id.
+     */
+    public Integer getId() {
+        return id;
+    }
 
-  /**
-   * Returns the name.
-   * 
-   * @return the name.
-   */
-  public String getName() {
-    return name;
-  }
+    /**
+     * Returns the name.
+     *
+     * @return the name.
+     */
+    public String getName() {
+        return name;
+    }
 }

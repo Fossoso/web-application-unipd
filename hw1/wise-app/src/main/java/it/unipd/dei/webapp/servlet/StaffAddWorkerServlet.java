@@ -128,6 +128,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
     /**
      * Validates the inputs to prevent injection and ensure data integrity.
      * * @param worker the worker object to validate
+     *
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Worker worker) {

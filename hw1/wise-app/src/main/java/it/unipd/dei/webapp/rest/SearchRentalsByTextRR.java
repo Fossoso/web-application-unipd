@@ -41,7 +41,7 @@ public final class SearchRentalsByTextRR extends AbstractRR {
 
         try {
             // Execute the DAO
-            List<Rental> rentals = new GetRentalsByTextDAO(con, query,searchEmail, searchTitle).access().getOutputParam();
+            List<Rental> rentals = new GetRentalsByTextDAO(con, query, searchEmail, searchTitle).access().getOutputParam();
 
             // Send the response
             if (rentals != null) {

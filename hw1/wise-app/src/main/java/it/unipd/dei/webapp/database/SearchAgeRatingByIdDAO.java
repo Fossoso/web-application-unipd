@@ -23,8 +23,9 @@ public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
 
     /**
      * Creates a new object to search for an age rating.
+     *
      * @param con the database connection.
-     * @param id the unique identifier of the age rating.
+     * @param id  the unique identifier of the age rating.
      */
     public SearchAgeRatingByIdDAO(final Connection con, final Integer id) {
         super(con);
@@ -42,10 +43,10 @@ public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     ageRating = new AgeRating(
-                        rs.getInt("rating_id"),
-                        rs.getString("name"),
-                        rs.getString("description"),
-                        rs.getInt("age")
+                            rs.getInt("rating_id"),
+                            rs.getString("name"),
+                            rs.getString("description"),
+                            rs.getInt("age")
                     );
 
                     LOGGER.info("Age Rating with ID {} successfully found.", ageRating.getId());

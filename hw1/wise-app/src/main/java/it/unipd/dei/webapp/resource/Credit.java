@@ -4,42 +4,42 @@ package it.unipd.dei.webapp.resource;
  * Represents a movie credit.
  */
 public class Credit extends AbstractResource {
-  /**
-   * The accredited  worker
-   */
-  private final Worker worker;
+    /**
+     * The accredited  worker
+     */
+    private final Worker worker;
 
-  /**
-   * The role for which the worker is accredited
-   */
-  private final MovieRole role;
+    /**
+     * The role for which the worker is accredited
+     */
+    private final MovieRole role;
 
-  /**
-   * Creates a credit.
-   * 
-   * @param worker the worker.
-   * @param role the role.
-   */
-  public Credit(Worker worker, MovieRole role) {
-    this.worker = worker;
-    this.role = role;
-  }
+    /**
+     * Creates a credit.
+     *
+     * @param worker the worker.
+     * @param role   the role.
+     */
+    public Credit(Worker worker, MovieRole role) {
+        this.worker = worker;
+        this.role = role;
+    }
 
-  /**
-   * Returns the worker.
-   * 
-   * @return the worker.
-   */
-  public Worker getWorker() {
-    return worker;
-  }
+    /**
+     * Returns the worker.
+     *
+     * @return the worker.
+     */
+    public Worker getWorker() {
+        return worker;
+    }
 
-  /**
-   * Returns the role.
-   * 
-   * @return the role.
-   */
-  public MovieRole getRole() {
-    return role;
-  }
+    /**
+     * Returns the role.
+     *
+     * @return the role.
+     */
+    public MovieRole getRole() {
+        return role;
+    }
 }

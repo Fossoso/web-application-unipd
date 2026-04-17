@@ -36,14 +36,14 @@ public class GetAllCategoriesDAO extends AbstractDAO<List<Category>> {
         List<Category> categories = new ArrayList<>();
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
-            ResultSet rs = pstmt.executeQuery()) {
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 categories.add(new Category(
-                    rs.getInt("category_id"),
-                    rs.getString("name"),
-                    rs.getString("description"),
-                    rs.getBoolean("is_active")
+                        rs.getInt("category_id"),
+                        rs.getString("name"),
+                        rs.getString("description"),
+                        rs.getBoolean("is_active")
                 ));
             }
 

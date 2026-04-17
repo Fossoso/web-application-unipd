@@ -19,12 +19,12 @@ public class GetAllCategoriesWithStatusDAO extends AbstractDAO<List<Selectable<C
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-        "SELECT c.*, " +
-        "(hc.movie_id IS NOT NULL) AS is_selected " +
-        "FROM Category AS c " +
-        "LEFT JOIN HasCategory AS hc ON c.category_id = hc.category_id " +
-        "AND hc.movie_id = ? " +
-        "ORDER BY is_selected DESC, c.name ASC";
+            "SELECT c.*, " +
+                    "(hc.movie_id IS NOT NULL) AS is_selected " +
+                    "FROM Category AS c " +
+                    "LEFT JOIN HasCategory AS hc ON c.category_id = hc.category_id " +
+                    "AND hc.movie_id = ? " +
+                    "ORDER BY is_selected DESC, c.name ASC";
 
     /**
      * The unique identifier of the movie.
@@ -34,7 +34,7 @@ public class GetAllCategoriesWithStatusDAO extends AbstractDAO<List<Selectable<C
     /**
      * Creates a new object for listing all categories with status.
      *
-     * @param con the database connection.
+     * @param con     the database connection.
      * @param movieId the unique identifier of the movie.
      */
     public GetAllCategoriesWithStatusDAO(final Connection con, final int movieId) {
@@ -54,13 +54,13 @@ public class GetAllCategoriesWithStatusDAO extends AbstractDAO<List<Selectable<C
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     categories.add(new Selectable<>(
-                        new Category(
-                            rs.getInt("category_id"), 
-                            rs.getString("name"),
-                            rs.getString("description"),
-                            rs.getBoolean("is_active")
-                        ),
-                        rs.getBoolean("is_selected")
+                            new Category(
+                                    rs.getInt("category_id"),
+                                    rs.getString("name"),
+                                    rs.getString("description"),
+                                    rs.getBoolean("is_active")
+                            ),
+                            rs.getBoolean("is_selected")
                     ));
                 }
 

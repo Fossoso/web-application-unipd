@@ -28,6 +28,7 @@ public final class CreateMovieDAO extends AbstractDAO<Movie> {
     /**
      * Creates a new DAO for movie insertion.
      * * @param con the database connection.
+     *
      * @param movie the movie object containing data to be stored.
      * @throws NullPointerException if the movie is null.
      */

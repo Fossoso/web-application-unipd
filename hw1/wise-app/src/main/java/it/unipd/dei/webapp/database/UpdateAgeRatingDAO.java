@@ -24,7 +24,7 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**
      * Creates a new object to update an age rating in the database.
      *
-     * @param con    the database connection.
+     * @param con       the database connection.
      * @param ageRating the ageRating containing the updated data.
      */
     public UpdateAgeRatingDAO(final Connection con, final AgeRating ageRating) {
@@ -50,14 +50,14 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     this.outputParam = new AgeRating(
-                        rs.getInt("rating_id"),
-                        rs.getString("name"),
-                        rs.getString("description"),
-                        rs.getInt("age")
+                            rs.getInt("rating_id"),
+                            rs.getString("name"),
+                            rs.getString("description"),
+                            rs.getInt("age")
                     );
 
                     LOGGER.info("Age Rating %s (ID: %d) successfully updated.",
-                        this.outputParam.getName(), this.outputParam.getId());
+                            this.outputParam.getName(), this.outputParam.getId());
                 } else {
                     LOGGER.warn("Age Rating with ID %d not found for update.", ageRating.getId());
                     this.outputParam = null;

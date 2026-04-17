@@ -19,105 +19,105 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public final class StaffAddCategoryServlet extends AbstractDatabaseServlet {
 
-  @Override
-  protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-    req.getRequestDispatcher("/WEB-INF/views/add-category.jsp").forward(req, res);
-  }
-
-  @Override
-  public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-    LogContext.setIPAddress(req.getRemoteAddr());
-    LogContext.setAction(Actions.CREATE_CATEGORY);
-
-    // request parameters and models
-    String name = null;
-    String description = null;
-		Category cat = null;
-		Message m = null;
-
-    try {
-      name = req.getParameter("name");
-      name = (name != null) ? name.trim() : "";
-      description = req.getParameter("description");
-      description = (description != null) ? description.trim() : "";
-
-      LogContext.setResource(name);
-
-      cat = new Category(name, description);
-
-      // Server-side validation
-      m = validateInput(cat);
-
-      if (m != null) {
-        forwardWithError(req, res, m);
-        return;
-      }
-
-      cat = new CreateCategoryDAO(getConnection(), cat).access().getOutputParam();
-
-      if (cat == null) {
-        LOGGER.info("Category object is null after DAO execution for: %s.", name);
-        m = new Message("Cannot create the category: unknown error.", "E200", null);
-        forwardWithError(req, res, m);
-      } else {
-        LOGGER.info("Category %s (ID: %d) created successfully in the database", cat.getName(), cat.getId());
-        res.sendRedirect(req.getContextPath() + "/auth/staff/categories?success=true");
-      } 
-    } catch (SQLException ex) {
-      // "23505" = Unique Violation
-      if ("23505".equals(ex.getSQLState())) {
-        // "E300" = business error
-        m = new Message(String.format("Cannot create the category: %s already exists", name), "E300", 
-          ex.getMessage());
-        
-        LOGGER.error(
-          new StringFormattedMessage("Cannot create the category: %s already exists ", name), 
-          ex);
-      } else {
-        // "E200" = generic system/database error
-        m = new Message("Cannot create the category: unexpected error while accessing the database", "E200", 
-          ex.getMessage());
-
-        LOGGER.error("Cannot create the category: unexpected error while accessing the database", ex);
-      }
-
-      forwardWithError(req, res, m);
-    } finally {
-      LogContext.removeIPAddress();
-      LogContext.removeAction();
-      LogContext.removeResource();
-    }
-  }
-
-  /**
-   * Utility method for forwarding errors.
-   * 
-   * @param req the HTTP request.
-   * @param res the HTTP response.
-   * @param m the message Object.
-   * @throws ServletException if a server-side error occurs.
-   * @throws IOException if any error occurs during client/server communication.
-   */
-  private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
-    req.setAttribute("message", m);
-    req.getRequestDispatcher("/WEB-INF/views/add-category.jsp").forward(req, res);
-  }
-
-  /**
-   * Validates the inputs to prevent injection and ensure data integrity.
-   * 
-   * @param cat the object to validate.
-   * @return a Message object containing the error, or null if valid.
-   */
-  private Message validateInput(Category cat) {
-    if (cat.getName().isEmpty()) {
-      return new Message("Name missing.", "E400", null);
-    }
-    
-    if (cat.getDescription().isEmpty()) {
-      return new Message("Description missing.", "E400", null);
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        req.getRequestDispatcher("/WEB-INF/views/add-category.jsp").forward(req, res);
     }
 
-    return null;
-  }
+    @Override
+    public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setAction(Actions.CREATE_CATEGORY);
+
+        // request parameters and models
+        String name = null;
+        String description = null;
+        Category cat = null;
+        Message m = null;
+
+        try {
+            name = req.getParameter("name");
+            name = (name != null) ? name.trim() : "";
+            description = req.getParameter("description");
+            description = (description != null) ? description.trim() : "";
+
+            LogContext.setResource(name);
+
+            cat = new Category(name, description);
+
+            // Server-side validation
+            m = validateInput(cat);
+
+            if (m != null) {
+                forwardWithError(req, res, m);
+                return;
+            }
+
+            cat = new CreateCategoryDAO(getConnection(), cat).access().getOutputParam();
+
+            if (cat == null) {
+                LOGGER.info("Category object is null after DAO execution for: %s.", name);
+                m = new Message("Cannot create the category: unknown error.", "E200", null);
+                forwardWithError(req, res, m);
+            } else {
+                LOGGER.info("Category %s (ID: %d) created successfully in the database", cat.getName(), cat.getId());
+                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?success=true");
+            }
+        } catch (SQLException ex) {
+            // "23505" = Unique Violation
+            if ("23505".equals(ex.getSQLState())) {
+                // "E300" = business error
+                m = new Message(String.format("Cannot create the category: %s already exists", name), "E300",
+                        ex.getMessage());
+
+                LOGGER.error(
+                        new StringFormattedMessage("Cannot create the category: %s already exists ", name),
+                        ex);
+            } else {
+                // "E200" = generic system/database error
+                m = new Message("Cannot create the category: unexpected error while accessing the database", "E200",
+                        ex.getMessage());
+
+                LOGGER.error("Cannot create the category: unexpected error while accessing the database", ex);
+            }
+
+            forwardWithError(req, res, m);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeAction();
+            LogContext.removeResource();
+        }
+    }
+
+    /**
+     * Utility method for forwarding errors.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param m   the message Object.
+     * @throws ServletException if a server-side error occurs.
+     * @throws IOException      if any error occurs during client/server communication.
+     */
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
+        req.setAttribute("message", m);
+        req.getRequestDispatcher("/WEB-INF/views/add-category.jsp").forward(req, res);
+    }
+
+    /**
+     * Validates the inputs to prevent injection and ensure data integrity.
+     *
+     * @param cat the object to validate.
+     * @return a Message object containing the error, or null if valid.
+     */
+    private Message validateInput(Category cat) {
+        if (cat.getName().isEmpty()) {
+            return new Message("Name missing.", "E400", null);
+        }
+
+        if (cat.getDescription().isEmpty()) {
+            return new Message("Description missing.", "E400", null);
+        }
+
+        return null;
+    }
 }

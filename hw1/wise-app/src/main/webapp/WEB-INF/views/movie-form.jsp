@@ -31,12 +31,14 @@
 
         <p>
             <label for="synopsis">Synopsis:</label><br/>
-            <textarea id="synopsis" name="synopsis" rows="4" cols="50" required><c:out value='${movie.synopsis}'/></textarea>
+            <textarea id="synopsis" name="synopsis" rows="4" cols="50" required><c:out
+                    value='${movie.synopsis}'/></textarea>
         </p>
 
         <p>
             <label for="releaseYear">Release Year:</label><br/>
-            <input type="number" id="releaseYear" name="releaseYear" value="${movie.releaseYear}" min="1888" max="2100" required>
+            <input type="number" id="releaseYear" name="releaseYear" value="${movie.releaseYear}" min="1888" max="2100"
+                   required>
         </p>
 
         <p>
@@ -46,7 +48,8 @@
 
         <p>
             <label for="basePriceEur">Base Price (&euro;):</label><br/>
-            <input type="number" id="basePriceEur" name="basePriceEur" value="${movie.basePriceEur}" step="0.01" min="0" required>
+            <input type="number" id="basePriceEur" name="basePriceEur" value="${movie.basePriceEur}" step="0.01" min="0"
+                   required>
         </p>
 
         <p>
@@ -63,7 +66,8 @@
 
         <p>
             <label for="trailer">Trailer (YouTube ID ONLY, e.g., dQw4w9WgXcQ):</label><br/>
-            <input type="text" id="trailer" name="trailer" value="<c:out value='${movie.trailer}'/>" pattern="[a-zA-Z0-9_-]{11}" title="Please enter exactly the 11-character YouTube ID." required>
+            <input type="text" id="trailer" name="trailer" value="<c:out value='${movie.trailer}'/>"
+                   pattern="[a-zA-Z0-9_-]{11}" title="Please enter exactly the 11-character YouTube ID." required>
         </p>
 
         <p>
@@ -73,7 +77,8 @@
                 <c:if test="${!posterPath.contains('/')}">
                     <c:set var="posterPath" value="uploads/${posterPath}"/>
                 </c:if>
-                <img src="<c:url value='/${posterPath}'/>" alt="Current Poster" style="max-height: 150px; border: 1px solid #ccc; margin-top: 5px;"><br/>
+                <img src="<c:url value='/${posterPath}'/>" alt="Current Poster"
+                     style="max-height: 150px; border: 1px solid #ccc; margin-top: 5px;"><br/>
                 <br/>
             </c:if>
 
@@ -85,7 +90,8 @@
 
         <p>
             <label>
-                <input type="checkbox" name="isActive" value="true" ${empty movie or movie.active ? 'checked' : ''}> Is Active
+                <input type="checkbox" name="isActive" value="true" ${empty movie or movie.active ? 'checked' : ''}> Is
+                Active
             </label>
         </p>
 

@@ -62,7 +62,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException ex) {
             LOGGER.error("Cannot retrieve the worker for editing", ex);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Database+error");
+            res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
         }

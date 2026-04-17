@@ -19,12 +19,12 @@ public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-        "SELECT g.*, " +
-        "(hg.movie_id IS NOT NULL) AS is_selected " +
-        "FROM Genre AS g " +
-        "LEFT JOIN HasGenre AS hg ON g.genre_id = hg.genre_id " +
-        "AND hg.movie_id = ? " +
-        "ORDER BY is_selected DESC, g.name ASC";
+            "SELECT g.*, " +
+                    "(hg.movie_id IS NOT NULL) AS is_selected " +
+                    "FROM Genre AS g " +
+                    "LEFT JOIN HasGenre AS hg ON g.genre_id = hg.genre_id " +
+                    "AND hg.movie_id = ? " +
+                    "ORDER BY is_selected DESC, g.name ASC";
 
     /**
      * The unique identifier of the movie.
@@ -34,7 +34,7 @@ public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre
     /**
      * Creates a new object for listing all genres with status.
      *
-     * @param con the database connection.
+     * @param con     the database connection.
      * @param movieId the unique identifier of the movie.
      */
     public GetAllGenresWithStatusDAO(final Connection con, final int movieId) {
@@ -54,8 +54,8 @@ public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     genres.add(new Selectable<>(
-                        new Genre(rs.getInt("genre_id"), rs.getString("name")),
-                        rs.getBoolean("is_selected")
+                            new Genre(rs.getInt("genre_id"), rs.getString("name")),
+                            rs.getBoolean("is_selected")
                     ));
                 }
 

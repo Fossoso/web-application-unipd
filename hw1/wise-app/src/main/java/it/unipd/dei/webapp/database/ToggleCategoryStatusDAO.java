@@ -16,7 +16,7 @@ public final class ToggleCategoryStatusDAO extends AbstractDAO<Category> {
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-        "UPDATE Category SET is_active = ? WHERE category_id = ? RETURNING *";
+            "UPDATE Category SET is_active = ? WHERE category_id = ? RETURNING *";
 
     /**
      * The unique identifier of the category.
@@ -53,12 +53,12 @@ public final class ToggleCategoryStatusDAO extends AbstractDAO<Category> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     category = new Category(
-                        rs.getInt("category_id"), 
-                        rs.getString("name"), 
-                        rs.getString("description"),
-                        rs.getBoolean("is_active")); 
-                    
-                    
+                            rs.getInt("category_id"),
+                            rs.getString("name"),
+                            rs.getString("description"),
+                            rs.getBoolean("is_active"));
+
+
                     LOGGER.info("Category %d status successfully udpated", category.getId());
                 } else {
                     LOGGER.warn("Category %d not found in the database.", categoryId);

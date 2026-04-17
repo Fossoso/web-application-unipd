@@ -433,7 +433,7 @@
         <url-pattern>/auth/staff/languages/delete-language</url-pattern>
     </servlet-mapping>
 
-     <servlet-mapping>
+    <servlet-mapping>
         <servlet-name>StaffMovies</servlet-name>
         <url-pattern>/auth/staff/movies</url-pattern>
     </servlet-mapping>

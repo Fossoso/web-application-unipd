@@ -16,7 +16,7 @@
     <hr/>
 
     <c:if test="${not empty message}">
-        <p  role="alert">
+        <p role="alert">
             <c:out value="${message.message}"/><br/>
             Code: <c:out value="${message.errorCode}"/>
         </p>

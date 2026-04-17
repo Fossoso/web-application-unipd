@@ -6,7 +6,7 @@ console.log("Event listener added to Load More Button.");
 
 /**
  * Utility function to get a cookie value by name.
- * 
+ *
  * @param {string} name The name of the cookie.
  * @returns {string|null} The cookie value or null if not found.
  */
@@ -102,7 +102,7 @@ async function searchMovies(query, offset) {
         console.log("Search successful. Rendering data...");
         statusContainer.style.display = 'none';
         renderResults(movies);
-        
+
         // Show button if the are more movies
         if (offset + movies.length < totalCount) {
             loadMoreBtn.style.display = 'block';

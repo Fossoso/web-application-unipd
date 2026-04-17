@@ -30,7 +30,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
      * @param req the HTTP request from the client.
      * @param res the HTTP response from the server.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

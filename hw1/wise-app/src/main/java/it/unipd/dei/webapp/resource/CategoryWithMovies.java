@@ -6,7 +6,7 @@ import java.util.ArrayList;
 /**
  * Represents a category and its associated list of movies. Allows to provide cleaner JSON responses.
  */
-public class CategoryWithMovies extends AbstractResource{
+public class CategoryWithMovies extends AbstractResource {
 
     /**
      * The category details.
@@ -20,6 +20,7 @@ public class CategoryWithMovies extends AbstractResource{
 
     /**
      * Creates a new CategoryWithMovies object.
+     *
      * @param category the category details.
      * @param movies   the list of movies in this category.
      */

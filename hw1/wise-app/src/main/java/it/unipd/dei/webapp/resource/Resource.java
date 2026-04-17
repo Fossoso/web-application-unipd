@@ -9,7 +9,7 @@ import java.io.OutputStream;
 public interface Resource {
     /**
      * Writes the JSON representation of the {@code Resource} to the provided {@code OutputStream}.
-     * 
+     *
      * @param out the target output stream.
      * @throws IOException if an error occurs during serialization.
      */

@@ -4,7 +4,7 @@ package it.unipd.dei.webapp.resource;
  * Represents a message or an error message.
  *
  */
-public class Message extends AbstractResource{
+public class Message extends AbstractResource {
 
     /**
      * The message

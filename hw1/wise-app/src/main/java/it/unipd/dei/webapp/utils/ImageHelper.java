@@ -57,8 +57,8 @@ public final class ImageHelper {
     /**
      * Saves the validated poster to the server's upload directory.
      *
-     * @param filePart The uploaded file part
-     * @param movieId The ID of the movie (used for naming)
+     * @param filePart        The uploaded file part
+     * @param movieId         The ID of the movie (used for naming)
      * @param applicationPath The real path of the servlet context
      * @return The relative database path to the saved image
      * @throws IOException If the file cannot be written
