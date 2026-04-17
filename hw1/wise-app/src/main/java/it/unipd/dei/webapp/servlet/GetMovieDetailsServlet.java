@@ -4,10 +4,11 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 
+import it.unipd.dei.webapp.database.rentals.GetActiveRentalsDAO;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-import it.unipd.dei.webapp.database.CheckLikeDAO;
-import it.unipd.dei.webapp.database.CheckWishlistDAO;
+import it.unipd.dei.webapp.database.catalog.CheckLikeDAO;
+import it.unipd.dei.webapp.database.catalog.CheckWishlistDAO;
 import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
@@ -18,7 +19,6 @@ import it.unipd.dei.webapp.resource.MovieDetails;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import it.unipd.dei.webapp.database.CheckActiveRentDAO;
 
 /**
  * Searches for a movie by its ID.
@@ -68,7 +68,7 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
         isInWishlist = new CheckWishlistDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
 
         // check for active rental
-        Timestamp activeRentExpiration = new CheckActiveRentDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
+        Timestamp activeRentExpiration = new GetActiveRentalsDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
         req.setAttribute("activeRentExpiration", activeRentExpiration);
 
         m = new Message("Movie details successfully retrieved.");

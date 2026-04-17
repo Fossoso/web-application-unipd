@@ -73,17 +73,17 @@
 
     <servlet>
         <servlet-name>ViewProfile</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.ViewProfileServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.users.ViewProfileServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>UpdateProfile</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.UpdateProfileServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.users.UpdateProfileServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>ChangePassword</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.ChangePasswordServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.users.ChangePasswordServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -128,12 +128,12 @@
 
     <servlet>
         <servlet-name>ProfilesServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.ProfilesServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.users.ProfilesServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>ChangeUserRole</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.ChangeUserRoleServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.users.ChangeUserRoleServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -148,7 +148,7 @@
 
     <servlet>
         <servlet-name>PaymentServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.PaymentServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.rentals.PaymentServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -158,7 +158,7 @@
 
     <servlet>
         <servlet-name>WatchMovie</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.WatchMovieServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.rentals.WatchMovieServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -278,12 +278,12 @@
 
     <servlet>
         <servlet-name>RentalsServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.RentalsServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.rentals.RentalsServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>RefundRent</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.RefundRentServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.rentals.RefundRentServlet</servlet-class>
     </servlet>
 
 

@@ -6,7 +6,7 @@ import java.util.List;
 
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-import it.unipd.dei.webapp.database.GetWishlistDAO;
+import it.unipd.dei.webapp.database.catalog.GetWishlistDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;

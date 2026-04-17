@@ -1,11 +1,13 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.rentals;
+
+import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.sql.Timestamp;
 /**
  * Represents a rental for the application.
  *
  */
-public class Rental extends AbstractResource{
+public class Rental extends AbstractResource {
     /**
      * The ID of the rent.
      */

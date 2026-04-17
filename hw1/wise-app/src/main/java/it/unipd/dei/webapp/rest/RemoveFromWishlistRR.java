@@ -5,7 +5,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Map;
 
-import it.unipd.dei.webapp.database.RemoveFromWishlistDAO;
+import it.unipd.dei.webapp.database.catalog.RemoveFromWishlistDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;

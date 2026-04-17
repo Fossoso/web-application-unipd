@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 import it.unipd.dei.webapp.utils.NameFormatter;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-import it.unipd.dei.webapp.database.CreateGenreDAO;
+import it.unipd.dei.webapp.database.rentals.CreateGenreDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Genre;
 import it.unipd.dei.webapp.resource.LogContext;

@@ -1,6 +1,7 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.rentals;
 
-import it.unipd.dei.webapp.resource.Rental;
+import it.unipd.dei.webapp.database.AbstractDAO;
+import it.unipd.dei.webapp.resource.rentals.Rental;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,13 +12,13 @@ import java.util.List;
 /**
  * Searches for reantl in the database by a text query.
  */
-public final class SearchRentalsByTextDAO extends AbstractDAO<List<Rental>> {
+public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
 
     private final String query;
     private final boolean searchEmail;
     private final boolean searchTitle;
 
-    public SearchRentalsByTextDAO(final Connection con, String query, boolean searchEmail, boolean searchTitle) {
+    public GetRentalsByTextDAO(final Connection con, String query, boolean searchEmail, boolean searchTitle) {
         super(con);
         this.query = (query == null || query.trim().isEmpty()) ? "%" : "%" + query + "%";
         this.searchEmail = searchEmail;

@@ -1,9 +1,10 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.users;
 
 import it.unipd.dei.webapp.database.authentication.ChangeUserRoleDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

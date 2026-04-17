@@ -1,18 +1,19 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.catalog;
+
+import it.unipd.dei.webapp.database.AbstractDAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Check if a movie is in the wishlist.
+ * Remove 'I like' from a movie.
  */
-public class CheckWishlistDAO extends AbstractDAO<Boolean> {
+public final class RemoveLikeDAO extends AbstractDAO<Boolean> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "SELECT 1 FROM Wishlist WHERE user_id = ? AND movie_id = ?";
+  private static final String STATEMENT = "DELETE FROM Likes WHERE user_id = ? AND movie_id = ?";
 
   /**
    * The unique identifier of the user.
@@ -25,13 +26,13 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
   private final int movieId;
 
   /**
-   * Creates a new object to check if a movie is in the wishlist.
+   * Creates a new object to remove 'I like' from a movie.
    * 
    * @param con the database connection.
    * @param userId the unique identifier of the user.
    * @param movieId the unique identifier of the movie.
    */
-  public CheckWishlistDAO(final Connection con, final int userId, final int movieId) {
+  public RemoveLikeDAO(final Connection con, final int userId, final int movieId) {
     super(con);
     this.userId = userId;
     this.movieId = movieId;
@@ -44,10 +45,15 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
       pstmt.setInt(1, userId);
       pstmt.setInt(2, movieId);
 
-      try (ResultSet rs = pstmt.executeQuery()) {
-        // checks if there is data
-        outputParam = rs.next();
+      // returns the number of rows changed
+      int rows = pstmt.executeUpdate();
+
+      if (rows > 0) {
+        outputParam = true;
+        LOGGER.info("User %d successfully removed 'I like' from the movie %d.", userId, movieId);
+      } else {
+        outputParam = false;
       }
     }
   }
-} 
+}

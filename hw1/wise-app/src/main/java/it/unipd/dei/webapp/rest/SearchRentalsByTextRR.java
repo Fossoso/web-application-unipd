@@ -1,7 +1,8 @@
 package it.unipd.dei.webapp.rest;
 
-import it.unipd.dei.webapp.database.SearchRentalsByTextDAO;
+import it.unipd.dei.webapp.database.rentals.GetRentalsByTextDAO;
 import it.unipd.dei.webapp.resource.*;
+import it.unipd.dei.webapp.resource.rentals.Rental;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -40,7 +41,7 @@ public final class SearchRentalsByTextRR extends AbstractRR {
 
         try {
             // Execute the DAO
-            List<Rental> rentals = new SearchRentalsByTextDAO(con, query,searchEmail, searchTitle).access().getOutputParam();
+            List<Rental> rentals = new GetRentalsByTextDAO(con, query,searchEmail, searchTitle).access().getOutputParam();
 
             // Send the response
             if (rentals != null) {

@@ -1,10 +1,11 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.rentals;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.Genre;
 
 /**

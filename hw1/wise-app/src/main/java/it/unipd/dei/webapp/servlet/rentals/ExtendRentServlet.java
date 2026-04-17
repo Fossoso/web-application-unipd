@@ -1,15 +1,14 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.rentals;
 
-import it.unipd.dei.webapp.database.InsertRentDAO;
-import it.unipd.dei.webapp.database.InsertRentExpirationDAO;
+import it.unipd.dei.webapp.database.rentals.InsertRentDAO;
+import it.unipd.dei.webapp.database.rentals.InsertRentExpirationDAO;
+import it.unipd.dei.webapp.database.rentals.InsertTransactionDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
-import it.unipd.dei.webapp.database.InsertTransactionDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieDetails;
-import it.unipd.dei.webapp.utils.EmailSender;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -17,16 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
 
-public class PaymentServlet extends AbstractDatabaseServlet {
-
-    /**
-     * Displays the payment pages.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if any error occurs.
-     * @throws IOException      if any error occurs.
-     */
+public class ExtendRentServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -108,9 +98,6 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();
             int rentExpirationId = new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
             new InsertTransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
-
-            // send the email to the user as confirmation of its rent
-            //EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");
 
             res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 

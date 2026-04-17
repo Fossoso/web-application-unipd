@@ -1,12 +1,12 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.rentals;
 
-import it.unipd.dei.webapp.database.CheckActiveRentDAO;
+import it.unipd.dei.webapp.database.rentals.GetActiveRentalsDAO;
 import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
-import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.MovieDetails;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -62,7 +62,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
 
             // query the database to verify an active rental
             // prevents users from bypassing payment by typing the URL directly
-            Timestamp activeRentExpiration = new CheckActiveRentDAO(getConnection(), userId, movieId).access().getOutputParam();
+            Timestamp activeRentExpiration = new GetActiveRentalsDAO(getConnection(), userId, movieId).access().getOutputParam();
 
             if (activeRentExpiration == null) {
                 // access denied: no active rent found, redirect back to the movie details page.

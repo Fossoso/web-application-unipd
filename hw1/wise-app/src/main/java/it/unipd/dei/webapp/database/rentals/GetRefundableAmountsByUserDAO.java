@@ -1,4 +1,6 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.rentals;
+
+import it.unipd.dei.webapp.database.AbstractDAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

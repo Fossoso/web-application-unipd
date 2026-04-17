@@ -1,10 +1,11 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.rentals;
 
-import it.unipd.dei.webapp.database.GetAllRentalsDAO;
+import it.unipd.dei.webapp.database.rentals.GetAllRentalsDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.Rental;
+import it.unipd.dei.webapp.resource.rentals.Rental;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

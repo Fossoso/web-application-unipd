@@ -1,4 +1,6 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.rentals;
+
+import it.unipd.dei.webapp.database.AbstractDAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,7 +12,7 @@ import java.sql.Timestamp;
  * It queries the database to find the latest expiration date for a given user and movie,
  * ensuring the rental has not been manually deactivated and the expiration date is still in the future.
  */
-public final class CheckActiveRentDAO extends AbstractDAO<Timestamp> {
+public final class GetActiveRentalsDAO extends AbstractDAO<Timestamp> {
 
     /**
      * The SQL statement to be executed.
@@ -39,7 +41,7 @@ public final class CheckActiveRentDAO extends AbstractDAO<Timestamp> {
      * @param userId  the ID of the user.
      * @param movieId the ID of the movie.
      */
-    public CheckActiveRentDAO(final Connection conn, final int userId, final int movieId) {
+    public GetActiveRentalsDAO(final Connection conn, final int userId, final int movieId) {
         super(conn);
         this.userId = userId;
         this.movieId = movieId;
