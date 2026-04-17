@@ -68,19 +68,4 @@ public class Worker extends AbstractResource {
   public String getSurname() {
     return surname;
   }
-
-  /**
-   * Writes the JSON representation of the movie role.
-   *
-   * @param jg the generator to use for writing.
-   * @throws Exception if an error occurs during JSON writing.
-   */
-//  @Override
-//  public void writeJSON(JsonGenerator jg) throws Exception {
-//    jg.writeStartObject();
-//    jg.writeNumberField("id", id);
-//    jg.writeStringField("name", name);
-//    jg.writeStringField("surname", surname);
-//    jg.writeEndObject();
-//  }
 }

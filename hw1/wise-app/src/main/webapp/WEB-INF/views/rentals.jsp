@@ -68,10 +68,7 @@
 
 </main>
 
-<script>
-    const CONTEXT_PATH = '${pageContext.request.contextPath}';
-</script>
-
+<c:import url="include/foot.jsp"/>
 <script src="${pageContext.request.contextPath}/js/search_rentals_ajax.js"></script>
 </body>
 </html>

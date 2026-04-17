@@ -40,6 +40,11 @@ public final class Actions {
   public static final String SEARCH_MOVIES_BY_TEXT = "SEARCH_MOVIES_BY_TEXT";
 
   /**
+   * Searching for workers by a text query
+   */
+  public static final String SEARCH_WORKERS_BY_TEXT = "SEARCH_WORKERS_BY_TEXT";
+
+  /**
    * The extraction of the wishlist
    */
   public static final String GET_WISHLIST = "GET_WISHLIST";
@@ -73,6 +78,11 @@ public final class Actions {
    * Add a category to a movie
    */
   public static final String ADD_CATEGORY_TO_MOVIE = "ADD_CATEGORY_TO_MOVIE";
+
+  /**
+   * Add a credit to a movie
+   */
+  public static final String ADD_CREDIT_TO_MOVIE = "ADD_CREDIT_TO_MOVIE";
 
   /**
    * Remove a genre from a movie

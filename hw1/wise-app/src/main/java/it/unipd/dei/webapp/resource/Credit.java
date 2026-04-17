@@ -3,7 +3,7 @@ package it.unipd.dei.webapp.resource;
 /**
  * Represents a movie credit.
  */
-public class Credit extends AbstractResource{
+public class Credit extends AbstractResource {
   /**
    * The accredited  worker
    */
@@ -42,26 +42,4 @@ public class Credit extends AbstractResource{
   public MovieRole getRole() {
     return role;
   }
-
-  /**
-   * Writes the JSON representation of the movie role.
-   *
-   * @param jg the generator to use for writing.
-   * @throws Exception if an error occurs during JSON writing.
-   */
-//  @Override
-//  public void writeJSON(JsonGenerator jg) throws Exception {
-//    jg.writeStartObject();
-//
-//    // Handling Worker
-//    jg.writeFieldName("worker");
-//    jg.writeFieldName("worker");
-//    worker.writeJSON(jg);
-//
-//    // Handling Role
-//    jg.writeFieldName("role");
-//    role.writeJSON(jg);
-//
-//    jg.writeEndObject();
-//  }
 }

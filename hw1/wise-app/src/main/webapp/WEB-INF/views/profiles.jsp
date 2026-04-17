@@ -31,11 +31,10 @@
     </div>
 </main>
 
+<c:import url="include/foot.jsp"/>
 <script>
-    const CONTEXT_PATH = '${pageContext.request.contextPath}';
-    const LOGGED_USER_ROLE_ID = ${not empty sessionScope.AppUser ? sessionScope.AppUser.userRole.id : 'undefined'};
+    const LOGGED_USER_ROLE_ID = ${not empty AppUser ? AppUser.userRole.id : 'undefined'};
 </script>
-
 <script src="${pageContext.request.contextPath}/js/search_users_ajax.js"></script>
 </body>
 </html>

@@ -1,15 +1,16 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.GetProfileByIDDAO;
+
 import it.unipd.dei.webapp.database.GetRefundableAmountsByUserDAO;
 import it.unipd.dei.webapp.database.GetRentalsByUserDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.database.authentication.GetProfileByIDDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
+
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Rental;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.List;
@@ -27,7 +28,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
     /**
      * Processes the HTTP GET requests to retrieve and display user profiles.
      *
-     * @param req the HTTP request containing session data and potential path parameters.
+     * @param req the HTTP request containing attributes and potential path parameters.
      * @param res the HTTP response used to forward to the JSP or return HTTP error codes.
      * @throws ServletException if a servlet-specific error occurs during JSP forwarding.
      * @throws IOException      if an I/O error occurs during request handling.
@@ -40,10 +41,10 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
         LOGGER.info("Accessing profile view.");
 
         try {
-            // verify that an active session exists and the user is logged in
-            HttpSession session = req.getSession(false);
-            if (session == null || session.getAttribute("AppUser") == null) {
-                LOGGER.warn("Unauthorized access attempt to profile view. No session or AppUser found.");
+            AppUser currentUser = (AppUser) req.getAttribute("AppUser");
+
+            if (currentUser == null) {
+                LOGGER.warn("Unauthorized access attempt to profile view.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
@@ -53,7 +54,6 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
             // check if there is extra path information (e.g., "/123")
             if (pathInfo != null && !pathInfo.equals("/")) {
-                AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
                 // block standard users from viewing other people's profiles.
                 if (currentUser.getUserRole().getId() < 1) {
@@ -108,8 +108,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 }
             }
 
-            // if there is no extra path info, load the data for the currently logged-in user
-            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
+            // Default: show personal profile
             LOGGER.info("Loading personal profile for user %s (ID %d).", currentUser.getEmail(), currentUser.getId());
 
             // fetch personal rental history

@@ -55,7 +55,7 @@ public final class CreateMovieDAO extends AbstractDAO<Movie> {
             pstmt.setString(7, movie.getPosterPic());
             pstmt.setString(8, movie.getTrailer());
             // New movies are active by default or based on object status
-            pstmt.setBoolean(9, movie.isActive());
+            pstmt.setBoolean(9, movie.getActive());
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {

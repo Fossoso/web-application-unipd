@@ -1,13 +1,13 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.ChangePasswordDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.database.authentication.ChangePasswordDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -37,14 +37,12 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
         LOGGER.info("Starting password change.");
 
         try {
-            HttpSession session = req.getSession(false);
-            if (session == null || session.getAttribute("AppUser") == null) {
+            AppUser currentUser = (AppUser) req.getAttribute("AppUser");
+            if (currentUser == null) {
                 LOGGER.warn("User not logged in, but tried to change password.");
                 res.sendRedirect(req.getContextPath() + "/login");
                 return;
             }
-
-            AppUser currentUser = (AppUser) session.getAttribute("AppUser");
 
             String idString = req.getParameter("id");
             String password = req.getParameter("password");
@@ -97,9 +95,14 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
                 if (updatedUser != null) {
                     LOGGER.info("Password for user with ID %d successfully changed.", id);
 
-                    // Se l'utente ha aggiornato se stesso, possiamo aggiornare la sessione (anche se la password è hashata e non visibile)
+                    // Se l'utente ha aggiornato se stesso, emettiamo un nuovo JWT
                     if (currentUser.getId() == id) {
-                        session.setAttribute("AppUser", updatedUser);
+                        try {
+                            JWTUtils.setJWTCookie(updatedUser, req, res);
+                            req.setAttribute("AppUser", updatedUser);
+                        } catch (Exception e) {
+                            LOGGER.error("Unable to generate JWT after password change.", e);
+                        }
                     }
 
                     // Redirect back with success message

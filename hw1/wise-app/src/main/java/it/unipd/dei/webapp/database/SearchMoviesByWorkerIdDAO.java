@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Searches for all movies in which a specific worker participated.
@@ -19,10 +20,10 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
      * Joins Movie with Credit to filter by the worker's unique identifier.
      */
     private static final String STATEMENT =
-            "SELECT DISTINCT m.* " +
-                    "FROM Movie AS m " +
-                    "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
-                    "WHERE c.worker_id = ?";
+        "SELECT DISTINCT m.* " +
+        "FROM movie_with_rating AS m " +
+        "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
+        "WHERE c.worker_id = ?";
 
     /**
      * The unique identifier of the worker.
@@ -50,17 +51,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    // Instantiate a new movie object using the builder pattern
-                    Movie movie = Movie.builder()
-                            .withId(rs.getInt("movie_id"))
-                            .withTitle(rs.getString("title"))
-                            .withReleaseYear(rs.getInt("release_year"))
-                            .withRunningTime(rs.getInt("running_time"))
-                            .withBasePriceEur(rs.getDouble("base_price_eur"))
-                            .withPosterPic(rs.getString("poster_pic"))
-                            .build();
-
-                    movies.add(movie);
+                    movies.add(MovieFactory.fromDBRow(rs));
                 }
             }
 

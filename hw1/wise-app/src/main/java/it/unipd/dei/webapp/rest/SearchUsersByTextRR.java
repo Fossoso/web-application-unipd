@@ -1,7 +1,8 @@
 package it.unipd.dei.webapp.rest;
 
-import it.unipd.dei.webapp.database.SearchUsersByTextDAO;
+import it.unipd.dei.webapp.database.authentication.SearchUsersByTextDAO;
 import it.unipd.dei.webapp.resource.*;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 

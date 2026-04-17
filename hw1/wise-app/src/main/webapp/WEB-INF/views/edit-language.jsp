@@ -39,6 +39,6 @@
         </div>
     </form>
 </main>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

@@ -43,7 +43,7 @@ public final class UpdateMovieDAO extends AbstractDAO<Movie> {
             pstmt.setDouble(6, movie.getBasePriceEur());
             pstmt.setString(7, movie.getPosterPic());
             pstmt.setString(8, movie.getTrailer());
-            pstmt.setBoolean(9, movie.isActive());
+            pstmt.setBoolean(9, movie.getActive());
             pstmt.setInt(10, movie.getId());
 
             try (ResultSet rs = pstmt.executeQuery()) {

@@ -27,6 +27,6 @@
         <a href='<c:url value="/auth/staff/movies"/>'>Movies</a>
     </div>
 </main>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

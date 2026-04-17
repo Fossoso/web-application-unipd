@@ -1,9 +1,10 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.test;
 
 import it.unipd.dei.webapp.database.CheckDBHealthDAO;
 import it.unipd.dei.webapp.resource.DBHealthCheck;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;

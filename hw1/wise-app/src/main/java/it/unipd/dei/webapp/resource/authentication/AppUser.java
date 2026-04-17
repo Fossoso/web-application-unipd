@@ -1,4 +1,6 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.authentication;
+
+import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.io.Serial;
 import java.io.Serializable;

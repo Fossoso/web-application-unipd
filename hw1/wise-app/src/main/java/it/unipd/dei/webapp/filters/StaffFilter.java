@@ -1,6 +1,7 @@
 package it.unipd.dei.webapp.filters;
 
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import java.io.IOException;
@@ -12,16 +13,17 @@ public class StaffFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
-        HttpSession session = req.getSession(false);
+        // Try to get user from request (set by AuthFilter) or from cookies
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
+            loggedUser = JWTUtils.getUserFromCookies(req);
+        }
 
-        // Check if user is logged in
-        boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
-
-        if (loggedIn) {
-            AppUser user = (AppUser) session.getAttribute("AppUser");
+        if (loggedUser != null) {
+            req.setAttribute("AppUser", loggedUser);
 
             // Check if user has staff permissions (Role ID >= 1)
-            if (user.getUserRole().getId() >= 1) {
+            if (loggedUser.getUserRole().getId() >= 1) {
                 chain.doFilter(request, response);
             } else {
                 // Logged in but not staff

@@ -26,6 +26,6 @@
     <button type="submit">Yes, Delete</button>
     <a href="<c:url value='/auth/staff/workers'/>">Cancel</a>
 </form>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

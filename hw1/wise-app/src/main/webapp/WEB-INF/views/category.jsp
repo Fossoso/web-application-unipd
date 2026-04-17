@@ -46,5 +46,6 @@
         </c:forEach>
     </c:otherwise>
 </c:choose>
+<c:import url="include/foot.jsp"/>
 </body>
 </html>
