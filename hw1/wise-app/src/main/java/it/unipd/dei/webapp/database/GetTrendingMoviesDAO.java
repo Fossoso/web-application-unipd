@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Gets the trending movies in the database.
@@ -16,7 +17,16 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "SELECT Movie.*, COUNT(Likes.movie_id) AS likes_count FROM Movie LEFT JOIN Likes ON Movie.movie_id = Likes.movie_id GROUP BY Movie.movie_id ORDER BY Movie.release_year DESC, likes_count DESC, Movie.title ASC LIMIT ?";
+  private static final String STATEMENT = 
+    "SELECT m.*, COALESCE(l.likes_count, 0) AS likes_count " +
+    "FROM movie_with_rating AS m " +
+    "LEFT JOIN (" +
+    "   SELECT movie_id, COUNT(*) AS likes_count " +
+    "   FROM Likes " +
+    "   GROUP BY movie_id " +
+    ") AS l ON m.movie_id = l.movie_id " +
+    "ORDER BY m.release_year DESC, likes_count DESC, m.title ASC " +
+    "LIMIT ?";
 
   /**
    * The maximum number of movies to retrieve
@@ -43,14 +53,7 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
 
       try (ResultSet rs = pstmt.executeQuery()) {
         while(rs.next()) {
-          movies.add(
-            Movie.builder()
-              .withId(rs.getInt("movie_id"))
-              .withTitle(rs.getString("title"))
-              .withBasePriceEur(rs.getDouble("base_price_eur"))
-              .withPosterPic(rs.getString("poster_pic"))
-              .build()
-          );
+          movies.add(MovieFactory.fromDBRow(rs));
         }
 
         LOGGER.info("%d trending movies have been successfully retrieved (requested limit: %d", movies.size(), limit);

@@ -6,6 +6,19 @@ document.addEventListener('DOMContentLoaded', function() {
   console.log("Event listener added to Wishlist Container.");
 });
 
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+}
+
 // Handle clicks in the wishlist container
 function handleWishlistClick(event) {
   const target = event.target;
@@ -22,8 +35,18 @@ async function removeFromWishlist(movieCard) {
   const movieId = movieCard.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
-  const url = `/rest/wishlist/movie/${movieId}`;
+  const url = `${CONTEXT_PATH}/rest/wishlist/movie/${movieId}`;
   console.log(`Request URL: ${url}.`);
+
+  // Get the JWT token from the non-HttpOnly cookie
+  const token = getCookie('JWT_TOKEN');
+  const headers = {
+    'Accept': 'application/json'
+  };
+
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
 
   try {
     console.log(`Performing the HTTP DELETE request.`);
@@ -31,9 +54,7 @@ async function removeFromWishlist(movieCard) {
     // Send an HTTP request
     const response = await fetch(url, {
       method: 'DELETE',
-      headers: {
-        'Accept': 'application/json'
-      }
+      headers: headers
     });
     // Read the contents of the server response
     const result = await response.json(); 

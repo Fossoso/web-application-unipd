@@ -19,6 +19,19 @@ document.addEventListener('DOMContentLoaded', function() {
     updateTotalPrice();
 });
 
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+}
+
 // Dunction to dynamically update the total price displayed within the button based on the number of days selected
 function updateTotalPrice() {
   const days = parseInt(document.getElementById('rent-days').value) || 1;
@@ -40,24 +53,29 @@ async function rentMovie() {
 
 // returns the initialization object for the fetch operation
 function getInitObjForLikeOrWishlist(method) {
+  const token = getCookie('JWT_TOKEN');
+  const headers = {
+    'Accept': 'application/json'
+  };
+
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
+
   // if the movie is not liked or not in the wishlist
   if (method === 'POST') {
     // POST with body
+    headers['Content-Type'] = 'application/json';
     return {
       method: method,
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
+      headers: headers,
       body: JSON.stringify({})
     }
   } else {
     // DELETE without body
     return {
       method: method,
-      headers: {
-        'Accept': 'application/json'
-      }
+      headers: headers
     }
   }
 }
@@ -81,8 +99,8 @@ async function MovieLikeOrWishlist(event) {
 
   // dynamically choose the URL to make the request to
   const url = (button.id === 'like-btn')
-    ? `/rest/movie/${movieId}/like`
-    : `/rest/wishlist/movie/${movieId}`;
+    ? `${CONTEXT_PATH}/rest/movie/${movieId}/like`
+    : `${CONTEXT_PATH}/rest/wishlist/movie/${movieId}`;
   console.log(`Request URL: ${url}.`);
 
   // POST to add, DELETE to remove

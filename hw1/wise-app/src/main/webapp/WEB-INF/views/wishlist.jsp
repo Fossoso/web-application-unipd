@@ -44,6 +44,7 @@
             </c:choose>
         </div>
         <c:import url="include/toast.jsp"/>
+        <c:import url="include/foot.jsp"/>
         <script type="text/javascript" src='<c:url value="/js/wishlist.js"/>'></script>
     </body>
 </html>

@@ -1,15 +1,15 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.CheckActiveRentDAO;
+import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.Timestamp;
@@ -37,15 +37,14 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        // ensure the user has an active session
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        // ensure the user is authenticated via JWT
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
         try {
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
 
             // extract the movie ID from the RESTful path
@@ -72,18 +71,18 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            // fetch the movie details to get the stream link
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            // fetch movie details
+            MovieDetails movieDetails = new GetMovieDetailsDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movie == null || movie.getTrailer() == null || movie.getTrailer().isBlank()) {
+            if (movieDetails == null || movieDetails.getMovie().getTrailer() == null || movieDetails.getMovie().getTrailer().isBlank()) {
                 // the movie exists and was rented, but the media link is missing
                 req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/search-movie-by-id-result.jsp").forward(req, res);
+                req.getRequestDispatcher("/WEB-INF/views/movie-details.jsp").forward(req, res);
                 return;
             }
 
             // pass the validated data to the viewing page
-            req.setAttribute("movie", movie);
+            req.setAttribute("movieDetails", movieDetails);
             req.setAttribute("expiration", activeRentExpiration);
             req.getRequestDispatcher("/WEB-INF/views/watch-movie.jsp").forward(req, res);
 

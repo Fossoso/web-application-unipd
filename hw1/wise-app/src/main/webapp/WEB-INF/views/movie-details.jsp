@@ -20,7 +20,8 @@
   <h1>Movie Details</h1>
     <hr/>
     <c:import url="include/show-message.jsp"/>
-    <c:if test='${not empty movie && !message.error}'>
+    <c:if test='${not empty movieDetails && !message.error}'>
+      <c:set var="movie" value="${movieDetails.movie}"/>
       <div style="display: flex; gap: 40px; flex-wrap: wrap;">
         <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="200" height="300" alt="Poster of ${movie.title}" style="border-radius: 24px;">
         <ul style="list-style-type: none; padding-inline-start: 0; display: flex; flex-direction: column; gap: 24px; margin: 0;">
@@ -40,13 +41,13 @@
           </li>
           <li>
             <strong>Genres:</strong>
-            <c:forEach var="genre" items="${movie.genres}">
+            <c:forEach var="genre" items="${movieDetails.genres}">
               <span class="prop-item"><c:out value="${genre.name}"/></span>
             </c:forEach>
           </li>
           <li>
             <strong>Direction:</strong>
-            <c:forEach var="credit" items="${movie.credits}">
+            <c:forEach var="credit" items="${movieDetails.credits}">
               <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
                 <c:set var="worker" value="${credit.worker}"/>
                 <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
@@ -56,13 +57,13 @@
             </c:forEach>
           <li>
             <strong>Audio: </strong>
-            <c:forEach var="audio" items="${movie.audios}">
+            <c:forEach var="audio" items="${movieDetails.audios}">
               <span class="prop-item"><c:out value="${audio.name}"/></span>
             </c:forEach>
           </li>
           <li>
             <strong>Subtitles: </strong>
-            <c:forEach var="subtitle" items="${movie.subtitles}">
+            <c:forEach var="subtitle" items="${movieDetails.subtitles}">
               <span class="prop-item"><c:out value="${subtitle.name}"/></span>
             </c:forEach>
           </li>
@@ -109,7 +110,7 @@
       </div>
       <div>
         <h3>Cast:</h3>
-        <c:forEach var="credit" items="${movie.credits}">
+        <c:forEach var="credit" items="${movieDetails.credits}">
           <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
             <c:set var="worker" value="${credit.worker}"/>
             <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
@@ -124,6 +125,7 @@
       </c:if>
     </c:if>
     <c:import url="include/toast.jsp"/>
+    <c:import url="include/foot.jsp"/>
     <script type="text/javascript" src='<c:url value="/js/movie_details.js"/>'></script>
   </body>
 </html>

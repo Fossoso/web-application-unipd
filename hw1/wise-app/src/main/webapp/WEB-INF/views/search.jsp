@@ -29,11 +29,7 @@
         <button id="load-more-btn" style="display: none; color: #fff; background-color: #B28521; font-size: 20px; padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none;">Load More</button>
     </div>
 </main>
-
-<script>
-    const CONTEXT_PATH = '${pageContext.request.contextPath}';
-</script>
-
+<c:import url="include/foot.jsp"/>
 <script src="${pageContext.request.contextPath}/js/search.js"></script>
 
 </body>

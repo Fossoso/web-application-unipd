@@ -49,6 +49,6 @@
   <p>Already have an account? <a href="<c:url value="/login"/>">Login</a></p>
 
 </main>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

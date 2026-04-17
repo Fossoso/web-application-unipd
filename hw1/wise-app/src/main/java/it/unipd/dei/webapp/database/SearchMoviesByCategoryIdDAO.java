@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Searches for all movies belonging to a specific category.
@@ -18,11 +19,11 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
      * The SQL statement to retrieve the movies.
      * Joins Movie with HasCategory to filter by category_id and joins with AgeRating.
      */
-    private static final String STATEMENT =
-            "SELECT m.*" +
-                    "FROM Movie AS m " +
-                    "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
-                    "WHERE hc.category_id = ?";
+    private static final String STATEMENT = 
+        "SELECT m.* " +
+        "FROM movie_with_rating AS m " +
+        "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
+        "WHERE hc.category_id = ?";
 
     /**
      * The unique identifier of the category.
@@ -50,17 +51,7 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    // Instantiate a new movie object using the builder pattern
-                    Movie movie = Movie.builder()
-                            .withId(rs.getInt("movie_id"))
-                            .withTitle(rs.getString("title"))
-                            .withReleaseYear(rs.getInt("release_year"))
-                            .withRunningTime(rs.getInt("running_time"))
-                            .withBasePriceEur(rs.getDouble("base_price_eur"))
-                            .withPosterPic(rs.getString("poster_pic"))
-                            .build();
-
-                    movies.add(movie);
+                    movies.add(MovieFactory.fromDBRow(rs));
                 }
             }
 

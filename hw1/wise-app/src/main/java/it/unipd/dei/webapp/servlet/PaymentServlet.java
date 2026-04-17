@@ -4,15 +4,15 @@ import it.unipd.dei.webapp.database.InsertRentDAO;
 import it.unipd.dei.webapp.database.InsertRentExpirationDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.database.InsertTransactionDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.utils.EmailSender;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -34,8 +34,8 @@ public class PaymentServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         // check the authentication
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
@@ -89,14 +89,13 @@ public class PaymentServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
         try {
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
             int movieId = Integer.parseInt(req.getParameter("movieId"));
             int days = Integer.parseInt(req.getParameter("days"));

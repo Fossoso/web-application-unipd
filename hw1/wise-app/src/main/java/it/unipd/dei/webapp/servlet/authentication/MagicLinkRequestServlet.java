@@ -1,15 +1,16 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.authentication;
 
-import it.unipd.dei.webapp.database.CreateMagiclinkDao;
-import it.unipd.dei.webapp.database.SearchUserByEmailDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.database.authentication.CreateMagiclinkDao;
+import it.unipd.dei.webapp.database.authentication.SearchUserByEmailDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.EmailSender;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -41,9 +42,9 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing passwordless login form.");
 
         try {
-            HttpSession session = request.getSession(false);
+            AppUser loggedUser = JWTUtils.getUserFromCookies(request);
 
-            boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+            boolean loggedIn = (loggedUser != null);
 
             if (loggedIn) {
                 response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");

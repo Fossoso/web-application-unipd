@@ -98,7 +98,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
 
             if (m != null) {
                 req.setAttribute("message", m);
-                req.setAttribute("worker", worker); // Preserve user input
+                //req.setAttribute("worker", worker); // Preserve user input
                 req.getRequestDispatcher("/WEB-INF/views/edit-worker.jsp").forward(req, res);
                 return;
             }

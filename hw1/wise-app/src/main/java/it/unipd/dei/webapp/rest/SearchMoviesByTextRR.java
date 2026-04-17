@@ -32,14 +32,15 @@ public final class SearchMoviesByTextRR extends AbstractRR {
 
     @Override
     protected void doServe() throws IOException {
-        // 1. Extract the search parameter from the query string
-        String query = req.getParameter("q");
-        final int limit = Integer.parseInt(req.getParameter("limit"));
-        final int offset = Integer.parseInt(req.getParameter("offset"));
-
-        LOGGER.info("Searching for movies using a text query: " + query);
 
         try {
+            // 1. Extract the search parameter from the query string
+            String query = req.getParameter("q");
+            final int limit = Integer.parseInt(req.getParameter("limit"));
+            final int offset = Integer.parseInt(req.getParameter("offset"));
+
+            LOGGER.info("Searching for movies using a text query: " + query);
+
             // 2. Execute the DAO
             PaginatedMovieList paginatedMovieList = new SearchMoviesByTextDAO(con, query, limit, offset).access().getOutputParam();
 

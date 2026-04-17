@@ -75,7 +75,7 @@
                           only show the 'Actions' column header if the logged-in user
                           is staff/admin and they are looking at someone else's profile
                         --%>
-                    <c:if test="${sessionScope.AppUser.userRole.id >=1 && sessionScope.AppUser.id != AppUser.id}">
+                    <c:if test="${AppUser.userRole.id >= 1}">
                         <th>Actions</th>
                     </c:if>
                 </tr>
@@ -105,7 +105,7 @@
                             </c:choose>
                         </td>
 
-                        <c:if test="${sessionScope.AppUser.userRole.id >= 1 && sessionScope.AppUser.id != AppUser.id}">
+                        <c:if test="${AppUser.userRole.id >= 1}">
                             <td>
                                     <%-- show the 'Refund' button only if there is still money that can be refunded --%>
                                 <c:if test="${maxRefundable > 0.0}">
@@ -183,7 +183,7 @@
     </c:if>
 
 </main>
-
+<c:import url="include/foot.jsp"/>
 <script>
     /**
      * Enables profile editing by removing the 'readonly' attribute

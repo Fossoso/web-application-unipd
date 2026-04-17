@@ -48,27 +48,27 @@
 
     <servlet>
         <servlet-name>Login</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.LoginServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.LoginServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>MagicLinkRequestServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.MagicLinkRequestServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.MagicLinkRequestServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>MagicLinkValidationServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.MagicLinkValidationServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.MagicLinkValidationServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Logout</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.LogoutServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.LogoutServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Register</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.RegisterServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.authentication.RegisterServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -88,7 +88,7 @@
 
     <servlet>
         <servlet-name>DBCheckServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.DBCheckServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.test.DBCheckServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -112,8 +112,8 @@
     </servlet>
 
     <servlet>
-        <servlet-name>SearchMovieById</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.SearchMovieByIdServlet</servlet-class>
+        <servlet-name>GetMovieDetailsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.GetMovieDetailsServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -264,6 +264,11 @@
     <servlet>
         <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesWithStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCreditsServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -428,7 +433,7 @@
         <url-pattern>/auth/staff/languages/delete-language</url-pattern>
     </servlet-mapping>
 
-    <servlet-mapping>
+     <servlet-mapping>
         <servlet-name>StaffMovies</servlet-name>
         <url-pattern>/auth/staff/movies</url-pattern>
     </servlet-mapping>
@@ -449,7 +454,7 @@
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>SearchMovieById</servlet-name>
+        <servlet-name>GetMovieDetailsServlet</servlet-name>
         <url-pattern>/auth/movie</url-pattern>
     </servlet-mapping>
 
@@ -511,6 +516,11 @@
     <servlet-mapping>
         <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
         <url-pattern>/auth/staff/movies/link-categories-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-credits-to-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

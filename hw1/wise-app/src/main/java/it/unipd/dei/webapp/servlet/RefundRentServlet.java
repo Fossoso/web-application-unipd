@@ -1,12 +1,11 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.ProcessRefundDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
@@ -33,15 +32,8 @@ public class RefundRentServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         try {
-            // authentication check, ensure the user is actually logged in
-            HttpSession session = req.getSession(false);
-            if (session == null || session.getAttribute("AppUser") == null) {
-                res.sendRedirect(req.getContextPath() + "/login");
-                return;
-            }
-
             // authorization check, block standard users from accessing this endpoint
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
             if (loggedUser.getUserRole().getId() == 0) {
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
                 return;
