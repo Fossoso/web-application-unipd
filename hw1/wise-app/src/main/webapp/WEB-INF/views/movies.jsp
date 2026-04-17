@@ -87,6 +87,7 @@
                 <a href="<c:url value='/auth/staff/movies/link-audios-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Audios</a>
                 <a href="<c:url value='/auth/staff/movies/link-subtitles-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Subtitles</a>
                 <a href="<c:url value='/auth/staff/movies/link-categories-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Categories</a>
+                <a href="<c:url value='/auth/staff/movies/link-credits-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Credits</a>
               </div>
             </td>
             <td>

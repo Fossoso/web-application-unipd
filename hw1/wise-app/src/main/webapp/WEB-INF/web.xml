@@ -267,6 +267,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCreditsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DashboardServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DashboardServlet</servlet-class>
     </servlet>
@@ -511,6 +516,11 @@
     <servlet-mapping>
         <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
         <url-pattern>/auth/staff/movies/link-categories-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-credits-to-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
