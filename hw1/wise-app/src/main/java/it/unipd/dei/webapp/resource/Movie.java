@@ -72,7 +72,7 @@ public class Movie extends AbstractResource {
     this.basePriceEur = builder.basePriceEur;
     this.posterPic = builder.posterPic;
     this.trailer = builder.trailer;
-    this.isActive = builder.active;
+    this.isActive = builder.isActive;
   }
 
   /**

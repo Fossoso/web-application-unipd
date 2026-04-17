@@ -14,6 +14,7 @@ import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.utils.ImageHelper;
 import it.unipd.dei.webapp.utils.NameFormatter;
 import jakarta.servlet.ServletException;
@@ -60,13 +61,13 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             // If an ID is provided, we are in EDIT mode. Fetch the movie.
             if (idParam != null && !idParam.trim().isEmpty()) {
                 int movieId = Integer.parseInt(idParam);
-                Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                MovieDetails movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
                 if (movie == null) {
                     res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                     return;
                 }
-                req.setAttribute("movie", movie);
+                req.setAttribute("movie", movie.getMovie());
             }
 
             // Always fetch age ratings for the dropdown
@@ -112,9 +113,9 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
             // If editing, preserve the old poster path in case a new one isn't uploaded
             if (isEditMode) {
-                Movie oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                MovieDetails oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
                 if (oldMovie != null) {
-                    currentPosterPath = oldMovie.getPosterPic();
+                    currentPosterPath = oldMovie.getMovie().getPosterPic();
                 }
             }
 
@@ -175,7 +176,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                             .withAgeRating(movie.getAgeRating())
                             .withTrailer(movie.getTrailer())
                             .withPosterPic(currentPosterPath)
-                            .withIsActive(movie.isActive()).build();
+                            .withIsActive(movie.getActive()).build();
                 }
                 movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
             } else {

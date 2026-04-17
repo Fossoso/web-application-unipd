@@ -7,6 +7,7 @@ import it.unipd.dei.webapp.database.DeactivateMovieDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.resource.LogContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,14 +30,14 @@ public final class StaffDeactivateMovieServlet extends AbstractDatabaseServlet {
             }
 
             int movieId = Integer.parseInt(idParam);
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movie == null) {
+            if (movieDetails == null) {
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                 return;
             }
 
-            req.setAttribute("movie", movie);
+            req.setAttribute("movie", movieDetails.getMovie());
             req.getRequestDispatcher("/WEB-INF/views/deactivate-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {

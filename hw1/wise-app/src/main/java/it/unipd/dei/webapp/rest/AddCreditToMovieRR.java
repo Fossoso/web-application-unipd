@@ -8,6 +8,7 @@ import java.util.Map;
 import it.unipd.dei.webapp.database.AddCreditToMovieDAO;
 import it.unipd.dei.webapp.database.AddGenreToMovieDAO;
 import it.unipd.dei.webapp.resource.Actions;
+import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.http.HttpServletRequest;
