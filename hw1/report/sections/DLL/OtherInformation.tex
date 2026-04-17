@@ -2,4 +2,13 @@
 
 %if needed write here other details about your Data Logic Layer that cannot be expressed directly through the ER schema
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+\subsubsection{Movie soft deletion}
+
+The inclusion of the \texttt{is\_active} attribute is a design choice intended to implement a \"soft deletion\" mechanism,
+instead of physically removing records from the database.
+This approach is intended mainly to preserve historical consistency: if a movie were permanently deleted,
+the system would lose the foreign key references required to maintain accurate records of past \texttt{Rent} instances
+and \texttt{Transactions}.
+
+Furthermore, deactivation allows the staff to temporarily hide a title due to licensing or maintenance issues
+and restore it instantly without re-entering complex metadata, such as cast credits or genre associations.
