@@ -2,6 +2,19 @@ document.getElementById('searchInput').addEventListener('input', handleTyping);
 document.getElementById('checkEmail').addEventListener('change', handleTyping);
 document.getElementById('checkTitle').addEventListener('change', handleTyping);
 
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+}
+
 let typingTimer;
 let doneTypingInterval = 300;
 
@@ -40,12 +53,19 @@ function searchRents(query) {
         '&searchEmail=' + searchEmail +
         '&searchTitle=' + searchTitle;
 
+    // Get the JWT token from the non-HttpOnly cookie
+    const token = getCookie('JWT_TOKEN');
+    const headers = {
+        'Accept': 'application/json'
+    };
+
+    if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+    }
+
     fetch(url, {
         method: 'GET',
-        headers: {
-            // AbstractRR requires this header to validate the request!
-            'Accept': 'application/json'
-        }
+        headers: headers
     })
         .then(response => response.json())
         .then(data => {

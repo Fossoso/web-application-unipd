@@ -8,7 +8,7 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.GetWishlistDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
@@ -41,8 +41,8 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
 
     // business logic and database access
     try {
-      // gets the user ID from the session
-      final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
+      // gets the user ID from the request attribute (set by AuthFilter)
+      final AppUser user = (AppUser) req.getAttribute("AppUser");
       final int userId = user.getId();
       
       // perform the operation on the database

@@ -14,7 +14,7 @@
 </head>
 <body>
 <c:import url="include/header.jsp"/>
-<h1><c:out value="${movieDetails.movie.title}"/></h1>
+<h1><c:out value="${movie.title}"/></h1>
 <p>Rental expires: <c:out value="${expiration}"/></p>
 <a href="<c:url value='/auth/movie'><c:param name='id' value='${movie.id}'/></c:url>">
     &larr; Go Back
@@ -33,5 +33,6 @@
         allowfullscreen>
     </iframe>
 </main>
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

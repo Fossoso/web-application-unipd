@@ -41,5 +41,6 @@
         </c:forEach>
       </ul>
     </c:if>
+    <c:import url="include/foot.jsp"/>
   </body>
 </html>

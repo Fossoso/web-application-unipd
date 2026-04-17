@@ -80,6 +80,6 @@
     </c:otherwise>
   </c:choose>
 </main>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

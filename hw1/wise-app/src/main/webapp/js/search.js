@@ -4,6 +4,19 @@ console.log("Event listener added to Search Input.");
 document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
 console.log("Event listener added to Load More Button.");
 
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+}
+
 let query = '';
 const limit = 20;
 
@@ -49,15 +62,23 @@ async function searchMovies(query, offset) {
     // Always remove the button (safety)
     loadMoreBtn.style.display = 'none';
 
-    const url = `/rest/search?q=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`;
+    const url = `${CONTEXT_PATH}/rest/search?q=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`;
+
+    // Get the JWT token from the non-HttpOnly cookie
+    const token = getCookie('JWT_TOKEN');
+    const headers = {
+        'Accept': 'application/json'
+    };
+
+    if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+    }
 
     try {
         // Send an HTTP request
         const response = await fetch(url, {
             method: 'GET',
-            headers: {
-                'Accept': 'application/json'
-            }
+            headers: headers
         });
 
         // Read the contents of the server response

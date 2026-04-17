@@ -13,6 +13,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+/**
+ * Utility function to get a cookie value by name.
+ * 
+ * @param {string} name The name of the cookie.
+ * @returns {string|null} The cookie value or null if not found.
+ */
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+}
+
 const limit = 5;
 
 // Variables for the typing timer
@@ -36,15 +49,21 @@ function handleTyping(event) {
 async function searchWorkers(query) {
   console.log("Searching for: " + query);
 
-  const url = `/rest/workers?q=${encodeURIComponent(query)}&limit=${limit}`;
+  const url = `${CONTEXT_PATH}/rest/workers?q=${encodeURIComponent(query)}&limit=${limit}`;
+
+  const headers = {
+    'Accept': 'application/json'
+  };
+
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
 
   try {
     // Send an HTTP request
     const response = await fetch(url, {
       method: 'GET',
-      headers: {
-        'Accept': 'application/json'
-      }
+      headers: headers
     });
 
     // Read the contents of the server response

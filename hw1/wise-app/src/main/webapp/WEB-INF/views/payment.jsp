@@ -22,8 +22,7 @@
         </p>
     </c:if>
 
-    <c:if test="${not empty movieDetails}">
-        <c:set var="movie" value="${movieDetails.movie}"/>
+    <c:if test="${not empty movie}">
         <p>Movie: <c:out value="${movie.title}"/></p>
         <p>Total: <c:out value="${total}"/>€</p>
 
@@ -35,6 +34,6 @@
         </form>
     </c:if>
 </main>
-
+<c:import url="include/foot.jsp"/>
 </body>
 </html>

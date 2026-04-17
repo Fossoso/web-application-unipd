@@ -10,12 +10,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.rest.*;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 /**
  * Dispatches HTTP requests to the proper {@link RestResource} based on the URI and method.
@@ -67,14 +68,14 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         res.setContentType(JSON_UTF_8_MEDIA_TYPE);
 
         try {
-            // retrieves the user session and state
-            HttpSession session = req.getSession(false);
-            boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+            // retrieves the user from the JWT header (or cookies as fallback)
+            AppUser loggedUser = JWTUtils.getUser(req);
+            boolean loggedIn = (loggedUser != null);
 
             // checks if the user is logged in (since our operations are under auth)
             if (!loggedIn) {
                 LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
-                final Message m = new Message("Session expired or user not logged in.", "E4A1", null);
+                final Message m = new Message("Authentication required.", "E4A1", null);
                 res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 m.toJSON(out);
                 return;
@@ -105,6 +106,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
 
                 // make parameters easily accessible for the REST resource
                 req.setAttribute("restParameters", restParameters);
+                req.setAttribute("AppUser", loggedUser);
 
                 // dynamically find the constructor
                 Constructor<? extends RestResource> constructor = machedRoute.getResourceClass().getConstructor(HttpServletRequest.class, HttpServletResponse.class, Connection.class);

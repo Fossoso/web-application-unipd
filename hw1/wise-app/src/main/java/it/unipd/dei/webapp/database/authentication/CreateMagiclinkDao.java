@@ -1,9 +1,10 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.sql.Timestamp;
 
+import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.utils.TokenGenerator;
 
 import java.sql.*;
@@ -54,13 +55,20 @@ public class CreateMagiclinkDao extends AbstractDAO<String> {
             pstmt.setString(2, token);
             pstmt.setTimestamp(3, Timestamp.from(Instant.now()));
             pstmt.setTimestamp(4, Timestamp.from(Instant.now().plus(20, ChronoUnit.MINUTES)));
-            pstmt.executeQuery();
 
-            LOGGER.info("Magic link successfully created for user ID: %d.", userid);
-
-            this.outputParam = token;
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    LOGGER.info("Magic link successfully created for user ID: %d.", userid);
+                    this.outputParam = token;
+                } else {
+                    LOGGER.error("Unable to create magic link for user ID: %d: no row returned.", userid);
+                }
+            }
         } catch (SQLException e) {
             LOGGER.error("Unable to create magic link for user ID: %d.", userid, e);
+            throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while creating magic link for user ID: %d.", userid, e);
             throw e;
         }
     }

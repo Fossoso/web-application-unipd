@@ -1,13 +1,12 @@
 package it.unipd.dei.webapp.servlet;
 
-import it.unipd.dei.webapp.database.ChangeUserRoleDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.database.authentication.ChangeUserRoleDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -38,7 +37,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
             // extract the target user ID from the URL path
             int targetUserId = extractUserId(req.getRequestURI());
-            AppUser loggedUser = (AppUser) req.getSession().getAttribute("AppUser");
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
             // prevent admins from accidentally modifying their role
             if (targetUserId == loggedUser.getId()) {
@@ -79,7 +78,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
             // extract the target user ID from the URL path
             int targetUserId = extractUserId(req.getRequestURI());
-            AppUser loggedUser = (AppUser) req.getSession().getAttribute("AppUser");
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
             // prevent admins from accidentally modifying their role
             if (targetUserId == loggedUser.getId()) {
@@ -129,16 +128,12 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
      * @throws IOException if a redirect or error transmission fails.
      */
     private boolean verifyAdminAccess(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession session = req.getSession(false);
-
-        // check if the session is valid and the user is authenticated
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return false;
         }
 
-        // check if the authenticated user has the required Admin privileges
-        AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
         if (loggedUser.getUserRole().getId() != 2) { // 2 = Admin
             res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
             return false;

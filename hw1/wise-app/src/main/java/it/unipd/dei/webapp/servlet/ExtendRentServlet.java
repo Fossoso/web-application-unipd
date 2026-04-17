@@ -4,7 +4,7 @@ import it.unipd.dei.webapp.database.InsertRentDAO;
 import it.unipd.dei.webapp.database.InsertRentExpirationDAO;
 import it.unipd.dei.webapp.database.InsertTransactionDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
@@ -12,7 +12,6 @@ import it.unipd.dei.webapp.resource.MovieDetails;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -25,8 +24,8 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         LogContext.setResource(req.getRequestURI());
 
         // check the authentication
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
@@ -45,18 +44,18 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             int days = Integer.parseInt(daysStr);
 
             // fetch the movie to get the actual base price
-            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movieDetails == null) {
+            if (movie == null) {
                 req.setAttribute("message", new Message("Movie not found.", "E404", null));
                 req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
                 return;
             }
 
             // do a secure, server-side calculation of the price to be payed
-            double realTotal = movieDetails.getMovie().getBasePriceEur() * days;
+            double realTotal = movie.getBasePriceEur() * days;
 
-            req.setAttribute("movie", movieDetails.getMovie());
+            req.setAttribute("movie", movie);
             req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
@@ -80,21 +79,20 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
+        AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+        if (loggedUser == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
         try {
-            AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
             int userId = loggedUser.getId();
             int movieId = Integer.parseInt(req.getParameter("movieId"));
             int days = Integer.parseInt(req.getParameter("days"));
 
             // compute the real total price server-side (avoid security issues)
-            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
-            double serverCalculatedTotal = movieDetails.getMovie().getBasePriceEur() * days;
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            double serverCalculatedTotal = movie.getBasePriceEur() * days;
 
             // insert in 'rent', 'rent_expiration' and 'transaction' table
             int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();

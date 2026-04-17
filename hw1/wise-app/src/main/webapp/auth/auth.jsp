@@ -15,12 +15,12 @@
             <hr>
             <h2>
                 <c:choose>
-                    <c:when test="${not empty sessionScope.AppUser.firstName and not empty sessionScope.AppUser.lastName}">
-                        Welcome, <c:out value="${sessionScope.AppUser.firstName}"/> <c:out value="${sessionScope.AppUser.lastName}"/>!
+                    <c:when test="${not empty AppUser.firstName and not empty AppUser.lastName}">
+                        Welcome, <c:out value="${AppUser.firstName}"/> <c:out value="${AppUser.lastName}"/>!
                     </c:when>
 
-                    <c:when test="${not empty sessionScope.AppUser.firstName and empty sessionScope.AppUser.lastName}">
-                        Welcome, <c:out value="${sessionScope.AppUser.firstName}"/>!
+                    <c:when test="${not empty AppUser.firstName and empty AppUser.lastName}">
+                        Welcome, <c:out value="${AppUser.firstName}"/>!
                     </c:when>
 
                     <c:otherwise>
@@ -37,11 +37,11 @@
                 </tr>
                 <tr>
                     <td><b>Email:</b></td>
-                    <td><c:out value="${sessionScope.AppUser.email}"/></td>
+                    <td><c:out value="${AppUser.email}"/></td>
                 </tr>
                 <tr>
                     <td><b>Account Role:</b></td>
-                    <td><c:out value="${sessionScope.AppUser.userRole.description}"/></td>
+                    <td><c:out value="${AppUser.userRole.description}"/></td>
                 </tr>
             </table>
 

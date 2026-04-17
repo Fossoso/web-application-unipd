@@ -8,9 +8,9 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.CheckLikeDAO;
 import it.unipd.dei.webapp.database.CheckWishlistDAO;
-import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
+import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
@@ -51,12 +51,12 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
       // retrieves the request parameter
       movieId = Integer.parseInt(req.getParameter("id"));
 
-      // gets the user ID from the session
-      final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
+      // gets the user ID from the request attribute (set by AuthFilter)
+      final AppUser user = (AppUser) req.getAttribute("AppUser");
       final int userId = user.getId();
 
       // perform the operation on the database
-      movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+      movieDetails = new GetMovieDetailsDAO(getConnection(), movieId).access().getOutputParam();
 
       if (movieDetails == null) {
         m = new Message("Nothing retrieved. The ID is not associated with any movie.");

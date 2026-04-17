@@ -61,13 +61,13 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             // If an ID is provided, we are in EDIT mode. Fetch the movie.
             if (idParam != null && !idParam.trim().isEmpty()) {
                 int movieId = Integer.parseInt(idParam);
-                MovieDetails movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
                 if (movie == null) {
                     res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                     return;
                 }
-                req.setAttribute("movie", movie.getMovie());
+                req.setAttribute("movie", movie);
             }
 
             // Always fetch age ratings for the dropdown
@@ -113,9 +113,9 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
             // If editing, preserve the old poster path in case a new one isn't uploaded
             if (isEditMode) {
-                MovieDetails oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                Movie oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
                 if (oldMovie != null) {
-                    currentPosterPath = oldMovie.getMovie().getPosterPic();
+                    currentPosterPath = oldMovie.getPosterPic();
                 }
             }
 

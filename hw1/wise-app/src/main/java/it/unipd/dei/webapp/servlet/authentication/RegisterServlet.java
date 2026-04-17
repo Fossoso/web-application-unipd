@@ -1,24 +1,33 @@
-package it.unipd.dei.webapp.servlet;
+package it.unipd.dei.webapp.servlet.authentication;
 
 
-import it.unipd.dei.webapp.database.RegisterDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.database.authentication.RegisterDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
 
 
-public class RegisterServlet  extends AbstractDatabaseServlet  {
+/**
+ * Handles the registration of new users.
+ *
+ * @author WISE Project Team
+ * @version 1.00
+ * @since 1.00
+ */
+public class RegisterServlet extends AbstractDatabaseServlet {
+
     /**
-     * Displays the register page.
+     * Shows the registration form.
      *
-     * @param request the HTTP request.
+     * @param request  the HTTP request.
      * @param response the HTTP response.
      * @throws ServletException if any error occurs.
      * @throws IOException      if any error occurs.
@@ -26,18 +35,37 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        HttpSession session = request.getSession(false);
+        LogContext.setIPAddress(request.getRemoteAddr());
+        LogContext.setResource(request.getRequestURI());
 
-        boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
+        LOGGER.info("Showing registration form.");
 
-        if (loggedIn) {
-            response.sendRedirect(request.getContextPath() + "/auth/profile");
-            return;
+        try {
+            AppUser loggedUser = JWTUtils.getUserFromCookies(request);
+
+            boolean loggedIn = (loggedUser != null);
+
+            if (loggedIn) {
+                LOGGER.info("User already logged in. Redirecting to profile.");
+                response.sendRedirect(request.getContextPath() + "/auth/profile");
+                return;
+            }
+
+            request.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(request, response);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
-
-        request.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(request, response);
     }
 
+    /**
+     * Processes the registration request.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs.
+     * @throws IOException      if any error occurs.
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -70,15 +98,21 @@ public class RegisterServlet  extends AbstractDatabaseServlet  {
 
             if (registeredUser == null) {
                 if (registerDAO.isDuplicateEmail()) {
+                    LOGGER.info("Registration failed: email %s already registered.", email);
                     req.setAttribute("message", new Message("Email already registered. Please login.", "E409", null));
                 } else {
+                    LOGGER.error("Registration failed for user %s: unknown database error.", email);
                     req.setAttribute("message", new Message("Registration failed. Please try again.", "E500", null));
                 }
                 req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
             } else {
-                HttpSession session = req.getSession();
-                session.setAttribute("AppUser", registeredUser);
-                res.sendRedirect(req.getContextPath() + "/auth/auth.jsp");
+                LOGGER.info("User %s successfully registered. Redirecting to home.", email);
+                try {
+                    JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/auth.jsp");
+                } catch (Exception e) {
+                    LOGGER.error("Unable to generate JWT after registration for %s.", email, e);
+                    res.sendRedirect(req.getContextPath() + "/login");
+                }
             }
 
         } catch (SQLException e) {

@@ -78,6 +78,7 @@
     </c:choose>
 </main>
 <c:import url="include/toast.jsp"/>
+<c:import url="include/foot.jsp"/>
 <script type="text/javascript" src='<c:url value="/js/link_credits_to_movie.js"/>'></script>
 </body>
 </html>

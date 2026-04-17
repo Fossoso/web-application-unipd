@@ -7,7 +7,7 @@ import java.util.Map;
 
 import it.unipd.dei.webapp.database.RemoveLikeDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,8 +33,8 @@ public class RemoveLikeRR extends AbstractRR {
     Message m = null;
 
     try {
-      // gets the user ID from the session
-      final AppUser user = (AppUser) req.getSession(false).getAttribute("AppUser");
+      // gets the user ID from the request attribute (set by RestDispatcherServlet)
+      final AppUser user = (AppUser) req.getAttribute("AppUser");
       final int userId = user.getId();
 
       // extracts "REST parameters" (e.g., {id} in movie/{id})

@@ -32,5 +32,6 @@
       </div>
     </main>
     <c:import url="include/footer.jsp"/>
+    <c:import url="include/foot.jsp"/>
   </body>
 </html>

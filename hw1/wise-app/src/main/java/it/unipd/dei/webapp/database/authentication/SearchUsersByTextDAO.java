@@ -1,7 +1,7 @@
-package it.unipd.dei.webapp.database;
+package it.unipd.dei.webapp.database.authentication;
 
-import it.unipd.dei.webapp.resource.AppUser;
-import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.database.AbstractDAO;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -62,6 +62,9 @@ public final class SearchUsersByTextDAO extends AbstractDAO<List<AppUser>> {
         } catch (SQLException e) {
             LOGGER.error("Unable to search for users with terms: %s", searchTerms, e);
             throw e;
+        } catch (Exception e) {
+            LOGGER.error("An unexpected error occurred while searching for users with terms: %s", searchTerms, e);
+            throw new SQLException(e);
         }
         this.outputParam = resultList;
     }

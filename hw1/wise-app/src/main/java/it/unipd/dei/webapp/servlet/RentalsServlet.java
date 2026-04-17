@@ -1,14 +1,13 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetAllRentalsDAO;
-import it.unipd.dei.webapp.resource.AppUser;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Rental;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -28,19 +27,14 @@ public class RentalsServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("AppUser") == null) {
-            res.sendRedirect(req.getContextPath() + "/login");
-            return;
-        }
-
-        AppUser loggedUser = (AppUser) session.getAttribute("AppUser");
-        if (loggedUser.getUserRole().getId() < 1) {
-            res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
-            return;
-        }
-
         try {
+            // authorization check, block standard users from accessing this endpoint
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+            if (loggedUser.getUserRole().getId() < 1) {
+                res.sendError(HttpServletResponse.SC_FORBIDDEN, "You don't have permission to access this page.");
+                return;
+            }
+
             List<Rental> rentals = new GetAllRentalsDAO(getConnection()).access().getOutputParam();
             req.setAttribute("rentals", rentals);
             req.getRequestDispatcher("/WEB-INF/views/rentals.jsp").forward(req, res);

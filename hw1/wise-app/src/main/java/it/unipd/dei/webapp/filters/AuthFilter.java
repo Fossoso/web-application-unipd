@@ -1,5 +1,7 @@
 package it.unipd.dei.webapp.filters;
 
+import it.unipd.dei.webapp.resource.authentication.AppUser;
+import it.unipd.dei.webapp.utils.JWTUtils;
 import java.io.IOException;
 
 import jakarta.servlet.*;
@@ -11,11 +13,10 @@ public class AuthFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
-        HttpSession session = req.getSession(false);
+        AppUser loggedUser = JWTUtils.getUserFromCookies(req);
 
-        boolean loggedIn = (session != null && session.getAttribute("AppUser") != null);
-
-        if (loggedIn) {
+        if (loggedUser != null) {
+            req.setAttribute("AppUser", loggedUser);
             chain.doFilter(request, response);
         } else {
             res.sendRedirect(req.getContextPath() + "/login");

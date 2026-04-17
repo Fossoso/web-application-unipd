@@ -30,14 +30,14 @@ public final class StaffDeactivateMovieServlet extends AbstractDatabaseServlet {
             }
 
             int movieId = Integer.parseInt(idParam);
-            MovieDetails movieDetails = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-            if (movieDetails == null) {
+            if (movie == null) {
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                 return;
             }
 
-            req.setAttribute("movie", movieDetails.getMovie());
+            req.setAttribute("movie", movie);
             req.getRequestDispatcher("/WEB-INF/views/deactivate-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {

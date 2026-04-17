@@ -125,6 +125,7 @@
       </c:if>
     </c:if>
     <c:import url="include/toast.jsp"/>
+    <c:import url="include/foot.jsp"/>
     <script type="text/javascript" src='<c:url value="/js/movie_details.js"/>'></script>
   </body>
 </html>
