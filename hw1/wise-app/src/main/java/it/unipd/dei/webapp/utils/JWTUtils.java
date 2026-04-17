@@ -85,7 +85,7 @@ public class JWTUtils {
                 .subject(user.getEmail())
                 .issuer("it.unipd.dei.webapp")
                 .expirationTime(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
-                .claim("uid", user.getId())
+                .claim("id", user.getId())
                 .claim("firstName", user.getFirstName())
                 .claim("lastName", user.getLastName())
                 .claim("roleId", user.getUserRole().getId())
@@ -126,7 +126,7 @@ public class JWTUtils {
 
                 // Reconstruct AppUser
                 return new AppUser.UserBuilder()
-                        .id(((Long) claims.getClaim("uid")).intValue())
+                        .id(((Long) claims.getClaim("id")).intValue())
                         .email(claims.getSubject())
                         .firstName((String) claims.getClaim("firstName"))
                         .lastName((String) claims.getClaim("lastName"))

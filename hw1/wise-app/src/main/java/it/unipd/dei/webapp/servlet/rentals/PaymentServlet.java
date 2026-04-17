@@ -16,6 +16,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Servlet for handling movie rental payments.
+ *
+ * @author WISE
+ * @version 1.0
+ * @since 1.0
+ */
 public class PaymentServlet extends AbstractDatabaseServlet {
 
     /**
@@ -67,6 +74,9 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             req.setAttribute("movie", movie);
             req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
+
+            LOGGER.info("Payment page prepared for movie %d and %d days.", movieId, days);
+
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
@@ -83,6 +93,14 @@ public class PaymentServlet extends AbstractDatabaseServlet {
     }
 
 
+    /**
+     * Processes the movie rental payment and updates the database.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs while processing the request.
+     * @throws IOException      if any error occurs while sending the response.
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -107,6 +125,9 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();
             int rentExpirationId = new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
             new InsertTransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
+
+            LOGGER.info("Payment processed successfully for user %d and movie %d (%d days, total: %.2f EUR).",
+                    userId, movieId, days, serverCalculatedTotal);
 
             // send the email to the user as confirmation of its rent
             //EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");

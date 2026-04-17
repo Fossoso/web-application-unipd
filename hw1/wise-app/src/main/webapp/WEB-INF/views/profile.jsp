@@ -42,14 +42,16 @@
 
         <br>
 
-        <div id="view-profile-button">
-            <button type="button" onclick="enableProfileEditMode()">Edit Profile</button>
-        </div>
+        <c:if test="${AccessingUser.id == AppUser.id}">
+            <div id="view-profile-button">
+                <button type="button" onclick="enableProfileEditMode()">Edit Profile</button>
+            </div>
 
-        <div id="edit-profile-buttons" style="display: none;">
-            <button type="submit">Save Changes</button>
-            <button type="button" onclick="cancelProfileEditMode()">Cancel</button>
-        </div>
+            <div id="edit-profile-buttons" style="display: none;">
+                <button type="submit">Save Changes</button>
+                <button type="button" onclick="cancelProfileEditMode()">Cancel</button>
+            </div>
+        </c:if>
     </form>
 
     <hr>

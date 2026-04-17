@@ -84,6 +84,10 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
             // pass the validated data to the viewing page
             req.setAttribute("movieDetails", movieDetails);
             req.setAttribute("expiration", activeRentExpiration);
+
+            LOGGER.info("User %d started watching movie %d (rent expires at %s).",
+                    userId, movieId, activeRentExpiration.toString());
+
             req.getRequestDispatcher("/WEB-INF/views/watch-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {

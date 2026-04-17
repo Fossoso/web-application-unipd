@@ -39,9 +39,14 @@ public final class GetRefundableAmountsByUserDAO extends AbstractDAO<Map<Integer
                     "WHERE r.user_id = ? " +
                     "GROUP BY r.id";
 
+    /**
+     * The ID of the user whose rentals we are checking.
+     */
     private final int userId;
 
     /**
+     * Creates a new object to calculate financial data for rentals of a specific user.
+     *
      * @param conn   the connection to the database.
      * @param userId the ID of the user whose rentals we are checking.
      */
@@ -52,10 +57,11 @@ public final class GetRefundableAmountsByUserDAO extends AbstractDAO<Map<Integer
 
     /**
      * Executes the database query and processes the ResultSet.
-     * * @throws Exception if a database error occurs during execution.
+     *
+     * @throws Exception if a database error occurs during execution.
      */
     @Override
-    protected void doAccess() throws Exception {
+    protected final void doAccess() throws Exception {
         Map<Integer, Double[]> map = new HashMap<>();
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
@@ -79,6 +85,7 @@ public final class GetRefundableAmountsByUserDAO extends AbstractDAO<Map<Integer
             }
         }
 
-        this.outputParam = map;
+        outputParam = map;
+        LOGGER.info("Successfully retrieved refundable amounts for %d rentals of user %d.", map.size(), userId);
     }
 }

@@ -62,17 +62,11 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
             }
 
             int id = Integer.parseInt(idString);
-//
-//            // Per sicurezza: l'utente può aggiornare solo se stesso o se è admin (ruolo >= 1)
-//            if (currentUser.getId() != id && currentUser.getUserRole().getId() < 1) {
-//                LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.",
-//                        currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
-//                res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not authorized to update this profile.");
-//                return;
-//            }
 
-            if (currentUser.getId() != id) {
-                LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.", currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
+            // Security check: user can only update their own profile, unless they are staff/admin (but currently logic restricts to self)
+            if (currentUser.getId() != id && currentUser.getUserRole().getId() < 1) {
+                LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.",
+                        currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
                 res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not authorized to update this profile.");
                 return;
             }

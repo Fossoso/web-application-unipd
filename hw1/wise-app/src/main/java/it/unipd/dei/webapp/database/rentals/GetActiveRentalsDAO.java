@@ -53,7 +53,7 @@ public final class GetActiveRentalsDAO extends AbstractDAO<Timestamp> {
      * @throws Exception if an error occurs during database access.
      */
     @Override
-    protected void doAccess() throws Exception {
+    protected final void doAccess() throws Exception {
         // capture the exact current time to compare against the expiration column
         Timestamp now = new Timestamp(System.currentTimeMillis());
 
@@ -67,17 +67,19 @@ public final class GetActiveRentalsDAO extends AbstractDAO<Timestamp> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     // an active, future-dated rental was found; extract the expiration date
-                    this.outputParam = rs.getTimestamp("expiration");
+                    outputParam = rs.getTimestamp("expiration");
                 } else {
                     // no valid rental found
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }
 
-        // log the successful discovery of an active rent
-        if (this.outputParam != null) {
-            LOGGER.info("Active rent found for user %d, movie %d. Expires at: %s", userId, movieId, this.outputParam.toString());
+        // log the result of the search
+        if (outputParam != null) {
+            LOGGER.info("Active rent found for user %d, movie %d. Expires at: %s.", userId, movieId, outputParam.toString());
+        } else {
+            LOGGER.info("No active rent found for user %d and movie %d.", userId, movieId);
         }
     }
 }

@@ -12,7 +12,7 @@ import java.sql.PreparedStatement;
  * * @returns A Boolean: {@code true} if the refund was successfully inserted,
  * {@code false} if it was rejected.
  */
-public class ProcessRefundDAO extends AbstractDAO<Boolean> {
+public final class ProcessRefundDAO extends AbstractDAO<Boolean> {
 
     /**
      * The atomic SQL statement used to insert the refund.
@@ -34,10 +34,19 @@ public class ProcessRefundDAO extends AbstractDAO<Boolean> {
                     "    FROM Transactions t WHERE t.rent = ?" +
                     ")";
 
+    /**
+     * The ID of the rental to be refunded.
+     */
     private final int rentId;
+
+    /**
+     * The exact amount to refund.
+     */
     private final double amount;
 
     /**
+     * Creates a new object to securely process a refund.
+     *
      * @param con    the connection to the database.
      * @param rentId the ID of the rental to be refunded.
      * @param amount the exact amount to refund.
@@ -50,10 +59,11 @@ public class ProcessRefundDAO extends AbstractDAO<Boolean> {
 
     /**
      * Executes the secure refund insertion.
-     * * @throws Exception if a database execution error occurs.
+     *
+     * @throws Exception if a database execution error occurs.
      */
     @Override
-    protected void doAccess() throws Exception {
+    protected final void doAccess() throws Exception {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
 
             // bind the parameters for the INSERT
@@ -69,13 +79,13 @@ public class ProcessRefundDAO extends AbstractDAO<Boolean> {
 
             if (rowsAffected == 1) {
                 // the amount was valid, the database successfully recorded the refund
-                LOGGER.info("Refund of %f processed for rent ID %d", amount, rentId);
-                this.outputParam = true;
+                LOGGER.info("Refund of %f processed for rent ID %d.", amount, rentId);
+                outputParam = true;
             } else {
                 // the query executed but inserted 0 rows, the requested amount
                 //  was higher than the currently available refundable limit
                 LOGGER.warn("Refund failed for rent ID %d. Requested amount %f exceeded limits.", rentId, amount);
-                this.outputParam = false;
+                outputParam = false;
             }
         }
     }

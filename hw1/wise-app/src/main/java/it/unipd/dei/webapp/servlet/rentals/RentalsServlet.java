@@ -14,6 +14,13 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * Servlet for managing and displaying all rentals (staff/admin only).
+ *
+ * @author WISE
+ * @version 1.0
+ * @since 1.0
+ */
 public class RentalsServlet extends AbstractDatabaseServlet {
     /**
      * Displays the rentals page.
@@ -38,6 +45,9 @@ public class RentalsServlet extends AbstractDatabaseServlet {
 
             List<Rental> rentals = new GetAllRentalsDAO(getConnection()).access().getOutputParam();
             req.setAttribute("rentals", rentals);
+
+            LOGGER.info("Successfully fetched %d rentals for staff/admin user %d.", rentals.size(), loggedUser.getId());
+
             req.getRequestDispatcher("/WEB-INF/views/rentals.jsp").forward(req, res);
 
         } catch (SQLException e) {

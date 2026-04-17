@@ -10,7 +10,7 @@ import java.sql.SQLException;
 /**
  * Check if a movie is in the wishlist.
  */
-public class CheckWishlistDAO extends AbstractDAO<Boolean> {
+public final class CheckWishlistDAO extends AbstractDAO<Boolean> {
   /**
    * The SQL statement to be executed
    */
@@ -39,6 +39,11 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Checks if the movie is in the wishlist of the user in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 
@@ -49,7 +54,9 @@ public class CheckWishlistDAO extends AbstractDAO<Boolean> {
       try (ResultSet rs = pstmt.executeQuery()) {
         // checks if there is data
         outputParam = rs.next();
+
+        LOGGER.info("Successfully checked if movie %d is in the wishlist of user %d.", movieId, userId);
       }
     }
   }
-} 
+}

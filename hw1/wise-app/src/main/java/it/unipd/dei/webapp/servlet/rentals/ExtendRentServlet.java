@@ -16,8 +16,23 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Servlet for extending an existing rent or creating a new one for a movie.
+ *
+ * @author WISE
+ * @version 1.0
+ * @since 1.0
+ */
 public class ExtendRentServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Prepares the payment page with the calculated total price for the requested rental duration.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs while processing the request.
+     * @throws IOException      if any error occurs while sending the response.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -58,6 +73,9 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             req.setAttribute("movie", movie);
             req.setAttribute("total", realTotal);
             req.setAttribute("days", days);
+
+            LOGGER.info("Payment page prepared for movie %d and %d days.", movieId, days);
+
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
@@ -74,6 +92,14 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
     }
 
 
+    /**
+     * Processes the rent extension payment and updates the database.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @throws ServletException if any error occurs while processing the request.
+     * @throws IOException      if any error occurs while sending the response.
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -98,6 +124,9 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();
             int rentExpirationId = new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
             new InsertTransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
+
+            LOGGER.info("Rent extension processed successfully for user %d and movie %d (%d days, total: %.2f EUR).",
+                    userId, movieId, days, serverCalculatedTotal);
 
             res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 

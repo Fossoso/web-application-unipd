@@ -38,6 +38,11 @@ public final class AddLikeDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Adds the 'I like' to the movie in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 

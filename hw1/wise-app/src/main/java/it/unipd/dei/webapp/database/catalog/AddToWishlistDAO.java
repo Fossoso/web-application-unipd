@@ -38,6 +38,11 @@ public final class AddToWishlistDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Adds the movie to the wishlist in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 

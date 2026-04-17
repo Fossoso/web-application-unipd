@@ -44,8 +44,13 @@ public final class CreateGenreDAO extends AbstractDAO<Genre> {
         this.genre = genre;
     }
 
+    /**
+     * Inserts the genre into the database.
+     *
+     * @throws SQLException if an error occurs while accessing the database.
+     */
     @Override
-    protected void doAccess() throws SQLException {
+    protected final void doAccess() throws SQLException {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             pstmt.setString(1, genre.getName());
 

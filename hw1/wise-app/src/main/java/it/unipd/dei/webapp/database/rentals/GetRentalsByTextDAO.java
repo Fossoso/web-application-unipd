@@ -10,14 +10,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Searches for reantl in the database by a text query.
+ * Searches for rentals in the database by a text query.
  */
 public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
 
+    /**
+     * The text query to search for.
+     */
     private final String query;
+
+    /**
+     * Whether to search in the user's email.
+     */
     private final boolean searchEmail;
+
+    /**
+     * Whether to search in the movie's title.
+     */
     private final boolean searchTitle;
 
+    /**
+     * Creates a new object to search for rentals.
+     *
+     * @param con         the database connection.
+     * @param query       the text query to search for.
+     * @param searchEmail whether to search in the user's email.
+     * @param searchTitle whether to search in the movie's title.
+     */
     public GetRentalsByTextDAO(final Connection con, String query, boolean searchEmail, boolean searchTitle) {
         super(con);
         this.query = (query == null || query.trim().isEmpty()) ? "%" : "%" + query + "%";
@@ -25,8 +44,13 @@ public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
         this.searchTitle = searchTitle;
     }
 
+    /**
+     * Searches for rentals in the database by a text query.
+     *
+     * @throws Exception if an error occurs while accessing the database.
+     */
     @Override
-    protected void doAccess() throws Exception {
+    protected final void doAccess() throws Exception {
         List<Rental> rentals = new ArrayList<>();
 
         // Query
@@ -75,6 +99,8 @@ public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
                 }
             }
         }
-        this.outputParam = rentals;
+
+        outputParam = rentals;
+        LOGGER.info("Successfully searched for rentals with query '%s'. Found %d results.", query, rentals.size());
     }
 }

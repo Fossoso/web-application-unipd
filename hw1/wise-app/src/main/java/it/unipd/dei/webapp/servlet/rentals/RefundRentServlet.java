@@ -67,6 +67,9 @@ public class RefundRentServlet extends AbstractDatabaseServlet {
             }
 
             // if the transaction succeeds, redirect the admin/staff to the profile they were viewing
+            LOGGER.info("Refund of %.2f EUR processed successfully for rent %d (target user: %d) by staff/admin %d.",
+                    requestedAmount, rentId, targetUserId, loggedUser.getId());
+
             res.sendRedirect(req.getContextPath() + "/auth/profile/" + targetUserId);
 
         } catch (NumberFormatException e) {

@@ -50,6 +50,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // set the accessing user (the logged-in user) for the JSP
+            req.setAttribute("AccessingUser", currentUser);
+
             // determine if the user is trying to view their own profile or someone else's
             String pathInfo = req.getPathInfo();
 
@@ -97,7 +100,6 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     // attach all retrieved data to the request to be rendered by the JSP
                     req.setAttribute("refundableAmounts", refundableAmounts);
                     req.setAttribute("AppUser", profile);
-                    req.setAttribute("AccessingUser", currentUser);
                     req.setAttribute("rentals", rentals);
                     req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
 

@@ -38,6 +38,11 @@ public final class RemoveLikeDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Removes the 'I like' from the movie in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 

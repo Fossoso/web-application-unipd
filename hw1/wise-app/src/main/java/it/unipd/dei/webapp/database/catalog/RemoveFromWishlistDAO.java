@@ -38,6 +38,11 @@ public final class RemoveFromWishlistDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Removes the movie from the wishlist in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 

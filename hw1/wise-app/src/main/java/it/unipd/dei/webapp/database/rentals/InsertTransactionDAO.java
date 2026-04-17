@@ -6,15 +6,40 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
 
+/**
+ * Inserts a new transaction into the database.
+ */
 public final class InsertTransactionDAO extends AbstractDAO<Void> {
 
+    /**
+     * The SQL statement to be executed.
+     */
     private static final String STATEMENT =
             "INSERT INTO transactions (rent, amount, type, created) VALUES (?, ?, ?::transaction_type, ?)";
 
+    /**
+     * The ID of the rental.
+     */
     private final int rentId;
-    private final double amount;
-    private final String type;  // 'rent', 'extension', 'refund'
 
+    /**
+     * The amount of the transaction.
+     */
+    private final double amount;
+
+    /**
+     * The type of the transaction ('rent', 'extension', 'refund').
+     */
+    private final String type;
+
+    /**
+     * Creates a new object to insert a transaction into the database.
+     *
+     * @param conn   the database connection.
+     * @param rentId the ID of the rental.
+     * @param amount the amount of the transaction.
+     * @param type   the type of the transaction.
+     */
     public InsertTransactionDAO(final Connection conn, final int rentId, final double amount, final String type) {
         super(conn);
         this.rentId = rentId;
@@ -22,8 +47,13 @@ public final class InsertTransactionDAO extends AbstractDAO<Void> {
         this.type = type;
     }
 
+    /**
+     * Inserts the transaction into the database.
+     *
+     * @throws Exception if an error occurs while accessing the database.
+     */
     @Override
-    protected void doAccess() throws Exception {
+    protected final void doAccess() throws Exception {
         Timestamp now = new Timestamp(System.currentTimeMillis());
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {

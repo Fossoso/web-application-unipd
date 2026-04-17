@@ -83,6 +83,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
             // prevent admins from accidentally modifying their role
             if (targetUserId == loggedUser.getId()) {
+                LOGGER.warn("Admin %s tried to change their own role (denied).", loggedUser.getEmail());
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, "Action denied: You cannot change your own role.");
                 return;
             }
@@ -90,8 +91,12 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
             // parse the new role ID submitted via the HTML form
             int newRoleId = Integer.parseInt(req.getParameter("newRoleId"));
 
+            LOGGER.info("Admin %s changing role for user ID %d to %d.", loggedUser.getEmail(), targetUserId, newRoleId);
+
             // execute the database update via the DAO
             new ChangeUserRoleDAO(getConnection(), targetUserId, newRoleId).access();
+
+            LOGGER.info("Role for user ID %d successfully updated to %d by admin %s.", targetUserId, newRoleId, loggedUser.getEmail());
 
             // redirect back to the profiles list on success
             res.sendRedirect(req.getContextPath() + "/auth/profiles");

@@ -14,7 +14,7 @@ import it.unipd.dei.webapp.resource.MovieFactory;
 /**
  * Gets all the movies in the wishlist.
  */
-public class GetWishlistDAO extends AbstractDAO<List<Movie>> {
+public final class GetWishlistDAO extends AbstractDAO<List<Movie>> {
   /**
    * The SQL statement to be executed
    */
@@ -35,11 +35,16 @@ public class GetWishlistDAO extends AbstractDAO<List<Movie>> {
    * @param con the database connection.
    * @param userId the unique identifier of the user.
    */
-  public GetWishlistDAO(final Connection con, int userId) {
+  public GetWishlistDAO(final Connection con, final int userId) {
     super(con);
     this.userId = userId;
   }
 
+  /**
+   * Gets the movies in the wishlist of the user from the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 
@@ -53,10 +58,10 @@ public class GetWishlistDAO extends AbstractDAO<List<Movie>> {
           movies.add(MovieFactory.fromDBRow(rs));
         }
 
-        LOGGER.info("Successfully retrieved movies from the wishlist of user %d", userId);
+        LOGGER.info("Successfully retrieved movies from the wishlist of user %d.", userId);
       }
     }
 
-    this.outputParam = movies;
+    outputParam = movies;
   }
 }

@@ -10,7 +10,7 @@ import java.sql.SQLException;
 /**
  * Check if a movie is liked.
  */
-public class CheckLikeDAO extends AbstractDAO<Boolean> {
+public final class CheckLikeDAO extends AbstractDAO<Boolean> {
   /**
    * The SQL statement to be executed
    */
@@ -39,6 +39,11 @@ public class CheckLikeDAO extends AbstractDAO<Boolean> {
     this.movieId = movieId;
   }
 
+  /**
+   * Checks if the movie is liked by the user in the database.
+   * 
+   * @throws SQLException if an error occurs while accessing the database.
+   */
   @Override
   protected final void doAccess() throws SQLException {
 
@@ -49,7 +54,9 @@ public class CheckLikeDAO extends AbstractDAO<Boolean> {
       try (ResultSet rs = pstmt.executeQuery()) {
         // checks if there is data
         outputParam = rs.next();
+
+        LOGGER.info("Successfully checked if movie %d is liked by user %d.", movieId, userId);
       }
     }
   }
-} 
+}
