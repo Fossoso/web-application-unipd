@@ -1,9 +1,17 @@
 
 document.addEventListener('DOMContentLoaded', function() {
+  const searchContainer = document.getElementById('search-container');
+  if (searchContainer) {
+    searchContainer.addEventListener('focusout', handleFocusOut);
+    console.log("Event listeners added to Search Container.");
+  }
+
   const searchInput = document.getElementById('search-input');
   if (searchInput) {
+    searchInput.addEventListener('keydown', handleKeydown);
+    searchInput.addEventListener('focus', handleFocus);
     searchInput.addEventListener('input', handleTyping);
-    console.log("Event listener added to Search Input.");
+    console.log("Event listeners added to Search Input.");
   }
 
   const suggestions = document.getElementById('suggestions');
@@ -11,7 +19,26 @@ document.addEventListener('DOMContentLoaded', function() {
     suggestions.addEventListener('click', handleSuggestionsClick);
     console.log("Event listener added to Suggestions.");
   }
+
+  const addCreditBtn = document.getElementById('add-credit-btn');
+  if (addCreditBtn) {
+    addCreditBtn.addEventListener('click', addCredit);
+    console.log("Event listener added to Add Credit Button.");
+  }
+
+  const creditsTable = document.getElementById('credits-table');
+  if (creditsTable) {
+    creditsTable.addEventListener('click', handleCreditsTableClick);
+    console.log("Event listener added to Credits Table.");
+  }
 });
+
+const limit = 5;
+let toastTimer;
+
+// Variables for the typing timer
+let typingTimer;
+const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
 /**
  * Utility function to get a cookie value by name.
@@ -26,15 +53,83 @@ function getCookie(name) {
   return null;
 }
 
-const limit = 5;
+// Helper function to show the toast
+function showToast(message, isError) {
+  // Get the 'toast' element to display the message
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.borderColor = isError ? '#721C24' : '#155724';
+  toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
+  toast.style.display = 'block';
 
-// Variables for the typing timer
-let typingTimer;
-const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
+  // Clear the previous timer
+  clearTimeout(toastTimer);
 
-// This function runs every single time a key is pressed
+  // Start a new timer.
+  toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 3000);
+}
+
+// Get headers common to all fetch operations
+function getCommonHeaders() {
+  // Get the JWT token from the non-HttpOnly cookie
+  const token = getCookie('JWT_TOKEN');
+  const headers = {
+    'Accept': 'application/json'
+  };
+
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
+
+  return headers;
+}
+
+// Handle special keyboard shortcuts inside the search input
+function handleKeydown(event) {
+  // Esc or Escape
+  if (event.key === 'Escape') {
+    const suggestions = document.getElementById('suggestions');
+    const searchInput = document.getElementById('search-input');
+
+    // Clear the previous timer
+    clearTimeout(typingTimer);
+
+    suggestions.style.display = 'none';
+
+    // Remove the focus
+    searchInput.blur();
+  }
+}
+
+// The search input gets focus (carry out a preliminary search)
+function handleFocus(event) {
+  // TO-DO: timer??
+  const query = event.currentTarget.value.trim();
+  searchWorkers(query);
+}
+
+// Handle loss of focus on the search container or any element inside it
+function handleFocusOut(event) {
+  const searchContainer = document.getElementById('search-container');
+  const suggestions = document.getElementById('suggestions');
+  // If search container does not contain the element obtaining the focus
+  if (!searchContainer.contains(event.relatedTarget)) {
+    // TO-DO: timer??
+    suggestions.style.display = 'none';
+  }
+}
+
+// This function runs every single time the input element changes
 function handleTyping(event) {
-  const query = event.currentTarget.value;
+  const query = event.currentTarget.value.trim();
+
+  // Cleaning process
+  const workerInput = document.getElementById('selected-worker-id');
+  const addCreditBtn = document.getElementById('add-credit-btn');
+  workerInput.value = '';
+  addCreditBtn.disabled = true;
 
   // Clear the previous timer
   clearTimeout(typingTimer);
@@ -47,17 +142,15 @@ function handleTyping(event) {
 
 // Make AJAX call to backend
 async function searchWorkers(query) {
+  const suggestions = document.getElementById('suggestions');
+  suggestions.style.display = 'none';
+  suggestions.innerHTML = '';
+
   console.log("Searching for: " + query);
 
   const url = `${CONTEXT_PATH}/rest/workers?q=${encodeURIComponent(query)}&limit=${limit}`;
 
-  const headers = {
-    'Accept': 'application/json'
-  };
-
-  if (token) {
-    headers['Authorization'] = 'Bearer ' + token;
-  }
+  const headers = getCommonHeaders();
 
   try {
     // Send an HTTP request
@@ -81,10 +174,9 @@ async function searchWorkers(query) {
   }
 }
 
+// Update the suggestions
 function renderResults(workers) {
   const suggestions = document.getElementById('suggestions');
-
-  suggestions.innerHTML = '';
 
   if (workers == null || workers.length === 0) {
     return;
@@ -95,11 +187,16 @@ function renderResults(workers) {
 
   workers.forEach(worker => {
     const item = document.createElement('li');
-    item.classList.add('suggested-item');
-    item.style.cssText = "padding: 5px; border-bottom: 1px solid #000;"
-    item.dataset.workerId = worker.id;
-    item.textContent = `${worker.name} ${worker.surname}`;
+    item.style.borderBottom = '1px solid #000';
 
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add('suggestion-btn');
+    button.style.cssText = "background-color: #fff; width: 100%; text-align: left; padding: 5px;  cursor: pointer; border: none;";
+    button.dataset.workerId = worker.id;
+    button.textContent = `${worker.name} ${worker.surname}`;
+
+    item.appendChild(button);
     list.appendChild(item);
   }); 
 
@@ -109,19 +206,196 @@ function renderResults(workers) {
   suggestions.style.display = 'block';
 }
 
+// Handle clicks in the suggestion container
 function handleSuggestionsClick(event) {
   const target = event.target;
 
-  const item = target.closest('.suggested-item');
-  if (item) {
-    const workerId = item.dataset.workerId;
-    const input = document.getElementById('selected-worker-id');
-    input.value = workerId;
+  const button = target.closest('.suggestion-btn');
+  if (button) {
+    const workerId = button.dataset.workerId;
+    const workerInput = document.getElementById('selected-worker-id');
     const searchInput = document.getElementById('search-input');
-    searchInput.value = item.textContent;
     const suggestions = document.getElementById('suggestions');
-    suggestions.style.display = 'none';
     const addCreditBtn = document.getElementById('add-credit-btn');
+
+    workerInput.value = workerId;
+    searchInput.value = button.textContent;
+    suggestions.style.display = 'none';
     addCreditBtn.disabled = false;
+  }
+}
+
+// Make AJAX call to backend
+async function addCredit(event) {
+  const button = event.currentTarget;
+  const table = document.getElementById('credits-table');
+  const searchInput = document.getElementById('search-input');
+  const workerInput = document.getElementById('selected-worker-id');
+  const roleInput = document.getElementById('movie-roles');
+
+  // Guard Clause: avoid repeated requests without control
+  if (button.disabled) return;
+
+  // block further clicks
+  button.disabled = true;
+
+  // get movie ID for request
+  const movieId = table.dataset.movieId;
+  console.log(`Movie ID: ${movieId}.`);
+
+  // get worker ID for request
+  const workerId = workerInput.value;
+  console.log(`Worker ID: ${workerId}.`);
+
+  // get role ID for request
+  const roleId = roleInput.value;
+  console.log(`Role ID: ${roleId}.`);
+
+  const url = `${CONTEXT_PATH}/rest/movie/${movieId}/worker/${workerId}/role/${roleId}`;
+  console.log(`Request URL: ${url}.`);
+
+  const headers = getCommonHeaders();
+  headers['Content-Type'] = 'application/json'; 
+
+  try {
+    console.log(`Performing the HTTP POST request.`);
+    
+    // send an HTTP request
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({})
+    });
+    // read the contents of the server response
+    const result = await response.json(); 
+
+    if (!response.ok) {
+      console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
+      console.log("Error:", result);
+      showToast(result.message, true);
+      button.disabled = false;
+      return;
+    }
+    
+    console.log("Success:", result);
+    showToast(result.message, false);
+
+    // prepend credit and clean search
+    const tbody = table.querySelector('tbody');
+    tbody.prepend(createCreditRow(result));
+    workerInput.value = '';
+    searchInput.value = '';
+
+    console.log(`HTTP POST request successfully performed and processed.`);
+  } catch(error) {
+    console.error("Network error:", error);
+    button.disabled = false;
+  }
+}
+
+// Create a 'Credit' element ready for rendering
+function createCreditRow(credit) {
+  const tr = document.createElement('tr');
+  const worker = credit.worker;
+  const role = credit.role;
+  tr.classList.add('credit-row');
+  tr.dataset.workerId = worker.id;
+  tr.dataset.roleId = role.id;
+  tr.style.backgroundColor = '#ffee9c';
+
+  const tdWorkerName = document.createElement('td');
+  tdWorkerName.textContent = worker.name;
+  tr.appendChild(tdWorkerName);
+
+  const tdWorkerSurname = document.createElement('td');
+  const strongSurname = document.createElement('strong');
+  strongSurname.textContent = worker.surname;
+  tdWorkerSurname.appendChild(strongSurname);
+  tr.appendChild(tdWorkerSurname);
+  
+  const tdRole = document.createElement('td');
+  tdRole.textContent = role.name;
+  tr.appendChild(tdRole);
+
+  const tdActions = document.createElement('td');
+  const actionsContainer = document.createElement('div');
+  actionsContainer.style.cssText = "display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;";
+
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.classList.add('delete-button');
+  removeButton.style.cssText = "color: #770e0e; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;";
+
+  const removeIcon = document.createElement('i');
+  removeIcon.classList.add('delete-icon', 'fa-solid', 'fa-trash-can');
+  removeIcon.dataset.type = 'action-icon';
+
+  removeButton.appendChild(removeIcon);
+  actionsContainer.appendChild(removeButton);
+  tdActions.appendChild(actionsContainer);
+  tr.appendChild(tdActions);
+
+  return tr;
+}
+
+// Handle clicks in the credits table
+function handleCreditsTableClick(event) {
+  const target = event.target;
+
+  const button = target.closest('.delete-button');
+  if (button) {
+    removeCredit(event);
+  }
+}
+
+// Make AJAX call to backend
+async function removeCredit(event) {
+  const table = event.currentTarget;
+  const row = event.target.closest('.credit-row');
+
+  // get movie ID for request
+  const movieId = table.dataset.movieId;
+  console.log(`Movie ID: ${movieId}.`);
+
+  // get worker ID for request
+  const workerId = row.dataset.workerId;
+  console.log(`Worker ID: ${workerId}.`);
+
+  // get role ID for request
+  const roleId = row.dataset.roleId;
+  console.log(`Role ID: ${roleId}.`);
+
+  const url = `${CONTEXT_PATH}/rest/movie/${movieId}/worker/${workerId}/role/${roleId}`;
+  console.log(`Request URL: ${url}.`);
+
+  const headers = getCommonHeaders();
+
+  try {
+    console.log(`Performing the HTTP DELETE request.`);
+    
+    // send an HTTP request
+    const response = await fetch(url, {
+      method: 'DELETE',
+      headers: headers
+    });
+    // read the contents of the server response
+    const result = await response.json(); 
+
+    if (!response.ok) {
+      console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
+      console.log("Error:", result);
+      showToast(result.message, true);
+      return;
+    }
+    
+    console.log("Success:", result);
+    showToast(result.message, false);
+
+    // remove the credit
+    row.remove();
+
+    console.log(`HTTP DELETE request successfully performed and processed.`);
+  } catch(error) {
+    console.error("Network error:", error);
   }
 }

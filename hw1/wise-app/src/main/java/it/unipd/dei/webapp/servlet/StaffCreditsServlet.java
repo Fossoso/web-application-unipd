@@ -15,7 +15,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Manages the retrieval and display of all genres, with their selection status.
+ * Manages the retrieval and display of the credits associated with a movie.
  * Access is restricted to staff and administrators.
  */
 public class StaffCreditsServlet extends AbstractDatabaseServlet {
@@ -25,7 +25,7 @@ public class StaffCreditsServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        int movieId;
+        int movieId = -1;
 
         try {
             movieId = Integer.parseInt(req.getParameter("id"));
@@ -43,14 +43,14 @@ public class StaffCreditsServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/link-credits-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the movie roles. Wrong format for the movie ID.");
+            LOGGER.error("Invalid or missing movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
         } catch (SQLException e) {
-            LOGGER.error("Unable to fetch movie genres with status from the database.", e);
+            LOGGER.error("Database error: unable to fetch credits for movie %d.", movieId, e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/link-genres-to-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/WEB-INF/views/link-credits-to-movie.jsp").forward(req, res);
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while retrieving movie genres with status.", e);
+            LOGGER.error("Unexpected error occurred while retrieving credits.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();
