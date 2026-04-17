@@ -14,29 +14,29 @@ CREATE TABLE AppUser
     role        int,
     created     timestamp,
     last_update timestamp,
-    is_active    boolean
+    is_active   boolean NOT NULL default true
 );
 
 CREATE TABLE MagicLinks
 (
-    id          serial PRIMARY KEY,
-    user_id     int,
-    token       varchar UNIQUE,
-    created     timestamp,
-    exp         timestamp
+    id      serial PRIMARY KEY,
+    user_id int,
+    token   varchar UNIQUE,
+    created timestamp,
+    exp     timestamp
 );
 
 CREATE TABLE Likes
 (
-    user_id     int,
-    movie_id    int,
+    user_id  int,
+    movie_id int,
     PRIMARY KEY (user_id, movie_id)
 );
 
 CREATE TABLE Wishlist
 (
-    user_id     int,
-    movie_id    int,
+    user_id  int,
+    movie_id int,
     PRIMARY KEY (user_id, movie_id)
 );
 
@@ -46,16 +46,16 @@ CREATE TABLE UserRole
     description varchar,
     created     timestamp,
     last_update timestamp,
-    is_active    boolean
+    is_active   boolean NOT NULL DEFAULT true
 );
 
 CREATE TABLE Rent
 (
-    id       serial PRIMARY KEY,
-    user_id     int,
-    movie_id    int,
-    checkout timestamp,
-    is_active boolean
+    id        serial PRIMARY KEY,
+    user_id   int,
+    movie_id  int,
+    checkout  timestamp,
+    is_active boolean NOT NULL DEFAULT true
 );
 
 CREATE TABLE Rent_Expiration
@@ -85,15 +85,15 @@ CREATE TABLE DB_CHECKS
 CREATE TABLE Movie
 (
     movie_id       SERIAL PRIMARY KEY,
-    title          VARCHAR(200)  NOT NULL,
-    synopsis       TEXT          NOT NULL,
-    release_year   INT           NOT NULL,
-    running_time   INT           NOT NULL,
-    rating         INT           NOT NULL,
-    base_price_eur DECIMAL(10,2) NOT NULL,
-    poster_pic     VARCHAR(150)  NOT NULL,
+    title          VARCHAR(200)   NOT NULL,
+    synopsis       TEXT           NOT NULL,
+    release_year   INT            NOT NULL,
+    running_time   INT            NOT NULL,
+    rating         INT            NOT NULL,
+    base_price_eur DECIMAL(10, 2) NOT NULL,
+    poster_pic     VARCHAR(150)   NOT NULL,
     trailer        VARCHAR(150),
-    is_active      BOOLEAN       NOT NULL
+    is_active      BOOLEAN        NOT NULL DEFAULT true
 );
 
 CREATE TABLE Genre
@@ -163,7 +163,7 @@ CREATE TABLE Category
     category_id SERIAL PRIMARY KEY,
     name        VARCHAR(100) UNIQUE NOT NULL,
     description TEXT                NOT NULL,
-    is_active   BOOLEAN             NOT NULL
+    is_active   BOOLEAN             NOT NULL DEFAULT true
 );
 
 CREATE TABLE HasCategory
@@ -176,11 +176,11 @@ CREATE TABLE HasCategory
 -- VIEWS
 CREATE VIEW movie_with_rating AS
 SELECT m.*,
-    ar.name AS rating_name,
-    ar.description AS rating_description,
-    ar.age AS rating_age
+       ar.name        AS rating_name,
+       ar.description AS rating_description,
+       ar.age         AS rating_age
 FROM Movie AS m
-INNER JOIN Agerating AS ar ON m.rating = ar.rating_id;
+         INNER JOIN Agerating AS ar ON m.rating = ar.rating_id;
 
 ALTER TABLE AppUser
     ADD FOREIGN KEY (role) REFERENCES UserRole (id) DEFERRABLE INITIALLY IMMEDIATE;

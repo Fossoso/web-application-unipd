@@ -96,6 +96,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     // attach all retrieved data to the request to be rendered by the JSP
                     req.setAttribute("refundableAmounts", refundableAmounts);
                     req.setAttribute("AppUser", profile);
+                    req.setAttribute("AccessingUser", currentUser);
                     req.setAttribute("rentals", rentals);
                     req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
 

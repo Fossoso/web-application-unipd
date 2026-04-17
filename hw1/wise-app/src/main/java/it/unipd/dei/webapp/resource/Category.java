@@ -46,7 +46,7 @@ public class Category extends AbstractResource {
      * @param description the description.  
      */
     public Category(String name, String description) {
-        this(null, name, description, null);
+        this(null, name, description, true);
     }
 
     /**

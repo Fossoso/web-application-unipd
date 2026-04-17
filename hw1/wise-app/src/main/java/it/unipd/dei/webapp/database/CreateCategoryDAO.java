@@ -14,7 +14,7 @@ public final class CreateCategoryDAO extends AbstractDAO<Category> {
   /**
    * The SQL statement to be executed
    */
-  private static final String STATEMENT = "INSERT INTO Category (name, description, is_active) VALUES (?, ?, FALSE) RETURNING *";
+  private static final String STATEMENT = "INSERT INTO Category (name, description, is_active) VALUES (?, ?, TRUE) RETURNING *";
 
   /**
    * The category to be stored in the database
@@ -46,7 +46,7 @@ public final class CreateCategoryDAO extends AbstractDAO<Category> {
     try (PreparedStatement pstmt = con.prepareStatement(STATEMENT) ) {
       pstmt.setString(1, category.getName());
       pstmt.setString(2, category.getDescription());
-      pstmt.setBoolean(3, category.getActive());
+//      pstmt.setBoolean(3, category.getActive());
 
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
