@@ -33,6 +33,7 @@ public class MovieFactory {
       .withBasePriceEur(rs.getDouble("base_price_eur"))
       .withPosterPic(rs.getString("poster_pic"))
       .withTrailer(rs.getString("trailer"))
+      .withIsActive(rs.getBoolean("is_active"))
       .build();
   }
 }

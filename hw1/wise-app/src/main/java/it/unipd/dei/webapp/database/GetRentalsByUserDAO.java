@@ -1,6 +1,6 @@
 package it.unipd.dei.webapp.database;
 
-import it.unipd.dei.webapp.resource.Rent;
+import it.unipd.dei.webapp.resource.Rental;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class GetRentsByUserDAO extends AbstractDAO<List<Rent>> {
+public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
 
     private static final String STATEMENT =
             "SELECT r.id, r.movie_id, m.title, r.checkout, r.is_active, re.expiration " +
@@ -20,21 +20,21 @@ public final class GetRentsByUserDAO extends AbstractDAO<List<Rent>> {
 
     private final int userId;
 
-    public GetRentsByUserDAO(final Connection conn, final int userId) {
+    public GetRentalsByUserDAO(final Connection conn, final int userId) {
         super(conn);
         this.userId = userId;
     }
 
     @Override
     protected void doAccess() throws Exception {
-        List<Rent> rents = new ArrayList<>();
+        List<Rental> rentals = new ArrayList<>();
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             pstmt.setInt(1, userId);
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    rents.add(new Rent(
+                    rentals.add(new Rental(
                             rs.getInt("id"),
                             rs.getInt("movie_id"),
                             rs.getString("title"),
@@ -46,7 +46,7 @@ public final class GetRentsByUserDAO extends AbstractDAO<List<Rent>> {
             }
         }
 
-        LOGGER.info("Loaded %d rents for user %d.", rents.size(), userId);
-        this.outputParam = rents;
+        LOGGER.info("Loaded %d rents for user %d.", rentals.size(), userId);
+        this.outputParam = rentals;
     }
 }

@@ -3,7 +3,7 @@ package it.unipd.dei.webapp.resource;
 /**
  * Represents a movie credit.
  */
-public class Credit extends AbstractResource{
+public class Credit extends AbstractResource {
   /**
    * The accredited  worker
    */

@@ -222,6 +222,26 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffMovies</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffMoviesServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>SaveMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffSaveMovieServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>DeactivateMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeactivateMovieServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffToggleCategoryServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffToggleCategoryServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>StaffCategoriesServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesServlet</servlet-class>
     </servlet>
@@ -237,9 +257,35 @@
     </servlet>
 
     <servlet>
+        <servlet-name>StaffGenresWithStatusServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffGenresWithStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesWithStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffCreditsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>DashboardServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.DashboardServlet</servlet-class>
     </servlet>
+
+    <servlet>
+        <servlet-name>RentalsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RentalsServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>RefundRent</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.RefundRentServlet</servlet-class>
+    </servlet>
+
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -387,6 +433,26 @@
         <url-pattern>/auth/staff/languages/delete-language</url-pattern>
     </servlet-mapping>
 
+     <servlet-mapping>
+        <servlet-name>StaffMovies</servlet-name>
+        <url-pattern>/auth/staff/movies</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>SaveMovie</servlet-name>
+        <url-pattern>/auth/staff/movies/save-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>DeactivateMovie</servlet-name>
+        <url-pattern>/auth/staff/movies/deactivate-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffToggleCategoryServlet</servlet-name>
+        <url-pattern>/auth/staff/categories/toggle-category</url-pattern>
+    </servlet-mapping>
+
     <servlet-mapping>
         <servlet-name>GetMovieDetailsServlet</servlet-name>
         <url-pattern>/auth/movie</url-pattern>
@@ -443,8 +509,33 @@
     </servlet-mapping>
 
     <servlet-mapping>
+        <servlet-name>StaffGenresWithStatusServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-genres-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-categories-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffCreditsServlet</servlet-name>
+        <url-pattern>/auth/staff/movies/link-credits-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
         <servlet-name>DashboardServlet</servlet-name>
         <url-pattern>/auth/staff/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RentalsServlet</servlet-name>
+        <url-pattern>/auth/rentals</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RefundRent</servlet-name>
+        <url-pattern>/auth/refund-rent</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

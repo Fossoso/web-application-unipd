@@ -65,18 +65,12 @@
                 </a>
 
                 <%-- Action: Enable/Disable --%>
-                <c:choose>
-                  <c:when test="${category.active}">
-                    <a href="<c:url value='/auth/staff/categories'><c:param name='id' value='${category.id}'/><c:param name='action' value='disable'/></c:url>">
-                      Disable
-                    </a>
-                  </c:when>
-                  <c:otherwise>
-                    <a href="<c:url value='/auth/staff/categories/'><c:param name='id' value='${category.id}'/><c:param name='action' value='enable'/></c:url>">
-                      Enable
-                    </a>
-                  </c:otherwise>
-                </c:choose>
+                <a href="<c:url value='/auth/staff/categories/toggle-category'><c:param name='id' value='${category.id}'/></c:url>">
+                  <c:choose>
+                    <c:when test="${category.active}">Disable</c:when>
+                    <c:otherwise>Enable</c:otherwise>
+                  </c:choose>
+                </a>
               </div>
             </td>
           </tr>

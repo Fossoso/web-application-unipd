@@ -1,5 +1,7 @@
 package it.unipd.dei.webapp.resource;
 
+import java.util.List;
+
 /**
  * Represents a movie.
  * Since this is a complex object, the Builder pattern helps you construct it (by providing a Fluent API).
@@ -29,7 +31,7 @@ public class Movie extends AbstractResource {
    * The duration of the movie (in minutes)
    */
   private final Integer runningTime;
-  
+
   /**
    * The age classification of the movie
    */
@@ -44,11 +46,16 @@ public class Movie extends AbstractResource {
    * The path of the poster image
    */
   private final String posterPic;
-  
+
   /**
    * The YouTube link of the trailer
    */
   private final String trailer;
+
+  /**
+   * Indicates whether the movie is active
+   */
+  private final Boolean isActive;
 
   /**
    * Creates a movie with the help of {@link MovieBuilder}.
@@ -65,6 +72,7 @@ public class Movie extends AbstractResource {
     this.basePriceEur = builder.basePriceEur;
     this.posterPic = builder.posterPic;
     this.trailer = builder.trailer;
+    this.isActive = builder.active;
   }
 
   /**
@@ -111,7 +119,7 @@ public class Movie extends AbstractResource {
   public Integer getRunningTime() {
     return runningTime;
   }
-  
+
   /**
    * Returns the age rating.
    * 
@@ -138,7 +146,7 @@ public class Movie extends AbstractResource {
   public String getPosterPic() {
     return posterPic;
   }
-  
+
   /**
    * Returns the trailer link.
    * 
@@ -146,6 +154,15 @@ public class Movie extends AbstractResource {
    */
   public String getTrailer() {
     return trailer;
+  }
+
+  /**
+   * Checks if the movie is active.
+   * 
+   * @return {@code true} if active, {@code false} otherwise.
+   */
+  public Boolean getActive() {
+    return isActive;
   }
 
   /**
@@ -170,9 +187,11 @@ public class Movie extends AbstractResource {
     private Double basePriceEur;
     private String posterPic;
     private String trailer;
+    private Boolean isActive;
 
     /**
      * Creates a movie builder.
+     * 
      * This constructor is private to enforce the use of {@link Movie#builder()}.
      */
     private MovieBuilder() {}
@@ -277,9 +296,19 @@ public class Movie extends AbstractResource {
     }
 
     /**
-     * Performs field validation and construction.
+     * Sets the active status of the movie.
      * 
-     * @return a new {@link Movie} instance.
+     * @param active the active status.
+     * @return the movie builder itself.
+     */
+    public MovieBuilder withIsActive(Boolean isActive) {
+      this.isActive = isActive;
+      return this;
+    }
+
+    /**
+     * Performs construction.
+     * * @return a new {@link Movie} instance.
      */
     public Movie build() {
       return new Movie(this);

@@ -20,6 +20,7 @@ import it.unipd.dei.webapp.resource.Worker;
  * Search a movie by its unique identifier.
  */
 public final class SearchMovieByIdDAO extends AbstractDAO<MovieDetails> {
+
   /**
    * The SQL statement(s) to be executed
    */

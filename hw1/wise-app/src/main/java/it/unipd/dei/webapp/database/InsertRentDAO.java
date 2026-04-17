@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 
-public final class RentDAO extends AbstractDAO<Integer> {
+public final class InsertRentDAO extends AbstractDAO<Integer> {
 
     // Query to insert the new rent into the database
     private static final String STATEMENT =
@@ -14,7 +14,7 @@ public final class RentDAO extends AbstractDAO<Integer> {
     private final int userId;
     private final int movieId;
 
-    public RentDAO(final Connection conn, final int userId, final int movieId) {
+    public InsertRentDAO(final Connection conn, final int userId, final int movieId) {
         super(conn);
         this.userId = userId;
         this.movieId = movieId;

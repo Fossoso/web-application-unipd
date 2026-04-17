@@ -114,6 +114,6 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList>
                 }
             }
         }
-        this.outputParam = new PaginatedMovieList(movies, totalCount);
+        outputParam = new PaginatedMovieList(movies, totalCount);
     }
 }

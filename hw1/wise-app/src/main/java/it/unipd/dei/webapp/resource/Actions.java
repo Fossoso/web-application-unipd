@@ -40,6 +40,11 @@ public final class Actions {
   public static final String SEARCH_MOVIES_BY_TEXT = "SEARCH_MOVIES_BY_TEXT";
 
   /**
+   * Searching for workers by a text query
+   */
+  public static final String SEARCH_WORKERS_BY_TEXT = "SEARCH_WORKERS_BY_TEXT";
+
+  /**
    * The extraction of the wishlist
    */
   public static final String GET_WISHLIST = "GET_WISHLIST";
@@ -63,6 +68,31 @@ public final class Actions {
    * Remove 'I like' from a movie
    */
   public static final String REMOVE_LIKE_FROM_MOVIE = "REMOVE_LIKE_FROM_MOVIE";
+
+  /**
+   * Add a genre to a movie
+   */
+  public static final String ADD_GENRE_TO_MOVIE = "ADD_GENRE_TO_MOVIE";
+
+  /**
+   * Add a category to a movie
+   */
+  public static final String ADD_CATEGORY_TO_MOVIE = "ADD_CATEGORY_TO_MOVIE";
+
+  /**
+   * Add a credit to a movie
+   */
+  public static final String ADD_CREDIT_TO_MOVIE = "ADD_CREDIT_TO_MOVIE";
+
+  /**
+   * Remove a genre from a movie
+   */
+  public static final String REMOVE_GENRE_FROM_MOVIE = "REMOVE_GENRE_FROM_MOVIE";
+  
+  /**
+   * Remove a category from a movie
+   */
+  public static final String REMOVE_CATEGORY_FROM_MOVIE = "REMOVE_CATEGORY_FROM_MOVIE";
 
   /**
    * Creation of a new worker (actor/director)
@@ -119,6 +149,26 @@ public final class Actions {
    */
   public static final String DELETE_LANGUAGE = "DELETE_LANGUAGE";
 
+  /**
+   * Action for creating a new movie.
+   */
+  public static final String CREATE_MOVIE = "CREATE_MOVIE";
+
+  /**
+   * Action for updating an existing movie.
+   */
+  public static final String EDIT_MOVIE = "EDIT_MOVIE";
+
+  /**
+   * Action for deactivating a movie.
+   */
+  public static final String DEACTIVATE_MOVIE = "DEACTIVATE_MOVIE";
+
+  /**
+   * Toggle a category.
+   */
+  public static final String TOGGLE_CATEGORY = "TOGGLE_CATEGORY";
+
   /*
    * Requesting a magic login link
    */
@@ -153,6 +203,11 @@ public final class Actions {
    * Action for updating an existing category.
    */
   public static final String EDIT_CATEGORY = "EDIT_CATEGORY";
+
+  /**
+   * Searching for rentals by a text
+   */
+  public static final String SEARCH_RENTS_BY_TEXT = "SEARCH_RENTS_BY_TEXT";
 
   /**
    * This class can be neither instantiated nor sub-classed.

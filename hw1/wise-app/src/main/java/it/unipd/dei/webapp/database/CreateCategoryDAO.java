@@ -56,7 +56,7 @@ public final class CreateCategoryDAO extends AbstractDAO<Category> {
             rs.getString("description"),
             rs.getBoolean("is_active"));
 
-          LOGGER.info("Category %s successfully stored in the database", category.getId());
+          LOGGER.info("Category %d successfully stored in the database", category.getId());
         }
       }
     }

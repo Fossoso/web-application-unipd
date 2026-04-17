@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
 
-public final class TransactionDAO extends AbstractDAO<Void> {
+public final class InsertTransactionDAO extends AbstractDAO<Void> {
 
     private static final String STATEMENT =
             "INSERT INTO transactions (rent, amount, type, created) VALUES (?, ?, ?::transaction_type, ?)";
@@ -13,7 +13,7 @@ public final class TransactionDAO extends AbstractDAO<Void> {
     private final double amount;
     private final String type;  // 'rent', 'extension', 'refund'
 
-    public TransactionDAO(final Connection conn, final int rentId, final double amount, final String type) {
+    public InsertTransactionDAO(final Connection conn, final int rentId, final double amount, final String type) {
         super(conn);
         this.rentId = rentId;
         this.amount = amount;
