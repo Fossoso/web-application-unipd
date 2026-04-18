@@ -14,7 +14,8 @@
 
 <header id="search-header">
     <h1>Rentals</h1>
-    <input type="text" id="searchInput" placeholder="Search Rental by Email or Movie Title" autocomplete="off" autofocus>
+    <input type="text" id="searchInput" placeholder="Search Rental by Email or Movie Title" autocomplete="off"
+           autofocus>
     <label>
         <input type="checkbox" id="checkEmail" checked> Email
     </label>

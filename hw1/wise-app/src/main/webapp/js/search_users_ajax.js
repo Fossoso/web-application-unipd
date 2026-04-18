@@ -2,7 +2,7 @@ document.getElementById('searchInput').addEventListener('input', handleTyping);
 
 /**
  * Utility function to get a cookie value by name.
- * 
+ *
  * @param {string} name The name of the cookie.
  * @returns {string|null} The cookie value or null if not found.
  */
@@ -30,7 +30,7 @@ function handleTyping() {
 
 /**
  * Searches for users by sending an AJAX request to the REST API.
- * 
+ *
  * @param {string} query The search query.
  */
 function searchUsers(query) {
@@ -75,7 +75,7 @@ function searchUsers(query) {
 
 /**
  * Renders the search results in a table.
- * 
+ *
  * @param {Array} users The list of users to render.
  */
 function renderResults(users) {

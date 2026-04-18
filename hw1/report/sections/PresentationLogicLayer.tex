@@ -7,7 +7,81 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 \subsection{A page}
 
 %For the main pages put a mockup and describe it in detail.
-
 \includegraphics[draft]{mockup.pdf}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+
+
+\subsection{Starting Page}
+
+\includegraphics[width=\textwidth]{images/mockups/[U]starting_page}
+
+The Starting page acts as the entry point for unauthenticated users, providing options for both login and registration.
+It features a showcase of \"Trending movies\", displaying a carousel of the top 10 movies with the highest
+number of likes on the platform.
+
+\subsection{Catalog Page}
+
+\includegraphics[width=\textwidth]{images/mockups/[M]catalog}
+
+The Catalog page serves as the main browsing interface for authenticated users once they access.
+It displays various thematic categories, each featuring a horizontal scroll containing a subset of its associated movies.
+Users can click the \"Show more\" button next to a category title to navigate to a dedicated category page, which lists
+all the movies belonging to that collection in a layout similar to the Actor page.
+
+\subsection{Movie Details Page}
+
+\begin{figure}[ht]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/mockups/[M]movie_details_notRented}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/mockups/[M]movie_details_rented}
+    \end{minipage}
+\end{figure}
+
+The Movie Details page provides in-depth information about a specific film.
+Users can interact dynamically with the page to like the movie or add it to their personal wishlist.
+Furthermore, users can rent the movie for a specific number of days, the rental price changes based on the selected duration.
+If a movie is already actively rented by the user, the interface shows a \"Watch Now\" option alongside the rental expiration details.
+
+\subsection{Actor Page}
+
+\includegraphics[width=\textwidth]{images/mockups/[M]actor_page}
+
+The Actor page, displays a comprehensive grid of all the movies in which a specific actor/director has participated in.
+
+\subsection{Wishlist Page}
+
+\includegraphics[width=\textwidth]{images/mockups/[M]wishlist}
+
+The Wishlist page provides a centralized view where users can browse all the movies they have saved for later.
+Users can manage their list directly from this interface by removing titles they are no longer interested in watching.
+
+\subsection{Search Page}
+
+\includegraphics[width=\textwidth]{images/mockups/[M]search}
+
+When a user inputs a keyword, the system queries the database to find matches based on a strict ranking order:
+\begin {enumerate}
+    \item Movies where the title contains the search keyword (e.g., searching ``tri'' returns ``Matrix'').
+    \item Movies where an associated worker's (actor or director) first name, last name, or full name contains the keyword.
+    \item Movies associated with a genre matching the keyword.
+\end{enumerate}
+
+The results are deduplicated and displayed according to the priority ranking.
+A \"Load More\" button at the bottom allows for pagination, fetching the next set of results without interrupting the user experience.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TO-DO: missing also all user presentation logic
+
+%\subsection{Staff Dashboard: Movie Management}
+
+%\includegraphics[width=\textwidth]{images/mockups/[M][U]manage_movies}
+
+%Accessible strictly to staff and administrators via the Dashboard.

@@ -10,7 +10,7 @@ import it.unipd.dei.webapp.resource.Category;
 /**
  * Searches for a category in the database using its unique identifier.
  * * <p>If the category is found, a {@link Category} object is created and stored as the output parameter.
- *  * If no category matches the provided ID, the output parameter is set to {@code null}.</p>
+ * * If no category matches the provided ID, the output parameter is set to {@code null}.</p>
  */
 public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
@@ -26,8 +26,8 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
     /**
      * Creates a new object to search for a category's info.
-     * 
-     * @param con the database connection.
+     *
+     * @param con        the database connection.
      * @param categoryId the ID of the category.
      */
     public SearchCategoryByIdDAO(final Connection con, final Integer categoryId) {

@@ -16,70 +16,69 @@ import jakarta.servlet.http.HttpServletResponse;
  * A REST resource to add a category to a movie.
  */
 public class AddCategoryToMovieRR extends AbstractRR {
-  
-  /**
-   * Creates a new REST resource to add a category to a movie.
-   * 
-   * @param req the HTTP request.
-   * @param res the HTTP response.
-   * @param con the database connection.
-   */
-  public AddCategoryToMovieRR(final HttpServletRequest req, final HttpServletResponse res, Connection con) {
-    super(Actions.ADD_CATEGORY_TO_MOVIE, req, res, con);
-  }
 
-  @Override
-  protected void doServe() throws IOException {
-    Message m = null;
-
-    try {
-      // extracts "REST parameters" (e.g., {id} in movie/{id})
-      @SuppressWarnings("unchecked")
-      final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
-      final int movieId = Integer.parseInt(restParameters.get("param1"));
-      final int categoryId = Integer.parseInt(restParameters.get("param2"));
-
-      LogContext.setResource(movieId + ":" + categoryId);
-
-      final Boolean status = new AddCategoryToMovieDAO(con, movieId, categoryId).access().getOutputParam();
-
-      // checks if the category has been added to the movie correctly
-      if (status == Boolean.TRUE) {
-        LOGGER.info("Category successfully added to movie.");
-        m = new Message("Category added to movie.");
-        res.setStatus(HttpServletResponse.SC_CREATED);
-        m.toJSON(res.getOutputStream());
-      } else {
-        LOGGER.error("Fatal error while adding category to movie.");
-        m = new Message("Unable to add category to movie.", "E5A1", null);
-        res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-        m.toJSON(res.getOutputStream());
-      }
-    } catch (NumberFormatException ex) {
-      // error while parsing parameters
-      LOGGER.warn("Unable to add category to movie: wrong format for the movie ID or category ID.");
-      m = new Message("Unable to add category to movie: wrong format for the movie ID or category ID.", "E4A7", ex.getMessage());
-      res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-      m.toJSON(res.getOutputStream());
-    } catch (SQLException ex) {
-      // the category is already associated with the movie
-      if ("23505".equals(ex.getSQLState())) {
-        LOGGER.warn("The category is already associated with the movie.");
-        m = new Message("The category is already associated with the movie.", "E5A2", ex.getMessage());
-        res.setStatus(HttpServletResponse.SC_CONFLICT);
-        m.toJSON(res.getOutputStream());
-      } else {
-        // generic database error
-        LOGGER.error("Unable to add category to movie: unexpected database error.");
-        m = new Message("Unable to add category to movie: unexpected database error.", "E5A1", ex.getMessage());
-        res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-        m.toJSON(res.getOutputStream());
-      }
-    } catch (Exception ex) {
-      LOGGER.error("Unable to add category to movie: unexpected error.");
-      m = new Message("Unable to add category to movie: unexpected error.", "E5A1", ex.getMessage());
-      res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-      m.toJSON(res.getOutputStream());
+    /**
+     * Creates a new REST resource to add a category to a movie.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param con the database connection.
+     */
+    public AddCategoryToMovieRR(final HttpServletRequest req, final HttpServletResponse res, Connection con) {
+        super(Actions.ADD_CATEGORY_TO_MOVIE, req, res, con);
     }
-  } 
+
+    @Override
+    protected void doServe() throws IOException {
+        Message m = null;
+
+        try {
+            // extracts "REST parameters" (e.g., {id} in movie/{id})
+            @SuppressWarnings("unchecked") final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
+            final int movieId = Integer.parseInt(restParameters.get("param1"));
+            final int categoryId = Integer.parseInt(restParameters.get("param2"));
+
+            LogContext.setResource(movieId + ":" + categoryId);
+
+            final Boolean status = new AddCategoryToMovieDAO(con, movieId, categoryId).access().getOutputParam();
+
+            // checks if the category has been added to the movie correctly
+            if (status == Boolean.TRUE) {
+                LOGGER.info("Category successfully added to movie.");
+                m = new Message("Category added to movie.");
+                res.setStatus(HttpServletResponse.SC_CREATED);
+                m.toJSON(res.getOutputStream());
+            } else {
+                LOGGER.error("Fatal error while adding category to movie.");
+                m = new Message("Unable to add category to movie.", "E5A1", null);
+                res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                m.toJSON(res.getOutputStream());
+            }
+        } catch (NumberFormatException ex) {
+            // error while parsing parameters
+            LOGGER.warn("Unable to add category to movie: wrong format for the movie ID or category ID.");
+            m = new Message("Unable to add category to movie: wrong format for the movie ID or category ID.", "E4A7", ex.getMessage());
+            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            m.toJSON(res.getOutputStream());
+        } catch (SQLException ex) {
+            // the category is already associated with the movie
+            if ("23505".equals(ex.getSQLState())) {
+                LOGGER.warn("The category is already associated with the movie.");
+                m = new Message("The category is already associated with the movie.", "E5A2", ex.getMessage());
+                res.setStatus(HttpServletResponse.SC_CONFLICT);
+                m.toJSON(res.getOutputStream());
+            } else {
+                // generic database error
+                LOGGER.error("Unable to add category to movie: unexpected database error.");
+                m = new Message("Unable to add category to movie: unexpected database error.", "E5A1", ex.getMessage());
+                res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                m.toJSON(res.getOutputStream());
+            }
+        } catch (Exception ex) {
+            LOGGER.error("Unable to add category to movie: unexpected error.");
+            m = new Message("Unable to add category to movie: unexpected error.", "E5A1", ex.getMessage());
+            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            m.toJSON(res.getOutputStream());
+        }
+    }
 }

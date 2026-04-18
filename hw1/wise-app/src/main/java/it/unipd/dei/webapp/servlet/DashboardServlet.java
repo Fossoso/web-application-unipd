@@ -11,11 +11,11 @@ import jakarta.servlet.http.HttpServletResponse;
  * Manages access to the dashboard.
  */
 public class DashboardServlet extends AbstractDatabaseServlet {
-  
-  @Override
-  protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-    LogContext.setIPAddress(req.getRemoteAddr());
 
-    req.getRequestDispatcher("/WEB-INF/views/dashboard.jsp").forward(req, res);
-  }
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        LogContext.setIPAddress(req.getRemoteAddr());
+
+        req.getRequestDispatcher("/WEB-INF/views/dashboard.jsp").forward(req, res);
+    }
 }

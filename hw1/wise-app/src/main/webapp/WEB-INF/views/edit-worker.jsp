@@ -4,60 +4,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <c:import url="include/head.jsp"/>
-  <title>Edit Worker</title>
+    <meta charset="UTF-8">
+    <c:import url="include/head.jsp"/>
+    <title>Edit Worker</title>
 </head>
 <body>
 
 <main>
-  <c:import url="include/header.jsp"/>
+    <c:import url="include/header.jsp"/>
 
-  <h2>Edit Worker</h2>
-  <p>Modify the details of the worker below.</p>
+    <h2>Edit Worker</h2>
+    <p>Modify the details of the worker below.</p>
 
-  <c:if test="${not empty message}">
-    <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
-      <strong>Error: <c:out value="${message.message}"/></strong>
-      <c:if test="${not empty message.errorDetails}">
-        <br/>Details: <c:out value="${message.errorDetails}"/>
-      </c:if>
-    </div>
-  </c:if>
+    <c:if test="${not empty message}">
+        <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
+            <strong>Error: <c:out value="${message.message}"/></strong>
+            <c:if test="${not empty message.errorDetails}">
+                <br/>Details: <c:out value="${message.errorDetails}"/>
+            </c:if>
+        </div>
+    </c:if>
 
-  <%-- The form points back to the servlet to execute the POST update --%>
-  <form action="<c:url value='/auth/staff/workers/edit-worker'/>" method="POST">
+    <%-- The form points back to the servlet to execute the POST update --%>
+    <form action="<c:url value='/auth/staff/workers/edit-worker'/>" method="POST">
 
-    <%-- Hidden input to maintain the worker ID across requests --%>
-    <input type="hidden" name="id" value="<c:out value='${worker.id}'/>"/>
+        <%-- Hidden input to maintain the worker ID across requests --%>
+        <input type="hidden" name="id" value="<c:out value='${worker.id}'/>"/>
 
-    <div style="margin-bottom: 10px;">
-      <label for="name">First Name:</label><br/>
-      <input type="text" id="name" name="name" required
-             maxlength="50"
-             pattern="^[\p{L}\s\-']{1,50}$"
-             title="Only letters, spaces, hyphens, and apostrophes are allowed."
-             value="<c:out value='${worker.name}'/>"/>
-    </div>
+        <div style="margin-bottom: 10px;">
+            <label for="name">First Name:</label><br/>
+            <input type="text" id="name" name="name" required
+                   maxlength="50"
+                   pattern="^[\p{L}\s\-']{1,50}$"
+                   title="Only letters, spaces, hyphens, and apostrophes are allowed."
+                   value="<c:out value='${worker.name}'/>"/>
+        </div>
 
-    <div style="margin-bottom: 15px;">
-      <label for="surname">Last Name:</label><br/>
-      <input type="text" id="surname" name="surname" required
-             maxlength="50"
-             pattern="^[\p{L}\s\-']{1,50}$"
-             title="Only letters, spaces, hyphens, and apostrophes are allowed."
-             value="<c:out value='${worker.surname}'/>"/>
-    </div>
+        <div style="margin-bottom: 15px;">
+            <label for="surname">Last Name:</label><br/>
+            <input type="text" id="surname" name="surname" required
+                   maxlength="50"
+                   pattern="^[\p{L}\s\-']{1,50}$"
+                   title="Only letters, spaces, hyphens, and apostrophes are allowed."
+                   value="<c:out value='${worker.surname}'/>"/>
+        </div>
 
-    <div style="display: flex; gap: 10px;">
-      <button type="submit">Update Worker</button>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit">Update Worker</button>
 
-      <a href="<c:url value='/auth/staff/workers'/>">
-        <button type="button">Cancel</button>
-      </a>
-    </div>
+            <a href="<c:url value='/auth/staff/workers'/>">
+                <button type="button">Cancel</button>
+            </a>
+        </div>
 
-  </form>
+    </form>
 
 </main>
 <c:import url="include/foot.jsp"/>

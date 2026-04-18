@@ -59,8 +59,8 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
         int categoryId;
         String name = null;
         String description = null;
-		Category cat = null;
-		Message m = null;
+        Category cat = null;
+        Message m = null;
 
         try {
             categoryId = Integer.parseInt(req.getParameter("id"));
@@ -115,13 +115,13 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
 
     /**
      * Utility method for forwarding errors.
-     * 
+     *
      * @param req the HTTP request.
      * @param res the HTTP response.
      * @param cat the Category object.
-     * @param m the message Object.
+     * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Category cat, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
@@ -129,21 +129,21 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
         req.getRequestDispatcher("/WEB-INF/views/edit-category.jsp").forward(req, res);
     }
 
-  /**
-   * Validates the inputs to prevent injection and ensure data integrity.
-   * 
-   * @param ar the object to validate.
-   * @return a Message object containing the error, or null if valid.
-   */
-  private Message validateInput(Category cat) {
-    if (cat.getName().isEmpty()) {
-      return new Message("Name missing.", "E400", null);
-    }
-    
-    if (cat.getDescription().isEmpty()) {
-      return new Message("Description missing.", "E400", null);
-    }
+    /**
+     * Validates the inputs to prevent injection and ensure data integrity.
+     *
+     * @param ar the object to validate.
+     * @return a Message object containing the error, or null if valid.
+     */
+    private Message validateInput(Category cat) {
+        if (cat.getName().isEmpty()) {
+            return new Message("Name missing.", "E400", null);
+        }
 
-    return null;
-  }
+        if (cat.getDescription().isEmpty()) {
+            return new Message("Description missing.", "E400", null);
+        }
+
+        return null;
+    }
 }

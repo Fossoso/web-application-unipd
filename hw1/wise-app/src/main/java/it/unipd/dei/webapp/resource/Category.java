@@ -43,10 +43,10 @@ public class Category extends AbstractResource {
      * Creates a category without an associated id.
      *
      * @param name        the name.
-     * @param description the description.  
+     * @param description the description.
      */
     public Category(String name, String description) {
-        this(null, name, description, null);
+        this(null, name, description, true);
     }
 
     /**

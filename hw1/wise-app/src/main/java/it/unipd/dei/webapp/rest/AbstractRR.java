@@ -68,25 +68,25 @@ public abstract class AbstractRR implements RestResource {
 
     /**
      * Creates a new REST resource.
-     * 
+     *
      * @param action the action performed.
      * @param req    the HTTP request.
      * @param res    the HTTP response.
-     * @param con    the database connection.   
+     * @param con    the database connection.
      */
     public AbstractRR(final String action, final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
-        
+
         if (req == null) {
             LOGGER.error("The HTTP request cannot be null.");
-			throw new NullPointerException("The HTTP request cannot be null.");
+            throw new NullPointerException("The HTTP request cannot be null.");
         }
         if (res == null) {
             LOGGER.error("The HTTP response cannot be null.");
-			throw new NullPointerException("The HTTP response cannot be null.");
+            throw new NullPointerException("The HTTP response cannot be null.");
         }
         if (con == null) {
             LOGGER.error("The connection cannot be null.");
-			throw new NullPointerException("The connection cannot be null.");
+            throw new NullPointerException("The connection cannot be null.");
         }
         if (action == null || action.isBlank()) {
             LOGGER.warn("Action is null or empty.");
@@ -121,14 +121,14 @@ public abstract class AbstractRR implements RestResource {
 
     /**
      * Performs the actual logic needed to serve the REST request.
-     * 
+     *
      * @throws IOException if any error occurs during the client/server communication.
      */
     protected abstract void doServe() throws IOException;
 
     /**
      * Validates the output media type.
-     * 
+     *
      * @return {@code true} if validation ends successfully; {@code false} otherwise.
      * @throws IOException if any error occurs during the client/server communication.
      */
@@ -137,19 +137,19 @@ public abstract class AbstractRR implements RestResource {
         final OutputStream out = res.getOutputStream();
 
         if (accept == null) {
-			LOGGER.error("Cannot determine output media type: the Accept request header is missing.");
-			final Message m = new Message("Cannot determine output media type.", "E4A1", "The Accept request header is missing.");
-			res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-			m.toJSON(out);
-			return false;
-		}
+            LOGGER.error("Cannot determine output media type: the Accept request header is missing.");
+            final Message m = new Message("Cannot determine output media type.", "E4A1", "The Accept request header is missing.");
+            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            m.toJSON(out);
+            return false;
+        }
 
         if (!accept.contains(JSON_MEDIA_TYPE) && !accept.equals(ALL_MEDIA_TYPE)) {
             LOGGER.error("Unsupported output media type: {}. Only application/json is supported.", accept);
-			final Message m = new Message("Unsupported output media type.", "E4A2", String.format("The format %s is not supported. Use application/json", accept));
-			res.setStatus(HttpServletResponse.SC_NOT_ACCEPTABLE);
-			m.toJSON(out);
-			return false;
+            final Message m = new Message("Unsupported output media type.", "E4A2", String.format("The format %s is not supported. Use application/json", accept));
+            res.setStatus(HttpServletResponse.SC_NOT_ACCEPTABLE);
+            m.toJSON(out);
+            return false;
         }
 
         return true;
@@ -157,7 +157,7 @@ public abstract class AbstractRR implements RestResource {
 
     /**
      * Validates the input media type.
-     * 
+     *
      * @return {@code true} if validation ends successfully; {@code false} otherwise.
      * @throws IOException if any error occurs during the client/server communication.
      */
@@ -175,7 +175,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (!contentType.contains(JSON_MEDIA_TYPE)) {
             LOGGER.error("Unsupported input media type: {}. Only application/json is supported.", contentType);
-            final Message m = new Message("Unsupported input media type.","E4A4", String.format("The format %s is not supported. Use application/json", contentType));
+            final Message m = new Message("Unsupported input media type.", "E4A4", String.format("The format %s is not supported. Use application/json", contentType));
             res.setStatus(HttpServletResponse.SC_UNSUPPORTED_MEDIA_TYPE);
             m.toJSON(out);
             return false;
@@ -186,7 +186,7 @@ public abstract class AbstractRR implements RestResource {
 
     /**
      * Validates the HTTP method.
-     * 
+     *
      * @return {@code true} if validation ends successfully; {@code false} otherwise.
      * @throws IOException if any error occurs during the client/server communication.
      */
@@ -204,7 +204,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (METHODS_WITH_BODY.contains(method)) {
             return checkInputMediaType();
-        } 
+        }
 
         return true;
     }

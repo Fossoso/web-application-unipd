@@ -15,37 +15,37 @@ import it.unipd.dei.webapp.resource.MovieFactory;
  * Lists all the active movies available in the database.
  */
 public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
-  /**
-   * The SQL statement to be executed
-   */
-  private static final String STATEMENT = 
-    "SELECT m.* " +
-    "FROM movie_with_rating AS m " +
-    "ORDER BY title";
+    /**
+     * The SQL statement to be executed
+     */
+    private static final String STATEMENT =
+            "SELECT m.* " +
+                    "FROM movie_with_rating AS m " +
+                    "ORDER BY title";
 
-  /**
-   * Creates a new object for listing all movies.
-   *
-   * @param con the connection to the database.
-   */
-  public GetAllMoviesDAO(final Connection con) {
-    super(con);
-  }
-
-  @Override
-  protected final void doAccess() throws SQLException {
-    List<Movie> movies = new ArrayList<>();
-
-    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
-      ResultSet rs = pstmt.executeQuery()) {
-    
-      while(rs.next()) {
-        movies.add(MovieFactory.fromDBRow(rs));
-      }
-
-      LOGGER.info("%d movies have been successfully retrieved.", movies.size());
+    /**
+     * Creates a new object for listing all movies.
+     *
+     * @param con the connection to the database.
+     */
+    public GetAllMoviesDAO(final Connection con) {
+        super(con);
     }
 
-    this.outputParam = movies;
-  }
+    @Override
+    protected final void doAccess() throws SQLException {
+        List<Movie> movies = new ArrayList<>();
+
+        try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                movies.add(MovieFactory.fromDBRow(rs));
+            }
+
+            LOGGER.info("%d movies have been successfully retrieved.", movies.size());
+        }
+
+        this.outputParam = movies;
+    }
 }

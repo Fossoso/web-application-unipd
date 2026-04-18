@@ -35,7 +35,8 @@ import jakarta.servlet.http.Part;
  * abstracting away boundary detection and character encoding complexities.
  * </p>
  */
-@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 10, maxRequestSize = 1024 * 1024 * 50) // 10MB limit
+@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 10, maxRequestSize = 1024 * 1024 * 50)
+// 10MB limit
 public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
     /**
@@ -218,10 +219,10 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
     /**
      * Re-populates necessary form data and forwards back to the JSP when an error occurs.
      *
-     * @param req The HTTP request
-     * @param res The HTTP response
+     * @param req   The HTTP request
+     * @param res   The HTTP response
      * @param movie The current state of the movie object to preserve user inputs
-     * @param m The error message
+     * @param m     The error message
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Movie movie, Message m) throws ServletException, IOException {
         try {

@@ -14,38 +14,38 @@ import java.util.List;
  */
 public class GetAllMovieRolesDAO extends AbstractDAO<List<MovieRole>> {
 
-  /**
-   * The SQL statement to be executed.
-   */
-  private static final String STATEMENT = "SELECT * FROM MovieRole ORDER BY name ASC";
+    /**
+     * The SQL statement to be executed.
+     */
+    private static final String STATEMENT = "SELECT * FROM MovieRole ORDER BY name ASC";
 
-  /**
-   * Creates a new object to list all movie roles.
-   *
-   * @param con the database connection.
-   */
-  public GetAllMovieRolesDAO(final Connection con) {
-    super(con);
-  }
-
-  @Override
-  protected final void doAccess() throws SQLException {
-
-    List<MovieRole> movieRoles = new ArrayList<>();
-
-    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
-      ResultSet rs = pstmt.executeQuery()) {
-
-      while (rs.next()) {
-        movieRoles.add(new MovieRole(
-          rs.getInt("role_id"), 
-          rs.getString("name"))
-        );
-      }
-
-      LOGGER.info("%d movie roles have been successfully retrieved.", movieRoles.size());
+    /**
+     * Creates a new object to list all movie roles.
+     *
+     * @param con the database connection.
+     */
+    public GetAllMovieRolesDAO(final Connection con) {
+        super(con);
     }
 
-    this.outputParam = movieRoles;
-  }
+    @Override
+    protected final void doAccess() throws SQLException {
+
+        List<MovieRole> movieRoles = new ArrayList<>();
+
+        try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                movieRoles.add(new MovieRole(
+                        rs.getInt("role_id"),
+                        rs.getString("name"))
+                );
+            }
+
+            LOGGER.info("%d movie roles have been successfully retrieved.", movieRoles.size());
+        }
+
+        this.outputParam = movieRoles;
+    }
 }

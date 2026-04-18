@@ -29,22 +29,39 @@ public class JWTUtils {
     /**
      * Secret key for JWT signing. Should be at least 256 bits.
      */
-    private static final String SECRET_KEY = System.getProperty("JWT_SECRET", "this_is_a_very_secret_and_long_key_for_jwt_256_bits_minimum_32_chars");
+    private static final String SECRET_KEY = getSecretKey();
+
+    /**
+     * Helper method to retrieve the secret key from environment variables or system properties.
+     *
+     * @return the secret key.
+     */
+    private static String getSecretKey() {
+        String secret = System.getenv("JWT_SECRET");
+        if (secret == null || secret.isEmpty()) {
+            secret = System.getProperty("JWT_SECRET");
+        }
+        if (secret == null || secret.isEmpty()) {
+            secret = "this_is_a_very_secret_and_long_key_for_jwt_256_bits_minimum_32_chars";
+            LOGGER.warn("JWT_SECRET not found in environment or system properties. Using default insecure key.");
+        }
+        return secret;
+    }
 
     /**
      * Token expiration time (1 hour).
      */
-    private static final long EXPIRATION_TIME = 3600 * 1000;
+    private static final long EXPIRATION_TIME = 3600 * 1000 * 2;
 
     /**
      * Generates a JWT, sets it in a cookie and redirects to the given URL.
      *
-     * @param user the user for whom the token is generated.
-     * @param req the HTTP request.
-     * @param res the HTTP response.
+     * @param user        the user for whom the token is generated.
+     * @param req         the HTTP request.
+     * @param res         the HTTP response.
      * @param redirectUrl the URL to redirect to.
      * @throws JOSEException if there is an error signing the token.
-     * @throws IOException if there is an error during redirection.
+     * @throws IOException   if there is an error during redirection.
      */
     public static void setJWTCookieAndRedirect(AppUser user, HttpServletRequest req, HttpServletResponse res, String redirectUrl) throws JOSEException, IOException {
         setJWTCookie(user, req, res);
@@ -56,8 +73,8 @@ public class JWTUtils {
      * Also sets a non-HttpOnly cookie for JS access if needed.
      *
      * @param user the user for whom the token is generated.
-     * @param req the HTTP request.
-     * @param res the HTTP response.
+     * @param req  the HTTP request.
+     * @param res  the HTTP response.
      * @throws JOSEException if there is an error signing the token.
      */
     public static void setJWTCookie(AppUser user, HttpServletRequest req, HttpServletResponse res) throws JOSEException {
@@ -83,9 +100,9 @@ public class JWTUtils {
 
         JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
                 .subject(user.getEmail())
-                .issuer("it.unipd.dei.webapp")
+                .issuer("it.unipd.dei.webapp.wise")
                 .expirationTime(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
-                .claim("uid", user.getId())
+                .claim("id", user.getId())
                 .claim("firstName", user.getFirstName())
                 .claim("lastName", user.getLastName())
                 .claim("roleId", user.getUserRole().getId())
@@ -126,7 +143,7 @@ public class JWTUtils {
 
                 // Reconstruct AppUser
                 return new AppUser.UserBuilder()
-                        .id(((Long) claims.getClaim("uid")).intValue())
+                        .id(((Long) claims.getClaim("id")).intValue())
                         .email(claims.getSubject())
                         .firstName((String) claims.getClaim("firstName"))
                         .lastName((String) claims.getClaim("lastName"))

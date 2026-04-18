@@ -16,6 +16,7 @@
             padding: 10px;
             border: 1px solid #ccc; /* Just to see the boundary */
         }
+
         .movie-card img {
             display: block;
             margin-bottom: 5px;

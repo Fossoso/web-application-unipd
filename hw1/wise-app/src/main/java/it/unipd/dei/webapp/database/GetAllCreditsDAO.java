@@ -20,20 +20,20 @@ public class GetAllCreditsDAO extends AbstractDAO<List<Credit>> {
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-        "SELECT w.worker_id, w.name AS worker_name, w.surname AS worker_surname, " +
-        "mr.role_id, mr.name AS role " +
-        "FROM Credit AS c " +
-        "INNER JOIN Worker AS w ON c.worker_id = w.worker_id " +
-		"INNER JOIN MovieRole AS mr ON c.role_id = mr.role_id " +
-        "WHERE c.movie_id = ? " +
-		"ORDER BY " +
-		"	CASE " +
-		"		WHEN mr.name = 'Director' THEN 1 " +
-		"		WHEN mr.name = 'Actor' THEN 2 " +
-		"		ELSE 3 " +
-		"	END, " +
-		"	w.surname ASC, " +
-		"	w.name ASC";
+            "SELECT w.worker_id, w.name AS worker_name, w.surname AS worker_surname, " +
+                    "mr.role_id, mr.name AS role " +
+                    "FROM Credit AS c " +
+                    "INNER JOIN Worker AS w ON c.worker_id = w.worker_id " +
+                    "INNER JOIN MovieRole AS mr ON c.role_id = mr.role_id " +
+                    "WHERE c.movie_id = ? " +
+                    "ORDER BY " +
+                    "	CASE " +
+                    "		WHEN mr.name = 'Director' THEN 1 " +
+                    "		WHEN mr.name = 'Actor' THEN 2 " +
+                    "		ELSE 3 " +
+                    "	END, " +
+                    "	w.surname ASC, " +
+                    "	w.name ASC";
 
     /**
      * The unique identifier of the movie.
@@ -43,7 +43,7 @@ public class GetAllCreditsDAO extends AbstractDAO<List<Credit>> {
     /**
      * Creates a new object for listing all credits associated with a movie.
      *
-     * @param con the database connection.
+     * @param con     the database connection.
      * @param movieId the unique identifier of the movie.
      */
     public GetAllCreditsDAO(final Connection con, final int movieId) {
@@ -63,12 +63,12 @@ public class GetAllCreditsDAO extends AbstractDAO<List<Credit>> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     credits.add(new Credit(
-                        new Worker(
-                            rs.getInt("worker_id"), 
-                            rs.getString("worker_name"),
-                            rs.getString("worker_surname")
-                        ),
-                        new MovieRole(rs.getInt("role_id"), rs.getString("role"))
+                            new Worker(
+                                    rs.getInt("worker_id"),
+                                    rs.getString("worker_name"),
+                                    rs.getString("worker_surname")
+                            ),
+                            new MovieRole(rs.getInt("role_id"), rs.getString("role"))
                     ));
                 }
 

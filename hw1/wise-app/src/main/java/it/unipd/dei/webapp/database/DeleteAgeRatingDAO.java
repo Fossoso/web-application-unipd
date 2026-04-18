@@ -24,7 +24,7 @@ public final class DeleteAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**
      * Creates a new object to delete an age rating from the database.
      *
-     * @param con      the database connection.
+     * @param con         the database connection.
      * @param ageRatingId the ID of the age rating to delete.
      */
     public DeleteAgeRatingDAO(final Connection con, final int ageRatingId) {
@@ -40,10 +40,10 @@ public final class DeleteAgeRatingDAO extends AbstractDAO<AgeRating> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     this.outputParam = new AgeRating(
-                        rs.getInt("rating_id"),
-                        rs.getString("name"),
-                        rs.getString("description"),
-                        rs.getInt("age")
+                            rs.getInt("rating_id"),
+                            rs.getString("name"),
+                            rs.getString("description"),
+                            rs.getInt("age")
                     );
                     LOGGER.info("Age Rating %s (ID: %d) was successfully deleted.", this.outputParam.getName(), this.outputParam.getId());
                 } else {

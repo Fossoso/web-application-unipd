@@ -61,8 +61,8 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         String name = null;
         String description = null;
         int age;
-		AgeRating ar = null;
-		Message m = null;
+        AgeRating ar = null;
+        Message m = null;
 
         try {
             // check the ID first
@@ -127,13 +127,13 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
 
     /**
      * Utility method for forwarding errors.
-     * 
+     *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @param ar the AgeRating object.
-     * @param m the message Object.
+     * @param ar  the AgeRating object.
+     * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
-     * @throws IOException if any error occurs during client/server communication.
+     * @throws IOException      if any error occurs during client/server communication.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, AgeRating ar, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
@@ -141,25 +141,25 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         req.getRequestDispatcher("/WEB-INF/views/edit-age-rating.jsp").forward(req, res);
     }
 
-  /**
-   * Validates the inputs to prevent injection and ensure data integrity.
-   * 
-   * @param ar the object to validate.
-   * @return a Message object containing the error, or null if valid.
-   */
-  private Message validateInput(AgeRating ar) {
-    if (ar.getName().isEmpty()) {
-      return new Message("Name missing.", "E400", null);
-    }
-    
-    if (ar.getDescription().isEmpty()) {
-      return new Message("Description missing.", "E400", null);
-    }
+    /**
+     * Validates the inputs to prevent injection and ensure data integrity.
+     *
+     * @param ar the object to validate.
+     * @return a Message object containing the error, or null if valid.
+     */
+    private Message validateInput(AgeRating ar) {
+        if (ar.getName().isEmpty()) {
+            return new Message("Name missing.", "E400", null);
+        }
 
-    if (ar.getAge() < 0 || ar.getAge() > 18) {
-      return new Message("Age must be between 0 and 18.", "E400", null);
-    }
+        if (ar.getDescription().isEmpty()) {
+            return new Message("Description missing.", "E400", null);
+        }
 
-    return null;
-  }
+        if (ar.getAge() < 0 || ar.getAge() > 18) {
+            return new Message("Age must be between 0 and 18.", "E400", null);
+        }
+
+        return null;
+    }
 }

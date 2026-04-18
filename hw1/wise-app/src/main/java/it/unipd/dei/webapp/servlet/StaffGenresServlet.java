@@ -21,9 +21,10 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
     /**
      * Handles the HTTP GET request to list all genres.
      * * @param req the HTTP request.
+     *
      * @param res the HTTP response.
      * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

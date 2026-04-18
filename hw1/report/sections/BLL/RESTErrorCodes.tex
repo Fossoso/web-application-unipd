@@ -5,7 +5,18 @@
 \begin{longtable}{|p{.15\columnwidth}|p{.2\columnwidth} |p{.6\columnwidth}|} 
 \hline
 \textbf{Error Code} & \textbf{HTTP Status Code} & \textbf{Description} \\\hline
-Error Code Identifier & Corresponding HTTP Status Code &  Description of the error \\\hline
+E4A1 & 400 & Cannot determine output media type. The Accept request header is missing. \\ \hline
+E4A2 & 406 & Unsupported output media type. Only application/json is supported. \\ \hline
+E4A3 & 400 & Cannot determine input media type. The Content-Type request header is missing. \\ \hline
+E4A4 & 415 & Unsupported input media type. Only application/json is supported. \\ \hline
+E4A5 & 405 & Unsupported operation. Method not allowed. \\ \hline
+E4A7 & 400 & Wrong format for the movie ID (NumberFormatException). \\ \hline
+E5A1 & 500 & Unexpected server or database error. \\ \hline
+E5A2 & 409 & Conflict: The movie is already liked or already in the wishlist. \\ \hline
+E5A3 & 404 & Not Found: Movie not found in the wishlist or 'I like' not found. \\ \hline
 \caption{Describe in this table your REST API}
-\label{tab:termGlossary}
+\label{tab:errorcodes}
 \end{longtable}
+
+We report here the specific details of the requests handled in our application.
+

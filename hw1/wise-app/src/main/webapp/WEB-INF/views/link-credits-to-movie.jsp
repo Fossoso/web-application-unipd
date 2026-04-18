@@ -35,7 +35,7 @@
                         </option>
                     </c:forEach>
                 </select>
-            </c:if> 
+            </c:if>
         </div>
         <button type="button" id="add-credit-btn" disabled>Add</button>
     </div>

@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', function() {
   const searchContainer = document.getElementById('search-container');
   if (searchContainer) {
@@ -42,7 +41,7 @@ const doneTypingInterval = 300; // Time to wait after the user stops typing (in 
 
 /**
  * Utility function to get a cookie value by name.
- * 
+ *
  * @param {string} name The name of the cookie.
  * @returns {string|null} The cookie value or null if not found.
  */
@@ -207,7 +206,7 @@ function renderResults(workers) {
   }); 
 
   const last = list.lastElementChild;
-  if (last) last.style.borderBottom = '0'; 
+  if (last) last.style.borderBottom = '0';
   suggestions.appendChild(list);
   suggestions.style.display = 'block';
 }

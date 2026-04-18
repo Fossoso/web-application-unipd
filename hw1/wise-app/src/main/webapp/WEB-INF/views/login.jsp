@@ -15,11 +15,11 @@
     <form action="<c:url value="/login"/>" method="post">
         <div>
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required autocomplete="email" />
+            <input type="email" id="email" name="email" required autocomplete="email"/>
         </div>
         <div>
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required autocomplete="current-password" />
+            <input type="password" id="password" name="password" required autocomplete="current-password"/>
         </div>
         <div>
             <button type="submit">Login</button>
@@ -32,9 +32,7 @@
         </p>
 
     </form>
-    
-    
-    
+
 
     <c:if test="${not empty param.error}">
         <p style="color:red;" userRole="alert">Wrong credentials</p>

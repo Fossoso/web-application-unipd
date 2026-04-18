@@ -13,47 +13,47 @@ import it.unipd.dei.webapp.resource.MovieFactory;
  */
 public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 
-  /**
-   * The SQL statement to be executed
-   */
-  private static final String STATEMENT = 
-    "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ?";
+    /**
+     * The SQL statement to be executed
+     */
+    private static final String STATEMENT =
+            "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ?";
 
-  /**
-   * The unique identifier of the movie
-   */
-  private final Integer id;
+    /**
+     * The unique identifier of the movie
+     */
+    private final Integer id;
 
-  /**
-   * Creates a new object to search for a movie by ID.
-   * 
-   * @param con the database connection.
-   * @param id the unique identifier of the movie.
-   */
-  public SearchMovieByIdDAO(final Connection con, final Integer id) {
-    super(con);
-    this.id = id;
-  }
-
-  @Override
-  protected final void doAccess() throws SQLException {
-
-    Movie movie = null;
-
-    // try-with-resources
-    try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
-      pstmt.setInt(1, id);
-
-      // try-with-resources
-      try (ResultSet rs = pstmt.executeQuery()) {
-        if (rs.next()) {
-          movie = MovieFactory.fromDBRow(rs);
-
-          LOGGER.info("Movie with ID %d successfully retrieved", movie.getId());
-        }
-      }
+    /**
+     * Creates a new object to search for a movie by ID.
+     *
+     * @param con the database connection.
+     * @param id  the unique identifier of the movie.
+     */
+    public SearchMovieByIdDAO(final Connection con, final Integer id) {
+        super(con);
+        this.id = id;
     }
 
-    outputParam = movie;
-  }
+    @Override
+    protected final void doAccess() throws SQLException {
+
+        Movie movie = null;
+
+        // try-with-resources
+        try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
+            pstmt.setInt(1, id);
+
+            // try-with-resources
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    movie = MovieFactory.fromDBRow(rs);
+
+                    LOGGER.info("Movie with ID %d successfully retrieved", movie.getId());
+                }
+            }
+        }
+
+        outputParam = movie;
+    }
 }

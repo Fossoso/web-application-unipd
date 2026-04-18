@@ -20,10 +20,10 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
      * Joins Movie with Credit to filter by the worker's unique identifier.
      */
     private static final String STATEMENT =
-        "SELECT DISTINCT m.* " +
-        "FROM movie_with_rating AS m " +
-        "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
-        "WHERE c.worker_id = ?";
+            "SELECT DISTINCT m.* " +
+                    "FROM movie_with_rating AS m " +
+                    "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
+                    "WHERE c.worker_id = ?";
 
     /**
      * The unique identifier of the worker.
@@ -33,6 +33,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
     /**
      * Creates a new object to search for movies associated with a worker.
      * * @param con the database connection.
+     *
      * @param workerId the ID of the worker.
      */
     public SearchMoviesByWorkerIdDAO(final Connection con, final Integer workerId) {

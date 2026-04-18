@@ -17,62 +17,61 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public class RemoveCategoryFromMovieRR extends AbstractRR {
 
-  /**
-   * Creates a new REST resource to remove a category from a movie.
-   * 
-   * @param req the HTTP request.
-   * @param res the HTTP response. 
-   * @param con the database connection.
-   */
-  public RemoveCategoryFromMovieRR(final HttpServletRequest req, final HttpServletResponse res, Connection con) {
-    super(Actions.REMOVE_CATEGORY_FROM_MOVIE, req, res, con);
-  }
-
-  @Override
-  protected void doServe() throws IOException {
-    Message m = null;
-
-    try {
-      // extracts "REST parameters" (e.g., {id} in movie/{id})
-      @SuppressWarnings("unchecked")
-      final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
-      final int movieId = Integer.parseInt(restParameters.get("param1"));
-      final int categoryId = Integer.parseInt(restParameters.get("param2"));
-
-      LogContext.setResource(movieId + ":" + categoryId);
-
-      final Boolean status = new RemoveCategoryFromMovieDAO(con, movieId, categoryId).access().getOutputParam();
-
-      // checks if the category has been removed from the movie correctly
-      if (status == Boolean.TRUE) {
-        LOGGER.info("Category successfully removed from movie.");
-        m = new Message("Category removed from movie.");
-        res.setStatus(HttpServletResponse.SC_OK);
-        m.toJSON(res.getOutputStream());
-      } else {
-        // it is not possible to remove a category from a movie it is not associated with
-        LOGGER.warn("Category not associated with the movie. Cannot remove.");
-        m = new Message(String.format("Category not associated with the movie %d. Cannot remove.", movieId), "E5A3", null);
-        res.setStatus(HttpServletResponse.SC_NOT_FOUND);
-        m.toJSON(res.getOutputStream());
-      }
-    } catch (NumberFormatException ex) {
-      // error while parsing parameters
-      LOGGER.warn("Unable to remove category from movie: wrong format for the movie ID or category ID.");
-      m = new Message("Unable to remove category from movie: wrong format for the movie ID or category ID.", "E4A7", ex.getMessage());
-      res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-      m.toJSON(res.getOutputStream());
-    } catch (SQLException ex) {
-      // generic database error
-      LOGGER.error("Unable to remove category from movie: unexpected database error.");
-      m = new Message("Unable to remove category from movie: unexpected database error.", "E5A1", ex.getMessage());
-      res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-      m.toJSON(res.getOutputStream());
-    } catch (Exception ex) {
-      LOGGER.error("Unable to remove category from movie: unexpected error.");
-      m = new Message("Unable to remove category from movie: unexpected error.", "E5A1", ex.getMessage());
-      res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-      m.toJSON(res.getOutputStream());
+    /**
+     * Creates a new REST resource to remove a category from a movie.
+     *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param con the database connection.
+     */
+    public RemoveCategoryFromMovieRR(final HttpServletRequest req, final HttpServletResponse res, Connection con) {
+        super(Actions.REMOVE_CATEGORY_FROM_MOVIE, req, res, con);
     }
-  } 
+
+    @Override
+    protected void doServe() throws IOException {
+        Message m = null;
+
+        try {
+            // extracts "REST parameters" (e.g., {id} in movie/{id})
+            @SuppressWarnings("unchecked") final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
+            final int movieId = Integer.parseInt(restParameters.get("param1"));
+            final int categoryId = Integer.parseInt(restParameters.get("param2"));
+
+            LogContext.setResource(movieId + ":" + categoryId);
+
+            final Boolean status = new RemoveCategoryFromMovieDAO(con, movieId, categoryId).access().getOutputParam();
+
+            // checks if the category has been removed from the movie correctly
+            if (status == Boolean.TRUE) {
+                LOGGER.info("Category successfully removed from movie.");
+                m = new Message("Category removed from movie.");
+                res.setStatus(HttpServletResponse.SC_OK);
+                m.toJSON(res.getOutputStream());
+            } else {
+                // it is not possible to remove a category from a movie it is not associated with
+                LOGGER.warn("Category not associated with the movie. Cannot remove.");
+                m = new Message(String.format("Category not associated with the movie %d. Cannot remove.", movieId), "E5A3", null);
+                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                m.toJSON(res.getOutputStream());
+            }
+        } catch (NumberFormatException ex) {
+            // error while parsing parameters
+            LOGGER.warn("Unable to remove category from movie: wrong format for the movie ID or category ID.");
+            m = new Message("Unable to remove category from movie: wrong format for the movie ID or category ID.", "E4A7", ex.getMessage());
+            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            m.toJSON(res.getOutputStream());
+        } catch (SQLException ex) {
+            // generic database error
+            LOGGER.error("Unable to remove category from movie: unexpected database error.");
+            m = new Message("Unable to remove category from movie: unexpected database error.", "E5A1", ex.getMessage());
+            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            m.toJSON(res.getOutputStream());
+        } catch (Exception ex) {
+            LOGGER.error("Unable to remove category from movie: unexpected error.");
+            m = new Message("Unable to remove category from movie: unexpected error.", "E5A1", ex.getMessage());
+            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            m.toJSON(res.getOutputStream());
+        }
+    }
 }

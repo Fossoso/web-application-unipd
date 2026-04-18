@@ -19,11 +19,11 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
      * The SQL statement to retrieve the movies.
      * Joins Movie with HasCategory to filter by category_id and joins with AgeRating.
      */
-    private static final String STATEMENT = 
-        "SELECT m.* " +
-        "FROM movie_with_rating AS m " +
-        "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
-        "WHERE hc.category_id = ?";
+    private static final String STATEMENT =
+            "SELECT m.* " +
+                    "FROM movie_with_rating AS m " +
+                    "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
+                    "WHERE hc.category_id = ?";
 
     /**
      * The unique identifier of the category.
@@ -33,6 +33,7 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
     /**
      * Creates a new object to search for movies by category ID.
      * * @param con the database connection.
+     *
      * @param categoryId the ID of the category.
      */
     public SearchMoviesByCategoryIdDAO(final Connection con, final Integer categoryId) {

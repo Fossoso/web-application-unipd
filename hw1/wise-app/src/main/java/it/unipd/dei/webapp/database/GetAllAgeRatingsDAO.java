@@ -37,14 +37,14 @@ public class GetAllAgeRatingsDAO extends AbstractDAO<List<AgeRating>> {
         List<AgeRating> ratings = new ArrayList<>();
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT);
-            ResultSet rs = pstmt.executeQuery()) {
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 ratings.add(new AgeRating(
-                    rs.getInt("rating_id"),
-                    rs.getString("name"),
-                    rs.getString("description"),
-                    rs.getInt("age")
+                        rs.getInt("rating_id"),
+                        rs.getString("name"),
+                        rs.getString("description"),
+                        rs.getInt("age")
                 ));
             }
 

@@ -42,14 +42,16 @@
 
         <br>
 
-        <div id="view-profile-button">
-            <button type="button" onclick="enableProfileEditMode()">Edit Profile</button>
-        </div>
+        <c:if test="${AccessingUser.id == AppUser.id}">
+            <div id="view-profile-button">
+                <button type="button" onclick="enableProfileEditMode()">Edit Profile</button>
+            </div>
 
-        <div id="edit-profile-buttons" style="display: none;">
-            <button type="submit">Save Changes</button>
-            <button type="button" onclick="cancelProfileEditMode()">Cancel</button>
-        </div>
+            <div id="edit-profile-buttons" style="display: none;">
+                <button type="submit">Save Changes</button>
+                <button type="button" onclick="cancelProfileEditMode()">Cancel</button>
+            </div>
+        </c:if>
     </form>
 
     <hr>
@@ -86,9 +88,9 @@
                     <%--
                       retrieve the Double[] array passed from ViewProfileServlet.
                     --%>
-                    <c:set var="financialData" value="${refundableAmounts[rent.id]}" />
-                    <c:set var="maxRefundable" value="${not empty financialData ? financialData[0] : 0.0}" />
-                    <c:set var="totalRefunded" value="${not empty financialData ? financialData[1] : 0.0}" />
+                    <c:set var="financialData" value="${refundableAmounts[rent.id]}"/>
+                    <c:set var="maxRefundable" value="${not empty financialData ? financialData[0] : 0.0}"/>
+                    <c:set var="totalRefunded" value="${not empty financialData ? financialData[1] : 0.0}"/>
 
                     <tr>
                         <td><c:out value="${rent.id}"/></td>
@@ -105,11 +107,14 @@
                             </c:choose>
                         </td>
 
-                        <c:if test="${AppUser.userRole.id >= 1}">
+                        <c:if test="${AccessingUser.userRole.id >= 1}">
                             <td>
                                     <%-- show the 'Refund' button only if there is still money that can be refunded --%>
                                 <c:if test="${maxRefundable > 0.0}">
-                                    <button type="button" onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AppUser.id})">Refund</button>
+                                    <button type="button"
+                                            onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AccessingUser.id})">
+                                        Refund
+                                    </button>
                                 </c:if>
                             </td>
                         </c:if>
@@ -120,7 +125,8 @@
         </c:otherwise>
     </c:choose>
 
-    <div id="refundOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+    <div id="refundOverlay"
+         style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
         <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px;">
             <h3>Issue Refund</h3>
 
@@ -133,7 +139,8 @@
                 <br><br>
 
                 <button type="submit">Confirm Refund</button>
-                <button type="button" onclick="document.getElementById('refundOverlay').style.display='none'">Cancel</button>
+                <button type="button" onclick="document.getElementById('refundOverlay').style.display='none'">Cancel
+                </button>
             </form>
         </div>
     </div>
@@ -143,7 +150,8 @@
     <h3>Refunds</h3>
     <p>
         Do you need a refund?<br>
-        Write an email to <a href="mailto:admin@wise.com">admin@wise.com</a> specifying the rental ID and your motivations for the request.
+        Write an email to <a href="mailto:admin@wise.com">admin@wise.com</a> specifying the rental ID and your
+        motivations for the request.
     </p>
 
     <hr>
@@ -159,7 +167,8 @@
 
         <div>
             <label for="confirmPassword">Confirm New Password:</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" readonly class="editable-password" required/>
+            <input type="password" id="confirmPassword" name="confirmPassword" readonly class="editable-password"
+                   required/>
         </div>
 
         <br>

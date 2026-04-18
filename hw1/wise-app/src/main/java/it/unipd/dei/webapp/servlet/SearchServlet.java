@@ -30,7 +30,7 @@ public final class SearchServlet extends AbstractDatabaseServlet {
      * @param req the {@code HttpServletRequest} object that contains the request the client made to the servlet.
      * @param res the {@code HttpServletResponse} object that contains the response the servlet returns to the client.
      * @throws ServletException if the request for the GET could not be handled.
-     * @throws IOException if an input or output error occurs while the servlet is handling the GET request.
+     * @throws IOException      if an input or output error occurs while the servlet is handling the GET request.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

@@ -18,30 +18,30 @@ public final class SearchWorkersByTextDAO extends AbstractDAO<List<Worker>> {
      * The SQL statement(s) to be executed.
      * Using ILIKE for case-insensitive partial matching.
      */
-    private static final String STATEMENT = 
-        "SELECT * " +
-        "FROM Worker " +
-        "WHERE name ILIKE ? " +
-        "   OR surname ILIKE ? " +
-        "   OR (name || ' ' || surname) ILIKE ? " + 
-        "   OR (surname || ' ' || name) ILIKE ? " +
-        "ORDER BY surname ASC, name ASC " +
-        "LIMIT ?";
+    private static final String STATEMENT =
+            "SELECT * " +
+                    "FROM Worker " +
+                    "WHERE name ILIKE ? " +
+                    "   OR surname ILIKE ? " +
+                    "   OR (name || ' ' || surname) ILIKE ? " +
+                    "   OR (surname || ' ' || name) ILIKE ? " +
+                    "ORDER BY surname ASC, name ASC " +
+                    "LIMIT ?";
 
     /**
      * The maximum number of workers to retrieve
-     */    
+     */
     private final int limit;
 
     /**
      * Search term used to filter workers.
-    */        
+     */
     private final String searchTerm;
 
     /**
      * Creates a new object to search for workers by text (name and surname).
-     * 
-     * @param con the database connection.
+     *
+     * @param con        the database connection.
      * @param searchTerm the search term.
      */
     public SearchWorkersByTextDAO(final Connection con, final String searchTerm, final int limit) {
@@ -62,13 +62,13 @@ public final class SearchWorkersByTextDAO extends AbstractDAO<List<Worker>> {
             pstmt.setString(i++, searchTerm);
             pstmt.setString(i++, searchTerm);
             pstmt.setInt(i++, limit);
-            
+
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     workers.add(new Worker(
-                        rs.getInt("worker_id"),
-                        rs.getString("name"),
-                        rs.getString("surname")
+                            rs.getInt("worker_id"),
+                            rs.getString("name"),
+                            rs.getString("surname")
                     ));
                 }
 

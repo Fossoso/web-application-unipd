@@ -25,6 +25,7 @@ public final class SearchLanguageByIdDAO extends AbstractDAO<Language> {
 
     /**
      * Creates a new object to search for a language.
+     *
      * @param con the database connection.
      * @param id  the ID of the language.
      */

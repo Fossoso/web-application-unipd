@@ -17,10 +17,10 @@ import jakarta.servlet.http.HttpServletResponse;
  * A REST resource to add a credit to a movie.
  */
 public class AddCreditToMovieRR extends AbstractRR {
-  
+
   /**
    * Creates a new REST resource to add a credit to a movie.
-   * 
+   *
    * @param req the HTTP request.
    * @param res the HTTP response.
    * @param con the database connection.
@@ -84,5 +84,5 @@ public class AddCreditToMovieRR extends AbstractRR {
       res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       m.toJSON(res.getOutputStream());
     }
-  } 
+  }
 }
