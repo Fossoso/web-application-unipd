@@ -286,6 +286,11 @@
         <servlet-class>it.unipd.dei.webapp.servlet.rentals.RefundRentServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>StaffAudiosWithStatus</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffAudiosWithStatusServlet</servlet-class>
+    </servlet>
+
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -536,6 +541,11 @@
     <servlet-mapping>
         <servlet-name>RefundRent</servlet-name>
         <url-pattern>/auth/refund-rent</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffAudiosWithStatus</servlet-name>
+        <url-pattern>/auth/staff/movies/link-audios-to-movie</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

@@ -93,7 +93,10 @@ public final class Actions {
      * Remove a category from a movie
      */
     public static final String REMOVE_CATEGORY_FROM_MOVIE = "REMOVE_CATEGORY_FROM_MOVIE";
-
+  /**
+   * Add an audio to a movie
+   */
+  public static final String ADD_AUDIO_TO_MOVIE = "ADD_AUDIO_TO_MOVIE";
     /**
      * Remove a credit from a movie
      */
@@ -103,6 +106,11 @@ public final class Actions {
      * Creation of a new worker (actor/director)
      */
     public static final String CREATE_WORKER = "CREATE_WORKER";
+
+  /**
+   * Remove an audio from a movie
+   */
+  public static final String REMOVE_AUDIO_FROM_MOVIE = "REMOVE_AUDIO_FROM_MOVIE";
 
     /**
      * Modification of an existing worker
