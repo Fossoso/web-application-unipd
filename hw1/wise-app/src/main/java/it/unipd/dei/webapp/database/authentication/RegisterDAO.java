@@ -19,8 +19,8 @@ public class RegisterDAO extends AbstractDAO<AppUser> {
      */
     private static final String STATEMENT =
             "WITH inserted_user AS ( " +
-                    "    INSERT INTO appuser (email, password, first_name, last_name, created, last_update, role) " +
-                    "    VALUES (?, ?, ?, ?, ?, ?, 0) " +
+                    "    INSERT INTO appuser (email, password, first_name, last_name, created, last_update, role, is_active) " +
+                    "    VALUES (?, ?, ?, ?, ?, ?, 0, ?) " +
                     "    RETURNING * " +
                     ") " +
                     "SELECT iu.*, r.description AS description " +
@@ -77,6 +77,7 @@ public class RegisterDAO extends AbstractDAO<AppUser> {
             pstmt.setString(4, newUser.getLastName());
             pstmt.setTimestamp(5, now);  // created
             pstmt.setTimestamp(6, now);  // last_update
+            pstmt.setBoolean(7, newUser.isActive());
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {

@@ -80,8 +80,15 @@ public class LoginServlet extends AbstractDatabaseServlet {
             LOGGER.info("Authentication result for email %s: %s", email, loggedUser != null ? "Success" : "Failure");
 
             if (loggedUser == null) {
+                // User not found or wrong password
                 req.getRequestDispatcher("/WEB-INF/views/login.jsp?error=true").forward(req, res);
+            } else if (!loggedUser.isActive()) {
+                // User is found but suspended
+                LOGGER.warn("Login denied: User %s is suspended.", email);
+                req.setAttribute("message", new Message("Your account has been suspended. Please contact support.", "E403", "Account is inactive"));
+                req.getRequestDispatcher("/WEB-INF/views/login.jsp?suspended=true").forward(req, res);
             } else {
+                // User is active and credentials are correct
                 try {
                     JWTUtils.setJWTCookieAndRedirect(loggedUser, req, res, req.getContextPath() + "/auth/profile");
                 } catch (Exception e) {
