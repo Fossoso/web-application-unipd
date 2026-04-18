@@ -291,6 +291,12 @@
         <servlet-class>it.unipd.dei.webapp.servlet.StaffAudiosWithStatusServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>StaffSubtitlesWithStatus</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffSubtitlesWithStatusServlet</servlet-class>
+    </servlet>
+
+
 
     <!-- ======================== Servlet Mappings ======================= -->
     <servlet-mapping>
@@ -546,6 +552,11 @@
     <servlet-mapping>
         <servlet-name>StaffAudiosWithStatus</servlet-name>
         <url-pattern>/auth/staff/movies/link-audios-to-movie</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StaffSubtitlesWithStatus</servlet-name>
+        <url-pattern>/auth/staff/movies/link-subtitles-to-movie</url-pattern>
     </servlet-mapping>
 
     <!-- ======================== Resources ============================== -->

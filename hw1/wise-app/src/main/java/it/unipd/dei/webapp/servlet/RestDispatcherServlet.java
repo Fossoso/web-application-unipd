@@ -56,6 +56,8 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/genre/([0-9]+)/?", RemoveGenreFromMovieRR.class));
         ROUTES.add(new Route("POST", "/movie/([0-9]+)/audio/([0-9]+)/?", AddAudioToMovieRR.class));
         ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/audio/([0-9]+)/?", RemoveAudioFromMovieRR.class));
+        ROUTES.add(new Route("POST", "/movie/([0-9]+)/subtitle/([0-9]+)/?", AddSubtitleToMovieRR.class));
+        ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/subtitle/([0-9]+)/?", RemoveSubtitleFromMovieRR.class));
         ROUTES.add(new Route("POST", "/movie/([0-9]+)/category/([0-9]+)/?", AddCategoryToMovieRR.class));
         ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/category/([0-9]+)/?", RemoveCategoryFromMovieRR.class));
         ROUTES.add(new Route("POST", "/movie/([0-9]+)/worker/([0-9]+)/role/([0-9]+)/?", AddCreditToMovieRR.class));

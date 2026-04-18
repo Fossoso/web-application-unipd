@@ -49,30 +49,36 @@ public class RemoveAudioFromMovieRR extends AbstractRR {
                 m = new Message("Audio removed from movie.");
                 res.setStatus(HttpServletResponse.SC_OK);
                 m.toJSON(res.getOutputStream());
+
             } else {
                 // it is not possible to remove an audio from a movie it is not associated with
                 LOGGER.warn("Audio not associated with the movie. Cannot remove.");
                 m = new Message(String.format("Audio not associated with the movie %d. Cannot remove.", movieId), "E5A3", null);
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(res.getOutputStream());
+
             }
+
         } catch (NumberFormatException ex) {
             // error while parsing parameters
             LOGGER.warn("Unable to remove audio from movie: wrong format for the movie ID or audio ID.");
             m = new Message("Unable to remove audio from movie: wrong format for the movie ID or audio ID.", "E4A7", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
+
         } catch (SQLException ex) {
             // generic database error
             LOGGER.error("Unable to remove audio from movie: unexpected database error.");
             m = new Message("Unable to remove audio from movie: unexpected database error.", "E5A1", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
+
         } catch (Exception ex) {
             LOGGER.error("Unable to remove audio from movie: unexpected error.");
             m = new Message("Unable to remove audio from movie: unexpected error.", "E5A1", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
+
         }
     }
 }

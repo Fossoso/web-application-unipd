@@ -39,10 +39,10 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
             // Retrieve the movie ID from the query string
             movieId = Integer.parseInt(req.getParameter("id"));
 
-            // Database Access: Fetch all audios (as Language objects) and check if they are linked to this movie
+            // Fetch all audios (as Language objects) and check if they are linked to this movie
             List<Selectable<Language>> audios = new GetAllAudiosWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
-            // Success: set attributes and forward to the corresponding JSP view
+            // Set attributes and forward to the corresponding JSP view
             req.setAttribute("movieId", movieId);
             req.setAttribute("audios", audios);
             req.getRequestDispatcher("/WEB-INF/views/link-audios-to-movie.jsp").forward(req, res);
@@ -50,17 +50,20 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve the movie audios with status. Wrong format for the movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
+
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch movie audios with status from the database.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/link-audios-to-movie.jsp").forward(req, res);
+
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving movie audios with status.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
+
         } finally {
-            // Clean up the logging context
             LogContext.removeIPAddress();
             LogContext.removeResource();
+
         }
     }
 }

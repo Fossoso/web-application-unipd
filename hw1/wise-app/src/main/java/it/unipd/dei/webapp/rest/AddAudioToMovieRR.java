@@ -34,8 +34,7 @@ public class AddAudioToMovieRR extends AbstractRR {
 
         try {
             // extracts "REST parameters" (e.g., {id} in movie/{id})
-            @SuppressWarnings("unchecked")
-            final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
+            @SuppressWarnings("unchecked")final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
             final int movieId = Integer.parseInt(restParameters.get("param1"));
             final int audioId = Integer.parseInt(restParameters.get("param2"));
 
@@ -49,18 +48,22 @@ public class AddAudioToMovieRR extends AbstractRR {
                 m = new Message("Audio added to movie.");
                 res.setStatus(HttpServletResponse.SC_CREATED);
                 m.toJSON(res.getOutputStream());
+
             } else {
                 LOGGER.error("Fatal error while adding audio to movie.");
                 m = new Message("Unable to add audio to movie.", "E5A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
+
             }
+
         } catch (NumberFormatException ex) {
             // error while parsing parameters
             LOGGER.warn("Unable to add audio to movie: wrong format for the movie ID or audio ID.");
             m = new Message("Unable to add audio to movie: wrong format for the movie ID or audio ID.", "E4A7", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
+
         } catch (SQLException ex) {
             // the audio is already associated with the movie
             if ("23505".equals(ex.getSQLState())) {
@@ -68,18 +71,21 @@ public class AddAudioToMovieRR extends AbstractRR {
                 m = new Message("The audio is already associated with the movie.", "E5A2", ex.getMessage());
                 res.setStatus(HttpServletResponse.SC_CONFLICT);
                 m.toJSON(res.getOutputStream());
+
             } else {
                 // generic database error
                 LOGGER.error("Unable to add audio to movie: unexpected database error.");
                 m = new Message("Unable to add audio to movie: unexpected database error.", "E5A1", ex.getMessage());
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
+
             }
         } catch (Exception ex) {
             LOGGER.error("Unable to add audio to movie: unexpected error.");
             m = new Message("Unable to add audio to movie: unexpected error.", "E5A1", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
+
         }
     }
 }
