@@ -59,12 +59,8 @@
                     <tr>
                         <td>
                             <c:if test="${not empty movie.posterPic}">
-                                <%-- Safely handle pathing for older vs newly uploaded images --%>
                                 <c:set var="posterPath" value="${movie.posterPic}"/>
-                                <c:if test="${!posterPath.contains('/')}">
-                                    <c:set var="posterPath" value="uploads/${posterPath}"/>
-                                </c:if>
-                                <img src="<c:url value='/${posterPath}'/>" alt="Poster" height="50">
+                                <img src="<c:url value='uploads/${posterPath}'/>" alt="Poster" height="50">
                             </c:if>
                         </td>
                         <td><c:out value="${movie.id}"/></td>
@@ -94,10 +90,10 @@
                             <div style="display: flex; gap: 15px;">
                                 <a href="<c:url value='/auth/staff/movies/save-movie'><c:param name='id' value='${movie.id}'/></c:url>">Edit</a>
 
-                                <a href="<c:url value='/auth/staff/movies/deactivate-movie'><c:param name='id' value='${movie.id}'/></c:url>">
+                                <a href="<c:url value='/auth/staff/movies/toggle-movie'><c:param name='id' value='${movie.id}'/></c:url>">
                                     <c:choose>
-                                        <c:when test="${movie.active}">Deactivate</c:when>
-                                        <c:otherwise>Activate</c:otherwise>
+                                        <c:when test="${movie.active}">Disable</c:when>
+                                        <c:otherwise>Enable</c:otherwise>
                                     </c:choose>
                                 </a>
                             </div>

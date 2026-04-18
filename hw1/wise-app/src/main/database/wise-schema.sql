@@ -93,7 +93,7 @@ CREATE TABLE Movie
     base_price_eur DECIMAL(10, 2) NOT NULL,
     poster_pic     VARCHAR(150)   NOT NULL,
     trailer        VARCHAR(150),
-    is_active      BOOLEAN        NOT NULL DEFAULT true
+    is_active      BOOLEAN        NOT NULL DEFAULT false
 );
 
 CREATE TABLE Genre
@@ -163,7 +163,7 @@ CREATE TABLE Category
     category_id SERIAL PRIMARY KEY,
     name        VARCHAR(100) UNIQUE NOT NULL,
     description TEXT                NOT NULL,
-    is_active   BOOLEAN             NOT NULL DEFAULT true
+    is_active   BOOLEAN             NOT NULL DEFAULT false
 );
 
 CREATE TABLE HasCategory

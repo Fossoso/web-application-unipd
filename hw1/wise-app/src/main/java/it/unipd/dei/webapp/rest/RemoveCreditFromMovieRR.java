@@ -9,6 +9,7 @@ import it.unipd.dei.webapp.database.RemoveCreditFromMovieDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -33,6 +34,17 @@ public class RemoveCreditFromMovieRR extends AbstractRR {
     Message m = null;
 
     try {
+      AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+
+      // Check if user doest not have staff permissions (Role ID < 1)
+      if (loggedUser.getUserRole().getId() < 1) {
+        LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
+        m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
+        res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        m.toJSON(res.getOutputStream());
+        return;
+      } 
+
       // extracts "REST parameters" (e.g., {id} in movie/{id})
       @SuppressWarnings("unchecked")
       final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");

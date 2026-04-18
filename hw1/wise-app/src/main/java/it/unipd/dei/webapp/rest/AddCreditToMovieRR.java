@@ -10,6 +10,7 @@ import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -35,6 +36,17 @@ public class AddCreditToMovieRR extends AbstractRR {
     Credit credit = null;
 
     try {
+      AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+
+      // Check if user doest not have staff permissions (Role ID < 1)
+      if (loggedUser.getUserRole().getId() < 1) {
+        LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
+        m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
+        res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        m.toJSON(res.getOutputStream());
+        return;
+      } 
+
       // extracts "REST parameters" (e.g., {id} in movie/{id})
       @SuppressWarnings("unchecked")
       final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
@@ -49,7 +61,6 @@ public class AddCreditToMovieRR extends AbstractRR {
       // checks if the credit has been added to the movie correctly
       if (credit != null) {
         LOGGER.info("Credit successfully added to movie.");
-        m = new Message("Credit added to movie.");
         res.setStatus(HttpServletResponse.SC_CREATED);
         credit.toJSON(res.getOutputStream());
       } else {

@@ -232,8 +232,8 @@
     </servlet>
 
     <servlet>
-        <servlet-name>DeactivateMovie</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeactivateMovieServlet</servlet-class>
+        <servlet-name>ToggleMovie</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.StaffToggleMovieServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -455,8 +455,8 @@
     </servlet-mapping>
 
     <servlet-mapping>
-        <servlet-name>DeactivateMovie</servlet-name>
-        <url-pattern>/auth/staff/movies/deactivate-movie</url-pattern>
+        <servlet-name>ToggleMovie</servlet-name>
+        <url-pattern>/auth/staff/movies/toggle-movie</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

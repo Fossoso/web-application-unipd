@@ -14,7 +14,7 @@
 
     <h2>${empty movie.id ? 'Add New Movie' : 'Edit Movie: ' += movie.title}</h2>
 
-    <c:if test="${not empty message}">
+    <c:if test="${message.error}">
         <p style="color: red;"><strong><c:out value="${message.message}"/></strong></p>
     </c:if>
 
@@ -86,13 +86,6 @@
                 ${empty movie.id ? 'Poster Image (Must be exactly 1200x1765 pixels):' : 'New Poster Image (Leave empty to keep current. Must be exactly 1200x1765 pixels):'}
             </label><br/>
             <input type="file" id="posterPic" name="posterPic" accept="image/*" ${empty movie.id ? 'required' : ''}>
-        </p>
-
-        <p>
-            <label>
-                <input type="checkbox" name="isActive" value="true" ${empty movie or movie.active ? 'checked' : ''}> Is
-                Active
-            </label>
         </p>
 
         <button type="submit">${empty movie.id ? 'Create Movie' : 'Update Movie'}</button>

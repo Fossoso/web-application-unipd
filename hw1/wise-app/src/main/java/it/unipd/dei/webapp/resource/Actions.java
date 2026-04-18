@@ -186,9 +186,9 @@ public final class Actions {
     public static final String EDIT_MOVIE = "EDIT_MOVIE";
 
     /**
-     * Action for deactivating a movie.
+     * Toggle a movie.
      */
-    public static final String DEACTIVATE_MOVIE = "DEACTIVATE_MOVIE";
+    public static final String TOGGLE_MOVIE = "TOGGLE_MOVIE";
 
     /**
      * Toggle a category.

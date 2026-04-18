@@ -3,8 +3,8 @@ package it.unipd.dei.webapp.servlet;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import it.unipd.dei.webapp.database.DeactivateMovieDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
+import it.unipd.dei.webapp.database.ToggleMovieStatusDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
@@ -13,9 +13,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Handles the deactivation of a movie in the system.
+ * Toggle a movie in the system.
  */
-public final class StaffDeactivateMovieServlet extends AbstractDatabaseServlet {
+public final class StaffToggleMovieServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -37,9 +37,10 @@ public final class StaffDeactivateMovieServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("movie", movie);
-            req.getRequestDispatcher("/WEB-INF/views/deactivate-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/WEB-INF/views/toggle-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
+            LOGGER.error("Error while loading movie for activation/deactivation. Invalid ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
         } catch (SQLException e) {
             LOGGER.error("Database error while loading movie for deactivation.", e);
@@ -52,30 +53,33 @@ public final class StaffDeactivateMovieServlet extends AbstractDatabaseServlet {
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setAction(Actions.DEACTIVATE_MOVIE);
+        LogContext.setAction(Actions.TOGGLE_MOVIE);
 
         String idParam = null;
+        boolean newStatus;
 
         try {
             idParam = req.getParameter("id");
             int movieId = Integer.parseInt(idParam);
+            newStatus = Boolean.parseBoolean(req.getParameter("active"));
+            
             LogContext.setResource("Movie ID: " + movieId);
 
-            // Calls a DAO that sets 'is_active = false' rather than deleting the row
-            Movie deactivatedMovie = new DeactivateMovieDAO(getConnection(), movieId).access().getOutputParam();
+            Movie movie = new ToggleMovieStatusDAO(getConnection(), movieId, newStatus).access().getOutputParam();
 
-            if (deactivatedMovie == null) {
+            if (movie == null) {
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
             } else {
-                LOGGER.info("Successfully changed status for movie %s (ID: %d)", deactivatedMovie.getTitle(), deactivatedMovie.getId());
+                String statusMsg = movie.getActive() ? "enabled" : "disabled";
+                LOGGER.info("Successfully %s movie %s (ID: %d)", statusMsg, movie.getTitle(), movie.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?success=Movie+status+updated");
             }
 
         } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during deactivation attempt", ex);
+            LOGGER.error("Invalid ID or status format during activation/deactivation", ex);
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+ID");
         } catch (SQLException ex) {
-            LOGGER.error("Unexpected database error during movie deactivation", ex);
+            LOGGER.error("Unexpected database error during movie activation/deactivation", ex);
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Unexpected+database+error");
         } finally {
             LogContext.removeIPAddress();

@@ -50,7 +50,7 @@ async function rentMovie() {
 
 
 // returns the initialization object for the fetch operation
-function getInitObjForLikeOrWishlist(method) { HEAD
+function getInitObjForLikeOrWishlist(method) {
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
     const headers = {

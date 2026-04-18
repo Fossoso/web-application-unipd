@@ -77,6 +77,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/movie-form.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
+            LOGGER.error("Cannot retrieve a movie for updating. Invalid ID.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
         } catch (SQLException ex) {
             LOGGER.error("Cannot load required data for the movie form", ex);
@@ -106,7 +107,6 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             int runningTime = Integer.parseInt(req.getParameter("runningTime"));
             double basePriceEur = Double.parseDouble(req.getParameter("basePriceEur"));
             int ratingId = Integer.parseInt(req.getParameter("rating"));
-            boolean isActive = req.getParameter("isActive") != null;
 
             Integer movieId = isEditMode ? Integer.parseInt(idParam) : null;
             String currentPosterPath = "";
@@ -127,10 +127,9 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                     .withReleaseYear(releaseYear)
                     .withRunningTime(runningTime)
                     .withBasePriceEur(basePriceEur)
-                    .withAgeRating(new AgeRating(ratingId, null, null, 0))
+                    .withAgeRating(new AgeRating(ratingId))
                     .withTrailer(trailer)
                     .withPosterPic(currentPosterPath)
-                    .withIsActive(isActive)
                     .build();
 
             LogContext.setResource(title + (isEditMode ? " (ID: " + movieId + ")" : ""));
@@ -176,7 +175,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                             .withAgeRating(movie.getAgeRating())
                             .withTrailer(movie.getTrailer())
                             .withPosterPic(currentPosterPath)
-                            .withIsActive(movie.getActive()).build();
+                            .build();
                 }
                 movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
             } else {

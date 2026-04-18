@@ -51,6 +51,15 @@ public class AgeRating extends AbstractResource {
     }
 
     /**
+     * Creates an age classification with id only.
+     * 
+     * @param id the unique identifier.
+     */
+    public AgeRating(Integer id) {
+        this(id, null, null, 0);
+    }
+
+    /**
      * Returns the id.
      *
      * @return the id.

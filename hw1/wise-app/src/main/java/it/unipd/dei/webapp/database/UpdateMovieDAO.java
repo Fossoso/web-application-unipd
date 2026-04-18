@@ -5,19 +5,25 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
  * Updates an existing movie's core information in the database.
  */
 public final class UpdateMovieDAO extends AbstractDAO<Movie> {
 
-    private static final String STATEMENT =
-            "UPDATE Movie SET title = ?, synopsis = ?, release_year = ?, running_time = ?, " +
-                    "rating = ?, base_price_eur = ?, poster_pic = ?, trailer = ?, is_active = ? " +
-                    "WHERE movie_id = ? " +
-                    "RETURNING *";
+    private static final String STATEMENT = "WITH updated_movie AS ( " +
+                                            "   UPDATE Movie SET title = ?, synopsis = ?, release_year = ?, running_time = ?, " +
+                                            "   rating = ?, base_price_eur = ?, poster_pic = ?, trailer = ? " +
+                                            "   WHERE movie_id = ? " +
+                                            "   RETURNING movie_id " +
+                                            ") " +
+                                            "SELECT m.* " +
+                                            "FROM movie_with_rating AS m " +
+                                            "INNER JOIN updated_movie AS um ON m.movie_id = um.movie_id ";
+
+
 
     private final Movie movie;
 
@@ -34,27 +40,31 @@ public final class UpdateMovieDAO extends AbstractDAO<Movie> {
 
     @Override
     protected void doAccess() throws SQLException {
+
+        Movie returningMovie = null;
+        
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
-            pstmt.setString(1, movie.getTitle());
-            pstmt.setString(2, movie.getSynopsis());
-            pstmt.setInt(3, movie.getReleaseYear());
-            pstmt.setInt(4, movie.getRunningTime());
-            pstmt.setInt(5, movie.getAgeRating().getId());
-            pstmt.setDouble(6, movie.getBasePriceEur());
-            pstmt.setString(7, movie.getPosterPic());
-            pstmt.setString(8, movie.getTrailer());
-            pstmt.setBoolean(9, movie.getActive());
-            pstmt.setInt(10, movie.getId());
+            int i = 1;
+            pstmt.setString(i++, movie.getTitle());
+            pstmt.setString(i++, movie.getSynopsis());
+            pstmt.setInt(i++, movie.getReleaseYear());
+            pstmt.setInt(i++, movie.getRunningTime());
+            pstmt.setInt(i++, movie.getAgeRating().getId());
+            pstmt.setDouble(i++, movie.getBasePriceEur());
+            pstmt.setString(i++, movie.getPosterPic());
+            pstmt.setString(i++, movie.getTrailer());
+            pstmt.setInt(i++, movie.getId());
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = movie;
-                    LOGGER.info("Movie '%s' (ID: %d) successfully updated.", this.outputParam.getTitle(), this.outputParam.getId());
+                    returningMovie = MovieFactory.fromDBRow(rs);
+                    LOGGER.info("Movie '%s' (ID: %d) successfully updated.", returningMovie.getTitle(), returningMovie.getId());
                 } else {
                     LOGGER.warn("Movie with ID %d not found for update.", movie.getId());
-                    this.outputParam = null;
                 }
             }
         }
+
+        outputParam = returningMovie;
     }
 }

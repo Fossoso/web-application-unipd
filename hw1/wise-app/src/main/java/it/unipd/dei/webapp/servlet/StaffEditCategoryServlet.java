@@ -41,7 +41,6 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/edit-category.jsp").forward(req, res);
         } catch (NumberFormatException e) {
             res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Invalid+Category+ID");
-            return;
         } catch (SQLException ex) {
             LOGGER.error("Cannot retrieve the category for editing", ex);
             res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Database+error");
@@ -132,7 +131,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
     /**
      * Validates the inputs to prevent injection and ensure data integrity.
      *
-     * @param ar the object to validate.
+     * @param cat the object to validate.
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Category cat) {
