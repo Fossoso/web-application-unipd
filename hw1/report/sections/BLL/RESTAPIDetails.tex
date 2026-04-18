@@ -19,3 +19,32 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
     
 \end{itemize}
 
+
+
+\subsubsection*{Search movies by text}
+
+The following endpoint allows searching for movies based on a text query with support for pagination.
+
+\begin{itemize}
+\item URL: \texttt{/rest/search/}
+\item Method: \texttt{GET}
+\item URL Parameters:
+\begin{itemize}
+\item \texttt{q}: The text query used to filter movies by title, worker name/surname, or genre
+\item \texttt{limit}: The maximum number of movies to retrieve
+\item \texttt{offset}: The number of movies to skip before starting to collect the result set
+\end{itemize}
+\item Data Parameters: \texttt{NONE}
+\item Success Response:
+\begin{itemize}
+\item \textbf{Code:} 200 OK
+\item \textbf{Content:} A JSON object containing a list of \texttt{movies} and the \texttt{totalCount} of matches available in the database
+\end{itemize}
+\item Error Response:
+\begin{itemize}
+\item \textbf{Code:} 500 Internal Server Error
+\item \textbf{Content:} \texttt{\{"message": "Failed to retrieve movies.", "error-code": "E5A1"\}}
+\item \textbf{When:} Triggered by an \texttt{SQLException} during database access or an unexpected server-side exception
+\end{itemize}
+\end{itemize}
+
