@@ -30,6 +30,8 @@ function handleEntityTableClick(event) {
 
 // returns the initialization object for the fetch operation
 function getInitObjForToggleEntity(method) {
+    // Get the JWT token from the non-HttpOnly cookie
+    const token = getCookie('JWT_TOKEN');
     const headers = {
         'Accept': 'application/json'
     };

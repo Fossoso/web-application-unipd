@@ -86,5 +86,7 @@ public final class AddCreditToMovieDAO extends AbstractDAO<Credit> {
                 }
             }
         }
+
+        outputParam = credit;
     }
 }

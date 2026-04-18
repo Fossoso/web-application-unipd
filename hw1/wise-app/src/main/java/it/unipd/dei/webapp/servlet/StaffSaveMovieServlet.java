@@ -14,7 +14,6 @@ import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.utils.ImageHelper;
 import it.unipd.dei.webapp.utils.NameFormatter;
 import jakarta.servlet.ServletException;

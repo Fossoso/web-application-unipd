@@ -7,7 +7,6 @@ import it.unipd.dei.webapp.database.DeactivateMovieDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieDetails;
 import it.unipd.dei.webapp.resource.LogContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

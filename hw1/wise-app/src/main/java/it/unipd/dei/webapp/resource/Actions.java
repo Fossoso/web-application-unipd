@@ -95,6 +95,11 @@ public final class Actions {
     public static final String REMOVE_CATEGORY_FROM_MOVIE = "REMOVE_CATEGORY_FROM_MOVIE";
 
     /**
+     * Remove a credit from a movie
+     */
+    public static final String REMOVE_CREDIT_FROM_MOVIE = "REMOVE_CREDIT_FROM_MOVIE";
+
+    /**
      * Creation of a new worker (actor/director)
      */
     public static final String CREATE_WORKER = "CREATE_WORKER";
