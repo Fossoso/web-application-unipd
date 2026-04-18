@@ -2,9 +2,11 @@ package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.GetAllCreditsDAO;
 import it.unipd.dei.webapp.database.GetAllMovieRolesDAO;
+import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.Movie;
 import it.unipd.dei.webapp.resource.MovieRole;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,6 +32,15 @@ public class StaffCreditsServlet extends AbstractDatabaseServlet {
         try {
             movieId = Integer.parseInt(req.getParameter("id"));
 
+            // Database Access: Fetch the movie
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+
+            if (movie == null) {
+                LOGGER.warn("Unable to fetch credits for movie %d.", movieId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
+                return;
+            }
+
             // Database Access: Fetch the movie roles
             List<MovieRole> movieRoles = new GetAllMovieRolesDAO(getConnection()).access().getOutputParam();
 
@@ -37,13 +48,13 @@ public class StaffCreditsServlet extends AbstractDatabaseServlet {
             List<Credit> credits = new GetAllCreditsDAO(getConnection(), movieId).access().getOutputParam();
 
             // Success: set attributes and forward to the view
-            req.setAttribute("movieId", movieId);
+            req.setAttribute("movie", movie);
             req.setAttribute("movieRoles", movieRoles);
             req.setAttribute("credits", credits);
             req.getRequestDispatcher("/WEB-INF/views/link-credits-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Invalid or missing movie ID.");
+            LOGGER.error("Unable to fetch credits. Invalid or missing movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
         } catch (SQLException e) {
             LOGGER.error("Database error: unable to fetch credits for movie %d.", movieId, e);

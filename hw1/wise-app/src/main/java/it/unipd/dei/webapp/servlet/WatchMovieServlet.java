@@ -2,7 +2,6 @@ package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.database.CheckActiveRentDAO;
 import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
-import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;

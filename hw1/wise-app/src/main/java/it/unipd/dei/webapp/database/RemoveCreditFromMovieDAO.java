@@ -8,6 +8,7 @@ import java.sql.SQLException;
  * Remove a credit from a movie.
  */
 public final class RemoveCreditFromMovieDAO extends AbstractDAO<Boolean> {
+  
   /**
    * The SQL statement to be executed.
    */

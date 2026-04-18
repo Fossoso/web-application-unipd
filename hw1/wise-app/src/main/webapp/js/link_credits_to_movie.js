@@ -105,8 +105,11 @@ function handleKeydown(event) {
 
 // The search input gets focus (carry out a preliminary search)
 function handleFocus(event) {
-  // TO-DO: timer??
   const query = event.currentTarget.value.trim();
+
+  // Clear the previous timer
+  clearTimeout(typingTimer);
+
   searchWorkers(query);
 }
 
@@ -114,9 +117,12 @@ function handleFocus(event) {
 function handleFocusOut(event) {
   const searchContainer = document.getElementById('search-container');
   const suggestions = document.getElementById('suggestions');
+
   // If search container does not contain the element obtaining the focus
   if (!searchContainer.contains(event.relatedTarget)) {
-    // TO-DO: timer??
+    // Clear the previous timer
+    clearTimeout(typingTimer);
+    
     suggestions.style.display = 'none';
   }
 }
@@ -134,7 +140,7 @@ function handleTyping(event) {
   // Clear the previous timer
   clearTimeout(typingTimer);
 
-  // Start a new timer. When the timer finishes, it runs searchMovies()
+  // Start a new timer. When the timer finishes, it runs searchWorkers()
   typingTimer = setTimeout(() => {
     searchWorkers(query);
   }, doneTypingInterval);
@@ -192,7 +198,7 @@ function renderResults(workers) {
     const button = document.createElement('button');
     button.type = 'button';
     button.classList.add('suggestion-btn');
-    button.style.cssText = "background-color: #fff; width: 100%; text-align: left; padding: 5px;  cursor: pointer; border: none;";
+    button.style.cssText = "background-color: #fff; width: 100%; text-align: left; padding: 5px; cursor: pointer; border: none;";
     button.dataset.workerId = worker.id;
     button.textContent = `${worker.name} ${worker.surname}`;
 
@@ -213,13 +219,13 @@ function handleSuggestionsClick(event) {
   const button = target.closest('.suggestion-btn');
   if (button) {
     const workerId = button.dataset.workerId;
-    const workerInput = document.getElementById('selected-worker-id');
     const searchInput = document.getElementById('search-input');
+    const workerInput = document.getElementById('selected-worker-id');
     const suggestions = document.getElementById('suggestions');
     const addCreditBtn = document.getElementById('add-credit-btn');
 
+    searchInput.value = button.textContent.trim();
     workerInput.value = workerId;
-    searchInput.value = button.textContent;
     suggestions.style.display = 'none';
     addCreditBtn.disabled = false;
   }
@@ -236,18 +242,18 @@ async function addCredit(event) {
   // Guard Clause: avoid repeated requests without control
   if (button.disabled) return;
 
-  // block further clicks
+  // Block further clicks
   button.disabled = true;
 
-  // get movie ID for request
+  // Get movie ID for request
   const movieId = table.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
-  // get worker ID for request
+  // Get worker ID for request
   const workerId = workerInput.value;
   console.log(`Worker ID: ${workerId}.`);
 
-  // get role ID for request
+  // Get role ID for request
   const roleId = roleInput.value;
   console.log(`Role ID: ${roleId}.`);
 
@@ -260,13 +266,13 @@ async function addCredit(event) {
   try {
     console.log(`Performing the HTTP POST request.`);
     
-    // send an HTTP request
+    // Send an HTTP request
     const response = await fetch(url, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify({})
     });
-    // read the contents of the server response
+    // Read the contents of the server response
     const result = await response.json(); 
 
     if (!response.ok) {
@@ -278,9 +284,9 @@ async function addCredit(event) {
     }
     
     console.log("Success:", result);
-    showToast(result.message, false);
+    showToast("Credit added to movie.", false);
 
-    // prepend credit and clean search
+    // Prepend credit and clean search
     const tbody = table.querySelector('tbody');
     tbody.prepend(createCreditRow(result));
     workerInput.value = '';
@@ -353,15 +359,15 @@ async function removeCredit(event) {
   const table = event.currentTarget;
   const row = event.target.closest('.credit-row');
 
-  // get movie ID for request
+  // Get movie ID for request
   const movieId = table.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
-  // get worker ID for request
+  // Get worker ID for request
   const workerId = row.dataset.workerId;
   console.log(`Worker ID: ${workerId}.`);
 
-  // get role ID for request
+  // Get role ID for request
   const roleId = row.dataset.roleId;
   console.log(`Role ID: ${roleId}.`);
 
@@ -373,12 +379,12 @@ async function removeCredit(event) {
   try {
     console.log(`Performing the HTTP DELETE request.`);
     
-    // send an HTTP request
+    // Send an HTTP request
     const response = await fetch(url, {
       method: 'DELETE',
       headers: headers
     });
-    // read the contents of the server response
+    // Read the contents of the server response
     const result = await response.json(); 
 
     if (!response.ok) {
@@ -391,7 +397,7 @@ async function removeCredit(event) {
     console.log("Success:", result);
     showToast(result.message, false);
 
-    // remove the credit
+    // Remove the credit
     row.remove();
 
     console.log(`HTTP DELETE request successfully performed and processed.`);
