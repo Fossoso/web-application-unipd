@@ -30,7 +30,7 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
             "SELECT m.* " +
                     "FROM movie_with_rating AS m " +
                     "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
-                    "WHERE hc.category_id = ? " +
+                    "WHERE hc.category_id = ? AND m.is_active = true " +
                     "ORDER BY m.title ASC " +
                     "LIMIT ?";
 

@@ -28,25 +28,28 @@ public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList>
                     "   SELECT movie_id, MIN(rank) as best_rank " +
                     "   FROM (" +
                     "       /* Rank 1: Title matches */ " +
-                    "       SELECT movie_id, 1 AS rank FROM Movie WHERE title ILIKE ? " +
+                    "       SELECT movie_id, 1 AS rank FROM Movie WHERE title ILIKE ? AND is_active = TRUE" +
                     "       UNION ALL " +
                     "       /* Rank 2: Worker matches (Name, Surname, or Full Name) */ " +
                     "       SELECT m.movie_id, 2 AS rank " +
                     "       FROM Movie m JOIN Credit c ON m.movie_id = c.movie_id " +
                     "       INNER JOIN Worker w ON c.worker_id = w.worker_id " +
-                    "       WHERE " +
+                    "       WHERE (" +
                     "           w.name ILIKE ? OR " +
                     "           w.surname ILIKE ? OR " +
                     "           (w.name || ' ' || w.surname) ILIKE ? OR " +
                     "           (w.surname || ' ' || w.name) ILIKE ? " +
+                    "       ) AND m.is_active = TRUE" +
                     "       UNION ALL " +
                     "       /* Rank 3: Genre matches */ " +
                     "       SELECT m.movie_id, 3 AS rank " +
                     "       FROM Movie m JOIN HasGenre hg ON m.movie_id = hg.movie_id " +
-                    "       INNER JOIN Genre g ON hg.genre_id = g.genre_id WHERE g.name ILIKE ? " +
+                    "       INNER JOIN Genre g ON hg.genre_id = g.genre_id" +
+                    "       WHERE g.name ILIKE ? AND m.is_active = TRUE" +
                     "   ) AS all_ranks " +
                     "   GROUP BY movie_id " +
                     "   ) AS combined ON m.movie_id = combined.movie_id " +
+                    "WHERE m.is_active = TRUE " +
                     "ORDER BY combined.best_rank ASC, m.title ASC " +
                     "LIMIT ? OFFSET ?"; // Sort by rank, then alphabetically
 

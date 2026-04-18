@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Creates a new category in the database.
  */
-public final class StaffAddCategoryServlet extends AbstractDatabaseServlet {
+public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

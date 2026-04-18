@@ -65,7 +65,7 @@ public final class PersonServlet extends AbstractDatabaseServlet {
             }
         } catch (NumberFormatException ex) {
             // "E100" = validation error
-            m = new Message("Cannot search for a worker. Invalid worker ID. Please provide a valid integer number", "E100", ex.getMessage());
+            m = new Message("Cannot search for a worker. Invalid worker ID.", "E100", ex.getMessage());
 
             LOGGER.error(
                     new StringFormattedMessage("Cannot search for a worker. The worker ID %s is invalid: it must be an integer", req.getParameter("id")), ex);

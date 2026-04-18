@@ -23,7 +23,7 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
             "SELECT DISTINCT m.* " +
                     "FROM movie_with_rating AS m " +
                     "INNER JOIN Credit AS c ON m.movie_id = c.movie_id " +
-                    "WHERE c.worker_id = ?";
+                    "WHERE c.worker_id = ? AND m.is_active = TRUE";
 
     /**
      * The unique identifier of the worker.

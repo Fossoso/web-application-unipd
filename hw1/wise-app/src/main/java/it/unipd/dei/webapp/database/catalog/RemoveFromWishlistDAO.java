@@ -13,7 +13,14 @@ public final class RemoveFromWishlistDAO extends AbstractDAO<Boolean> {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "DELETE FROM Wishlist WHERE user_id = ? AND movie_id = ?";
+    private static final String STATEMENT = "DELETE FROM Wishlist " +
+                                            "  WHERE user_id = ? " +
+                                            "  AND movie_id = ? " +
+                                            "  AND EXISTS (" +
+                                            "    SELECT 1 FROM Movie " +
+                                            "    WHERE movie_id = Wishlist.movie_id " +
+                                            "    AND is_active = true" +
+                                            "  )"; 
 
     /**
      * The unique identifier of the user.
@@ -58,6 +65,7 @@ public final class RemoveFromWishlistDAO extends AbstractDAO<Boolean> {
                 LOGGER.info("Movie %d successfully removed from wishlist for user %d.", movieId, userId);
             } else {
                 outputParam = false;
+                LOGGER.warn("User %d failed to remove movie %d from wishlist.", userId, movieId);
             }
         }
     }

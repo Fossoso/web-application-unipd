@@ -13,7 +13,8 @@ public final class AddToWishlistDAO extends AbstractDAO<Boolean> {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "INSERT INTO Wishlist (user_id, movie_id) VALUES (?, ?)";
+    private static final String STATEMENT = "INSERT INTO Wishlist (user_id, movie_id) " +
+                                            "SELECT ?, movie_id FROM Movie WHERE movie_id = ? AND is_active = true";
 
     /**
      * The unique identifier of the user.
@@ -58,6 +59,7 @@ public final class AddToWishlistDAO extends AbstractDAO<Boolean> {
                 LOGGER.info("Movie %d successfully added to wishlist for user %d.", movieId, userId);
             } else {
                 outputParam = false;
+                LOGGER.warn("User %d failed to add to wishlist the movie %d.", userId, movieId);
             }
         }
     }

@@ -13,7 +13,8 @@ public final class AddLikeDAO extends AbstractDAO<Boolean> {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "INSERT INTO Likes (user_id, movie_id) VALUES (?, ?)";
+    private static final String STATEMENT = "INSERT INTO Likes (user_id, movie_id)" +
+                                            "SELECT ?, movie_id FROM Movie WHERE movie_id = ? AND is_active = true";
 
     /**
      * The unique identifier of the user.
@@ -58,6 +59,7 @@ public final class AddLikeDAO extends AbstractDAO<Boolean> {
                 LOGGER.info("User %d successfully added 'I like' to the movie %d.", userId, movieId);
             } else {
                 outputParam = false;
+                LOGGER.warn("User %d failed to add 'I like' to the movie %d.", userId, movieId);
             }
         }
     }

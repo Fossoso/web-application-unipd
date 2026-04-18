@@ -25,6 +25,7 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
                     "   FROM Likes " +
                     "   GROUP BY movie_id " +
                     ") AS l ON m.movie_id = l.movie_id " +
+                    "WHERE m.is_active = true "+
                     "ORDER BY m.release_year DESC, likes_count DESC, m.title ASC " +
                     "LIMIT ?";
 

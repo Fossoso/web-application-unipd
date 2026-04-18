@@ -13,7 +13,14 @@ public final class RemoveLikeDAO extends AbstractDAO<Boolean> {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "DELETE FROM Likes WHERE user_id = ? AND movie_id = ?";
+    private static final String STATEMENT = "DELETE FROM Likes " +
+                                            "  WHERE user_id = ? " +
+                                            "  AND movie_id = ? " +
+                                            "  AND EXISTS (" +
+                                            "    SELECT 1 FROM Movie " +
+                                            "    WHERE movie_id = Likes.movie_id " +
+                                            "    AND is_active = true" +
+                                            "  )";
 
     /**
      * The unique identifier of the user.
@@ -58,6 +65,7 @@ public final class RemoveLikeDAO extends AbstractDAO<Boolean> {
                 LOGGER.info("User %d successfully removed 'I like' from the movie %d.", userId, movieId);
             } else {
                 outputParam = false;
+                LOGGER.warn("User %d failed to remove 'I like' from movie %d.", userId, movieId);
             }
         }
     }

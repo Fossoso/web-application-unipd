@@ -58,9 +58,9 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
             movieDetails = new GetMovieDetailsDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movieDetails == null) {
-                m = new Message("Nothing retrieved. The ID is not associated with any movie.");
-
-                LOGGER.info("Nothing retrieved. There is no movie with ID %d", movieId);
+                m = new Message("The requested movie is not available.", "E404", null);
+                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                LOGGER.info("The movie with ID %d is not avialable.", movieId);
             } else {
                 Movie movie = movieDetails.getMovie();
                 isLiked = new CheckLikeDAO(getConnection(), userId, movie.getId()).access().getOutputParam();

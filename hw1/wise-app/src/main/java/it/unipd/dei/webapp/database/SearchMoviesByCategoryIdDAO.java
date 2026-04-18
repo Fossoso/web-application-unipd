@@ -11,7 +11,7 @@ import it.unipd.dei.webapp.resource.Movie;
 import it.unipd.dei.webapp.resource.MovieFactory;
 
 /**
- * Searches for all movies belonging to a specific category.
+ * Searches fo.r all movies belonging to a specific category
  */
 public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> {
 
@@ -23,7 +23,8 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
             "SELECT m.* " +
                     "FROM movie_with_rating AS m " +
                     "INNER JOIN HasCategory AS hc ON m.movie_id = hc.movie_id " +
-                    "WHERE hc.category_id = ?";
+                    "INNER JOIN Category AS c ON hc.category_id = c.category_id AND c.is_active = TRUE " +
+                    "WHERE hc.category_id = ? AND m.is_active = TRUE";
 
     /**
      * The unique identifier of the category.

@@ -24,7 +24,7 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
     /**
      * The SQL statement(s) to be executed
      */
-    private static final String STATEMENT = "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ?";
+    private static final String STATEMENT = "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ? AND m.is_active = TRUE";
     private static final String STATEMENT_GENRES = "SELECT Genre.name FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
     private static final String STATEMENT_AUDIOS = "SELECT Language.name FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
     private static final String STATEMENT_SUBTITLES = "SELECT Language.name FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";

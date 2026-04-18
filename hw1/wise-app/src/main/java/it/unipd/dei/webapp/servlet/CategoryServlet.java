@@ -53,9 +53,9 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
 
             if (category == null) {
-                m = new Message("Nothing retrieved. The ID is not associated with any category.");
-
-                LOGGER.info("Nothing retrieved. There is no category with ID %d", categoryId);
+                m = new Message("The requested category is not available.", "E404", null);
+                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                LOGGER.info("The category with ID %d is not avialable.", categoryId);
             } else {
                 // if category exists, fetch the filmography
                 movies = new SearchMoviesByCategoryIdDAO(getConnection(), categoryId).access().getOutputParam();
