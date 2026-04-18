@@ -29,6 +29,11 @@
         <a href='<c:url value="/auth/staff/genres"/>'>Genres</a>
         <a href='<c:url value="/auth/staff/movies"/>'>Movies</a>
     </div>
+    <c:if test="${AppUser.userRole.id == 2}">
+        <hr>
+        <h2>Admin Tools</h2>
+        <a href='<c:url value="/auth/staff/stats"/>'>Application Statistics</a>
+    </c:if>
 </main>
 <c:import url="include/foot.jsp"/>
 </body>
