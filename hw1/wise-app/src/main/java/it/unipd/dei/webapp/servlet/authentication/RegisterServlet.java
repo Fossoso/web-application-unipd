@@ -6,6 +6,7 @@ import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
+import it.unipd.dei.webapp.utils.EmailSender;
 import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -52,7 +53,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             }
 
             request.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(request, response);
-        } finally {
+        }  finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
         }
@@ -107,6 +108,9 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
             } else {
                 LOGGER.info("User %s successfully registered. Redirecting to home.", email);
+                // send the email to the user as confirmation of its rent
+                EmailSender.sendEmail(newUser.getEmail(), "Welcome in WISE!", "Thank for your registration!");
+
                 try {
                     JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/auth.jsp");
                 } catch (Exception e) {
@@ -120,6 +124,8 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
 
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();

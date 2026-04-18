@@ -53,6 +53,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             // set the accessing user (the logged-in user) for the JSP
             req.setAttribute("AccessingUser", currentUser);
 
+            // current time of the request:  to check if the movie is still watchable, or it is expired
+            req.setAttribute("now", new java.sql.Timestamp(System.currentTimeMillis()));
+
             // determine if the user is trying to view their own profile or someone else's
             String pathInfo = req.getPathInfo();
 

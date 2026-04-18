@@ -340,7 +340,7 @@
 
     <servlet-mapping>
         <servlet-name>ProfilesServlet</servlet-name>
-        <url-pattern>/auth/profiles</url-pattern>
+        <url-pattern>/auth/staff/profiles</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>
@@ -530,7 +530,7 @@
 
     <servlet-mapping>
         <servlet-name>RentalsServlet</servlet-name>
-        <url-pattern>/auth/rentals</url-pattern>
+        <url-pattern>/auth/staff/rentals</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

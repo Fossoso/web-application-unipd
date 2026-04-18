@@ -43,12 +43,11 @@ function updateTotalPrice() {
 async function rentMovie() {
     const btn = document.getElementById('rent-btn');
     const movieId = btn.dataset.movieId;
-    const basePrice = parseFloat(btn.dataset.price);
     const days = parseInt(document.getElementById('rent-days').value) || 1; //days to rent
-    const total = (days * basePrice).toFixed(2); // total price to pay: basePrice*days
 
-    window.location.href = `http://localhost:8080/auth/payment?movieId=${movieId}&days=${days}&total=${total}`;
+    window.location.href = `http://localhost:8080/auth/payment?movieId=${movieId}&days=${days}`;
 }
+
 
 // returns the initialization object for the fetch operation
 function getInitObjForLikeOrWishlist(method) {

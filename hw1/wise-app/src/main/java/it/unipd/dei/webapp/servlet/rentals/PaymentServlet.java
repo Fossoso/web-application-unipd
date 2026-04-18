@@ -9,6 +9,7 @@ import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
+import it.unipd.dei.webapp.utils.EmailSender;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -130,7 +131,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
                     userId, movieId, days, serverCalculatedTotal);
 
             // send the email to the user as confirmation of its rent
-            //EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");
+            EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");
 
             res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 

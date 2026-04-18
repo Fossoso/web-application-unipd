@@ -69,8 +69,8 @@
                     <th>ID</th>
                     <th>Movie</th>
                     <th>Checkout</th>
+                    <th>Amount</th>
                     <th>Expiration</th>
-                    <th>Active</th>
                     <th>Refunded</th>
 
                         <%--
@@ -96,9 +96,8 @@
                         <td><c:out value="${rent.id}"/></td>
                         <td><c:out value="${rent.movieTitle}"/></td>
                         <td><c:out value="${rent.checkout}"/></td>
+                        <td><c:out value="${rent.amount}€"/></td>
                         <td><c:out value="${rent.expiration}"/></td>
-                        <td><c:out value="${rent.active}"/></td>
-
                         <td>
                             <c:choose>
                                 <%-- if any money has been refunded, mark as 'Yes' --%>
@@ -118,6 +117,14 @@
                                 </c:if>
                             </td>
                         </c:if>
+                        <td>
+                                <%-- Botton visible ony if the rental in not expired --%>
+                            <c:if test="${rent.expiration != null && rent.expiration.time > now.time}">
+                                <a href="<c:url value="/auth/watch/${rent.movieId}"/>">
+                                    <button type="button">Watch</button>
+                                </a>
+                            </c:if>
+                        </td>
                     </tr>
                 </c:forEach>
                 </tbody>

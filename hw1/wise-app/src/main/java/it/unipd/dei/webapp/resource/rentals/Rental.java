@@ -42,9 +42,9 @@ public class Rental extends AbstractResource {
      */
     private final Timestamp checkout;
     /**
-     * The status of the movie.
+     * The amount of the purchase.
      */
-    private boolean isActive;
+    private double amount;
     /**
      * The date of the expiration of the rent.
      */
@@ -58,16 +58,16 @@ public class Rental extends AbstractResource {
      * @param movieId    the id of the movie.
      * @param movieTitle the title of the movie.
      * @param checkout   the date of the purchase.
-     * @param isActive   the status of the movie.
+     * @param amount     the amount of the purchase
      * @param expiration the date of the expiration of the rent.
      */
 
-    public Rental(int id, int movieId, String movieTitle, Timestamp checkout, boolean isActive, Timestamp expiration) {
+    public Rental(int id, int movieId, String movieTitle, Timestamp checkout, double amount, Timestamp expiration) {
         this.id = id;
         this.movieId = movieId;
         this.movieTitle = movieTitle;
         this.checkout = checkout;
-        this.isActive = isActive;
+        this.amount = amount;
         this.expiration = expiration;
     }
 
@@ -168,16 +168,14 @@ public class Rental extends AbstractResource {
     public Timestamp getCheckout() {
         return checkout;
     }
-
     /**
-     * Returns the status of the movie.
+     * Returns the amount of the purchase.
      *
-     * @return the status of the movie.
+     * @return the amount of the purchase.
      */
-    public boolean isActive() {
-        return isActive;
+    public double getAmount() {
+        return amount;
     }
-
     /**
      * Returns the date of the expiration of the rent.
      *

@@ -45,6 +45,11 @@
                 </tr>
             </table>
 
+            <h1>Take a look at our movies catalog!</h1>
+            <a href="<c:url value="/auth/catalog"/>">
+                <button type="button">Watch</button>
+            </a>
+
             <br><br>
             <hr>
             <p>

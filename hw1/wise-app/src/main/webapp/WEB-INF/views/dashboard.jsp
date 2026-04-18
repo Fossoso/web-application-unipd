@@ -15,7 +15,10 @@
     <h2>Dashboard</h2>
     <hr>
     <h2>User</h2>
-    <a href='<c:url value="/auth/profiles"/>'>Profiles</a>
+    <a href='<c:url value="/auth/staff/profiles"/>'>Profiles</a>
+    <hr>
+    <h2>Rentals</h2>
+    <a href='<c:url value="/auth/staff/rentals"/>'>Rentals</a>
     <hr>
     <h2>Movie</h2>
     <div style="display: flex; gap: 30px;">

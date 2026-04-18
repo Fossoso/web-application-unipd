@@ -18,10 +18,11 @@ public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-            "SELECT r.id, r.movie_id, m.title, r.checkout, r.is_active, re.expiration " +
+            "SELECT r.id, r.movie_id, m.title, r.checkout, t.amount, re.expiration " +
                     "FROM rent r " +
                     "JOIN movie m ON r.movie_id = m.movie_id " +
                     "LEFT JOIN rent_expiration re ON re.rent = r.id " +
+                    "LEFT JOIN transactions t ON r.id = t.rent "+
                     "WHERE r.user_id = ? " +
                     "ORDER BY r.checkout DESC";
 
@@ -60,7 +61,7 @@ public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
                             rs.getInt("movie_id"),
                             rs.getString("title"),
                             rs.getTimestamp("checkout"),
-                            rs.getBoolean("is_active"),
+                            rs.getDouble("amount"),
                             rs.getTimestamp("expiration")
                     ));
                 }
