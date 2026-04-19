@@ -43,8 +43,47 @@ The following endpoint allows searching for movies based on a text query with su
 \item Error Response:
 \begin{itemize}
 \item \textbf{Code:} 500 Internal Server Error
-\item \textbf{Content:} \texttt{\{"message": "Failed to retrieve movies.", "error-code": "E5A1"\}}
+\item \textbf{Content:} \texttt{\{"message": "Failed to retrieve movies.", "error-code": "E5A1", "error": "true"\}}
 \item \textbf{When:} Triggered by an \texttt{SQLException} during database access or an unexpected server-side exception
 \end{itemize}
 \end{itemize}
+
+\subsubsection*{Add Movie to Wishlist}
+
+The following endpoint adds a movie to the user wishlist.
+
+\begin{itemize}
+\item URL: \texttt{/rest/wishlist/movie/\{id\}}
+\item Method: \texttt{POST}
+\item URL Parameters:
+\begin{itemize}
+\item \texttt{id}: The movie ID
+\end{itemize}
+\item Data Parameters: \texttt{NONE}
+\item Success Response:
+\begin{itemize}
+\item \textbf{Code:} 201 CREATED
+\item \textbf{Content:} \texttt{\{"message": "Movie added to wishlist.", "error": false\}}
+\end{itemize}
+\item Error Response:
+\begin{itemize}
+\item \textbf{Code:} 500 Internal Server Error
+\item \textbf{Content:} \texttt{\{"message": "Unable to add movie to wishlist.", "error-code": "E5A1", "error": "true"\}}
+\item \textbf{When:} The is a SQLException or an Exception
+\end{itemize}
+\begin{itemize}
+\item \textbf{Code:} 400 BAD REQUEST
+\item \textbf{Content:} \texttt{\{"message": "Unable to add movie to wishlist: wrong format for the movie ID.", "error-code": "E4A7", "error": "true"\}}
+\item \textbf{When:} There is a NumberFormat Exception
+\end{itemize}
+\begin{itemize}
+\item \textbf{Code:} 409 CONFLICT
+\item \textbf{Content:} \texttt{\{"message": "The movie is already in the wishlist.", "error-code": "E5A2", "error": "true"\}}
+\item \textbf{When:} There is a NumberFormat Exception
+\end{itemize}
+\end{itemize}
+
+\subsubsection*{Add Credit to Wishlist}
+
+\subsubsection*{Remove Like to Movie}
 

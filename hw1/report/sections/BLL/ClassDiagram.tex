@@ -26,3 +26,13 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
     \item Search Rentals by a composite text query;
     \item Search Workers by a composite text query.
 \end{itemize}
+
+\subsubsection{Servlets Classes Diagram}
+
+\textbf{Servlets} handle HTTP requests, perform business logic, and generate dynamic responses. Each Servlet class extends the \texttt{AbstractDatabaseServlet} class, which manages the connection pool to the database. Operations are performed within doGet and doPost methods, that are properly overridden by the Servlets.
+
+\vspace{10pt}
+\noindent Our Servlets are organized as follows:
+\begin{itemize}
+    \item \textbf{REST-related Servlets}: The \texttt{Route} class binds an HTTP method and a URI to a REST resource. This class is used by the \texttt{RestDispatcherServlet} class to register all routes. By using regular expressions and Java reflection, the dispatcher can dynamically forward requests to the proper REST resource, without hardcoding anything in the overridden service method.
+\end{itemize}
