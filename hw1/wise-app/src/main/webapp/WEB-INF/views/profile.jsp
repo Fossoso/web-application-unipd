@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -96,7 +97,8 @@
                         <td><c:out value="${rent.id}"/></td>
                         <td><c:out value="${rent.movieTitle}"/></td>
                         <td><c:out value="${rent.checkout}"/></td>
-                        <td><c:out value="${rent.amount}€"/></td>
+
+                        <td style="text-align: right;"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
                         <td><c:out value="${rent.expiration}"/></td>
                         <td>
                             <c:choose>

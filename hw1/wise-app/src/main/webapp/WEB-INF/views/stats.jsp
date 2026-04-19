@@ -52,7 +52,7 @@
                     <thead>
                         <tr style="background-color: #f2f2f2;">
                             <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Month</th>
-                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Rents</th>
+                            <th style=" border: 1px solid #ddd; padding: 8px; text-align: left;">Rents</th>
                         </tr>
                     </thead>
                     <tbody>
