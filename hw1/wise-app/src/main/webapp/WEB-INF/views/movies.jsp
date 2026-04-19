@@ -60,7 +60,7 @@
                         <td>
                             <c:if test="${not empty movie.posterPic}">
                                 <c:set var="posterPath" value="${movie.posterPic}"/>
-                                <img src="<c:url value='uploads/${posterPath}'/>" alt="Poster" height="50">
+                                <img src="<c:url value='/uploads/${posterPath}'/>" alt="Poster" height="50">
                             </c:if>
                         </td>
                         <td><c:out value="${movie.id}"/></td>

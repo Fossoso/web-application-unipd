@@ -8,7 +8,6 @@ import it.unipd.dei.webapp.database.CreateMovieDAO;
 import it.unipd.dei.webapp.database.GetAllAgeRatingsDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.database.UpdateMovieDAO;
-import it.unipd.dei.webapp.database.UpdateMoviePosterDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.AgeRating;
 import it.unipd.dei.webapp.resource.LogContext;
@@ -30,18 +29,18 @@ import jakarta.servlet.http.Part;
  * Even though the form is submitted as {@code multipart/form-data} (which is required for file uploads and
  * sends the payload as a complex raw byte stream), we do not need to manually read the {@code InputStream}.
  * Because this servlet is annotated with {@code @MultipartConfig}, the Servlet Container (Tomcat)
- * automatically intercepts and parses the multipart byte stream for us. This allows us to conveniently extract
- * standard text fields using {@code req.getParameter()} and binary file data using {@code req.getPart()},
- * abstracting away boundary detection and character encoding complexities.
+ * automatically intercepts and parses the multipart byte stream for us. This allows us to conveniently 
+ * extract standard text fields using {@code req.getParameter()} and binary file data using 
+ * {@code req.getPart()}, abstracting away boundary detection and character encoding complexities.
  * </p>
  */
-@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 10, maxRequestSize = 1024 * 1024 * 50)
-// 10MB limit
+@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 3, maxRequestSize = 1024 * 1024 * 10)
 public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
     /**
      * Regex for basic validation: alphanumeric, spaces, and basic punctuation for titles/synopsis
      */
+    // TO-DO: some movies have strange titles (e.g., WALL•E)
     private static final String TEXT_REGEX = "^[\\p{L}\\p{N}\\s\\-:,.'!?]{1,255}$";
     private static final Pattern TEXT_PATTERN = Pattern.compile(TEXT_REGEX);
 
@@ -64,6 +63,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                 Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
                 if (movie == null) {
+                    LOGGER.warn("Cannot retrieve a movie with ID %d for updating.", movieId);
                     res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                     return;
                 }
@@ -92,47 +92,30 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
 
         Movie movie = null;
-        Message m;
+        Message m = null;
         String idParam = req.getParameter("id");
         boolean isEditMode = (idParam != null && !idParam.trim().isEmpty());
+        String oldPosterPath = null;
+        String newPosterPath = null;
+        String applicationPath = req.getServletContext().getRealPath("");
 
         LogContext.setAction(isEditMode ? Actions.EDIT_MOVIE : Actions.CREATE_MOVIE);
 
         try {
-            // Extract and sanitize parameters
-            String title = NameFormatter.formatName(req.getParameter("title"));
-            String synopsis = req.getParameter("synopsis");
-            String trailer = req.getParameter("trailer");
-            int releaseYear = Integer.parseInt(req.getParameter("releaseYear"));
-            int runningTime = Integer.parseInt(req.getParameter("runningTime"));
-            double basePriceEur = Double.parseDouble(req.getParameter("basePriceEur"));
-            int ratingId = Integer.parseInt(req.getParameter("rating"));
-
             Integer movieId = isEditMode ? Integer.parseInt(idParam) : null;
-            String currentPosterPath = "";
 
             // If editing, preserve the old poster path in case a new one isn't uploaded
             if (isEditMode) {
                 Movie oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
                 if (oldMovie != null) {
-                    currentPosterPath = oldMovie.getPosterPic();
+                    oldPosterPath = oldMovie.getPosterPic();
                 }
             }
 
             // Build the movie object
-            movie = Movie.builder()
-                    .withId(movieId)
-                    .withTitle(title)
-                    .withSynopsis(synopsis)
-                    .withReleaseYear(releaseYear)
-                    .withRunningTime(runningTime)
-                    .withBasePriceEur(basePriceEur)
-                    .withAgeRating(new AgeRating(ratingId))
-                    .withTrailer(trailer)
-                    .withPosterPic(currentPosterPath)
-                    .build();
+            movie = buildMovieFromRequest(req, movieId, oldPosterPath);
 
-            LogContext.setResource(title + (isEditMode ? " (ID: " + movieId + ")" : ""));
+            LogContext.setResource(movie.getTitle() + (isEditMode ? " (ID: " + movieId + ")" : ""));
 
             // Validate standard text/number inputs
             m = validateInput(movie);
@@ -143,51 +126,47 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
             // Handle Image Validation
             Part filePart = req.getPart("posterPic");
+            boolean isNewFileUploaded = (filePart != null && filePart.getSize() > 0);
+            
             // If creating, image is strictly required. If editing, it's optional.
-            if (!isEditMode && (filePart == null || filePart.getSize() == 0)) {
+            if (!isEditMode && !isNewFileUploaded) {
                 forwardWithError(req, res, movie, new Message("A poster image is required for new movies.", "E400", null));
                 return;
             }
 
-            // Validate dimensions if a file was actually uploaded
-            if (filePart != null && filePart.getSize() > 0) {
-                m = ImageHelper.validatePosterDimensions(filePart);
+            // Validate dimensions if a file was actually uploaded            
+            if (isNewFileUploaded) {
+                m = ImageHelper.validatePoster(filePart);
                 if (m != null) {
                     forwardWithError(req, res, movie, m);
                     return;
                 }
+
+                newPosterPath = ImageHelper.savePoster(filePart, applicationPath);
+
+                movie = Movie.builder()
+                    .withId(movie.getId())
+                    .withTitle(movie.getTitle())
+                    .withSynopsis(movie.getSynopsis())
+                    .withReleaseYear(movie.getReleaseYear())
+                    .withRunningTime(movie.getRunningTime())
+                    .withBasePriceEur(movie.getBasePriceEur())
+                    .withAgeRating(movie.getAgeRating())
+                    .withTrailer(movie.getTrailer())
+                    .withPosterPic(newPosterPath)
+                    .build();
             }
 
             // Execute Database Operations
             if (isEditMode) {
-                // Handle Update
-                if (filePart != null && filePart.getSize() > 0) {
-                    String applicationPath = req.getServletContext().getRealPath("");
-                    currentPosterPath = ImageHelper.savePoster(filePart, movieId, applicationPath);
-                    // Rebuild with new path
-                    movie = Movie.builder()
-                            .withId(movie.getId())
-                            .withTitle(movie.getTitle())
-                            .withSynopsis(movie.getSynopsis())
-                            .withReleaseYear(movie.getReleaseYear())
-                            .withRunningTime(movie.getRunningTime())
-                            .withBasePriceEur(movie.getBasePriceEur())
-                            .withAgeRating(movie.getAgeRating())
-                            .withTrailer(movie.getTrailer())
-                            .withPosterPic(currentPosterPath)
-                            .build();
-                }
                 movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
+
+                if (isNewFileUploaded && oldPosterPath != null) {
+                    ImageHelper.deletePoster(oldPosterPath, applicationPath);
+                }
             } else {
                 // Handle Create
                 movie = new CreateMovieDAO(getConnection(), movie).access().getOutputParam();
-
-                // Save the file now that we have a generated DB ID, and update the path
-                if (movie != null && movie.getId() != null && filePart.getSize() > 0) {
-                    String applicationPath = req.getServletContext().getRealPath("");
-                    String dbPosterPath = ImageHelper.savePoster(filePart, movie.getId(), applicationPath);
-                    new UpdateMoviePosterDAO(getConnection(), movie.getId(), dbPosterPath).access();
-                }
             }
 
             if (movie == null) {
@@ -199,14 +178,18 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?success=true");
 
         } catch (NumberFormatException e) {
-            forwardWithError(req, res, movie, new Message("Numeric fields (Year, Time, Price) must be valid numbers.", "E400", null));
+            forwardWithError(req, res, movie, new Message("Numeric fields (Movie ID, Year, Time, Price) must be valid numbers.", "E400", null));
         } catch (SQLException ex) {
+            if (newPosterPath != null) {
+                ImageHelper.deletePoster(newPosterPath, applicationPath);
+            }
+
             if ("23505".equals(ex.getSQLState())) {
                 m = new Message("Cannot save: a movie with this title already exists.", "E300", ex.getMessage());
             } else {
-                m = new Message("Cannot save movie due to a database error", "E200", ex.getMessage());
+                m = new Message("Cannot save movie due to a database error.", "E200", ex.getMessage());
             }
-            LOGGER.error("Database error during movie save", ex);
+            LOGGER.error("Database error while saving movie.", ex);
             forwardWithError(req, res, movie, m);
         } finally {
             LogContext.removeIPAddress();
@@ -218,10 +201,10 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
     /**
      * Re-populates necessary form data and forwards back to the JSP when an error occurs.
      *
-     * @param req   The HTTP request
-     * @param res   The HTTP response
-     * @param movie The current state of the movie object to preserve user inputs
-     * @param m     The error message
+     * @param req   The HTTP request.
+     * @param res   The HTTP response.
+     * @param movie The current state of the movie object to preserve user inputs.
+     * @param m     The error message.
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Movie movie, Message m) throws ServletException, IOException {
         try {
@@ -237,8 +220,8 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
     /**
      * Validates the standard inputs required for Movie creation/modification.
      *
-     * @param movie The movie payload object
-     * @return null if valid, or a Message describing the error
+     * @param movie The movie payload object.
+     * @return null if valid, or a Message describing the error.
      */
     private Message validateInput(Movie movie) {
         if (movie.getTitle() == null || movie.getTitle().isEmpty()) {
@@ -265,5 +248,27 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             }
         }
         return null;
+    }
+
+    /**
+     * Builds a Movie object from an HTTP request.
+     * 
+     * @param req           the HTTP request.
+     * @param movieId       the unique identifier of the movie.
+     * @param oldPosterPath the poster path.
+     * @return a Movie object.
+     */
+    private final Movie buildMovieFromRequest(HttpServletRequest req, Integer movieId, String oldPosterPath) {
+        return Movie.builder()
+            .withId(movieId)
+            .withTitle(NameFormatter.formatName(req.getParameter("title")))
+            .withSynopsis(req.getParameter("synopsis"))
+            .withReleaseYear(Integer.parseInt(req.getParameter("releaseYear")))
+            .withRunningTime(Integer.parseInt(req.getParameter("runningTime")))
+            .withBasePriceEur(Double.parseDouble(req.getParameter("basePriceEur")))
+            .withAgeRating(new AgeRating(Integer.parseInt(req.getParameter("rating"))))
+            .withTrailer(req.getParameter("trailer"))
+            .withPosterPic(oldPosterPath)
+            .build();
     }
 }

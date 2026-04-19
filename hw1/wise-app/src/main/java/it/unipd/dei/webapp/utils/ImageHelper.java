@@ -9,14 +9,31 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Paths;
+import java.util.UUID;
 
 /**
  * Utility class for handling image validation and storage.
  */
 public final class ImageHelper {
 
-    private static final int POSTER_WIDTH = 1200;
-    private static final int POSTER_HEIGHT = 1765;
+    /**
+     * The required aspect ratio for the poster image.
+     */
+    private static final double POSTER_RATIO = 0.68;
+
+    /**
+     * The tolerance to apply to the actual aspect ratio.
+     */
+    private static final double TOLERANCE = 0.05;
+
+    /**
+     * The minimum width required for the poster image.
+     */
+    private static final int MIN_WIDTH = 600;
+
+    /**
+     * The folder to upload posters to.
+     */
     public static final String UPLOAD_DIR = "uploads";
 
     private ImageHelper() {
@@ -24,55 +41,82 @@ public final class ImageHelper {
     }
 
     /**
-     * Validates that the uploaded part is an image and matches the exact required dimensions.
+     * Validates that the uploaded part is an image and matches the required dimensions.
      *
-     * @param filePart The uploaded file part
-     * @return null if valid, or a Message object containing the error
+     * @param filePart the uploaded file part.
+     * @return null if valid, or a Message object containing the error.
      */
-    public static Message validatePosterDimensions(Part filePart) {
+    public static Message validatePoster(Part filePart) {
+        // Nothing to validate
         if (filePart == null || filePart.getSize() == 0) {
-            return null; // Nothing to validate
+            return null;
         }
 
+        // Formats allowed
+        String photoMediaType = filePart.getContentType();
+        if (photoMediaType != null) {
+            photoMediaType = photoMediaType.toLowerCase().trim();
+        }
+        boolean isValidMime = photoMediaType != null && (
+            photoMediaType.equals("image/jpeg") ||
+            photoMediaType.equals("image/png") ||
+            photoMediaType.equals("image/webp")
+        );
+
+        if (!isValidMime) {
+            return new Message( String.format("Unsupported MIME media type %s for poster.", photoMediaType), "E400", null);
+        }
+
+        // Obtain an InputStream to read Part bytes
         try (InputStream fileContent = filePart.getInputStream()) {
+            // Read an image file
             BufferedImage image = ImageIO.read(fileContent);
 
+            // Check if the file is actually an image
             if (image == null) {
                 return new Message("The uploaded file is not a valid image.", "E400", null);
             }
 
-            if (image.getWidth() != POSTER_WIDTH || image.getHeight() != POSTER_HEIGHT) {
+            // Check minimum dimensions
+            if (image.getWidth() < MIN_WIDTH) {
                 return new Message(
-                        String.format("Poster must be exactly %dx%d pixels. You uploaded %dx%d.",
-                                POSTER_WIDTH, POSTER_HEIGHT, image.getWidth(), image.getHeight()),
-                        "E400", null);
+                    String.format("Poster too small. Minimum size is %dpx.", MIN_WIDTH),
+                    "E400", null);
+            }
+
+            double ratio = (double) image.getWidth() / image.getHeight();
+
+            if (Math.abs(ratio - POSTER_RATIO) > TOLERANCE) {
+                return new Message(
+                    String.format("Invalid aspect ratio. Provide a vertical poster."),
+                    "E400", null);
             }
         } catch (IOException e) {
             return new Message("Error reading the image file.", "E500", e.getMessage());
         }
 
-        return null; // Image is perfectly valid
+        // Image is perfectly valid
+        return null; 
     }
 
     /**
      * Saves the validated poster to the server's upload directory.
      *
-     * @param filePart        The uploaded file part
-     * @param movieId         The ID of the movie (used for naming)
-     * @param applicationPath The real path of the servlet context
-     * @return The relative database path to the saved image
-     * @throws IOException If the file cannot be written
+     * @param filePart        the uploaded file part.
+     * @param applicationPath the real path of the servlet context.
+     * @return the unique name of the saved file (UUID-based).
+     * @throws IOException if the file cannot be written.
      */
-    public static String savePoster(Part filePart, int movieId, String applicationPath) throws IOException {
+    public static String savePoster(Part filePart, String applicationPath) throws IOException {
         String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
 
         String extension = "";
         int dotIndex = fileName.lastIndexOf('.');
         if (dotIndex > 0) {
-            extension = fileName.substring(dotIndex);
+            extension = fileName.substring(dotIndex).toLowerCase();
         }
 
-        String newFileName = movieId + extension;
+        String newFileName = UUID.randomUUID().toString() + extension;
         String uploadFilePath = applicationPath + File.separator + UPLOAD_DIR;
 
         File uploadDir = new File(uploadFilePath);
@@ -83,6 +127,21 @@ public final class ImageHelper {
         String exactFilePath = uploadFilePath + File.separator + newFileName;
         filePart.write(exactFilePath);
 
-        return UPLOAD_DIR + "/" + newFileName; // Return the path for the database
+        return newFileName;
+    }
+
+    /**
+     * Delete the poster with the specified name.
+     * 
+     * @param posterName      the name of the poster to delete.
+     * @param applicationPath the real path of the servlet context.
+     */
+    public static void deletePoster(String posterName, String applicationPath) {
+        if (posterName == null || posterName.isEmpty()) return;
+
+        File file = new File(applicationPath + File.separator + UPLOAD_DIR + File.separator + posterName);
+        if (file.exists()) {
+            file.delete();
+        }
     }
 }

@@ -73,19 +73,15 @@
         <p>
             <c:if test="${not empty movie.posterPic}">
                 <strong>Current Poster:</strong><br/>
-                <c:set var="posterPath" value="${movie.posterPic}"/>
-                <c:if test="${!posterPath.contains('/')}">
-                    <c:set var="posterPath" value="uploads/${posterPath}"/>
-                </c:if>
-                <img src="<c:url value='/${posterPath}'/>" alt="Current Poster"
+                <img src="<c:url value='/uploads/${movie.posterPic}'/>" alt="Current Poster"
                      style="max-height: 150px; border: 1px solid #ccc; margin-top: 5px;"><br/>
                 <br/>
             </c:if>
 
             <label for="posterPic">
-                ${empty movie.id ? 'Poster Image (Must be exactly 1200x1765 pixels):' : 'New Poster Image (Leave empty to keep current. Must be exactly 1200x1765 pixels):'}
+                ${empty movie.id ? 'Poster Image (Must be vertical (2:3)):' : 'New Poster Image (Leave empty to keep current. Must be vertical (2:3)):'}
             </label><br/>
-            <input type="file" id="posterPic" name="posterPic" accept="image/*" ${empty movie.id ? 'required' : ''}>
+            <input type="file" id="posterPic" name="posterPic" accept=".png, .jpg, .jpeg, .webp, image/png, image/jpeg, image/webp" ${empty movie.id ? 'required' : ''}>
         </p>
 
         <button type="submit">${empty movie.id ? 'Create Movie' : 'Update Movie'}</button>
