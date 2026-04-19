@@ -1,10 +1,8 @@
 \subsection{Class Diagram}
 
-\includegraphics[draft]{ClassDiagram.pdf}
-
 %Describe here the class diagram of your project
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+\noindent To enforce separation of concerns and reduce potential development conflicts, we decided to keep each class as simple and task-specific as possible, following the Single Responsibility Principle. This choice allowed us to handle operation-specific errors, including complex scenarios (e.g., different status codes, exceptions, and response messages) without compromising the readability of the classes. Given the relatively high number of classes, we organized them into logical sections (subfolders). The main components of the application are described below.
 
 \subsubsection{DAO (Data Access Object) Classes Diagram}
 \includegraphics[width=\textwidth]{images/ClassUML_DAOs}
@@ -12,3 +10,19 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 \textbf{Data Access Objects (DAOs)} provide a consistent abstraction for database operations by isolating SQL logic from the application's business layers.
 Concrete DAOs extend the \texttt{AbstractDAO} class to inherit standardized connection management, transaction handling, and automated error recovery.
 This hierarchical structure ensures Database Management System independence and prevents resource leaks by centralizing the \texttt{access()} and \texttt{closeConnection()} logic.
+
+\subsubsection{REST Classes Diagram}
+
+The \textbf{REST} layer is responsible for the REST API of our application. Each REST class extends the \texttt{AbstractRR} class, which implements the serve method of the \texttt{RestResource} interface. \texttt{AbstractRR} handles the lifecycle of a single REST operation, performing validation and calling the doServe method (implemented by each REST class). Validation includes checking the HTTP method and input/output media type (JSON is required). When it comes to handling the REST API, there are two main classes: \texttt{Route} and \texttt{RestDispatcherServlet} (see the Servlet section below).
+
+\vspace{10pt}
+\noindent We implemented the following operations:
+\begin{itemize}
+    \item Add Movie to Wishlist and Remove Movie From Wishlist;
+    \item Add 'I like' to Movie and Remove 'I like' from Movie;
+    \item Add entity to Movie and Remove entity from Movie, where entity is a Genre, a Category, an Audio Language, a Subtitle Language and a Credit (worker + role);
+    \item Search Movie by a composite text query;
+    \item Search Users by a composite text query:
+    \item Search Rentals by a composite text query;
+    \item Search Workers by a composite text query.
+\end{itemize}
