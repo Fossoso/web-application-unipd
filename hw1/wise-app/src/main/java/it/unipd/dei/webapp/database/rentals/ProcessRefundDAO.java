@@ -15,20 +15,17 @@ import java.sql.PreparedStatement;
 public final class ProcessRefundDAO extends AbstractDAO<Boolean> {
 
     /**
-     * The atomic SQL statement used to insert the refund.
-     * It calculates the remaining available refund balance ensuring that
-     * the floating-point math (e.g., 15.97999) doesn't cause a valid 15.98
-     * refund to be falsely rejected.
-     * The WHERE clause prevents race conditions.
-     * If the requested amount is greater than the available limit, the SELECT returns
-     * 0 rows, meaning the INSERT simply does nothing safely.
+     * The atomic SQL statement used to insert a new refund transaction.
+     * Processes the refund and checks the remaining balance in a single, atomic database operation,
+     * preventing race conditions if multiple refund requests are made simultaneously.
+     * This query assumes refunds are inserted as negative values.
      */
     private static final String STATEMENT =
             "INSERT INTO Transactions (rent, amount, type, created) " +
                     "SELECT ?, ?, 'refund', CURRENT_TIMESTAMP " +
                     "WHERE ? <= (" +
                     "    SELECT ROUND(CAST(" +
-                    "        COALESCE(SUM(CASE WHEN t.type IN ('rent', 'extension') THEN t.amount ELSE 0 END), 0) - " +
+                    "        COALESCE(SUM(CASE WHEN t.type IN ('rent', 'extension') THEN t.amount ELSE 0 END), 0) + " +
                     "        COALESCE(SUM(CASE WHEN t.type = 'refund' THEN t.amount ELSE 0 END), 0) " +
                     "    AS numeric), 2) " +
                     "    FROM Transactions t WHERE t.rent = ?" +
@@ -66,12 +63,15 @@ public final class ProcessRefundDAO extends AbstractDAO<Boolean> {
     protected final void doAccess() throws Exception {
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
 
+            // ensure the input is treated as a positive magnitude for the limit check
+            double absoluteAmount = Math.abs(amount);
+
             // bind the parameters for the INSERT
             pstmt.setInt(1, rentId);
-            pstmt.setDouble(2, amount);
+            pstmt.setDouble(2, -absoluteAmount);
 
             // bind the exact same parameters for the WHERE clause
-            pstmt.setDouble(3, amount);
+            pstmt.setDouble(3, absoluteAmount);
             pstmt.setInt(4, rentId);
 
             // execute the query
