@@ -2,11 +2,30 @@
 
 %describe the REST API. If needed, add a few lines of text here, describing the content of the table.
 
+The following table describes the available REST API endpoints, specifying the route (URI and method) and adding a brief description of the operation performed.
+
 \begin{longtable}{|p{.375\columnwidth}|p{.1\columnwidth} |p{.35\columnwidth}|p{.1\columnwidth}|} 
 \hline
 \textbf{URI} & \textbf{Method} & \textbf{Description} & \textbf{Filter} \\\hline
-What is the URI? & What HTTP method uses? &  Describe briefly the result of calling the URI & is it behind a filter?\\\hline
-\caption{Describe in this table your REST API}
+/rest/search/ & GET & Search for movies using the provided text (title, worker and genre). Accepts query parameters: q (search text), limit (maximum number of results), and offset (pagination index) & Yes\\\hline
+/rest/workers/ & GET & Search for workers using the provided text (name and surname). Accepts query parameters: q (search text) and limit (maximum number of results) & Yes\\\hline
+/rest/profiles/ & GET & Search for users using the provided text (email, first name, last name and role description). Accepts query parameters: q (search text) & Yes\\\hline
+/rest/rentals/ & GET & Search for rentals using the provided text (user email and/or movie title). Accepts query parameters: q (search text), searchEmail (whether to check) & Yes\\\hline
+/wishlist/movie/\{id\} & POST & Add the movie with the specified ID to the user wishlist. & Yes\\\hline
+/wishlist/movie/\{id\} & DELETE & Remove the movie with the specified ID from the user wishlist. & Yes\\\hline
+/movie/\{id\}/like/ & POST & Add 'I like' to the movie with the specified ID. & Yes\\\hline
+/movie/\{id\}/like/ & DELETE & Remove 'I like' from the movie with the specified ID. & Yes\\\hline
+/movie/\{id\}/genre/\{id\} & POST & Link the specified genre to the specified movie. & Yes\\\hline
+/movie/\{id\}/genre/\{id\} & DELETE & Unlink the specified genre from the specified movie. & Yes\\\hline
+/movie/\{id\}/audio/\{id\} & POST & Link the specified audio language to the specified movie. & Yes\\\hline
+/movie/\{id\}/audio/\{id\} & DELETE & Unlink the specified audio language from the specified movie. & Yes\\\hline
+/movie/\{id\}/subtitle/\{id\} & POST & Link the specified subtitle language to the specified movie. & Yes\\\hline
+/movie/\{id\}/subtitle/\{id\} & DELETE & Unlink the specified subtitle language from the specified movie. & Yes\\\hline
+/movie/\{id\}/category/\{id\} & POST & Link the specified category (or collection) to the specified movie. & Yes\\\hline
+/movie/\{id\}/category/\{id\} & DELETE & Unlink the specified category (or collection) from the specified movie. & Yes\\\hline
+/movie/\{id\}/worker/\{id\}/role/\{id\} & POST & Link the specified worker and role to the specified movie. & Yes\\\hline
+/movie/\{id\}/worker/\{id\}/role/\{id\} & DELETE & Unlink the specified worker and role from the specified movie. & Yes\\\hline
+\caption{REST API endpoints}
 \label{tab:termGlossary}
 \end{longtable}
 
