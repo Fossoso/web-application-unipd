@@ -92,6 +92,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                     .password(password)
                     .firstName(firstName)
                     .lastName(lastName)
+                    .isActive(true)
                     .build();
 
             RegisterDAO registerDAO = new RegisterDAO(getConnection(), newUser);

@@ -167,9 +167,10 @@ function renderResults(users) {
         viewLink.appendChild(viewButton);
         tdActions.appendChild(viewLink);
 
-        // We don't have easy access to sessionScope.AppUser.userRole.id here
-        // But we can check if it's defined in a global variable if needed.
+        // Check if logged user is an Admin
         if (typeof LOGGED_USER_ROLE_ID !== 'undefined' && LOGGED_USER_ROLE_ID === 2) {
+
+            // Set Role button
             const roleLink = document.createElement('a');
             roleLink.href = CONTEXT_PATH + '/auth/profile/change-role/' + user.id;
             const roleButton = document.createElement('button');
@@ -177,10 +178,72 @@ function renderResults(users) {
             roleButton.textContent = 'Set Role';
             roleLink.appendChild(roleButton);
             tdActions.appendChild(roleLink);
+
+            // Activate / Deactivate Button
+            // Safely check if active is true (handles both boolean true and string "true")
+            const isActive = (user.active === true || String(user.active).toLowerCase() === 'true');
+
+            const toggleButton = document.createElement('button');
+            toggleButton.type = 'button';
+            toggleButton.textContent = isActive ? 'Deactivate' : 'Activate';
+            toggleButton.style.marginLeft = '5px';
+
+            toggleButton.onclick = function() {
+                if (confirm('Are you sure you want to ' + (isActive ? 'deactivate' : 'activate') + ' this account?')) {
+
+                    // Prepare the form data to match what the Servlet expects
+                    const params = new URLSearchParams();
+                    params.append('id', user.id);
+                    params.append('firstName', user.firstName);
+                    params.append('lastName', user.lastName);
+                    params.append('active', isActive ? 'false' : 'true');
+
+                    // Prepare headers
+                    const headers = {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    };
+
+                    const token = getCookie('JWT_TOKEN');
+                    if (token) {
+                        headers['Authorization'] = 'Bearer ' + token;
+                    }
+
+                    // Send the POST request in the background
+                    fetch(CONTEXT_PATH + '/auth/profile-update', {
+                        method: 'POST',
+                        headers: headers,
+                        credentials: 'same-origin',
+                        body: params.toString()
+                    })
+                        .then(async function(response) {
+                            if (response.url.includes('/login')) {
+                                alert('You are not logged in. Please refresh.');
+                                return;
+                            }
+
+                            if (response.ok) {
+                                // If the servlet successfully updates the DB, it issues a Redirect (302).
+                                // If it fails validation, it just forwards (200) without redirecting.
+                                if (!response.redirected && response.url.endsWith('/profile')) {
+                                    console.error("Server rejected the update (likely a validation error).");
+                                    return;
+                                }
+
+                                console.log("Update successful! Refreshing table...");
+                                const currentQuery = document.getElementById('searchInput').value;
+                                searchUsers(currentQuery);
+                            }
+                        })
+                        .catch(function(error) {
+                            console.error('Error toggling user status:', error);
+                        });
+                }
+            };
+
+            tdActions.appendChild(toggleButton);
         }
 
         tr.appendChild(tdActions);
-
         tbody.appendChild(tr);
     }
 

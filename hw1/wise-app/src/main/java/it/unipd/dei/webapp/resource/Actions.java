@@ -25,6 +25,11 @@ public final class Actions {
     public static final String GET_TRENDING_MOVIES = "GET_TRENDING_MOVIES";
 
     /**
+     * The extraction of application statistics.
+     */
+    public static final String GET_STATISTICS = "GET_STATISTICS";
+
+    /**
      * Searching for movies by a worker ID
      */
     public static final String SEARCH_MOVIES_BY_WORKER_ID = "SEARCH_MOVIES_BY_WORKER_ID";

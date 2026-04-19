@@ -63,7 +63,7 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
 
             int id = Integer.parseInt(idString);
 
-            // Security check: user can only update their own profile, unless they are staff/admin (but currently logic restricts to self)
+            // Security check: standard users can only update their own profile, unless they are staff/admin
             if (currentUser.getId() != id && currentUser.getUserRole().getId() < 1) {
                 LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.",
                         currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
@@ -71,8 +71,16 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // Determine if the active status should be changed.
+            // Only Admins modifying someone else's profile can explicitly change 'active' status.
+            Boolean active = null;
+            if (currentUser.getUserRole().getId() == 2 && currentUser.getId() != id) {
+                String activeStr = req.getParameter("active");
+                active = activeStr != null && (activeStr.equalsIgnoreCase("true") || activeStr.equalsIgnoreCase("on"));
+            }
+
             try (Connection con = getConnection()) {
-                AppUser updatedUser = new UpdateProfileDAO(con, id, firstName.trim(), lastName.trim()).access().getOutputParam();
+                AppUser updatedUser = new UpdateProfileDAO(con, id, firstName.trim(), lastName.trim(), active).access().getOutputParam();
 
                 if (updatedUser != null) {
                     LOGGER.info("Profile for user with ID %d successfully updated.", id);
@@ -83,14 +91,14 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                         redirectUrl += "/" + id;
                     }
 
-                    // Se l'utente ha aggiornato se stesso, emettiamo un nuovo JWT e reindirizziamo
+                    // If the user updated themselves, we issue a new JWT and redirect
                     if (currentUser.getId() == id) {
                         try {
                             JWTUtils.setJWTCookieAndRedirect(updatedUser, req, res, redirectUrl);
-                            return; // Importante per non fare un secondo redirect sotto
+                            return; // Important to avoid a second redirect below
                         } catch (Exception e) {
                             LOGGER.error("Unable to generate JWT after profile update.", e);
-                            // Se fallisce il JWT, proviamo comunque il redirect normale
+                            // If JWT generation fails, we attempt standard redirect anyway
                         }
                     }
 

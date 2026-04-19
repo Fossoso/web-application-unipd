@@ -16,10 +16,11 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
 
     /**
      * The SQL statement to be executed.
+     * Uses COALESCE to keep the old 'is_active' value if the parameter is null.
      */
     private static final String STATEMENT =
             "WITH updated_user AS ( " +
-                    "    UPDATE appuser SET first_name = ?, last_name = ?, last_update = ? " +
+                    "    UPDATE appuser SET first_name = ?, last_name = ?, is_active = COALESCE(?, is_active), last_update = ? " +
                     "    WHERE id = ? " +
                     "    RETURNING * " +
                     ") " +
@@ -43,18 +44,25 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
     private final String lastName;
 
     /**
+     * The active status of the user (can be null if not updated).
+     */
+    private final Boolean active;
+
+    /**
      * Creates a new DAO for updating a user profile.
      *
      * @param con       the connection to the database.
      * @param id        the ID of the user.
      * @param firstName the new first name.
      * @param lastName  the new last name.
+     * @param active    the new active status (null to leave unchanged).
      */
-    public UpdateProfileDAO(final Connection con, final int id, final String firstName, final String lastName) {
+    public UpdateProfileDAO(final Connection con, final int id, final String firstName, final String lastName, final Boolean active) {
         super(con);
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.active = active;
     }
 
     @Override
@@ -65,6 +73,14 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
             int i = 1;
             pstmt.setString(i++, firstName);
             pstmt.setString(i++, lastName);
+
+            // Set active state or pass NULL to keep the existing value in DB
+            if (active != null) {
+                pstmt.setBoolean(i++, active);
+            } else {
+                pstmt.setNull(i++, Types.BOOLEAN);
+            }
+
             pstmt.setTimestamp(i++, new Timestamp(System.currentTimeMillis()));
             pstmt.setInt(i++, id);
 
