@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
-import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieFactory;
+import it.unipd.dei.webapp.resource.movie.Movie;
+import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Gets all the movies in the wishlist.

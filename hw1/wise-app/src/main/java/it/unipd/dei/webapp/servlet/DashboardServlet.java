@@ -16,6 +16,6 @@ public class DashboardServlet extends AbstractDatabaseServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
 
-        req.getRequestDispatcher("/WEB-INF/views/dashboard.jsp").forward(req, res);
+        req.getRequestDispatcher("/WEB-INF/views/auth/staff/dashboard.jsp").forward(req, res);
     }
 }

@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
-import it.unipd.dei.webapp.resource.Genre;
+import it.unipd.dei.webapp.resource.movie.Genre;
 
 /**
  * Inserts a new genre into the database and retrieves the auto-generated ID.

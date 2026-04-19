@@ -7,7 +7,7 @@ import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.stats.KPI;
 import it.unipd.dei.webapp.resource.stats.RentalTrend;
 import jakarta.servlet.ServletException;
@@ -18,7 +18,6 @@ import org.javatuples.Pair;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 /**

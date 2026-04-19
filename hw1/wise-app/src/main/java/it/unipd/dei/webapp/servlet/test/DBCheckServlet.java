@@ -1,7 +1,7 @@
 package it.unipd.dei.webapp.servlet.test;
 
-import it.unipd.dei.webapp.database.CheckDBHealthDAO;
-import it.unipd.dei.webapp.resource.DBHealthCheck;
+import it.unipd.dei.webapp.database.test.CheckDBHealthDAO;
+import it.unipd.dei.webapp.resource.test.DBHealthCheck;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
