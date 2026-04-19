@@ -90,11 +90,36 @@ function renderResults(rents) {
         return;
     }
 
+    const now = new Date().getTime();
+
+    // Sorting logic
+    rents.sort((a, b) => {
+        // Fallback to 0 if expiration is missing for some reason
+        const timeA = a.expiration ? new Date(a.expiration).getTime() : 0;
+        const timeB = b.expiration ? new Date(b.expiration).getTime() : 0;
+
+        const isActiveA = timeA > now;
+        const isActiveB = timeB > now;
+
+        // Sort first by Active/Expired rent
+        if (isActiveA && !isActiveB) return -1; // Active comes first
+        if (!isActiveA && isActiveB) return 1;  // Expired goes last
+
+        // Then sort Alphabetically by Movie Title
+        const titleA = (a.movieTitle || "").toLowerCase();
+        const titleB = (b.movieTitle || "").toLowerCase();
+
+        if (titleA < titleB) return -1;
+        if (titleA > titleB) return 1;
+
+        return 0;
+    });
+
     const table = document.createElement('table');
     table.setAttribute('border', '1');
 
     // Header for Rent
-    const headers = ['ID', 'User Email', 'First Name', 'Last Name', 'Movie Title', 'Checkout'];
+    const headers = ['ID', 'User Email', 'First Name', 'Last Name', 'Movie Title', 'Checkout', 'Expiration','Status'];
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
     headers.forEach(text => {
@@ -111,13 +136,23 @@ function renderResults(rents) {
     rents.forEach(rent => {
         const tr = document.createElement('tr');
 
+        // Determine status text from the expiration date
+        const expirationTime = rent.expiration ? new Date(rent.expiration).getTime() : 0;
+        const statusText = expirationTime > now ? "Active" : "Expired";
+
+        // Format dates safely
+        const formattedCheckout = rent.checkout ? new Date(rent.checkout).toLocaleString() : '';
+        const formattedExpiration = rent.expiration ? new Date(rent.expiration).toLocaleString() : 'N/A';
+
         tr.innerHTML = `
             <td>${rent.id}</td>
             <td>${rent.email}</td>
             <td>${rent.firstName}</td>
             <td>${rent.lastName}</td>
             <td>${rent.movieTitle}</td>
-            <td>${rent.checkout ? new Date(rent.checkout).toLocaleString() : ''}</td>
+            <td>${formattedCheckout}</td>
+            <td>${formattedExpiration}</td>
+            <td>${statusText}</td>
         `;
         tbody.appendChild(tr);
     });
@@ -126,5 +161,7 @@ function renderResults(rents) {
     resultsContainer.appendChild(table);
 }
 
-console.info("Initial load of users catalog.");
-searchUsers('');
+document.addEventListener('DOMContentLoaded', (event) => {
+    console.info("DOM fully loaded and parsed. Initializing rentals catalog.");
+    searchRents('');
+});
