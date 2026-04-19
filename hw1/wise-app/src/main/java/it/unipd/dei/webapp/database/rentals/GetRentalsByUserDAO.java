@@ -15,14 +15,28 @@ import java.util.List;
 public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
 
     /**
-     * The SQL statement to be executed.
+     * The SQL statement used to retrieve all unique rentals for a specific user.
+     * This query relies on pre-aggregated subqueries for both expirations and transactions.
+     * By isolating the MAX(expiration) and the SUM(amount) before joining
+     * them to the main Rent table, this query avoids the Cartesian Product trap.
+     * The total amount calculated here explicitly ignores refund transactions.
      */
     private static final String STATEMENT =
-            "SELECT r.id, r.movie_id, m.title, r.checkout, t.amount, re.expiration " +
+            "SELECT r.id, r.movie_id, m.title, r.checkout, " +
+                    "re.latest_expiration AS expiration, " +
+                    "COALESCE(t.total_amount, 0) AS total_amount " +
                     "FROM rent r " +
                     "JOIN movie m ON r.movie_id = m.movie_id " +
-                    "LEFT JOIN rent_expiration re ON re.rent = r.id " +
-                    "LEFT JOIN transactions t ON r.id = t.rent "+
+                    "LEFT JOIN (" +
+                    "    SELECT rent, MAX(expiration) AS latest_expiration " +
+                    "    FROM rent_expiration " +
+                    "    GROUP BY rent" +
+                    ") re ON re.rent = r.id " +
+                    "LEFT JOIN (" +
+                    "    SELECT rent, SUM(CASE WHEN type IN ('rent', 'extension') THEN amount ELSE 0 END) AS total_amount " +
+                    "    FROM transactions " +
+                    "    GROUP BY rent" +
+                    ") t ON t.rent = r.id " +
                     "WHERE r.user_id = ? " +
                     "ORDER BY r.checkout DESC";
 
@@ -61,14 +75,14 @@ public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
                             rs.getInt("movie_id"),
                             rs.getString("title"),
                             rs.getTimestamp("checkout"),
-                            rs.getDouble("amount"),
+                            rs.getDouble("total_amount"),
                             rs.getTimestamp("expiration")
                     ));
                 }
             }
         }
 
-        LOGGER.info("Loaded %d rents for user %d.", rentals.size(), userId);
+        LOGGER.info("Loaded %d unique rents for user %d.", rentals.size(), userId);
         outputParam = rentals;
     }
 }
