@@ -30,6 +30,10 @@
             <input type="password" id="password" name="password" required autocomplete="new-password"/>
         </div>
         <div>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password"/>
+        </div>
+        <div>
             <button type="submit">Register</button>
         </div>
     </form>

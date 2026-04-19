@@ -75,31 +75,38 @@
                     <th>Refunded</th>
 
                         <%--
-                          only show the 'Actions' column header if the logged-in user
-                          is staff/admin and they are looking at someone else's profile
+                          Show the 'Actions' column header ONLY if the logged-in user
+                          is staff/admin AND they are looking at someone else's profile.
                         --%>
-                    <c:if test="${AppUser.userRole.id >= 1}">
+                    <c:if test="${AccessingUser.userRole.id >= 1 && AccessingUser.id != AppUser.id}">
                         <th>Actions</th>
+                    </c:if>
+
+                        <%--
+                          Show the 'Watch' column header ONLY if the logged-in user
+                          is looking at their own personal profile.
+                        --%>
+                    <c:if test="${AccessingUser.id == AppUser.id}">
+                        <th>Watch</th>
                     </c:if>
                 </tr>
                 </thead>
                 <tbody>
                 <c:forEach var="rent" items="${rentals}">
 
-                    <%--
-                      retrieve the Double[] array passed from ViewProfileServlet.
-                    --%>
+                    <%-- retrieve the Double[] array passed from ViewProfileServlet. --%>
                     <c:set var="financialData" value="${refundableAmounts[rent.id]}"/>
                     <c:set var="maxRefundable" value="${not empty financialData ? financialData[0] : 0.0}"/>
                     <c:set var="totalRefunded" value="${not empty financialData ? financialData[1] : 0.0}"/>
 
                     <tr>
+
                         <td><c:out value="${rent.id}"/></td>
                         <td><c:out value="${rent.movieTitle}"/></td>
                         <td><c:out value="${rent.checkout}"/></td>
-
                         <td style="text-align: right;"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
                         <td><c:out value="${rent.expiration}"/></td>
+
                         <td>
                             <c:choose>
                                 <%-- if any money has been refunded, mark as 'Yes' --%>
@@ -108,25 +115,30 @@
                             </c:choose>
                         </td>
 
-                        <c:if test="${AccessingUser.userRole.id >= 1}">
+                            <%-- REFUND BUTTON: Wiewable only by Admins/Staff looking at OTHER profiles --%>
+                        <c:if test="${AccessingUser.userRole.id >= 1 && AccessingUser.id != AppUser.id}">
                             <td>
                                     <%-- show the 'Refund' button only if there is still money that can be refunded --%>
                                 <c:if test="${maxRefundable > 0.0}">
                                     <button type="button"
-                                            onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AccessingUser.id})">
+                                            onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AppUser.id})">
                                         Refund
                                     </button>
                                 </c:if>
                             </td>
                         </c:if>
-                        <td>
-                                <%-- Botton visible ony if the rental in not expired --%>
-                            <c:if test="${rent.expiration != null && rent.expiration.time > now.time}">
-                                <a href="<c:url value="/auth/watch/${rent.movieId}"/>">
-                                    <button type="button">Watch</button>
-                                </a>
-                            </c:if>
-                        </td>
+
+                            <%-- WATCH BUTTON: Only visible in the user's OWN profile --%>
+                        <c:if test="${AccessingUser.id == AppUser.id}">
+                            <td>
+                                    <%-- Button visible only if the rental is not expired --%>
+                                <c:if test="${rent.expiration != null && rent.expiration.time > now.time}">
+                                    <a href="<c:url value="/auth/watch/${rent.movieId}"/>">
+                                        <button type="button">Watch</button>
+                                    </a>
+                                </c:if>
+                            </td>
+                        </c:if>
                     </tr>
                 </c:forEach>
                 </tbody>
