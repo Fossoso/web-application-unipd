@@ -72,15 +72,15 @@
         <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; align-self: center;">
             <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
                 <c:choose>
-
                     <c:when test="${not empty activeRentExpiration}">
                         <a href="<c:url value='/auth/watch/${movie.id}'/>"
                            style="cursor: pointer; background-color: #000; color: #fff; padding: 10px 40px; border-radius: 24px; text-decoration: none; font-weight: bold; text-align: center;">
                             Watch Now
                         </a>
                         <span style="font-size: 0.85em; color: #555;">
-                  Expires: <strong><c:out value="${activeRentExpiration}"/></strong>
-                </span>
+                            Expires: <strong><c:out value="${activeRentExpiration}"/></strong>
+                        </span>
+                        <a href="<c:url value='/auth/extend/${movie.id}'/>">Would you like to extend your rental?</a>
                     </c:when>
 
                     <c:otherwise>

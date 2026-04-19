@@ -152,6 +152,11 @@
     </servlet>
 
     <servlet>
+        <servlet-name>ExtendRentServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.rentals.ExtendRentServlet</servlet-class>
+    </servlet>
+
+    <servlet>
         <servlet-name>WishlistServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.WishlistServlet</servlet-class>
     </servlet>
@@ -497,6 +502,11 @@
     <servlet-mapping>
         <servlet-name>PaymentServlet</servlet-name>
         <url-pattern>/auth/payment</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ExtendRentServlet</servlet-name>
+        <url-pattern>/auth/extend/*</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

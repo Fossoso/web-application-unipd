@@ -1,13 +1,12 @@
 package it.unipd.dei.webapp.servlet.rentals;
 
-import it.unipd.dei.webapp.database.rentals.InsertRentDAO;
-import it.unipd.dei.webapp.database.rentals.InsertRentExpirationDAO;
-import it.unipd.dei.webapp.database.rentals.InsertTransactionDAO;
+import it.unipd.dei.webapp.database.rentals.*;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.rentals.Rental;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,9 +16,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Servlet for extending an existing rent or creating a new one for a movie.
+ * Servlet for extending an existing rental or creating a new one for a movie.
  *
- * @author WISE
+ * @author WISE Project Team
  * @version 1.0
  * @since 1.0
  */
@@ -46,44 +45,41 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         }
 
         try {
-            String movieIdStr = req.getParameter("movieId");
-            String daysStr = req.getParameter("days");
+            final String requestURI = req.getRequestURI();
+            final String movieIdStr = requestURI.substring(requestURI.lastIndexOf("/") + 1);
 
-            if (movieIdStr == null || daysStr == null || movieIdStr.isBlank() || daysStr.isBlank()) {
-                req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E400", null));
-                req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+            if (movieIdStr.isBlank()) {
+                LOGGER.error("Invalid payment request: missing movie ID in the URI.");
+                req.setAttribute("message", new Message("Invalid payment request. Missing movie.", "E400", null));
+                res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
 
-            int movieId = Integer.parseInt(movieIdStr);
-            int days = Integer.parseInt(daysStr);
-
-            // fetch the movie to get the actual base price
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            final int movieId = Integer.parseInt(movieIdStr);
+            final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movie == null) {
+                LOGGER.error("Movie with ID %d not found.", movieId);
                 req.setAttribute("message", new Message("Movie not found.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+                res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
 
-            // do a secure, server-side calculation of the price to be payed
-            double realTotal = movie.getBasePriceEur() * days;
-
             req.setAttribute("movie", movie);
-            req.setAttribute("total", realTotal);
-            req.setAttribute("days", days);
+            req.setAttribute("basePrice", movie.getBasePriceEur());
 
-            LOGGER.info("Payment page prepared for movie %d and %d days.", movieId, days);
+            LOGGER.info("Extension page prepared for movie %d.", movieId);
 
-            req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+            req.getRequestDispatcher("/WEB-INF/views/extend_movies.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
+            LOGGER.error("Invalid movie ID format.", e);
             req.setAttribute("message", new Message("Invalid number format provided.", "E400", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            LOGGER.error("Unable to access the database to retrieve movie details.", e);
+            throw new ServletException("Unable to access the database.", e);
 
         } finally {
             LogContext.removeIPAddress();
@@ -112,28 +108,35 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         }
 
         try {
-            int userId = loggedUser.getId();
-            int movieId = Integer.parseInt(req.getParameter("movieId"));
-            int days = Integer.parseInt(req.getParameter("days"));
+            final int userId = loggedUser.getId();
+            final int movieId = Integer.parseInt(req.getParameter("movieId"));
+            final int days = Integer.parseInt(req.getParameter("days"));
 
             // compute the real total price server-side (avoid security issues)
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
-            double serverCalculatedTotal = movie.getBasePriceEur() * days;
+            final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            final double serverCalculatedTotal = movie.getBasePriceEur() * days;
 
             // insert in 'rent', 'rent_expiration' and 'transaction' table
-            int rentId = new InsertRentDAO(getConnection(), userId, movieId).access().getOutputParam();
-            int rentExpirationId = new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
-            new InsertTransactionDAO(getConnection(), rentExpirationId, serverCalculatedTotal, "rent").access();
+            final Rental rent = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), userId, movieId).access().getOutputParam();
 
-            LOGGER.info("Rent extension processed successfully for user %d and movie %d (%d days, total: %.2f EUR).",
-                    userId, movieId, days, serverCalculatedTotal);
+            if (rent == null) {
+                LOGGER.error("No active rent found for user %d and movie %d.", userId, movieId);
+                req.setAttribute("message", new Message("No active rental found to extend.", "E404", null));
+                req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+                return;
+            }
+
+            final int rentId = rent.getId();
+            new ExtendRentExpirationDAO(getConnection(), rentId, days, rent.getExpiration()).access().getOutputParam();
+            new InsertTransactionDAO(getConnection(), rentId, serverCalculatedTotal, "rent").access();
+
+            LOGGER.info("Rent extension processed successfully for user %d and movie %d (%d days, total: %.2f EUR).", userId, movieId, days, serverCalculatedTotal);
 
             res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
 
         } catch (Exception e) {
-            e.printStackTrace();
-            LOGGER.error("Unable to process payment.", e);
-            req.setAttribute("message", new Message("An error occurred while processing payment .", "E500", e.getMessage()));
+            LOGGER.error("Unable to process rent extension.", e);
+            req.setAttribute("message", new Message("An error occurred while processing the rent extension.", "E500", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
 
         } finally {
