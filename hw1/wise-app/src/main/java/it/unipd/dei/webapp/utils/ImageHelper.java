@@ -34,7 +34,7 @@ public final class ImageHelper {
     /**
      * The folder to upload posters to.
      */
-    public static final String UPLOAD_DIR = "uploads";
+    public static final String UPLOAD_DIR = System.getenv("UPLOAD_PATH");
 
     private ImageHelper() {
         // Prevent instantiation of utility class
@@ -103,11 +103,10 @@ public final class ImageHelper {
      * Saves the validated poster to the server's upload directory.
      *
      * @param filePart        the uploaded file part.
-     * @param applicationPath the real path of the servlet context.
      * @return the unique name of the saved file (UUID-based).
      * @throws IOException if the file cannot be written.
      */
-    public static String savePoster(Part filePart, String applicationPath) throws IOException {
+    public static String savePoster(Part filePart) throws IOException {
         String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
 
         String extension = "";
@@ -117,14 +116,13 @@ public final class ImageHelper {
         }
 
         String newFileName = UUID.randomUUID().toString() + extension;
-        String uploadFilePath = applicationPath + File.separator + UPLOAD_DIR;
 
-        File uploadDir = new File(uploadFilePath);
+        File uploadDir = new File(UPLOAD_DIR);
         if (!uploadDir.exists()) {
             uploadDir.mkdirs();
         }
 
-        String exactFilePath = uploadFilePath + File.separator + newFileName;
+        String exactFilePath = UPLOAD_DIR + File.separator + newFileName;
         filePart.write(exactFilePath);
 
         return newFileName;
@@ -134,12 +132,11 @@ public final class ImageHelper {
      * Delete the poster with the specified name.
      * 
      * @param posterName      the name of the poster to delete.
-     * @param applicationPath the real path of the servlet context.
      */
-    public static void deletePoster(String posterName, String applicationPath) {
+    public static void deletePoster(String posterName) {
         if (posterName == null || posterName.isEmpty()) return;
 
-        File file = new File(applicationPath + File.separator + UPLOAD_DIR + File.separator + posterName);
+        File file = new File(UPLOAD_DIR + File.separator + posterName);
         if (file.exists()) {
             file.delete();
         }

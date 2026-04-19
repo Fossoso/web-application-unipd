@@ -97,7 +97,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
         boolean isEditMode = (idParam != null && !idParam.trim().isEmpty());
         String oldPosterPath = null;
         String newPosterPath = null;
-        String applicationPath = req.getServletContext().getRealPath("");
+        //String applicationPath = req.getServletContext().getRealPath("");
 
         LogContext.setAction(isEditMode ? Actions.EDIT_MOVIE : Actions.CREATE_MOVIE);
 
@@ -142,7 +142,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                     return;
                 }
 
-                newPosterPath = ImageHelper.savePoster(filePart, applicationPath);
+                newPosterPath = ImageHelper.savePoster(filePart);
 
                 movie = Movie.builder()
                     .withId(movie.getId())
@@ -162,7 +162,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                 movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
 
                 if (isNewFileUploaded && oldPosterPath != null) {
-                    ImageHelper.deletePoster(oldPosterPath, applicationPath);
+                    ImageHelper.deletePoster(oldPosterPath);
                 }
             } else {
                 // Handle Create
@@ -181,7 +181,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             forwardWithError(req, res, movie, new Message("Numeric fields (Movie ID, Year, Time, Price) must be valid numbers.", "E400", null));
         } catch (SQLException ex) {
             if (newPosterPath != null) {
-                ImageHelper.deletePoster(newPosterPath, applicationPath);
+                ImageHelper.deletePoster(newPosterPath);
             }
 
             if ("23505".equals(ex.getSQLState())) {

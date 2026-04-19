@@ -48,6 +48,7 @@ services:
       CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://db:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
       #CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://57.131.35.60:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
       JWT_SECRET: ${JWT_SECRET}
+      UPLOAD_PATH: /usr/local/tomcat/uploads
     # the app only starts when the database has successfully passed the health check
     depends_on:
       db:
