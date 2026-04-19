@@ -16,11 +16,11 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
 
     /**
      * The SQL statement to be executed.
-     * Uses COALESCE to keep the old 'is_active' value if the parameter is null.
+     * Uses COALESCE to keep the old values if the parameters are null.
      */
     private static final String STATEMENT =
             "WITH updated_user AS ( " +
-                    "    UPDATE appuser SET first_name = ?, last_name = ?, is_active = COALESCE(?, is_active), last_update = ? " +
+                    "    UPDATE appuser SET first_name = COALESCE(?, first_name), last_name = COALESCE(?, last_name), is_active = COALESCE(?, is_active), last_update = ? " +
                     "    WHERE id = ? " +
                     "    RETURNING * " +
                     ") " +
@@ -71,10 +71,22 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             int i = 1;
-            pstmt.setString(i++, firstName);
-            pstmt.setString(i++, lastName);
 
-            // Set active state or pass NULL to keep the existing value in DB
+            // Handle First Name
+            if (firstName != null) {
+                pstmt.setString(i++, firstName);
+            } else {
+                pstmt.setNull(i++, Types.VARCHAR); // Passing null triggers COALESCE to keep the old value
+            }
+
+            // Handle Last Name
+            if (lastName != null) {
+                pstmt.setString(i++, lastName);
+            } else {
+                pstmt.setNull(i++, Types.VARCHAR); // Passing null triggers COALESCE to keep the old value
+            }
+
+            // Handle Active state
             if (active != null) {
                 pstmt.setBoolean(i++, active);
             } else {
@@ -89,16 +101,20 @@ public final class UpdateProfileDAO extends AbstractDAO<AppUser> {
                     outputParam = AppUser.fromDBRow(rs);
                     outputParam.resetPassword();
                     LOGGER.info("User with ID %d successfully updated.", id);
+
                 } else {
                     LOGGER.warn("User with ID %d not found or not updated.", id);
+                    
                 }
             }
         } catch (SQLException e) {
             LOGGER.error("Unable to update profile for user ID: %d", id, e);
             throw e;
+
         } catch (Exception e) {
             LOGGER.error("An unexpected error occurred while updating profile for user ID: %d", id, e);
             throw e;
+
         }
     }
 }

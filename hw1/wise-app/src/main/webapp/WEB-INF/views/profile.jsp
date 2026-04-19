@@ -27,13 +27,13 @@
         <div>
             <label for="name">Name:</label>
             <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
-                   class="editable-profile" required/>
+                   class="editable-profile" />
         </div>
 
         <div>
             <label for="surname">Surname:</label>
             <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
-                   class="editable-profile" required/>
+                   class="editable-profile" />
         </div>
 
         <div>

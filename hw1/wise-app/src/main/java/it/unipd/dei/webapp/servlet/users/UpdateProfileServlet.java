@@ -46,24 +46,15 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
             }
 
             String idString = req.getParameter("id");
-            String firstName = req.getParameter("firstName");
-            String lastName = req.getParameter("lastName");
-
-            if (idString == null || firstName == null || lastName == null || firstName.trim().isEmpty() || lastName.trim().isEmpty()) {
-                LOGGER.warn("Missing required fields for profile update: id=%s, firstName=%s, lastName=%s", idString, firstName, lastName);
-                req.setAttribute("message", new Message("First name and last name are required.", "E400", "Missing fields."));
-
-                String redirectUrl = "/auth/profile";
-                if (idString != null && !idString.equals(String.valueOf(currentUser.getId()))) {
-                    redirectUrl += "/" + idString;
-                }
-                req.getRequestDispatcher(redirectUrl).forward(req, res);
+            if (idString == null || idString.trim().isEmpty()) {
+                LOGGER.warn("Missing ID for profile update.");
+                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing user ID.");
                 return;
             }
 
             int id = Integer.parseInt(idString);
 
-            // Security check: standard users can only update their own profile, unless they are staff/admin
+            // standard users can only update their own profile
             if (currentUser.getId() != id && currentUser.getUserRole().getId() < 1) {
                 LOGGER.warn("User %s with ID %d (role %d) unauthorized to update user ID %d.",
                         currentUser.getEmail(), currentUser.getId(), currentUser.getUserRole().getId(), id);
@@ -71,16 +62,37 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            // Determine if the active status should be changed.
-            // Only Admins modifying someone else's profile can explicitly change 'active' status.
+            // Parse First Name
+            String firstName = req.getParameter("firstName");
+            if (firstName != null) {
+                firstName = firstName.trim();
+                // If JavaScript sent the literal string "undefined", convert it back to actual null
+                if (firstName.equals("undefined")) {
+                    firstName = null;
+                }
+            }
+
+            // Parse Last Name
+            String lastName = req.getParameter("lastName");
+            if (lastName != null) {
+                lastName = lastName.trim();
+                if (lastName.equals("undefined")) {
+                    lastName = null;
+                }
+            }
+
+            // Determine active status
             Boolean active = null;
             if (currentUser.getUserRole().getId() == 2 && currentUser.getId() != id) {
                 String activeStr = req.getParameter("active");
-                active = activeStr != null && (activeStr.equalsIgnoreCase("true") || activeStr.equalsIgnoreCase("on"));
+                if (activeStr != null && !activeStr.equals("undefined")) {
+                    active = activeStr.equalsIgnoreCase("true") || activeStr.equalsIgnoreCase("on");
+                }
             }
 
             try (Connection con = getConnection()) {
-                AppUser updatedUser = new UpdateProfileDAO(con, id, firstName.trim(), lastName.trim(), active).access().getOutputParam();
+                // Pass variables into the DAO
+                AppUser updatedUser = new UpdateProfileDAO(con, id, firstName, lastName, active).access().getOutputParam();
 
                 if (updatedUser != null) {
                     LOGGER.info("Profile for user with ID %d successfully updated.", id);
@@ -95,7 +107,7 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                     if (currentUser.getId() == id) {
                         try {
                             JWTUtils.setJWTCookieAndRedirect(updatedUser, req, res, redirectUrl);
-                            return; // Important to avoid a second redirect below
+                            return;
                         } catch (Exception e) {
                             LOGGER.error("Unable to generate JWT after profile update.", e);
                             // If JWT generation fails, we attempt standard redirect anyway
@@ -117,13 +129,16 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
         } catch (NumberFormatException e) {
             LOGGER.warn("Invalid ID format for profile update: %s", req.getParameter("id"));
             res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID.");
+
         } catch (Exception e) {
             LOGGER.error("Unable to update user profile: unexpected error occurred.", e);
             req.setAttribute("message", new Message("An error occurred while updating the profile.", "E500", e.getMessage()));
             req.getRequestDispatcher("/auth/profile").forward(req, res);
+
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
+
         }
     }
 }

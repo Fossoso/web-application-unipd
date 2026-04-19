@@ -34,6 +34,7 @@
 <c:import url="include/foot.jsp"/>
 <script>
     const LOGGED_USER_ROLE_ID = ${not empty AppUser ? AppUser.userRole.id : 'undefined'};
+    const LOGGED_USER_ID = ${not empty AppUser ? AppUser.id : 'undefined'};
 </script>
 <script src="${pageContext.request.contextPath}/js/search_users_ajax.js"></script>
 </body>

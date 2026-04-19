@@ -1,6 +1,5 @@
 package it.unipd.dei.webapp.servlet.users;
 
-
 import it.unipd.dei.webapp.database.rentals.GetRefundableAmountsByUserDAO;
 import it.unipd.dei.webapp.database.rentals.GetRentalsByUserDAO;
 import it.unipd.dei.webapp.database.authentication.GetProfileByIDDAO;
@@ -14,6 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.Date; // <-- NEW IMPORT
 import java.util.List;
 import java.util.Map;
 
@@ -97,6 +97,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     // fetch the target user's rental history
                     List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), value).access().getOutputParam();
 
+                    // Sort the rentals before sending to JSP
+                    sortRentals(rentals);
+
                     // fetch the refund statuses for the target user's rentals
                     Map<Integer, Double[]> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), value).access().getOutputParam();
 
@@ -120,6 +123,9 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
 
             // fetch personal rental history
             List<Rental> rentals = new GetRentalsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
+
+            // Sort the rentals before sending to JSP
+            sortRentals(rentals);
 
             // fetch personal refund statuses
             Map<Integer, Double[]> refundableAmounts = new GetRefundableAmountsByUserDAO(getConnection(), currentUser.getId()).access().getOutputParam();
@@ -147,5 +153,34 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         doGet(req, res);
+    }
+
+    /**
+     * Helper method to sort a list of rentals.
+     * Sorts first by Active Status (Expiration in the future), then Alphabetically by Movie Title.
+     * * @param rentals The list of rentals to sort.
+     */
+    private void sortRentals(List<Rental> rentals) {
+        if (rentals == null || rentals.isEmpty()) {
+            return;
+        }
+
+        Date now = new Date();
+
+        rentals.sort((a, b) -> {
+            // Sort by Active Status
+            boolean aActive = a.getExpiration() != null && a.getExpiration().after(now);
+            boolean bActive = b.getExpiration() != null && b.getExpiration().after(now);
+
+            if (aActive != bActive) {
+                return aActive ? -1 : 1; // Active comes before Inactive
+            }
+
+            // Sort by Movie Title (Alphabetically A-Z)
+            String aTitle = a.getMovieTitle() != null ? a.getMovieTitle().toLowerCase() : "";
+            String bTitle = b.getMovieTitle() != null ? b.getMovieTitle().toLowerCase() : "";
+
+            return aTitle.compareTo(bTitle);
+        });
     }
 }
