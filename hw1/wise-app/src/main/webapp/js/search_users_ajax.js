@@ -74,6 +74,86 @@ function searchUsers(query) {
 }
 
 /**
+ * Appends admin-specific action buttons to the actions table cell.
+ * Uses guard clauses to exit early if conditions aren't met.
+ */
+function appendAdminActions(tdActions, user) {
+    // Return if the user is NOT an admin
+    if (typeof LOGGED_USER_ROLE_ID === 'undefined' || LOGGED_USER_ROLE_ID !== 2) {
+        return;
+    }
+
+    // Return if this row belongs to the logged-in admin
+    if (typeof LOGGED_USER_ID !== 'undefined' && String(user.id) === String(LOGGED_USER_ID)) {
+        return;
+    }
+
+    // Set Role button
+    const roleLink = document.createElement('a');
+    roleLink.href = CONTEXT_PATH + '/auth/profile/change-role/' + user.id;
+    const roleButton = document.createElement('button');
+    roleButton.type = 'button';
+    roleButton.textContent = 'Set Role';
+    roleLink.appendChild(roleButton);
+    tdActions.appendChild(roleLink);
+
+    // Activate / Deactivate Button
+    const isActive = (user.active === true || String(user.active).toLowerCase() === 'true');
+
+    const toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.textContent = isActive ? 'Deactivate' : 'Activate';
+    toggleButton.style.marginLeft = '5px';
+
+    toggleButton.onclick = function() {
+        // Return if the admin clicks "Cancel" on the confirm dialog
+        if (!confirm('Are you sure you want to ' + (isActive ? 'deactivate' : 'activate') + ' this account?')) {
+            return;
+        }
+
+        // Prepare the form data
+        const params = new URLSearchParams();
+        params.append('id', user.id);
+        params.append('firstName', user.firstName);
+        params.append('lastName', user.lastName);
+        params.append('active', isActive ? 'false' : 'true');
+
+        const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+        const token = getCookie('JWT_TOKEN');
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+
+        // Send the POST request
+        fetch(CONTEXT_PATH + '/auth/profile-update', {
+            method: 'POST',
+            headers: headers,
+            credentials: 'same-origin',
+            body: params.toString()
+        })
+            .then(async function(response) {
+                if (response.url.includes('/login')) {
+                    alert('You are not logged in. Please refresh.');
+                    return;
+                }
+
+                if (response.ok) {
+                    if (!response.redirected && response.url.endsWith('/profile')) {
+                        console.error("Server rejected the update (likely a validation error).");
+                        return;
+                    }
+
+                    console.log("Update successful! Refreshing table...");
+                    searchUsers(document.getElementById('searchInput').value);
+                }
+            })
+            .catch(function(error) {
+                console.error('Error toggling user status:', error);
+            });
+    };
+
+    tdActions.appendChild(toggleButton);
+}
+
+/**
  * Renders the search results in a table.
  *
  * @param {Array} users The list of users to render.
@@ -90,7 +170,32 @@ function renderResults(users) {
         return;
     }
 
-    // Create a table similar to profiles.jsp
+    // Sort the users array
+    users.sort(function(a, b) {
+        // Sort by Active Status (Active users first)
+        const aActive = (a.active === true || String(a.active).toLowerCase() === 'true');
+        const bActive = (b.active === true || String(b.active).toLowerCase() === 'true');
+
+        if (aActive !== bActive) {
+            return aActive ? -1 : 1; // True comes before False
+        }
+
+        // Sort by Role (Admin [2] -> Staff [1] -> Standard [0])
+        const aRoleId = (a.userRole && a.userRole.id !== undefined) ? Number(a.userRole.id) : -1;
+        const bRoleId = (b.userRole && b.userRole.id !== undefined) ? Number(b.userRole.id) : -1;
+
+        if (aRoleId !== bRoleId) {
+            return bRoleId - aRoleId; // Descending order (highest ID first)
+        }
+
+        // Sort by Email (Alphabetically A-Z)
+        const aEmail = a.email ? String(a.email).toLowerCase() : '';
+        const bEmail = b.email ? String(b.email).toLowerCase() : '';
+
+        return aEmail.localeCompare(bEmail);
+    });
+
+    // Create the table
     const table = document.createElement('table');
     table.setAttribute('border', '1');
 
@@ -167,81 +272,11 @@ function renderResults(users) {
         viewLink.appendChild(viewButton);
         tdActions.appendChild(viewLink);
 
-        // Check if logged user is an Admin
-        if (typeof LOGGED_USER_ROLE_ID !== 'undefined' && LOGGED_USER_ROLE_ID === 2) {
+        // Delegate admin button logic to the helper function
+        appendAdminActions(tdActions, user);
 
-            // Set Role button
-            const roleLink = document.createElement('a');
-            roleLink.href = CONTEXT_PATH + '/auth/profile/change-role/' + user.id;
-            const roleButton = document.createElement('button');
-            roleButton.type = 'button';
-            roleButton.textContent = 'Set Role';
-            roleLink.appendChild(roleButton);
-            tdActions.appendChild(roleLink);
-
-            // Activate / Deactivate Button
-            // Safely check if active is true (handles both boolean true and string "true")
-            const isActive = (user.active === true || String(user.active).toLowerCase() === 'true');
-
-            const toggleButton = document.createElement('button');
-            toggleButton.type = 'button';
-            toggleButton.textContent = isActive ? 'Deactivate' : 'Activate';
-            toggleButton.style.marginLeft = '5px';
-
-            toggleButton.onclick = function() {
-                if (confirm('Are you sure you want to ' + (isActive ? 'deactivate' : 'activate') + ' this account?')) {
-
-                    // Prepare the form data to match what the Servlet expects
-                    const params = new URLSearchParams();
-                    params.append('id', user.id);
-                    params.append('firstName', user.firstName);
-                    params.append('lastName', user.lastName);
-                    params.append('active', isActive ? 'false' : 'true');
-
-                    // Prepare headers
-                    const headers = {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    };
-
-                    const token = getCookie('JWT_TOKEN');
-                    if (token) {
-                        headers['Authorization'] = 'Bearer ' + token;
-                    }
-
-                    // Send the POST request in the background
-                    fetch(CONTEXT_PATH + '/auth/profile-update', {
-                        method: 'POST',
-                        headers: headers,
-                        credentials: 'same-origin',
-                        body: params.toString()
-                    })
-                        .then(async function(response) {
-                            if (response.url.includes('/login')) {
-                                alert('You are not logged in. Please refresh.');
-                                return;
-                            }
-
-                            if (response.ok) {
-                                // If the servlet successfully updates the DB, it issues a Redirect (302).
-                                // If it fails validation, it just forwards (200) without redirecting.
-                                if (!response.redirected && response.url.endsWith('/profile')) {
-                                    console.error("Server rejected the update (likely a validation error).");
-                                    return;
-                                }
-
-                                console.log("Update successful! Refreshing table...");
-                                const currentQuery = document.getElementById('searchInput').value;
-                                searchUsers(currentQuery);
-                            }
-                        })
-                        .catch(function(error) {
-                            console.error('Error toggling user status:', error);
-                        });
-                }
-            };
-
-            tdActions.appendChild(toggleButton);
-        }
+        tr.appendChild(tdActions);
+        tbody.appendChild(tr);
 
         tr.appendChild(tdActions);
         tbody.appendChild(tr);

@@ -77,8 +77,17 @@ public class RegisterServlet extends AbstractDatabaseServlet {
         try {
             String email = req.getParameter("email");
             String password = req.getParameter("password");
+            String confirmPassword = req.getParameter("confirmPassword"); // Fetch confirm password
             String firstName = req.getParameter("firstName");
             String lastName = req.getParameter("lastName");
+
+            // Check if passwords match
+            if (password == null || !password.equals(confirmPassword)) {
+                LOGGER.info("Registration failed for email %s: passwords do not match.", email);
+                req.setAttribute("message", new Message("Passwords do not match. Please try again.", "E400", null));
+                req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
+                return;
+            }
 
             if (firstName != null && firstName.trim().isEmpty()) {
                 firstName = null;
@@ -102,11 +111,14 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 if (registerDAO.isDuplicateEmail()) {
                     LOGGER.info("Registration failed: email %s already registered.", email);
                     req.setAttribute("message", new Message("Email already registered. Please login.", "E409", null));
+
                 } else {
                     LOGGER.error("Registration failed for user %s: unknown database error.", email);
                     req.setAttribute("message", new Message("Registration failed. Please try again.", "E500", null));
+
                 }
                 req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
+
             } else {
                 LOGGER.info("User %s successfully registered. Redirecting to home.", email);
                 // send the email to the user as confirmation of its rent
@@ -114,9 +126,11 @@ public class RegisterServlet extends AbstractDatabaseServlet {
 
                 try {
                     JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/auth.jsp");
+
                 } catch (Exception e) {
                     LOGGER.error("Unable to generate JWT after registration for %s.", email, e);
                     res.sendRedirect(req.getContextPath() + "/login");
+
                 }
             }
 
@@ -127,9 +141,11 @@ public class RegisterServlet extends AbstractDatabaseServlet {
 
         } catch (Exception e) {
             throw new RuntimeException(e);
+
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
+
         }
     }
 }
