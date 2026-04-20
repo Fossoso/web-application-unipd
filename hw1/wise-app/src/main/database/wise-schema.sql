@@ -37,6 +37,7 @@ CREATE TABLE Wishlist
 (
     user_id  int,
     movie_id int,
+    added_at timestamp DEFAULT now(),
     PRIMARY KEY (user_id, movie_id)
 );
 

@@ -22,7 +22,8 @@ public final class GetWishlistDAO extends AbstractDAO<List<Movie>> {
             "SELECT m.* " +
                     "FROM movie_with_rating AS m " +
                     "INNER JOIN Wishlist AS w ON m.movie_id = w.movie_id " +
-                    "WHERE w.user_id = ? AND m.is_active = true";
+                    "WHERE w.user_id = ? AND m.is_active = true " +
+                    "ORDER BY w.added_at DESC";
 
     /**
      * The unique identifier of the user.
