@@ -35,4 +35,17 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \noindent Our Servlets are organized as follows:
 \begin{itemize}
     \item \textbf{REST-related Servlets}: The \texttt{Route} class binds an HTTP method and a URI to a REST resource. This class is used by the \texttt{RestDispatcherServlet} class to register all routes. By using regular expressions and Java reflection, the dispatcher can dynamically forward requests to the proper REST resource, without hardcoding anything in the overridden service method.
+    \item \textbf{HomeServlet}: This class gets a list of trending movies to display on the welcome page of our application, visible to non-logged-in users. It overrides the doGet method and uses \texttt{GetTrendingMoviesDAO} to perform this operation. The list is conceived as a top 10, taking into account release year and numer of "likes".
+    \item \textbf{CatalogServlet}: This class retrieves a list of categories (or collections) to make it easier to browse movies. It overrides the doGet method and uses \texttt{GetCategoriesWithMoviesDAO} to perform this operation. Each category contains a list of movies, which represents a preview that can then be expanded to view all the movies in the collection.
+    \item \textbf{WishlistServlet}: This class retrieves all the movies in the user's wishlist, sorted by most recently added. It overrides the doGet method and uses \texttt{GetWishlistDAO} to perform this operation.
+    \item \textbf{SearchServlet}: This class, inside the overridden doGet method, simply forwards to the request to the search.jsp page.
+    \item \textbf{Movie Servlets}: TO-DO
+\end{itemize}
+
+\subsubsection{Resources Classes Diagram}
+
+\textbf{Resources} are our domain classes.
+
+\begin{itemize}
+    \item \textbf{Movie, MovieDetails and AppUser}: To help us construct these complex objects, we decided to use the Builder pattern.
 \end{itemize}
