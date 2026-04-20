@@ -1,7 +1,9 @@
 package it.unipd.dei.webapp.servlet.category;
 
 import it.unipd.dei.webapp.database.category.GetAllCategoriesWithStatusDAO;
+import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Category;
+import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Selectable;
@@ -30,11 +32,20 @@ public class StaffCategoriesWithStatusServlet extends AbstractDatabaseServlet {
         try {
             movieId = Integer.parseInt(req.getParameter("id"));
 
+            // Database Access: Fetch the movie
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+
+            if (movie == null) {
+                LOGGER.warn("Unable to fetch categories for movie %d.", movieId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
+                return;
+            }
+
             // Database Access: Fetch the categories
             List<Selectable<Category>> categories = new GetAllCategoriesWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
             // Success: set attributes and forward to the view
-            req.setAttribute("movieId", movieId);
+            req.setAttribute("movie", movie);
             req.setAttribute("categories", categories);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-categories-to-movie.jsp").forward(req, res);
 

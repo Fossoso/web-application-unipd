@@ -1,7 +1,9 @@
 package it.unipd.dei.webapp.servlet.language;
 
 import it.unipd.dei.webapp.database.language.GetAllSubtitlesWithStatusDAO;
+import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Language;
+import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Selectable;
@@ -41,11 +43,20 @@ public class StaffSubtitlesWithStatusServlet extends AbstractDatabaseServlet {
             // Retrieve the movie ID from the query string
             movieId = Integer.parseInt(req.getParameter("id"));
 
+            // Database Access: Fetch the movie
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+
+            if (movie == null) {
+                LOGGER.warn("Unable to fetch subtitle languages for movie %d.", movieId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
+                return;
+            }
+
             // Fetch all subtitles (as Language objects) and check if they are linked to this movie
             List<Selectable<Language>> subtitles = new GetAllSubtitlesWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
             // Set attributes and forward to the corresponding JSP view
-            req.setAttribute("movieId", movieId);
+            req.setAttribute("movie", movie);
             req.setAttribute("subtitles", subtitles);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-subtitles-to-movie.jsp").forward(req, res);
 

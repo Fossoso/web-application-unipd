@@ -67,7 +67,7 @@
         <p>
             <label for="trailer">Trailer (YouTube ID ONLY, e.g., dQw4w9WgXcQ):</label><br/>
             <input type="text" id="trailer" name="trailer" value="<c:out value='${movie.trailer}'/>"
-                   pattern="[a-zA-Z0-9_-]{11}" title="Please enter exactly the 11-character YouTube ID." required>
+                   pattern="[a-zA-Z0-9_\-]{11}" title="Please enter exactly the 11-character YouTube ID." required>
         </p>
 
         <p>

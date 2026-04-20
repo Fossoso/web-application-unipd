@@ -1,7 +1,9 @@
 package it.unipd.dei.webapp.servlet.genre;
 
 import it.unipd.dei.webapp.database.genre.GetAllGenresWithStatusDAO;
+import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Genre;
+import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Selectable;
@@ -30,11 +32,20 @@ public class StaffGenresWithStatusServlet extends AbstractDatabaseServlet {
         try {
             movieId = Integer.parseInt(req.getParameter("id"));
 
+            // Database Access: Fetch the movie
+            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+
+            if (movie == null) {
+                LOGGER.warn("Unable to fetch genres for movie %d.", movieId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
+                return;
+            }
+
             // Database Access: Fetch the genres
             List<Selectable<Genre>> genres = new GetAllGenresWithStatusDAO(getConnection(), movieId).access().getOutputParam();
 
             // Success: set attributes and forward to the view
-            req.setAttribute("movieId", movieId);
+            req.setAttribute("movie", movie);
             req.setAttribute("genres", genres);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-genres-to-movie.jsp").forward(req, res);
 

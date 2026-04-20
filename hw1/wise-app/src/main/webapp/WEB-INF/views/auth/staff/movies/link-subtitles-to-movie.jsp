@@ -11,7 +11,7 @@
 
 <main>
     <c:import url="../../../include/header.jsp"/>
-    <h2>Link Subtitles to Movie</h2>
+    <h2>Link Subtitles to <c:out value="${movie.title}"/> (<c:out value="${movie.releaseYear}"/>)</h2>
 
     <c:if test="${not empty message}">
         <div role="alert" style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
@@ -24,7 +24,7 @@
             <p>No subtitle languages found.</p>
         </c:when>
         <c:otherwise>
-            <table border="1" id="entity-table" data-movie-id="${movieId}" data-entity-type="subtitle">
+            <table border="1" id="entity-table" data-movie-id="${movie.id}" data-entity-type="subtitle">
                 <thead>
                 <tr>
                     <th>ID</th>

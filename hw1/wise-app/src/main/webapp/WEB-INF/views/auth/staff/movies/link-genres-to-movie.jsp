@@ -11,7 +11,7 @@
 
 <main>
     <c:import url="../../../include/header.jsp"/>
-    <h2>Link Genres to Movie</h2>
+    <h2>Link Genres to <c:out value="${movie.title}"/> (<c:out value="${movie.releaseYear}"/>)</h2>
 
     <c:if test="${not empty message}">
         <div role="alert"
@@ -25,7 +25,7 @@
             <p>No genres found.</p>
         </c:when>
         <c:otherwise>
-            <table border="1" id="entity-table" data-movie-id="${movieId}" data-entity-type="genre">
+            <table border="1" id="entity-table" data-movie-id="${movie.id}" data-entity-type="genre">
                 <thead>
                 <tr>
                     <th>ID</th>
