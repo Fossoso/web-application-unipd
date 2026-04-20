@@ -93,3 +93,64 @@ A \"Load More\" button at the bottom allows for pagination, fetching the next se
 %\includegraphics[width=\textwidth]{images/mockups/[M][U]manage_movies}
 
 %Accessible strictly to staff and administrators via the Dashboard.
+
+
+
+\subsection{Register page}
+\includegraphics[width=\textwidth]{images/mockups/[U]register}
+The registration page is designed to allow new users to create an account on the platform.
+During the registration process, entering a first name and last name is optional; users may choose to provide this information at a later stage.
+It is not possible to register the same user more than once using the same password.
+Upon successful completion of the registration, a welcome email will be automatically sent to the user, and the user will be redirected to the welcome page.
+By default, each newly created account is assigned the role of Standard User.
+Users can also navigate to the login page by clicking the text button displayed below the registration form.
+
+\subsection{Welcome page}
+\includegraphics[width=\textwidth]{images/mockups/[U]login_auth}
+The welcome page, displayed after a successful registration, provides a summary of the newly created user profile.
+To proceed to the platform’s movie catalog, users are required to click the Watch button.
+By clicking the Logout button, the user will be disconnected from their account.
+
+\subsection{Login page}
+\includegraphics[width=\textwidth]{images/mockups/[U]login}
+The login page allows users to access the platform by entering the email address and password used during registration.
+After clicking the Login button, users with valid credentials will be redirected to the /profile page of their account.
+If a user has forgotten their account password, they can navigate to the password recovery page by clicking the link displayed below the login button.
+If the user does not yet have an account, they can access the registration page by clicking the second link available below the Login button.
+
+\subsection{Password recovery page}
+\includegraphics[width=\textwidth]{images/mockups/[U]magic_link}
+The password recovery page allows users to regain access to their account by entering the email address used during registration and clicking the Ask for a link button.
+A magic link will be sent to the registered email address; by clicking this link, users can access their account on the platform.
+The link sent via email has a limited validity period. If the user waits too long before clicking it, the link will expire and a new password recovery request will be required.
+Alternatively, if the user remembers their login credentials, they can return to the login page by clicking the link displayed below the button.
+
+\subsection{Profile page}
+\includegraphics[width=\textwidth]{images/mockups/[U]profile}
+The user profile page provides an overview of the account information and related activities.
+By scrolling the page, users will first find a section displaying their profile details.
+In this section, by clicking the Edit Profile button, users can modify their first and last name.
+To apply the changes, the Save Change button must be pressed; alternatively, the operation can be canceled by clicking Cancel.
+The second section contains a table displaying the user’s rental history.
+The table columns include:
+\begin {enumerate}
+    \item ID: rental identifier
+    \item Movie: title of the rented movie
+    \item Checkout: payment date
+    \item Amount: price paid for the rental
+    \item Expiration: rental expiration date
+    \item Refunded: indicates whether a refund has been issued, with values true or false)
+    \item Watch. The Watch column includes a button that redirects the user to the movie playback page; this button is visible only if the rental has not yet expired.
+\end{enumerate}
+The following section provides instructions on how to request a movie refund through the platform.
+In the final section, users can change their account password.
+By clicking the Change Password button, the input fields are enabled; to save the new password, users must click Update Password, or alternatively select Cancel to discard the changes.
+
+\subsection{Profiles page}
+\includegraphics[width=\textwidth]{images/mockups/[U]manage_users}
+The /profiles page is accessible only to users with the Staff or Admin role.
+This page displays a table containing all users registered on the platform.
+By clicking the View Profile button, it is possible to access an individual user’s profile to view detailed information about their rental history.
+The Set Role button is visible only when logged in with an account that has the Admin role.
+Through this button, administrators can modify user roles by assigning them as User, Staff, or Admin.
+Additionally, a search box located above the table allows users to search for registered accounts using email address, first name, or last name.
