@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.regex.Pattern;
 
-import it.unipd.dei.webapp.database.worker.GetWorkerByNameSurnameDAO;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
@@ -77,20 +76,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            // 1. Check if the worker already exists using the provided DAO
-            Worker existingWorker = new GetWorkerByNameSurnameDAO(getConnection(), name, surname).access().getOutputParam();
-
-            if (existingWorker != null) {
-                // The worker is already in the database
-                m = new Message(String.format("Cannot create the worker: %s %s already exists", name, surname), "E300", null);
-                LOGGER.warn("Attempted to add an already existing worker: %s %s", name, surname);
-
-                req.setAttribute("message", m);
-                req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
-                return; // Stop execution here
-            }
-
-            // 2. If the worker does not exist, proceed with the insertion
+            // Attempt database insertion. Will throw SQLException state if already exists.
             worker = new CreateWorkerDAO(getConnection(), worker).access().getOutputParam();
 
             if (worker == null) {

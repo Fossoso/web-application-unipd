@@ -6,7 +6,6 @@ import java.sql.SQLException;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-import it.unipd.dei.webapp.database.worker.CheckWorkerCreditsDAO;
 import it.unipd.dei.webapp.database.worker.DeleteWorkerDAO;
 import it.unipd.dei.webapp.database.worker.SearchWorkerByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
@@ -45,16 +44,6 @@ public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            // Check if the worker can actually be deleted before even showing the confirmation
-            boolean hasCredits = new CheckWorkerCreditsDAO(getConnection(), workerId).access().getOutputParam();
-
-            if (hasCredits) {
-                // If they have credits, redirect back immediately with an explanatory error
-                String encodedMsg = java.net.URLEncoder.encode("Cannot delete " + worker.getName() + " " + worker.getSurname() + ": they are currently credited in one or more movies.", "UTF-8");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=" + encodedMsg);
-                return;
-            }
-
             req.setAttribute("worker", worker);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/delete-worker.jsp").forward(req, res);
 
@@ -82,16 +71,6 @@ public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {
 
             LogContext.setResource("Worker ID: " + workerId);
 
-            // Double-check referential integrity on POST just in case state changed between GET and POST
-            boolean hasCredits = new CheckWorkerCreditsDAO(getConnection(), workerId).access().getOutputParam();
-
-            if (hasCredits) {
-                LOGGER.warn("Attempted to delete worker ID %d, but they have active credits.", workerId);
-                String encodedMsg = java.net.URLEncoder.encode("Cannot delete worker: they are currently credited in one or more movies.", "UTF-8");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=" + encodedMsg);
-                return;
-            }
-
             // Perform the deletion
             Worker deletedWorker = new DeleteWorkerDAO(getConnection(), workerId).access().getOutputParam();
 
@@ -106,7 +85,7 @@ public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {
             LOGGER.error("Invalid ID format during deletion attempt", ex);
             res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Invalid+ID");
         } catch (SQLException ex) {
-            // "23503" = Foreign Key Violation (Fallback if the explicit check fails due to race conditions)
+            // "23503" = Foreign Key Violation
             if ("23503".equals(ex.getSQLState())) {
                 LOGGER.error(new StringFormattedMessage("Foreign key violation: cannot delete worker ID %s", idParam), ex);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Cannot+delete+worker+assigned+to+movies");

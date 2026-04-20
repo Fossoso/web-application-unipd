@@ -8,7 +8,6 @@ import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.worker.SearchWorkerByIdDAO;
-import it.unipd.dei.webapp.database.worker.GetWorkerByNameSurnameDAO;
 import it.unipd.dei.webapp.database.worker.UpdateWorkerDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.LogContext;
@@ -104,21 +103,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            // 1. Check for duplicates: does another worker already have this name/surname?
-            Worker existingWorker = new GetWorkerByNameSurnameDAO(getConnection(), name, surname).access().getOutputParam();
-
-            // Collision check: if a worker is found AND their ID is different from the one we are editing
-            if (existingWorker != null && existingWorker.getId() != workerId) {
-                m = new Message(String.format("Cannot update: the worker %s %s already exists.", name, surname), "E300", null);
-                LOGGER.warn("Attempted to rename worker ID %d to an existing worker name: %s %s", workerId, name, surname);
-
-                req.setAttribute("message", m);
-                req.setAttribute("worker", worker); // Preserve user input
-                req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/edit-worker.jsp").forward(req, res);
-                return;
-            }
-
-            // 2. Proceed with the update
+            // Attempt update. Throws SQL 23505 if already exists.
             worker = new UpdateWorkerDAO(getConnection(), worker).access().getOutputParam();
 
             if (worker == null) {

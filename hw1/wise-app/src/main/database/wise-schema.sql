@@ -142,7 +142,8 @@ CREATE TABLE Worker
 (
     worker_id SERIAL PRIMARY KEY,
     name      VARCHAR(50) NOT NULL,
-    surname   VARCHAR(50) NOT NULL
+    surname   VARCHAR(50) NOT NULL,
+    CONSTRAINT worker_name_surname_unique UNIQUE (name, surname)
 );
 
 CREATE TABLE MovieRole
