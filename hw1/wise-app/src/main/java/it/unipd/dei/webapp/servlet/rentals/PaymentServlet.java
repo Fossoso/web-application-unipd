@@ -1,5 +1,6 @@
 package it.unipd.dei.webapp.servlet.rentals;
 
+import it.unipd.dei.webapp.database.rentals.GetActiveRentalsByUserAndMovieIdDAO;
 import it.unipd.dei.webapp.database.rentals.InsertRentDAO;
 import it.unipd.dei.webapp.database.rentals.InsertRentExpirationDAO;
 import it.unipd.dei.webapp.database.SearchMovieByIdDAO;
@@ -8,6 +9,7 @@ import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Movie;
+import it.unipd.dei.webapp.resource.rentals.Rental;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.EmailSender;
 import jakarta.servlet.ServletException;
@@ -50,6 +52,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final String movieIdStr = req.getParameter("movieId");
             final String daysStr = req.getParameter("days");
 
+
             if (movieIdStr == null || daysStr == null || movieIdStr.isBlank() || daysStr.isBlank()) {
                 LOGGER.error("Invalid payment request: missing movieId or days.");
                 req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E400", null));
@@ -59,6 +62,13 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
             final int movieId = Integer.parseInt(movieIdStr);
             final int days = Integer.parseInt(daysStr);
+            final Rental previous_rental = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), loggedUser.getId(), movieId).access().getOutputParam();
+            LOGGER.info("Previous rental for user {} and movie {}: {}", loggedUser.getId(), movieId, previous_rental);
+
+            if (previous_rental != null) {
+                res.sendRedirect(req.getContextPath() + "/auth/watch/" + movieId);
+                return;
+            }
 
             // fetch the movie to get the actual base price
             final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
@@ -121,6 +131,14 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final int movieId = Integer.parseInt(req.getParameter("movieId"));
             final int days = Integer.parseInt(req.getParameter("days"));
 
+            final Rental previous_rental = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), userId, movieId).access().getOutputParam();
+            LOGGER.info("Previous rental for user {} and movie {}: {}", userId, movieId, previous_rental);
+
+            if (previous_rental != null) {
+                res.sendRedirect(req.getContextPath() + "/auth/watch/" + movieId);
+                return;
+            }
+
             // compute the real total price server-side (avoid security issues)
             final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
             final double serverCalculatedTotal = movie.getBasePriceEur() * days;
@@ -130,8 +148,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             new InsertRentExpirationDAO(getConnection(), rentId, days).access().getOutputParam();
             new InsertTransactionDAO(getConnection(), rentId, serverCalculatedTotal, "rent").access();
 
-            LOGGER.info("Payment processed successfully for user %d and movie %d (%d days, total: %.2f EUR).",
-                    userId, movieId, days, serverCalculatedTotal);
+            LOGGER.info("Payment processed successfully for user %d and movie %d (%d days, total: %.2f EUR).", userId, movieId, days, serverCalculatedTotal);
 
             // send the email to the user as confirmation of its rent
             EmailSender.sendEmail(loggedUser.getEmail(), "New rental in WISE!", "Thank for your new rent!");
