@@ -4,7 +4,7 @@
 
 \subsubsection{Movie soft deletion}
 
-The inclusion of the \texttt{is\_active} attribute is a design choice intended to implement a \"soft deletion\" mechanism,
+The inclusion of the \texttt{is\_active} attribute is a design choice intended to implement a soft deletion mechanism,
 instead of physically removing records from the database.
 This approach is intended mainly to preserve historical consistency: if a movie were permanently deleted,
 the system would lose the foreign key references required to maintain accurate records of past \texttt{Rent} instances
@@ -12,3 +12,7 @@ and \texttt{Transactions}.
 
 Furthermore, deactivation allows the staff to temporarily hide a title due to licensing or maintenance issues
 and restore it instantly without re-entering complex metadata, such as cast credits or genre associations.
+
+\subsubsection{Extensions-Transactions mechanism}
+Instead of maintaining a single record/value for the due date and the amount paid, we opted to model two one-to-many
+relationships to preserve the temporal evolution of the rental. In case of refund, the amount of the transaction is negative.

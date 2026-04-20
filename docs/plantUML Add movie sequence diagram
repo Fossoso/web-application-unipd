@@ -1,0 +1,211 @@
+@startuml
+autonumber
+actor Client
+
+box "Filters & Security" #LightCyan
+participant AuthFilter
+participant JWTUtils
+participant RoleBuilder
+participant UserBuilder
+participant StaffFilter
+end box
+
+box "Servlets & Utilities" #LightGreen
+participant StaffSaveMovieServlet
+participant LogContext
+participant NameFormatter
+participant ImageHelper
+end box
+
+box "Models & Builders" #LightYellow
+participant AgeRating
+participant MovieBuilder
+participant Movie
+end box
+
+box "Database Layer" #LightPink
+participant AbstractDatabaseServlet
+participant CreateMovieDAO
+participant AbstractDAO
+participant MovieFactory
+database PostgreSQL
+end box
+
+== Authentication (AuthFilter) ==
+Client -> AuthFilter: POST /auth/staff/movies (multipart/form-data)
+activate AuthFilter
+
+AuthFilter -> JWTUtils: getUserFromCookies(req)
+activate JWTUtils
+JWTUtils -> JWTUtils: validateToken(cookieValue)
+activate JWTUtils
+
+JWTUtils -> RoleBuilder: new RoleBuilder().id().description().build()
+activate RoleBuilder
+RoleBuilder --> JWTUtils: UserRole
+deactivate RoleBuilder
+
+JWTUtils -> UserBuilder: new UserBuilder().id().email().role().build()
+activate UserBuilder
+UserBuilder --> JWTUtils: AppUser
+deactivate UserBuilder
+
+JWTUtils --> JWTUtils: AppUser
+deactivate JWTUtils
+JWTUtils --> AuthFilter: AppUser
+deactivate JWTUtils
+
+AuthFilter -> AuthFilter: req.setAttribute("AppUser", loggedUser)
+
+== Authorization (StaffFilter) ==
+AuthFilter -> StaffFilter: doFilter(request, response)
+activate StaffFilter
+StaffFilter -> StaffFilter: loggedUser.getUserRole().getId() >= 1
+
+== Request Initialization ==
+StaffFilter -> StaffSaveMovieServlet: doPost(req, res)
+activate StaffSaveMovieServlet
+
+StaffSaveMovieServlet -> LogContext: setIPAddress(req.getRemoteAddr())
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+StaffSaveMovieServlet -> LogContext: setAction(Actions.CREATE_MOVIE)
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+== Input Parsing & Object Building ==
+StaffSaveMovieServlet -> StaffSaveMovieServlet: buildMovieFromRequest(req, null, null)
+activate StaffSaveMovieServlet
+
+StaffSaveMovieServlet -> NameFormatter: formatName(req.getParameter("title"))
+activate NameFormatter
+NameFormatter --> StaffSaveMovieServlet: formattedTitle
+deactivate NameFormatter
+
+StaffSaveMovieServlet -> AgeRating: new AgeRating(ratingId)
+activate AgeRating
+AgeRating --> StaffSaveMovieServlet: AgeRating
+deactivate AgeRating
+
+StaffSaveMovieServlet -> MovieBuilder: Movie.builder().withId(null).withTitle(formattedTitle)...build()
+activate MovieBuilder
+MovieBuilder -> Movie: new Movie(builder)
+activate Movie
+Movie --> MovieBuilder: Movie
+deactivate Movie
+MovieBuilder --> StaffSaveMovieServlet: Movie
+deactivate MovieBuilder
+
+StaffSaveMovieServlet --> StaffSaveMovieServlet: Movie
+deactivate StaffSaveMovieServlet
+
+StaffSaveMovieServlet -> LogContext: setResource(movie.getTitle())
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+StaffSaveMovieServlet -> StaffSaveMovieServlet: validateInput(movie)
+
+== Poster Upload & Validation ==
+StaffSaveMovieServlet -> StaffSaveMovieServlet: req.getPart("posterPic")
+StaffSaveMovieServlet -> ImageHelper: validatePoster(filePart)
+activate ImageHelper
+ImageHelper --> StaffSaveMovieServlet: null (Valid)
+deactivate ImageHelper
+
+StaffSaveMovieServlet -> ImageHelper: savePoster(filePart)
+activate ImageHelper
+ImageHelper --> StaffSaveMovieServlet: newPosterPath (UUID.ext)
+deactivate ImageHelper
+
+StaffSaveMovieServlet -> MovieBuilder: Movie.builder().withId()...withPosterPic(newPosterPath).build()
+activate MovieBuilder
+MovieBuilder -> Movie: new Movie(builder)
+activate Movie
+Movie --> MovieBuilder: Movie (Updated)
+deactivate Movie
+MovieBuilder --> StaffSaveMovieServlet: Movie (Updated)
+deactivate MovieBuilder
+
+== Database Execution ==
+StaffSaveMovieServlet -> AbstractDatabaseServlet: getConnection()
+activate AbstractDatabaseServlet
+AbstractDatabaseServlet --> StaffSaveMovieServlet: Connection (con)
+deactivate AbstractDatabaseServlet
+
+StaffSaveMovieServlet -> CreateMovieDAO: new CreateMovieDAO(con, movie)
+activate CreateMovieDAO
+CreateMovieDAO --> StaffSaveMovieServlet: CreateMovieDAO
+deactivate CreateMovieDAO
+
+StaffSaveMovieServlet -> AbstractDAO: access()
+activate AbstractDAO
+
+AbstractDAO -> AbstractDAO: hasBeenAccessed.compareAndSet(false, true)
+
+AbstractDAO -> CreateMovieDAO: doAccess()
+activate CreateMovieDAO
+
+CreateMovieDAO -> PostgreSQL: executeQuery(INSERT INTO Movie ... RETURNING)
+activate PostgreSQL
+PostgreSQL --> CreateMovieDAO: ResultSet (rs)
+deactivate PostgreSQL
+
+CreateMovieDAO -> MovieFactory: fromDBRow(rs)
+activate MovieFactory
+
+MovieFactory -> AgeRating: new AgeRating(id, name, desc, age)
+activate AgeRating
+AgeRating --> MovieFactory: AgeRating
+deactivate AgeRating
+
+MovieFactory -> MovieBuilder: Movie.builder().withId().withAgeRating()...build()
+activate MovieBuilder
+MovieBuilder -> Movie: new Movie(builder)
+activate Movie
+Movie --> MovieBuilder: Movie (Inserted)
+deactivate Movie
+MovieBuilder --> MovieFactory: Movie (Inserted)
+deactivate MovieBuilder
+
+MovieFactory --> CreateMovieDAO: Movie (Inserted)
+deactivate MovieFactory
+
+CreateMovieDAO -> CreateMovieDAO: outputParam = returningMovie
+CreateMovieDAO --> AbstractDAO
+deactivate CreateMovieDAO
+
+AbstractDAO -> AbstractDAO: closeConnection()
+AbstractDAO --> StaffSaveMovieServlet: this (CreateMovieDAO)
+deactivate AbstractDAO
+
+StaffSaveMovieServlet -> AbstractDAO: getOutputParam()
+activate AbstractDAO
+AbstractDAO --> StaffSaveMovieServlet: Movie (Inserted)
+deactivate AbstractDAO
+
+== Response & Cleanup ==
+StaffSaveMovieServlet -> Client: res.sendRedirect("/auth/staff/movies?success=true")
+
+StaffSaveMovieServlet -> LogContext: removeIPAddress()
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+StaffSaveMovieServlet -> LogContext: removeAction()
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+StaffSaveMovieServlet -> LogContext: removeResource()
+activate LogContext
+LogContext --> StaffSaveMovieServlet
+deactivate LogContext
+
+deactivate StaffSaveMovieServlet
+deactivate StaffFilter
+deactivate AuthFilter
+@enduml

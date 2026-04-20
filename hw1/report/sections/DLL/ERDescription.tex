@@ -1,6 +1,6 @@
 %! Date = 28/03/2026
 
-\subsection{Entity-Relationship (ER) Schema}
+\subsection{Entity-Relationship (ER) Schema Description}
 
 \subsubsection*{Entity}
 The ER schema contains the following entities:
@@ -103,7 +103,11 @@ This entity has a 1-N relationship with \texttt{User}, meaning that each role ca
 
 The \texttt{MagicLink} entity represents temporary authentication links used for login or verification purposes. The attributes include:
 \begin{itemize}
-  \item TODO TODO TODO(implicit identifier, typically a token or id)
+  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{user\_id} (type: \texttt{SERIAL}) a foreign key referencing \texttt{AppUser}
+  \item \texttt{token}, which serves as the random unique identifier for authentication (type: \texttt{SERIAL})
+  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the magic link was created
+  \item \texttt{exp} (type: \texttt{DATETIME}), indicating when the magic link will expire
 \end{itemize}
 
 It participates in two relationships with the \texttt{User} entity:
@@ -122,7 +126,7 @@ The \texttt{Rent} entity represents the rental of a movie by a user. It acts as 
   \item \texttt{user} (type: \texttt{INT}), a foreign key referencing \texttt{User}
   \item \texttt{movie} (type: \texttt{INT}), a foreign key referencing \texttt{Movie}
   \item \texttt{checkout} (type: \texttt{DATETIME}), representing when the rental started
-  \item \texttt{is_active} (type: \texttt{BOOLEAN}), indicating whether the rental is currently active
+  \item \texttt{is\_active} (type: \texttt{BOOLEAN}), indicating whether the rental is currently active
 \end{itemize}
 
 The relationships are defined as:
@@ -151,7 +155,7 @@ The \texttt{Transactions} entity represents financial operations related to a re
 \begin{itemize}
   \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
   \item \texttt{rent} (type: \texttt{INT}), a foreign key referencing \texttt{Rent}
-  \item \texttt{amount} (type: \texttt{REAL}), representing the transaction amount
+  \item \texttt{amount} (type: \texttt{REAL}), representing the transaction amount. This is negative for refund transactions.
   \item \texttt{type} (type: \texttt{ENUM}), representing the type of transaction (e.g., payment, refund)
   \item \texttt{created} (type: \texttt{DATETIME}), indicating when the transaction occurred
 \end{itemize}

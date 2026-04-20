@@ -1,0 +1,161 @@
+@startuml
+autonumber
+actor Client
+
+box "Filters & Security" #LightCyan
+participant AuthFilter
+participant JWTUtils
+participant RoleBuilder
+participant UserBuilder
+end box
+
+box "Servlets & Controllers" #LightGreen
+participant MovieCatalogServlet
+participant LogContext
+end box
+
+box "Models & Resources" #LightYellow
+participant Category
+participant MovieFactory
+participant CategoryWithMovies
+participant Message
+end box
+
+box "Database Layer" #LightPink
+participant AbstractDatabaseServlet
+participant GetCategoriesWithMoviesDAO
+participant AbstractDAO
+database PostgreSQL
+end box
+
+== Authentication (AuthFilter) ==
+Client -> AuthFilter: GET /catalog
+activate AuthFilter
+
+AuthFilter -> JWTUtils: getUserFromCookies(req)
+activate JWTUtils
+JWTUtils -> JWTUtils: validateToken(cookieValue)
+activate JWTUtils
+
+JWTUtils -> RoleBuilder: new RoleBuilder().id().description().build()
+activate RoleBuilder
+RoleBuilder --> JWTUtils: UserRole
+deactivate RoleBuilder
+
+JWTUtils -> UserBuilder: new UserBuilder().id().email().role().build()
+activate UserBuilder
+UserBuilder --> JWTUtils: AppUser
+deactivate UserBuilder
+
+JWTUtils --> JWTUtils: AppUser
+deactivate JWTUtils
+JWTUtils --> AuthFilter: AppUser
+deactivate JWTUtils
+
+AuthFilter -> AuthFilter: req.setAttribute("AppUser", loggedUser)
+
+== Request Initialization ==
+AuthFilter -> MovieCatalogServlet: doFilter(request, response)
+activate MovieCatalogServlet
+
+MovieCatalogServlet -> LogContext: setIPAddress(req.getRemoteAddr())
+activate LogContext
+LogContext --> MovieCatalogServlet
+deactivate LogContext
+
+MovieCatalogServlet -> LogContext: setAction(Actions.GET_MOVIE_CATALOG)
+activate LogContext
+LogContext --> MovieCatalogServlet
+deactivate LogContext
+
+== Database Execution ==
+MovieCatalogServlet -> AbstractDatabaseServlet: getConnection()
+activate AbstractDatabaseServlet
+AbstractDatabaseServlet --> MovieCatalogServlet: Connection (con)
+deactivate AbstractDatabaseServlet
+
+MovieCatalogServlet -> GetCategoriesWithMoviesDAO: new GetCategoriesWithMoviesDAO(con, 20, 30)
+activate GetCategoriesWithMoviesDAO
+GetCategoriesWithMoviesDAO --> MovieCatalogServlet: GetCategoriesWithMoviesDAO
+deactivate GetCategoriesWithMoviesDAO
+
+MovieCatalogServlet -> AbstractDAO: access()
+activate AbstractDAO
+
+AbstractDAO -> AbstractDAO: hasBeenAccessed.compareAndSet(false, true)
+
+AbstractDAO -> GetCategoriesWithMoviesDAO: doAccess()
+activate GetCategoriesWithMoviesDAO
+
+GetCategoriesWithMoviesDAO -> PostgreSQL: executeQuery(STATEMENT_CATEGORIES)
+activate PostgreSQL
+PostgreSQL --> GetCategoriesWithMoviesDAO: ResultSet (Categories)
+deactivate PostgreSQL
+
+loop while rs.next()
+    GetCategoriesWithMoviesDAO -> Category: new Category(category_id, name, description, is_active)
+    activate Category
+    Category --> GetCategoriesWithMoviesDAO: Category
+    deactivate Category
+
+    GetCategoriesWithMoviesDAO -> GetCategoriesWithMoviesDAO: getMovies(category)
+    activate GetCategoriesWithMoviesDAO
+
+    GetCategoriesWithMoviesDAO -> PostgreSQL: executeQuery(STATEMENT_MOVIES)
+    activate PostgreSQL
+    PostgreSQL --> GetCategoriesWithMoviesDAO: ResultSet (Movies)
+    deactivate PostgreSQL
+
+    loop while rs.next()
+        GetCategoriesWithMoviesDAO -> MovieFactory: fromDBRow(rs)
+        activate MovieFactory
+        MovieFactory --> GetCategoriesWithMoviesDAO: Movie
+        deactivate MovieFactory
+    end
+
+    GetCategoriesWithMoviesDAO --> GetCategoriesWithMoviesDAO: List<Movie>
+    deactivate GetCategoriesWithMoviesDAO
+
+    GetCategoriesWithMoviesDAO -> CategoryWithMovies: new CategoryWithMovies(category, movies)
+    activate CategoryWithMovies
+    CategoryWithMovies --> GetCategoriesWithMoviesDAO: CategoryWithMovies
+    deactivate CategoryWithMovies
+end
+
+GetCategoriesWithMoviesDAO -> GetCategoriesWithMoviesDAO: outputParam = collections
+GetCategoriesWithMoviesDAO --> AbstractDAO
+deactivate GetCategoriesWithMoviesDAO
+
+AbstractDAO -> AbstractDAO: closeConnection()
+AbstractDAO --> MovieCatalogServlet: this (GetCategoriesWithMoviesDAO)
+deactivate AbstractDAO
+
+MovieCatalogServlet -> AbstractDAO: getOutputParam()
+activate AbstractDAO
+AbstractDAO --> MovieCatalogServlet: List<CategoryWithMovies> (collections)
+deactivate AbstractDAO
+
+== Response & Cleanup ==
+MovieCatalogServlet -> Message: new Message("Movie catalog successfully retrieved.")
+activate Message
+Message --> MovieCatalogServlet: Message (m)
+deactivate Message
+
+MovieCatalogServlet -> MovieCatalogServlet: req.setAttribute("collections", collections)
+MovieCatalogServlet -> MovieCatalogServlet: req.setAttribute("message", m)
+
+MovieCatalogServlet -> Client: req.getRequestDispatcher("/WEB-INF/views/movie-catalog-result.jsp").forward(req, res)
+
+MovieCatalogServlet -> LogContext: removeIPAddress()
+activate LogContext
+LogContext --> MovieCatalogServlet
+deactivate LogContext
+
+MovieCatalogServlet -> LogContext: removeAction()
+activate LogContext
+LogContext --> MovieCatalogServlet
+deactivate LogContext
+
+deactivate MovieCatalogServlet
+deactivate AuthFilter
+@enduml
