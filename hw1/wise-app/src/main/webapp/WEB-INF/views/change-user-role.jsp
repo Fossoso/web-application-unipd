@@ -34,7 +34,7 @@
         <br><br>
 
         <button type="submit">Update Role</button>
-        <a href="<c:url value="/auth/profiles"/>">
+        <a href="<c:url value="/auth/staff/profiles"/>">
             <button type="button">Cancel</button>
         </a>
     </form>
