@@ -5,31 +5,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <c:import url="include/head.jsp"/>
     <title>WISE - Login</title>
 </head>
 <body>
-
-<main>
+<header style="display: flex; justify-content: space-around; align-items: center; padding: 8px;">
+    <img src='<c:url value="/assets/logo.svg"/>' width="150" alt="logo Wise app"/>
+</header>
+<main style="display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem;">
     <h2>Login</h2>
 
-    <form action="<c:url value="/login"/>" method="post">
-        <div>
+    <form action="<c:url value="/login"/>" method="post" style="
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 400px;
+">
+
+        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required autocomplete="email"/>
+            <input type="email" id="email" name="email" required autocomplete="email"
+                   style="padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;"/>
         </div>
-        <div>
+        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required autocomplete="current-password"/>
+            <input type="password" id="password" name="password" required autocomplete="current-password"
+                   style="padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;"/>
         </div>
-        <div>
-            <button type="submit">Login</button>
-        </div>
-        <p>
+        <button type="submit" style="
+                padding: 0.75rem;
+                background-color: #B28521;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 1rem;
+                cursor: pointer;
+                margin-top: 0.5rem;
+                align-self: center;
+            ">Login</button>
+
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: #555; display: flex; flex-direction: column; gap: 0.25rem;">
             <a href="<c:url value='/login-help'/>">Forgot your password?</a>
-        </p>
-        <p>
             <a href="<c:url value='/register'/>">Don't have an account? Register here.</a>
-        </p>
+        </div>
 
     </form>
 
@@ -48,6 +67,7 @@
 
 
 </main>
+<c:import url="include/footer.jsp"/>
 <c:import url="include/foot.jsp"/>
 </body>
 </html>
