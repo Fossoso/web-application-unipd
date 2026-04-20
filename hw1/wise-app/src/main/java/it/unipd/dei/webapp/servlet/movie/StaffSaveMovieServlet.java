@@ -42,8 +42,8 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
      * Regex for basic validation: alphanumeric, spaces, and basic punctuation for titles/synopsis
      */
     // TO-DO: some movies have strange titles (e.g., WALL•E)
-    private static final String TEXT_REGEX = "^[\\p{L}\\p{N}\\s\\-:,.'!?]{1,255}$";
-    private static final Pattern TEXT_PATTERN = Pattern.compile(TEXT_REGEX);
+    //private static final String TEXT_REGEX = "^[\\p{L}\\p{N}\\s\\-:,.'!?]{1,255}$";
+    //private static final Pattern TEXT_PATTERN = Pattern.compile(TEXT_REGEX);
 
     /**
      * Regex for YouTube ID (Exactly 11 characters, alphanumeric, dashes, and underscores)
@@ -228,8 +228,11 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
         if (movie.getTitle() == null || movie.getTitle().isEmpty()) {
             return new Message("Movie title cannot be empty.", "E400", null);
         }
-        if (!TEXT_PATTERN.matcher(movie.getTitle()).matches()) {
+        /* if (!TEXT_PATTERN.matcher(movie.getTitle()).matches()) {
             return new Message("Invalid title format. Contains unsupported characters.", "E400", null);
+        } */
+       if (movie.getSynopsis() == null || movie.getSynopsis().isEmpty()) {
+            return new Message("Movie synopsis cannot be empty.", "E400", null);
         }
         if (movie.getReleaseYear() < 1888 || movie.getReleaseYear() > 2100) {
             return new Message("Invalid release year.", "E400", null);
