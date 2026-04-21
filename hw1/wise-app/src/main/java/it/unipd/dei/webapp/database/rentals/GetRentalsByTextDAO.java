@@ -59,7 +59,7 @@ public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
                         "FROM rent AS r " +
                         "JOIN movie AS m ON r.movie_id = m.movie_id " +
                         "JOIN appuser AS a ON a.id = r.user_id " +
-                        "LEFT JOIN rent_expiration AS re ON r.id = re.rent WHERE "
+                        "LEFT JOIN (SELECT rent, MAX(expiration) AS expiration FROM rent_expiration GROUP BY rent) AS re ON r.id = re.rent WHERE "
         );
 
         // dinamic logic for the 'where' filter

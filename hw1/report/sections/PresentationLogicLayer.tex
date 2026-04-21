@@ -153,4 +153,33 @@ This page displays a table containing all users registered on the platform.
 By clicking the View Profile button, it is possible to access an individual user’s profile to view detailed information about their rental history.
 The Set Role button is visible only when logged in with an account that has the Admin role.
 Through this button, administrators can modify user roles by assigning them as User, Staff, or Admin.
+The Activate/Deactivate button is visible only when logged in with an account that has the Admin role.
+Through this button, administrators can deactivate profiles or activate profiles that were previously suspended.
+The administrator who is visualizing the page can't edit their role or deactivate their account.
 Additionally, a search box located above the table allows users to search for registered accounts using email address, first name, or last name.
+
+\subsection{Payment page}
+\includegraphics[width=\textwidth]{images/mockups/[U]payment}
+The payment page is accessed from the movie details page when a user clicks the "Rent" button.
+This page simulates a standard checkout process where the user must fill a form with their credit card details.
+All three fields (Card Number, Expiration Date, and CVV) are mandatory; therefore, the user is required to complete them
+before the Confirm Payment button is enabled.
+Once the payment is confirmed, the user is redirected back to the movie details page, where they can watch the rented movie.
+
+\subsection{Rentals page}
+\includegraphics[width=\textwidth]{images/mockups/[U]rentals}
+The rentals page is accessible exclusively to users with the Staff or Admin role.
+It provides a comprehensive list of all rentals purchased by subscribed users on the platform.
+Each row represents a unique rental and includes key details, such as the purchasing user's data, the latest expiration
+date (accounting for any rental extensions), and the current rental status (active or expired).
+The results are sorted primarily by rental status, and secondarily by movie title in alphabetical order.
+At the top of the page, a search bar allows to locate specific rentals.
+This search can be filtered by movie title, user email, or both, which can be toggled using the respective checkboxes.
+
+\subsection{Statistics page}
+%\includegraphics[width=\textwidth]{images/mockups/[U]statistics}
+% TODO: add image when the page is fixed
+The statistics page is accessible exclusively to users with the Admin role.
+This dashboard provides key statistical insights into the website's performance, ranging from general metrics, such as
+the total number of movies and registered users, to financial data, including the platform's total earnings,
+historical monthly sales and the most rented movies over the past thirty days.
