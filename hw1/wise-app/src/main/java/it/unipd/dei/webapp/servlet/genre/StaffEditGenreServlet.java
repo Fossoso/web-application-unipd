@@ -45,7 +45,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Cannot retrieve the genre for editing: ID is missing.");
+                LOGGER.error("Cannot retrieve genre for editing: ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
                 return;
             }
@@ -63,10 +63,10 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/edit-genre.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the genre for editing: ID is not valid.", e);
+            LOGGER.error("Cannot retrieve genre for editing: ID is not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+Genre+ID");
         } catch (SQLException e) {
-            LOGGER.error("Cannot retrieve the genre for editing: database error.", e);
+            LOGGER.error("Cannot retrieve genre for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Database+error");
         } finally {
             LogContext.removeIPAddress();

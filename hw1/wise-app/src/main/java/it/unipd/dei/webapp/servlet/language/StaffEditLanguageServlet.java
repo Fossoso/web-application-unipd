@@ -119,7 +119,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
                 // Strict Server-side validation
                 m = validateInput(language);
                 if (m != null) {
-                    LOGGER.error("Validation failed while updating language: %s.", m.getMessage());
+                    LOGGER.error("Validation failed while updating the language: %s.", m.getMessage());
                     forwardWithError(req, res, m);
                     return;
                 }
@@ -140,8 +140,8 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
                     m = new Message(String.format("Cannot update the language: %s already exists.", name), "E300", null);
                     LOGGER.error(new StringFormattedMessage("Cannot update the language: %s already exists.", name), e);
                 } else {
-                    m = new Message("Cannot update language due to a database error.", "E200", null);
-                    LOGGER.error("Cannot update language: unexpected error while accessing the database.", e);
+                    m = new Message("Cannot update the language due to a database error.", "E200", null);
+                    LOGGER.error("Cannot update the language: unexpected error while accessing the database.", e);
                 }
                 forwardWithError(req, res, m);
             }

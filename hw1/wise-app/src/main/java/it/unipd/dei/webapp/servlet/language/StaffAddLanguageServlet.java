@@ -71,7 +71,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
             // Strict Server-side validation
             m = validateInput(language);
             if (m != null) {
-                LOGGER.error("Validation failed while creating language: %s.", m.getMessage());
+                LOGGER.error("Validation failed while creating the language: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
@@ -90,8 +90,8 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
         } catch (SQLException e) {
             // "23505" = Unique Violation
             if ("23505".equals(e.getSQLState())) {
-                m = new Message(String.format("Cannot create language: %s already exists.", name), "E300", null);
-                LOGGER.error(new StringFormattedMessage("Cannot create language: %s already exists.", name), e);
+                m = new Message(String.format("Cannot create the language: %s already exists.", name), "E300", null);
+                LOGGER.error(new StringFormattedMessage("Cannot create the language: %s already exists.", name), e);
             } else {
                 m = new Message("Cannot create the language: unexpected database error.", "E200", null);
                 LOGGER.error("Cannot create the language: unexpected error while accessing the database.", e);

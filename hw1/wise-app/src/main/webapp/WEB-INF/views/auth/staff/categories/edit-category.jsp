@@ -11,7 +11,7 @@
 
 <main>
     <c:import url="../../../include/header.jsp"/>
-    <h2>Edit Category</h2>
+    <h2>Edit Category: <c:out value="${category.name}"/></h2>
 
     <c:if test="${message.error}">
         <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
@@ -30,12 +30,12 @@
             <label for="name">Name:</label><br/>
             <input type="text" id="name" name="name" required
                    maxlength="100"
-                   value="<c:out value='${category.name}'/>"/>
+                   value="<c:out value='${not empty param.name ? param.name : category.name}'/>"/>
         </div>
         <div style="margin-bottom: 10px;">
             <label for="description">Description:</label>
             <textarea id="description" name="description" required rows="4" cols="50"><c:out
-                    value='${category.description}'/></textarea>
+                    value='${not empty param.description ? param.description : category.description}'/></textarea>
         </div>
         <div style="display: flex; gap: 10px;">
             <button type="submit">Update</button>

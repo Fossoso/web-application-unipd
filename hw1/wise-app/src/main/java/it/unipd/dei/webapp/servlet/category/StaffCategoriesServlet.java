@@ -19,26 +19,28 @@ import java.util.List;
  */
 public class StaffCategoriesServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Handles the HTTP GET request to list all categories.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing categories administration page.");
+
         try {
-            // 1. Process potential alerts from previous redirects (PRG pattern)
+            // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
-                // If there's an error in the URL, attach it as a standard Message resource
                 req.setAttribute("message", new Message(errorParam, "E400", null));
             }
 
             String successParam = req.getParameter("success");
             if (successParam != null && !successParam.trim().isEmpty()) {
-                // If the param is literally just "true" from an older implementation, translate it
                 if ("true".equals(successParam)) {
                     successParam = "Operation completed successfully.";
                 }
-                // Pass the custom success string to the JSP
                 req.setAttribute("message", new Message(successParam));
             }
 
@@ -51,7 +53,8 @@ public class StaffCategoriesServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch categories from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving categories.", "E500", null));
+            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/categories.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving categories.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

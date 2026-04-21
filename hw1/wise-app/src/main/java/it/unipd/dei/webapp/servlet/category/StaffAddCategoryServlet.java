@@ -20,9 +20,22 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Forwards to the category creation view.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/add-category.jsp").forward(req, res);
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing category add form.");
+
+        try {
+            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/add-category.jsp").forward(req, res);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
+        }
     }
 
     @Override
@@ -50,39 +63,36 @@ public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
             m = validateInput(cat);
 
             if (m != null) {
+                LOGGER.error("Validation failed while creating category: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
 
+            // Database insertion
             cat = new CreateCategoryDAO(getConnection(), cat).access().getOutputParam();
 
             if (cat == null) {
-                LOGGER.info("Category object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot create the category: unknown error.", "E200", null);
+                LOGGER.error("Category object is null after DAO execution for create: %s.", name);
+                m = new Message("Cannot create the category. Please try again.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
-                LOGGER.info("Category %s (ID: %d) created successfully in the database", cat.getName(), cat.getId());
+                LOGGER.info("Category %s (ID: %d) created successfully in the database.", cat.getName(), cat.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/categories?success=true");
             }
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
-                // "E300" = business error
+            if ("23505".equals(e.getSQLState())) {
                 m = new Message(String.format("Cannot create the category: %s already exists", name), "E300",
-                        ex.getMessage());
-
-                LOGGER.error(
-                        new StringFormattedMessage("Cannot create the category: %s already exists ", name),
-                        ex);
+                    null);
+                LOGGER.error(new StringFormattedMessage("Cannot create the category: %s already exists ", name), e);
             } else {
-                // "E200" = generic system/database error
-                m = new Message("Cannot create the category: unexpected error while accessing the database", "E200",
-                        ex.getMessage());
-
-                LOGGER.error("Cannot create the category: unexpected error while accessing the database", ex);
+                m = new Message("Cannot create the category: unexpected database error.", "E200", null);
+                LOGGER.error("Cannot create the category: unexpected error while accessing the database.", e);
             }
-
             forwardWithError(req, res, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot create the category: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();

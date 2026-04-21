@@ -28,7 +28,7 @@ public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing the confirmation window for deleting age ratings.");
+        LOGGER.info("Showing the confirmation window for deleting an age rating.");
 
         try {
             String idParam = req.getParameter("id");

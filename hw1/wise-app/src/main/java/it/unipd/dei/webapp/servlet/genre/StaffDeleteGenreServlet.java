@@ -31,12 +31,12 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing the confirmation window for deleting genres.");
+        LOGGER.info("Showing the confirmation window for deleting a genre.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading genres for deletion. ID is missing.");
+                LOGGER.error("Error while loading genre for deletion. ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
                 return;
             }
@@ -111,6 +111,9 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
                 LOGGER.error("Unexpected database error while deleting genre.", e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Unexpected+database+error");
             }
+        } catch (Exception e) {
+            LOGGER.error("Cannot delete the genre: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();

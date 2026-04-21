@@ -5,7 +5,6 @@ import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Category;
 import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Selectable;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
@@ -22,21 +21,28 @@ import java.util.List;
  */
 public class StaffCategoriesWithStatusServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Handles the HTTP GET request to display the page for linking categories to a movie.
+     * Fetches the categories and their status from the database and forwards the data to the JSP view.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing Category-Movie Association Page.");
+
         int movieId;
 
         try {
+            // Retrieve the movie ID from the query string
             movieId = Integer.parseInt(req.getParameter("id"));
 
             // Database Access: Fetch the movie
             Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movie == null) {
-                LOGGER.warn("Unable to fetch categories for movie %d.", movieId);
+                LOGGER.error("Unable to fetch categories with status. Movie with ID %d not found.", movieId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                 return;
             }
@@ -50,14 +56,13 @@ public class StaffCategoriesWithStatusServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-categories-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the movie categories with status. Wrong format for the movie ID.");
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
+            LOGGER.error("Cannot retrieve categories with status. Missing or invalid ID.");
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+or+Invalid+Movie+ID");
         } catch (SQLException e) {
-            LOGGER.error("Unable to fetch movie categories with status from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-categories-to-movie.jsp").forward(req, res);
+            LOGGER.error("Unable to fetch categories with status from the database.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while retrieving movie categories with status.", e);
+            LOGGER.error("Unexpected error occurred while retrieving categories with status.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();

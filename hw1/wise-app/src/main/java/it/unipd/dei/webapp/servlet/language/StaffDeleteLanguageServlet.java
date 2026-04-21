@@ -30,12 +30,12 @@ public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing the confirmation window for deleting languages.");
+        LOGGER.info("Showing the confirmation window for deleting a language.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading languages for deletion. ID is missing.");
+                LOGGER.error("Error while loading language for deletion. ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Missing+Language+ID");
                 return;
             }

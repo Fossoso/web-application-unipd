@@ -21,35 +21,55 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Populates and renders the editing form.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing category update form.");
 
         try {
-            // Parse the ID from the URL parameter
-            int categoryId = Integer.parseInt(req.getParameter("id"));
+            String idParam = req.getParameter("id");
+            if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.error("Cannot retrieve category for editing: ID is missing.");
+                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Missing+Category+ID");
+                return;
+            }
 
-            // 2. Fetch the category from the database
+            // Parse the ID from the URL parameter
+            int categoryId = Integer.parseInt(idParam);
+
+            // Fetch the category from the database
             Category category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
 
             if (category == null) {
+                LOGGER.error("Category with ID %d not found for editing.", categoryId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Category+not+found");
                 return;
             }
 
-            // 3. Forward to the form with the pre-filled data
             req.setAttribute("category", category);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/edit-category.jsp").forward(req, res);
+
         } catch (NumberFormatException e) {
+            LOGGER.error("Cannot retrieve category for editing: ID is not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Invalid+Category+ID");
-        } catch (SQLException ex) {
-            LOGGER.error("Cannot retrieve the category for editing", ex);
+        } catch (SQLException e) {
+            LOGGER.error("Cannot retrieve category for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
+    /**
+     * Persists the changes to the database.
+     * Relies on state 23505 to prevent renaming to an existing category.
+     */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -59,53 +79,75 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
         int categoryId;
         String name = null;
         String description = null;
+        Category oldCategory = null;
         Category cat = null;
         Message m = null;
 
         try {
-            categoryId = Integer.parseInt(req.getParameter("id"));
-            name = req.getParameter("name");
-            name = (name != null) ? name.trim() : "";
-            description = req.getParameter("description");
-            description = (description != null) ? description.trim() : "";
-
-            LogContext.setResource(name);
-
-            cat = new Category(categoryId, name, description, null);
-
-            // Server-side validation
-            m = validateInput(cat);
-
-            if (m != null) {
-                forwardWithError(req, res, cat, m);
+            // check the ID first
+            try {
+                categoryId = Integer.parseInt(req.getParameter("id"));
+            } catch (NumberFormatException e) {
+                LOGGER.error("Category update failed: ID is missing or not valid.", e);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Missing+or+Invalid+ID");
                 return;
             }
 
-            // 2. Proceed with the update
-            cat = new UpdateCategoryDAO(getConnection(), cat).access().getOutputParam();
+            oldCategory = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
 
-            if (cat == null) {
-                LOGGER.info("Category object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot update the category: unknown error.", "E200", null);
-                forwardWithError(req, res, cat, m);
-            } else {
-                LOGGER.info("Category %s (ID: %d) successfully updated", cat.getName(), cat.getId());
-                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?success=true");
-            }
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during update attempt", ex);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Invalid+ID");
-        } catch (SQLException ex) {
-            // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot update the category: %s already exists", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot update the category: %s already exists ", name), ex);
-            } else {
-                m = new Message("Cannot update the category: unexpected error while accessing the database", "E200", ex.getMessage());
-                LOGGER.error("Cannot update the category: unexpected error while accessing the database", ex);
+            if (oldCategory == null) {
+                LOGGER.error("Update failed: category with ID %d not found.", categoryId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Category+not+found");
+                return;
             }
 
-            forwardWithError(req, res, cat, m);
+            req.setAttribute("category", oldCategory);
+            LogContext.setResource(oldCategory.getName() + " (ID: " + oldCategory.getId() + ")");
+
+            // Parse and validate new data
+            try {
+                name = req.getParameter("name");
+                name = (name != null) ? name.trim() : "";
+                description = req.getParameter("description");
+                description = (description != null) ? description.trim() : "";
+
+                cat = new Category(categoryId, name, description, null);
+
+                // Server-side validation
+                m = validateInput(cat);
+
+                if (m != null) {
+                    LOGGER.error("Validation failed while updating category: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
+
+                // Proceed with the update
+                cat = new UpdateCategoryDAO(getConnection(), cat).access().getOutputParam();
+
+                if (cat == null) {
+                    LOGGER.info("Category object is null after DAO execution for update: %s.", name);
+                    m = new Message("Cannot update the category. Please try again.", "E200", null);
+                    forwardWithError(req, res, m);
+                } else {
+                    LOGGER.info("Category %s (ID: %d) successfully updated.", cat.getName(), cat.getId());
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/categories?success=true");
+                }
+            } catch (SQLException e) {
+                // "23505" = Unique Violation
+                if ("23505".equals(e.getSQLState())) {
+                    m = new Message(String.format("Cannot update the category: %s already exists", name), "E300", null);
+                    LOGGER.error(new StringFormattedMessage("Cannot update the category: %s already exists ", name), e);
+                } else {
+                    m = new Message("Cannot update the category due to a database error.", "E200", null);
+                    LOGGER.error("Cannot update the category: unexpected error while accessing the database.", e);
+                }
+
+                forwardWithError(req, res, m);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Cannot update the category: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -118,14 +160,12 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @param cat the Category object.
      * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
      * @throws IOException      if any error occurs during client/server communication.
      */
-    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Category cat, Message m) throws ServletException, IOException {
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.setAttribute("category", cat);
         req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/edit-category.jsp").forward(req, res);
     }
 

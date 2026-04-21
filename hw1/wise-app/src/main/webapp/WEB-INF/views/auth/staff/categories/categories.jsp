@@ -38,7 +38,7 @@
     </div>
 
     <c:choose>
-        <c:when test="${empty categories || message.error}">
+        <c:when test="${empty categories}">
             <p>No categories found.</p>
         </c:when>
         <c:otherwise>

@@ -48,11 +48,11 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the age rating for editing: ID is missing or not valid.", e);
+            LOGGER.error("Cannot retrieve age rating for editing: ID is missing or not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+or+Invalid+ID");
             return;
         } catch (SQLException e) {
-            LOGGER.error("Cannot retrieve the age rating for editing: database error.", e);
+            LOGGER.error("Cannot retrieve age rating for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
