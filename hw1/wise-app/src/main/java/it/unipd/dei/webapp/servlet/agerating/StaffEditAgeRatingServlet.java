@@ -24,15 +24,19 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing Age Rating update form.");
 
         try {
             // Parse the ID from the URL parameter
             int ageRatingId = Integer.parseInt(req.getParameter("id"));
 
-            // 2. Fetch the age rating from the database
+            // Fetch the age rating from the database
             AgeRating ageRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
 
             if (ageRating == null) {
+                LOGGER.warn("Age Rating with ID %d not found for editing.", ageRatingId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
                 return;
             }
@@ -42,13 +46,15 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+Age+Rating+ID");
+            LOGGER.warn("Cannot retrieve the age rating for editing: ID is missing or not valid.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+or+Invalid+ID");
             return;
-        } catch (SQLException ex) {
-            LOGGER.error("Cannot retrieve the age rating for editing", ex);
+        } catch (SQLException e) {
+            LOGGER.error("Cannot retrieve the age rating for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
@@ -62,6 +68,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         String name = null;
         String description = null;
         int age;
+        AgeRating oldAgeRating = null;
         AgeRating ar = null;
         Message m = null;
 
@@ -69,56 +76,72 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             // check the ID first
             try {
                 ageRatingId = Integer.parseInt(req.getParameter("id"));
-            } catch (NumberFormatException ex) {
-                LOGGER.error("Invalid number format during update attempt", ex);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+ID");
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Update failed: ID is missing or not valid.", e);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+or+Invalid+ID");
                 return;
             }
 
-            name = req.getParameter("name");
-            name = (name != null) ? name.trim() : "";
-            description = req.getParameter("description");
-            description = (description != null) ? description.trim() : "";
-            age = Integer.parseInt(req.getParameter("age"));
+            oldAgeRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
 
-            LogContext.setResource(name);
-
-            ar = new AgeRating(ageRatingId, name, description, age);
-
-            // Server-side validation
-            m = validateInput(ar);
-
-            if (m != null) {
-                forwardWithError(req, res, ar, m);
+            if (oldAgeRating == null) {
+                LOGGER.warn("Update failed: Age Rating with ID %d not found.", ageRatingId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
                 return;
             }
 
-            // 2. Proceed with the update
-            ar = new UpdateAgeRatingDAO(getConnection(), ar).access().getOutputParam();
+            req.setAttribute("ageRating", oldAgeRating);
+            LogContext.setResource(oldAgeRating.getName());
 
-            if (ar == null) {
-                LOGGER.info("AgeRating object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot update the age rating: unknown error.", "E200", null);
-                forwardWithError(req, res, ar, m);
-            } else {
-                LOGGER.info("Age rating %s (ID: %d) successfully updated", ar.getName(), ar.getId());
-                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=true");
-            }
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Cannot update the age rating: wrong number format(s)", ex);
-            m = new Message("Cannot update the age rating: wrong number format(s).", "E400", ex.getMessage());
-            forwardWithError(req, res, ar, m);
-        } catch (SQLException ex) {
-            // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot update the age rating: %s already exists", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot update the age rating: %s already exists ", name), ex);
-            } else {
-                m = new Message("Cannot update the age rating: unexpected error while accessing the database", "E200", ex.getMessage());
-                LOGGER.error("Cannot update the age rating: unexpected error while accessing the database", ex);
-            }
+            // Parse and validate new data
+            try {
+                name = req.getParameter("name");
+                name = (name != null) ? name.trim() : "";
+                description = req.getParameter("description");
+                description = (description != null) ? description.trim() : "";
+                age = Integer.parseInt(req.getParameter("age"));
 
-            forwardWithError(req, res, ar, m);
+                ar = new AgeRating(ageRatingId, name, description, age);
+
+                // Server-side validation
+                m = validateInput(ar);
+
+                if (m != null) {
+                    LOGGER.warn("Validation failed while updating Age Rating: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
+
+                // Proceed with the update
+                ar = new UpdateAgeRatingDAO(getConnection(), ar).access().getOutputParam();
+
+                if (ar == null) {
+                    LOGGER.error("AgeRating object is null after DAO execution for update: %s.", name);
+                    m = new Message("Cannot update the age rating. Please try again.", "E200", null);
+                    forwardWithError(req, res, m);
+                } else {
+                    LOGGER.info("Age rating %s (ID: %d) successfully updated.", ar.getName(), ar.getId());
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=true");
+                }
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Cannot update the age rating: wrong number format(s).", e);
+                m = new Message("Cannot update the age rating: wrong number format(s).", "E400", null);
+                forwardWithError(req, res, m);
+            } catch (SQLException e) {
+                // "23505" = Unique Violation
+                if ("23505".equals(e.getSQLState())) {
+                    m = new Message(String.format("Cannot update the age rating: %s already exists.", name), "E300", null);
+                    LOGGER.warn(new StringFormattedMessage("Cannot update the age rating: %s already exists.", name), e);
+                } else {
+                    m = new Message("Cannot update the age rating: unexpected database error.", "E200", null);
+                    LOGGER.error("Cannot update the age rating: unexpected database error.", e);
+                }
+
+                forwardWithError(req, res, m);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Cannot update the age rating: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -131,14 +154,12 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @param ar  the AgeRating object.
      * @param m   the message Object.
      * @throws ServletException if a server-side error occurs.
      * @throws IOException      if any error occurs during client/server communication.
      */
-    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, AgeRating ar, Message m) throws ServletException, IOException {
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.setAttribute("ageRating", ar);
         req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
     }
 

@@ -24,10 +24,14 @@ public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing the confirmation window for deleting Age Ratings.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.warn("Error while loading age rating for deletion. ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+Age+Rating+ID");
                 return;
             }
@@ -38,25 +42,23 @@ public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
             AgeRating ageRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
 
             if (ageRating == null) {
+                LOGGER.warn("Age Rating with ID %d not found for deletion.", ageRatingId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
                 return;
             }
-
-            /*
-                TO-DO: Check if deletion is possible
-            */
 
             req.setAttribute("ageRating", ageRating);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/delete-age-rating.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading age rating for deletion. Wrong format for the ID", e);
+            LOGGER.error("Error while loading age rating for deletion. Wrong format for the ID.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+Age+Rating+ID");
         } catch (SQLException e) {
             LOGGER.error("Database error while loading age rating for deletion.", e);
             res.sendRedirect(req.getContextPath() + "/auth/age-ratings?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
@@ -65,42 +67,48 @@ public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.DELETE_AGE_RATING);
 
-        String idParam = null;
+        int ageRatingId = -1;
+        AgeRating deletedAgeRating = null;
         Message m = null;
 
         try {
-            idParam = req.getParameter("id");
-            /* Missing check?? */
-            int ageRatingId = Integer.parseInt(idParam);
+            String idParam = req.getParameter("id");
+            if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.warn("Deletion failed: ID is missing.");
+                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+Age+Rating+ID");
+                return;
+            }
+
+            ageRatingId = Integer.parseInt(idParam);
 
             LogContext.setResource("Age Rating ID: " + ageRatingId);
 
-            /*
-                TO-DO: Check if deletion is possible
-            */
-
             // Perform the deletion
-            AgeRating deletedAgeRating = new DeleteAgeRatingDAO(getConnection(), ageRatingId).access().getOutputParam();
+            deletedAgeRating = new DeleteAgeRatingDAO(getConnection(), ageRatingId).access().getOutputParam();
 
             if (deletedAgeRating == null) {
+                LOGGER.warn("Deletion failed: Age Rating with ID %d not found.", ageRatingId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found+or+already+deleted");
             } else {
                 LOGGER.info("Successfully deleted age rating %s (ID: %d)", deletedAgeRating.getName(), deletedAgeRating.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=Age+Rating+deleted");
             }
 
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during deletion attempt", ex);
+        } catch (NumberFormatException e) {
+            LOGGER.warn("Deletion failed: invalid ID format.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+ID");
-        } catch (SQLException ex) {
-            // "23503" = Foreign Key Violation (Fallback if the explicit check fails due to race conditions)
-            if ("23503".equals(ex.getSQLState())) {
-                LOGGER.error(new StringFormattedMessage("Foreign key violation: cannot delete age rating with ID %s", idParam), ex);
+        } catch (SQLException e) {
+            // "23503" = Foreign Key Violation
+            if ("23503".equals(e.getSQLState())) {
+                LOGGER.warn(new StringFormattedMessage("Foreign key violation: cannot delete age rating with ID %s", ageRatingId), e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Cannot+delete+age+rating+assigned+to+movies");
             } else {
-                LOGGER.error("Unexpected database error during age rating deletion", ex);
+                LOGGER.error("Unexpected database error while deleting Age Rating.", e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Unexpected+database+error");
             }
+        } catch (Exception e) {
+            LOGGER.error("Cannot delete the age rating: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();

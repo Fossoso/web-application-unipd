@@ -16,13 +16,23 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Creates a new age rating in the database.
+ * Creates a new age rating.
  */
 public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing Age Rating add form.");
+
+        try {
+            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
+        }
     }
 
     @Override
@@ -52,6 +62,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
             m = validateInput(ar);
 
             if (m != null) {
+                LOGGER.warn("Validation failed while creating Age Rating: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
@@ -59,36 +70,34 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
             ar = new CreateAgeRatingDAO(getConnection(), ar).access().getOutputParam();
 
             if (ar == null) {
-                LOGGER.info("AgeRating object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot create the age rating: unknown error.", "E200", null);
+                LOGGER.error("AgeRating object is null after DAO execution for create: %s.", name);
+                m = new Message("Cannot create the age rating. Please try again.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
-                LOGGER.info("Age rating %s (ID: %d) created successfully in the database", ar.getName(), ar.getId());
+                LOGGER.info("Age rating %s (ID: %d) created successfully in the database.", ar.getName(), ar.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?success=true");
             }
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Cannot create the age rating: wrong number format(s)", ex);
-            m = new Message("Cannot create the age rating: wrong number format(s).", "E400", ex.getMessage());
+        } catch (NumberFormatException e) {
+            LOGGER.error("Cannot create the age rating: wrong number format(s).", e);
+            m = new Message("Cannot create the age rating: wrong number format(s).", "E400", null);
             forwardWithError(req, res, m);
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
+            if ("23505".equals(e.getSQLState())) {
                 // "E300" = business error
-                m = new Message(String.format("Cannot create the age rating: %s already exists", name), "E300",
-                        ex.getMessage());
-
-                LOGGER.error(
-                        new StringFormattedMessage("Cannot create the age rating: %s already exists ", name),
-                        ex);
+                m = new Message(String.format("Cannot create the age rating: %s already exists.", name), "E300",
+                    null);
+                LOGGER.error(new StringFormattedMessage("Cannot create the age rating: %s already exists.", name), e);
             } else {
                 // "E200" = generic system/database error
-                m = new Message("Cannot create the age rating: unexpected error while accessing the database", "E200",
-                        ex.getMessage());
-
-                LOGGER.error("Cannot create the age rating: unexpected error while accessing the database", ex);
+                m = new Message("Cannot create the age rating: unexpected database error.", "E200", null);
+                LOGGER.error("Cannot create the age rating: unexpected database error.", e);
             }
 
             forwardWithError(req, res, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot create the age rating: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();

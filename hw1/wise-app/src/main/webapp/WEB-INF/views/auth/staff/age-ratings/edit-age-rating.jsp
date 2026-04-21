@@ -11,7 +11,7 @@
 
 <main>
     <c:import url="../../../include/header.jsp"/>
-    <h2>Edit Age Rating</h2>
+    <h2>Edit Age Rating: <c:out value="${ageRating.name}"/></h2>
 
     <c:if test="${message.error}">
         <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
@@ -24,23 +24,23 @@
 
     <form action="<c:url value='/auth/staff/age-ratings/edit-age-rating'/>" method="post">
 
-        <input type="hidden" name="id" value="<c:out value='${not empty ageRating ? ageRating.id : param.id}'/>"/>
+        <input type="hidden" name="id" value="<c:out value='${ageRating.id}'/>"/>
 
         <div style="margin-bottom: 10px;">
             <label for="name">Name:</label><br/>
             <input type="text" id="name" name="name" required
                    maxlength="50"
-                   value="<c:out value='${not empty ageRating ? ageRating.name : param.name}'/>"/>
+                   value="<c:out value='${not empty param.name ? param.name : ageRating.name}'/>"/>
         </div>
         <div style="margin-bottom: 10px;">
             <label for="description">Description:</label>
             <textarea id="description" name="description" required rows="4" cols="50"><c:out
-                    value='${not empty ageRating ? ageRating.description : param.description}'/></textarea>
+                    value='${not empty param.description ? param.description : ageRating.description}'/></textarea>
         </div>
         <div style="margin-bottom: 10px;">
             <label for="age">Age (between 0 and 18):</label>
             <input type="number" id="age" name="age" required min="0" max="18"
-                   value="<c:out value='${not empty ageRating ? ageRating.age : param.age}'/>">
+                   value="<c:out value='${not empty param.age ? param.age : ageRating.age}'/>">
         </div>
         <div style="display: flex; gap: 10px;">
             <button type="submit">Update</button>

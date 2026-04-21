@@ -50,9 +50,9 @@ public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
                             rs.getInt("age")
                     );
 
-                    LOGGER.info("Age Rating with ID {} successfully found.", ageRating.getId());
+                    LOGGER.info("Age Rating with ID %d successfully found.", ageRating.getId());
                 } else {
-                    LOGGER.warn("Age Rating with ID {} not found in the database.", id);
+                    LOGGER.warn("Age Rating with ID %d not found in the database.", id);
                 }
             }
         }

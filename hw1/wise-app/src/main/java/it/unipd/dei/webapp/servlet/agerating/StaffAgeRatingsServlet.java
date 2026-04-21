@@ -24,6 +24,8 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing Age Ratings administration page.");
+
         try {
             // 1. Process potential alerts from previous redirects (PRG pattern)
             String errorParam = req.getParameter("error");
@@ -51,7 +53,9 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch age ratings from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving age ratings.", 
+            "E500", null));
+            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving age ratings.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
