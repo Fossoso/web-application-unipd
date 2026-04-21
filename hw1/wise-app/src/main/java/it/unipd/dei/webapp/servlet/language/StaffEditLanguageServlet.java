@@ -33,19 +33,18 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
 
     /**
      * Populates and renders the editing form.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing Language update form.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.error("Cannot retrieve the language for editing: ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Missing+Language+ID");
                 return;
             }
@@ -54,6 +53,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
             Language language = new SearchLanguageByIdDAO(getConnection(), langId).access().getOutputParam();
 
             if (language == null) {
+                LOGGER.error("Language with ID %d not found for editing.", langId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Language+not+found");
                 return;
             }
@@ -62,73 +62,92 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/edit-language.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
+            LOGGER.error("Cannot retrieve the language for editing: ID is not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Invalid+Language+ID");
-        } catch (SQLException ex) {
-            LOGGER.error("Cannot retrieve the language for editing", ex);
+        } catch (SQLException e) {
+            LOGGER.error("Cannot retrieve the language for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
     /**
      * Persists the changes to the database.
      * Relies on state 23505 to prevent renaming to an existing language.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.EDIT_LANGUAGE);
 
-        String idParam = null;
+        int langId;
         String name = null;
+        Language oldLanguage = null;
         Language language = null;
         Message m = null;
 
         try {
-            idParam = req.getParameter("id");
-            int langId = Integer.parseInt(idParam);
-
-            name = req.getParameter("name");
-            name = (name != null) ? NameFormatter.formatName(name) : "";
-
-            LogContext.setResource(name + " (ID: " + langId + ")");
-            language = new Language(langId, name);
-
-            // Strict Server-side validation
-            m = validateInput(language);
-            if (m != null) {
-                forwardWithError(req, res, language, m);
+            // check the ID first
+            try {
+                langId = Integer.parseInt(req.getParameter("id"));
+            } catch (NumberFormatException e) {
+                LOGGER.error("Language update failed: ID is missing or not valid.", e);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Missing+or+Invalid+ID");
                 return;
             }
 
-            language = new UpdateLanguageDAO(getConnection(), language).access().getOutputParam();
+            oldLanguage = new SearchLanguageByIdDAO(getConnection(), langId).access().getOutputParam();
 
-            if (language == null) {
-                m = new Message("Cannot update language: not found or unknown error.", "E200", null);
-                forwardWithError(req, res, language, m);
-            } else {
-                LOGGER.info("Language %s (ID: %d) successfully updated", language.getName(), language.getId());
-                res.sendRedirect(req.getContextPath() + "/auth/staff/languages?success=true");
+            if (oldLanguage == null) {
+                LOGGER.error("Update failed: Language with ID %d not found.", langId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Language+not+found");
+                return;
             }
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during language update attempt", ex);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Invalid+ID");
-        } catch (SQLException ex) {
-            // Unique Violation ensures we don't accidentally create duplicate names
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot update: the language '%s' already exists.", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot update language: %s already exists", name), ex);
-            } else {
-                m = new Message("Cannot update language due to a database error", "E200", ex.getMessage());
-                LOGGER.error("Cannot update language: unexpected error while accessing the database", ex);
+
+            req.setAttribute("language", oldLanguage);
+            LogContext.setResource(oldLanguage.getName() + " (ID: " + oldLanguage.getId() + ")");
+
+            // Parse and validate new data
+            try {
+                name = req.getParameter("name");
+                name = (name != null) ? NameFormatter.formatName(name) : "";
+
+                language = new Language(langId, name);
+
+                // Strict Server-side validation
+                m = validateInput(language);
+                if (m != null) {
+                    LOGGER.error("Validation failed while updating Language: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
+
+                language = new UpdateLanguageDAO(getConnection(), language).access().getOutputParam();
+
+                if (language == null) {
+                    LOGGER.error("Language object is null after DAO execution for update: %s.", name);
+                    m = new Message("Cannot update the language. Please try again.", "E200", null);
+                    forwardWithError(req, res, m);
+                } else {
+                    LOGGER.info("Language %s (ID: %d) successfully updated.", language.getName(), language.getId());
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/languages?success=true");
+                }
+            } catch (SQLException e) {
+                // Unique Violation ensures we don't accidentally create duplicate names
+                if ("23505".equals(e.getSQLState())) {
+                    m = new Message(String.format("Cannot update the language: %s already exists.", name), "E300", null);
+                    LOGGER.error(new StringFormattedMessage("Cannot update the language: %s already exists.", name), e);
+                } else {
+                    m = new Message("Cannot update language due to a database error.", "E200", null);
+                    LOGGER.error("Cannot update language: unexpected error while accessing the database.", e);
+                }
+                forwardWithError(req, res, m);
             }
-            forwardWithError(req, res, language, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot update the language: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -141,14 +160,12 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
      *
      * @param req      the HTTP request.
      * @param res      the HTTP response.
-     * @param language the Language object.
      * @param m        the message Object.
      * @throws ServletException if a server-side error occurs.
      * @throws IOException      if any error occurs during client/server communication.
      */
-    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Language language, Message m) throws ServletException, IOException {
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.setAttribute("language", language);
         req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/edit-language.jsp").forward(req, res);
     }
 

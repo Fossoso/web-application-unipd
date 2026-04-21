@@ -49,9 +49,9 @@ public final class SearchLanguageByIdDAO extends AbstractDAO<Language> {
                             rs.getString("name")
                     );
 
-                    LOGGER.info("Language with ID {} successfully found.", language.getId());
+                    LOGGER.info("Language with ID %d successfully found.", language.getId());
                 } else {
-                    LOGGER.warn("Language with ID {} not found in the database.", id);
+                    LOGGER.warn("Language with ID %d not found in the database.", id);
                 }
             }
         }

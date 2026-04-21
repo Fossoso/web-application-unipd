@@ -27,6 +27,8 @@ public class StaffLanguagesServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing Languages administration page.");
+
         try {
             // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
@@ -50,10 +52,10 @@ public class StaffLanguagesServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch languages from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving languages.", "E500", e.getMessage()));
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/languages.jsp").forward(req, res);
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred retrieving languages.", e);
+            LOGGER.error("Unexpected error occurred while retrieving languages.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();

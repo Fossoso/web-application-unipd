@@ -33,24 +33,24 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
 
     /**
      * Forwards to the language creation view.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/add-language.jsp").forward(req, res);
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing Language add form.");
+
+        try {
+            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/add-language.jsp").forward(req, res);
+        } finally {
+            LogContext.removeIPAddress();
+            LogContext.removeResource();
+        }
     }
 
     /**
      * Submits the new language to the database safely.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -71,6 +71,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
             // Strict Server-side validation
             m = validateInput(language);
             if (m != null) {
+                LOGGER.error("Validation failed while creating Language: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
@@ -79,23 +80,26 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
             language = new CreateLanguageDAO(getConnection(), language).access().getOutputParam();
 
             if (language == null) {
-                LOGGER.info("Language object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot create the language: unknown error.", "E200", null);
+                LOGGER.error("Language object is null after DAO execution for create: %s.", name);
+                m = new Message("Cannot create the language. Please try again.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
-                LOGGER.info("Language %s (ID: %d) created successfully", language.getName(), language.getId());
+                LOGGER.info("Language %s (ID: %d) created successfully.", language.getName(), language.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?success=true");
             }
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot create language: '%s' already exists", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot create language: %s already exists ", name), ex);
+            if ("23505".equals(e.getSQLState())) {
+                m = new Message(String.format("Cannot create language: %s already exists.", name), "E300", null);
+                LOGGER.error(new StringFormattedMessage("Cannot create language: %s already exists.", name), e);
             } else {
-                m = new Message("Cannot create the language: unexpected database error", "E200", ex.getMessage());
-                LOGGER.error("Cannot create the language: unexpected error while accessing the database", ex);
+                m = new Message("Cannot create the language: unexpected database error.", "E200", null);
+                LOGGER.error("Cannot create the language: unexpected error while accessing the database.", e);
             }
             forwardWithError(req, res, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot create the language: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -119,8 +123,8 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
 
     /**
      * Validates the inputs to prevent injection and ensure data integrity.
-     * * @param language the object to validate.
-     *
+     * 
+     * @param language the object to validate.
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Language language) {

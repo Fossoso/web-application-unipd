@@ -20,6 +20,9 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Forwards to the age rating creation view.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -35,6 +38,9 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
         }
     }
 
+    /**
+     * Submits the new age rating to the database safely.
+     */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -62,7 +68,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
             m = validateInput(ar);
 
             if (m != null) {
-                LOGGER.warn("Validation failed while creating Age Rating: %s.", m.getMessage());
+                LOGGER.error("Validation failed while creating Age Rating: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
@@ -84,14 +90,12 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
         } catch (SQLException e) {
             // "23505" = Unique Violation
             if ("23505".equals(e.getSQLState())) {
-                // "E300" = business error
                 m = new Message(String.format("Cannot create the age rating: %s already exists.", name), "E300",
                     null);
                 LOGGER.error(new StringFormattedMessage("Cannot create the age rating: %s already exists.", name), e);
             } else {
-                // "E200" = generic system/database error
                 m = new Message("Cannot create the age rating: unexpected database error.", "E200", null);
-                LOGGER.error("Cannot create the age rating: unexpected database error.", e);
+                LOGGER.error("Cannot create the age rating: unexpected error while accessing the database.", e);
             }
 
             forwardWithError(req, res, m);

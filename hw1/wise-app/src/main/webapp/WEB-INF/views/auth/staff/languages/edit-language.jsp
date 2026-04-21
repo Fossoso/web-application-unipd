@@ -11,7 +11,7 @@
 
 <main>
     <c:import url="../../../include/header.jsp"/>
-    <h2>Edit Language</h2>
+    <h2>Edit Language: <c:out value="${language.name}"/></h2>
 
     <c:if test="${message.error}">
         <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
@@ -29,7 +29,7 @@
             <label for="name">Name:</label><br/>
             <input type="text" id="name" name="name" required
                    maxlength="50"
-                   value="<c:out value='${language.name}'/>"/>
+                   value="<c:out value='${not empty param.name ? param.name : language.name}'/>"/>
         </div>
         <div style="display: flex; gap: 10px;">
             <button type="submit">Update</button>

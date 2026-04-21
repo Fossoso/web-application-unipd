@@ -19,6 +19,9 @@ import java.util.List;
  */
 public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Handles the HTTP GET request to list all age ratings.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -27,27 +30,23 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing Age Ratings administration page.");
 
         try {
-            // 1. Process potential alerts from previous redirects (PRG pattern)
+            // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
-                // If there's an error in the URL, attach it as a standard Message resource
                 req.setAttribute("message", new Message(errorParam, "E400", null));
             }
 
             String successParam = req.getParameter("success");
             if (successParam != null && !successParam.trim().isEmpty()) {
-                // If the param is literally just "true" from an older implementation, translate it
                 if ("true".equals(successParam)) {
                     successParam = "Operation completed successfully.";
                 }
-                // Pass the custom success string to the JSP
                 req.setAttribute("message", new Message(successParam));
             }
 
             // Database Access: Fetch the ratings
             List<AgeRating> ratings = new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam();
 
-            // Success: set attributes and forward to the view
             req.setAttribute("ratings", ratings);
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
 

@@ -5,7 +5,6 @@ import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Language;
 import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Selectable;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
@@ -36,6 +35,8 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing Audio-Movie Association Page.");
+
         int movieId;
 
         try {
@@ -46,7 +47,7 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
             Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movie == null) {
-                LOGGER.warn("Unable to fetch audio languages for movie %d.", movieId);
+                LOGGER.error("Unable to fetch audio languages. Movie with ID %d not found.", movieId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                 return;
             }
@@ -60,22 +61,17 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-audios-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the movie audios with status. Wrong format for the movie ID.");
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
-
+            LOGGER.error("Cannot retrieve audio languages with status. Missing or invalid ID.");
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+or+Invalid+Movie+ID");
         } catch (SQLException e) {
-            LOGGER.error("Unable to fetch movie audios with status from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-audios-to-movie.jsp").forward(req, res);
-
+            LOGGER.error("Unable to fetch audio languages with status from the database.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while retrieving movie audios with status.", e);
+            LOGGER.error("Unexpected error occurred while retrieving audio languages with status.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
-
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
-
         }
     }
 }
