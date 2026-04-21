@@ -28,7 +28,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing Age Rating add form.");
+        LOGGER.info("Showing age rating add form.");
 
         try {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
@@ -68,7 +68,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
             m = validateInput(ar);
 
             if (m != null) {
-                LOGGER.error("Validation failed while creating Age Rating: %s.", m.getMessage());
+                LOGGER.error("Validation failed while creating age rating: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }

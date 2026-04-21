@@ -34,19 +34,18 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
 
     /**
      * Handles the HTTP GET request to display the edit form with pre-filled data.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing genre update form.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.error("Cannot retrieve the genre for editing: ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
                 return;
             }
@@ -55,6 +54,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
             Genre genre = new SearchGenreByIdDAO(getConnection(), genreId).access().getOutputParam();
 
             if (genre == null) {
+                LOGGER.error("Genre with ID %d not found for editing.", genreId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Genre+not+found");
                 return;
             }
@@ -63,73 +63,92 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/edit-genre.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
+            LOGGER.error("Cannot retrieve the genre for editing: ID is not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+Genre+ID");
-        } catch (SQLException ex) {
-            LOGGER.error("Cannot retrieve the genre for editing", ex);
+        } catch (SQLException e) {
+            LOGGER.error("Cannot retrieve the genre for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
     /**
      * Handles the HTTP POST request to apply updates to a genre.
-     *
-     * @param req the HTTP request.
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.EDIT_GENRE);
 
-        String idParam = null;
+        int genreId;
         String name = null;
+        Genre oldGenre = null;
         Genre genre = null;
         Message m = null;
 
         try {
-            idParam = req.getParameter("id");
-            int genreId = Integer.parseInt(idParam);
-
-            name = req.getParameter("name");
-            name = (name != null) ? NameFormatter.formatName(name) : "";
-
-            LogContext.setResource(name + " (ID: " + genreId + ")");
-            genre = new Genre(genreId, name);
-
-            // Strict Server-side validation
-            m = validateInput(genre);
-            if (m != null) {
-                forwardWithError(req, res, genre, m);
+            // check the ID first
+            try {
+                genreId = Integer.parseInt(req.getParameter("id"));
+            } catch (NumberFormatException e) {
+                LOGGER.error("Genre update failed: ID is missing or not valid.", e);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+or+Invalid+ID");
                 return;
             }
 
-            // Attempt update. Throws SQL 23505 if name already exists for another ID.
-            genre = new UpdateGenreDAO(getConnection(), genre).access().getOutputParam();
+            oldGenre = new SearchGenreByIdDAO(getConnection(), genreId).access().getOutputParam();
 
-            if (genre == null) {
-                m = new Message("Cannot update the genre: unknown error or not found.", "E200", null);
-                forwardWithError(req, res, genre, m);
-            } else {
-                LOGGER.info("Genre %s (ID: %d) successfully updated", genre.getName(), genre.getId());
-                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?success=true");
+            if (oldGenre == null) {
+                LOGGER.error("Update failed: genre with ID %d not found.", genreId);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Genre+not+found");
+                return;
             }
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during update attempt", ex);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+ID");
-        } catch (SQLException ex) {
-            // "23505" = Unique Violation
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot update: the genre '%s' already exists.", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot update the genre: %s already exists ", name), ex);
-            } else {
-                m = new Message("Cannot update the genre: unexpected error while accessing the database", "E200", ex.getMessage());
-                LOGGER.error("Cannot update the genre: unexpected error while accessing the database", ex);
+
+            req.setAttribute("genre", oldGenre);
+            LogContext.setResource(oldGenre.getName() + " (ID: " + oldGenre.getId() + ")");
+
+            // Parse and validate new data
+            try {
+                name = req.getParameter("name");
+                name = (name != null) ? NameFormatter.formatName(name) : "";
+
+                genre = new Genre(genreId, name);
+
+                // Strict Server-side validation
+                m = validateInput(genre);
+                if (m != null) {
+                    LOGGER.error("Validation failed while updating genre: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
+
+                // Attempt update. Throws SQL 23505 if name already exists for another ID.
+                genre = new UpdateGenreDAO(getConnection(), genre).access().getOutputParam();
+
+                if (genre == null) {
+                    LOGGER.error("Genre object is null after DAO execution for update: %s.", name);
+                    m = new Message("Cannot update the genre. Please try again.", "E200", null);
+                    forwardWithError(req, res, m);
+                } else {
+                    LOGGER.info("Genre %s (ID: %d) successfully updated.", genre.getName(), genre.getId());
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/genres?success=true");
+                }
+            } catch (SQLException e) {
+                // "23505" = Unique Violation
+                if ("23505".equals(e.getSQLState())) {
+                    m = new Message(String.format("Cannot update the genre: %s already exists.", name), "E300", null);
+                    LOGGER.error(new StringFormattedMessage("Cannot update the genre: %s already exists ", name), e);
+                } else {
+                    m = new Message("Cannot update the genre due to a database error.", "E200", null);
+                    LOGGER.error("Cannot update the genre: unexpected error while accessing the database.", e);
+                }
+                forwardWithError(req, res, m);
             }
-            forwardWithError(req, res, genre, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot update the genre: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -142,14 +161,12 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
      *
      * @param req   the HTTP request.
      * @param res   the HTTP response.
-     * @param genre the Genre object.
      * @param m     the message Object.
      * @throws ServletException if a server-side error occurs.
      * @throws IOException      if any error occurs during client/server communication.
      */
-    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Genre genre, Message m) throws ServletException, IOException {
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.setAttribute("genre", genre); // Preserve input
         req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/edit-genre.jsp").forward(req, res);
     }
 

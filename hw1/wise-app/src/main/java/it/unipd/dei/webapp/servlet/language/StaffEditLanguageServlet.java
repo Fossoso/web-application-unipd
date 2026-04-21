@@ -39,7 +39,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing Language update form.");
+        LOGGER.info("Showing language update form.");
 
         try {
             String idParam = req.getParameter("id");
@@ -101,7 +101,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
             oldLanguage = new SearchLanguageByIdDAO(getConnection(), langId).access().getOutputParam();
 
             if (oldLanguage == null) {
-                LOGGER.error("Update failed: Language with ID %d not found.", langId);
+                LOGGER.error("Update failed: language with ID %d not found.", langId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Language+not+found");
                 return;
             }
@@ -119,7 +119,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
                 // Strict Server-side validation
                 m = validateInput(language);
                 if (m != null) {
-                    LOGGER.error("Validation failed while updating Language: %s.", m.getMessage());
+                    LOGGER.error("Validation failed while updating language: %s.", m.getMessage());
                     forwardWithError(req, res, m);
                     return;
                 }

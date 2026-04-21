@@ -30,7 +30,7 @@ public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing the confirmation window for deleting Languages.");
+        LOGGER.info("Showing the confirmation window for deleting languages.");
 
         try {
             String idParam = req.getParameter("id");
@@ -90,7 +90,7 @@ public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
             deletedLang = new DeleteLanguageDAO(getConnection(), langId).access().getOutputParam();
 
             if (deletedLang == null) {
-                LOGGER.error("Deletion failed: Language with ID %d not found.", langId);
+                LOGGER.error("Deletion failed: language with ID %d not found.", langId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Language+not+found+or+already+deleted");
             } else {
                 LOGGER.info("Successfully deleted language %s (ID: %d)", deletedLang.getName(), deletedLang.getId());
@@ -106,7 +106,7 @@ public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
                 LOGGER.error(new StringFormattedMessage("Foreign key violation: cannot delete language with ID %d.", langId), e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Cannot+delete+language+assigned+as+audio+or+subtitle+to+movies");
             } else {
-                LOGGER.error("Unexpected database error while deleting Language.", e);
+                LOGGER.error("Unexpected database error while deleting language.", e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Unexpected+database+error");
             }
         } catch (Exception e) {

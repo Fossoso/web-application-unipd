@@ -27,7 +27,7 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing Age Ratings administration page.");
+        LOGGER.info("Showing age ratings administration page.");
 
         try {
             // Check for PRG redirects containing alerts

@@ -35,14 +35,22 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing genre add form.");
+
         try {
-            // Forward to the JSP containing the form
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/add-genre.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
+    /**
+     * Submits the new genre to the database safely.
+     */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -63,6 +71,7 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
             m = validateInput(genre);
 
             if (m != null) {
+                LOGGER.error("Validation failed while creating genre: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }
@@ -71,23 +80,26 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
             genre = new CreateGenreDAO(getConnection(), genre).access().getOutputParam();
 
             if (genre == null) {
-                LOGGER.info("Genre object is null after DAO execution for: %s.", name);
-                m = new Message("Cannot create the genre: unknown error.", "E200", null);
+                LOGGER.error("Genre object is null after DAO execution for create: %s.", name);
+                m = new Message("Cannot create the genre. Please try again.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
-                LOGGER.info("Genre %s (ID: %d) created successfully in the database", genre.getName(), genre.getId());
+                LOGGER.info("Genre %s (ID: %d) created successfully in the database.", genre.getName(), genre.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?success=true");
             }
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // "23505" = Unique Violation (Duplicate name)
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot create the genre: '%s' already exists.", name), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot create the genre: %s already exists ", name), ex);
+            if ("23505".equals(e.getSQLState())) {
+                m = new Message(String.format("Cannot create the genre: %s already exists.", name), "E300", null);
+                LOGGER.error(new StringFormattedMessage("Cannot create the genre: %s already exists.", name), e);
             } else {
-                m = new Message("Cannot create the genre: unexpected error while accessing the database", "E200", ex.getMessage());
-                LOGGER.error("Cannot create the genre: unexpected error while accessing the database", ex);
+                m = new Message("Cannot create the genre: unexpected database error.", "E200", null);
+                LOGGER.error("Cannot create the genre: unexpected error while accessing the database.", e);
             }
             forwardWithError(req, res, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot create the genre: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -111,13 +123,13 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
 
     /**
      * Validates the genre inputs to prevent injection and ensure data integrity.
-     * * @param genre the object to validate.
-     *
+     * 
+     * @param genre the object to validate.
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Genre genre) {
         if (genre.getName() == null || genre.getName().isEmpty()) {
-            return new Message("Name missing. Please provide a genre name.", "E400", null);
+            return new Message("Genre name cannot be empty.", "E400", null);
         }
 
         if (!NAME_PATTERN.matcher(genre.getName()).matches()) {

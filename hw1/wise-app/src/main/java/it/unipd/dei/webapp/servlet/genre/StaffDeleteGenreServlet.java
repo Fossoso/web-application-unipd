@@ -29,10 +29,14 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing the confirmation window for deleting genres.");
 
         try {
             String idParam = req.getParameter("id");
             if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.error("Error while loading genres for deletion. ID is missing.");
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
                 return;
             }
@@ -41,6 +45,7 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
             Genre genre = new SearchGenreByIdDAO(getConnection(), genreId).access().getOutputParam();
 
             if (genre == null) {
+                LOGGER.error("Genre with ID %d not found for deletion.", genreId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Genre+not+found");
                 return;
             }
@@ -49,13 +54,14 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/delete-genre.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading genre for deletion. Wrong format for the ID", e);
+            LOGGER.error("Error while loading genre for deletion. Wrong format for the ID.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+Genre+ID");
         } catch (SQLException e) {
             LOGGER.error("Database error while loading genre for deletion.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
@@ -67,33 +73,42 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.DELETE_GENRE);
 
-        String idParam = null;
+        int genreId = -1;
+        Genre deletedGenre = null;
 
         try {
-            idParam = req.getParameter("id");
-            int genreId = Integer.parseInt(idParam);
+            String idParam = req.getParameter("id");
+            if (idParam == null || idParam.trim().isEmpty()) {
+                LOGGER.error("Genre deletion failed: ID is missing.");
+                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
+                return;
+            }
+
+            genreId = Integer.parseInt(idParam);
             LogContext.setResource("Genre ID: " + genreId);
 
-            Genre deletedGenre = new DeleteGenreDAO(getConnection(), genreId).access().getOutputParam();
+            // Perform the deletion
+            deletedGenre = new DeleteGenreDAO(getConnection(), genreId).access().getOutputParam();
 
             if (deletedGenre == null) {
+                LOGGER.error("Deletion failed: genre with ID %d not found.", genreId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Genre+not+found+or+already+deleted");
             } else {
                 LOGGER.info("Successfully deleted genre %s (ID: %d)", deletedGenre.getName(), deletedGenre.getId());
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?success=Genre+deleted");
             }
 
-        } catch (NumberFormatException ex) {
-            LOGGER.error("Invalid ID format during deletion attempt", ex);
+        } catch (NumberFormatException e) {
+            LOGGER.error("Genre deletion failed: invalid ID format.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+ID");
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // "23503" = Foreign Key Violation
             // Triggered if the genre is currently linked to any movie via HasGenre
-            if ("23503".equals(ex.getSQLState())) {
-                LOGGER.error(new StringFormattedMessage("Foreign key violation: cannot delete genre with ID %s", idParam), ex);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Cannot+delete+genre+because+it+is+assigned+to+movies");
+            if ("23503".equals(e.getSQLState())) {
+                LOGGER.error(new StringFormattedMessage("Foreign key violation: cannot delete genre with ID %d.", genreId), e);
+                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Cannot+delete+genre+assigned+to+movies");
             } else {
-                LOGGER.error("Unexpected database error during genre deletion", ex);
+                LOGGER.error("Unexpected database error while deleting genre.", e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Unexpected+database+error");
             }
         } finally {

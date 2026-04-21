@@ -48,7 +48,7 @@ public class StaffSubtitlesWithStatusServlet extends AbstractDatabaseServlet {
             Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movie == null) {
-                LOGGER.error("Unable to fetch subtitle languages. Movie with ID %d not found.", movieId);
+                LOGGER.error("Unable to fetch subtitle languages with status. Movie with ID %d not found.", movieId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                 return;
             }

@@ -39,7 +39,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing Language add form.");
+        LOGGER.info("Showing language add form.");
 
         try {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/add-language.jsp").forward(req, res);
@@ -71,7 +71,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
             // Strict Server-side validation
             m = validateInput(language);
             if (m != null) {
-                LOGGER.error("Validation failed while creating Language: %s.", m.getMessage());
+                LOGGER.error("Validation failed while creating language: %s.", m.getMessage());
                 forwardWithError(req, res, m);
                 return;
             }

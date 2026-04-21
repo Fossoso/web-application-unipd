@@ -21,19 +21,16 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
 
     /**
      * Handles the HTTP GET request to list all genres.
-     * * @param req the HTTP request.
-     *
-     * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
-     * @throws IOException      if an I/O error occurs.
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
+        LOGGER.info("Showing genres administration page.");
+
         try {
-            // Process potential alerts from previous redirects (PRG pattern)
+            // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
                 req.setAttribute("message", new Message(errorParam, "E400", null));
@@ -56,7 +53,7 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch genres from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving genres.", "E500", null));
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/genres.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving genres.", e);

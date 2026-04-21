@@ -29,7 +29,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
 
-        LOGGER.info("Showing Age Rating update form.");
+        LOGGER.info("Showing age rating update form.");
 
         try {
             // Parse the ID from the URL parameter
@@ -39,7 +39,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             AgeRating ageRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
 
             if (ageRating == null) {
-                LOGGER.error("Age Rating with ID %d not found for editing.", ageRatingId);
+                LOGGER.error("Age rating with ID %d not found for editing.", ageRatingId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
                 return;
             }
@@ -83,7 +83,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             try {
                 ageRatingId = Integer.parseInt(req.getParameter("id"));
             } catch (NumberFormatException e) {
-                LOGGER.error("Age Rating update failed: ID is missing or not valid.", e);
+                LOGGER.error("Age rating update failed: ID is missing or not valid.", e);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+or+Invalid+ID");
                 return;
             }
@@ -91,7 +91,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             oldAgeRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
 
             if (oldAgeRating == null) {
-                LOGGER.error("Update failed: Age Rating with ID %d not found.", ageRatingId);
+                LOGGER.error("Update failed: age rating with ID %d not found.", ageRatingId);
                 res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
                 return;
             }
@@ -113,7 +113,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
                 m = validateInput(ar);
 
                 if (m != null) {
-                    LOGGER.error("Validation failed while updating Age Rating: %s.", m.getMessage());
+                    LOGGER.error("Validation failed while updating age rating: %s.", m.getMessage());
                     forwardWithError(req, res, m);
                     return;
                 }
