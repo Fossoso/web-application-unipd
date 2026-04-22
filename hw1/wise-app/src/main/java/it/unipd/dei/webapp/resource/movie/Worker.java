@@ -7,17 +7,17 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class Worker extends AbstractResource {
     /**
-     * The unique identifier of the worker
+     * The unique identifier of the worker.
      */
     private final Integer id;
 
     /**
-     * The name of the worker
+     * The name of the worker.
      */
     private final String name;
 
     /**
-     * The surname of the worker
+     * The surname of the worker.
      */
     private final String surname;
 

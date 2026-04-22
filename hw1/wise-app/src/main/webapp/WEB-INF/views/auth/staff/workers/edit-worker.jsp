@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <c:import url="../../../include/head.jsp"/>
     <title>Edit Worker</title>
 </head>
@@ -13,7 +12,7 @@
 <main>
     <c:import url="../../../include/header.jsp"/>
 
-    <h2>Edit Worker</h2>
+    <h2>Edit Worker: <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></h2>
     <p>Modify the details of the worker below.</p>
 
     <c:if test="${not empty message}">
@@ -37,7 +36,7 @@
                    maxlength="50"
                    pattern="^[\p{L}\s\-']{1,50}$"
                    title="Only letters, spaces, hyphens, and apostrophes are allowed."
-                   value="<c:out value='${worker.name}'/>"/>
+                   value="<c:out value='${not empty param.name ? param.name : worker.name}'/>"/>
         </div>
 
         <div style="margin-bottom: 15px;">
@@ -46,7 +45,7 @@
                    maxlength="50"
                    pattern="^[\p{L}\s\-']{1,50}$"
                    title="Only letters, spaces, hyphens, and apostrophes are allowed."
-                   value="<c:out value='${worker.surname}'/>"/>
+                   value="<c:out value='${not empty param.surname ? param.surname : worker.surname}'/>"/>
         </div>
 
         <div style="display: flex; gap: 10px;">

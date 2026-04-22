@@ -6,8 +6,6 @@ import java.sql.Timestamp;
 
 import it.unipd.dei.webapp.database.rentals.GetActiveRentalsDAO;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
-import org.apache.logging.log4j.message.StringFormattedMessage;
-
 import it.unipd.dei.webapp.database.catalog.CheckLikeDAO;
 import it.unipd.dei.webapp.database.catalog.CheckWishlistDAO;
 import it.unipd.dei.webapp.database.movie.GetMovieDetailsDAO;
@@ -22,29 +20,24 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Searches for a movie by its ID.
+ * Gets the details of a movie.
  */
 public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
 
     /**
-     * Searches for a movie by its ID.
-     *
-     * @param req the HTTP request from the client.
-     * @param res the HTTP response from the server.
-     * @throws ServletException if a server-side error occurs.
-     * @throws IOException      if any error occurs during client/server communication.
+     * Gets the details of a movie.
      */
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         // setup logging
         LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setAction(Actions.SEARCH_MOVIE_BY_ID);
+        LogContext.setAction(Actions.GET_MOVIE_DETAILS);
 
         // request parameters and models
-        Integer movieId = null;
+        int movieId = -1;
         MovieDetails movieDetails = null;
-        Message m = null;
         Boolean isLiked = false;
         Boolean isInWishlist = false;
+        Message m = null;
 
         // business logic and database access
         try {
@@ -60,8 +53,7 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
 
             if (movieDetails == null) {
                 m = new Message("The requested movie is not available.", "E404", null);
-                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                LOGGER.info("The movie with ID %d is not avialable.", movieId);
+                LOGGER.error("The movie with ID %d is not available.", movieId);
             } else {
                 Movie movie = movieDetails.getMovie();
                 isLiked = new CheckLikeDAO(getConnection(), userId, movie.getId()).access().getOutputParam();
@@ -75,18 +67,14 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
 
                 LOGGER.info("Movie details successfully retrieved by ID %d. Is movie liked: %b. Is movie in wishlist: %b. Has movie an active rent: %b.", movieId, isLiked, isInWishlist, (activeRentExpiration != null));
             }
-        } catch (NumberFormatException ex) {
-            // "E100" = validation error
-            m = new Message("Cannot search for movie details. Invalid movie ID. Please provide a valid integer number", "E100", ex.getMessage());
+        } catch (NumberFormatException e) {
+            m = new Message("Cannot search for movie details. Missing or invalid ID. Please provide a valid integer number.", "E100", null);
 
-            LOGGER.error(
-                    new StringFormattedMessage("Cannot search for movie details. The movie ID %d is invalid: it must be an integer", movieId), ex);
-        } catch (SQLException ex) {
-            // "E200" = generic system/database error
-            m = new Message("Cannot search for movie details: unexpected error while accessing the database", "E200",
-                    ex.getMessage());
+            LOGGER.error("Cannot search for movie details. Missing or invalid ID. It must be an integer.", e);
+        } catch (SQLException e) {
+            m = new Message("Cannot search for movie details: system error.", "E200", null);
 
-            LOGGER.error("Cannot search for movie details: unexpected error while accessing the database", ex);
+            LOGGER.error("Cannot search for movie details: unexpected error while accessing the database.", e);
         }
 
         try {
@@ -96,10 +84,6 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-details.jsp").forward(req, res);
-        } catch (Exception ex) {
-            // critical error
-            LOGGER.error(new StringFormattedMessage("Unable to send response when searching for movie details by ID %d", movieId), ex);
-            throw ex;
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

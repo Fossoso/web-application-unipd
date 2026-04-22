@@ -42,7 +42,7 @@ public class AddLikeRR extends AbstractRR {
             @SuppressWarnings("unchecked") final Map<String, String> restParameters = (Map<String, String>) req.getAttribute("restParameters");
             final int movieId = Integer.parseInt(restParameters.get("param1"));
 
-            LogContext.setResource(userId + ":" + movieId);
+            LogContext.setResource("Movie: " + movieId);
 
             final Boolean status = new AddLikeDAO(con, userId, movieId).access().getOutputParam();
 
@@ -58,29 +58,29 @@ public class AddLikeRR extends AbstractRR {
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException e) {
             // error while parsing parameters
-            LOGGER.warn("Unable to add 'I like' to the movie: wrong format for the movie ID.");
-            m = new Message("Unable to add 'I like' to the movie: wrong format for the movie ID.", "E4A7", ex.getMessage());
+            LOGGER.error("Unable to add 'I like' to the movie: wrong format for the movie ID.", e);
+            m = new Message("Unable to add 'I like' to the movie: wrong format for the movie ID.", "E4A7", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // the movie is already liked
-            if ("23505".equals(ex.getSQLState())) {
-                LOGGER.warn("The movie is already liked.");
-                m = new Message("The movie is already liked.", "E5A2", ex.getMessage());
+            if ("23505".equals(e.getSQLState())) {
+                LOGGER.warn("The movie is already liked.", e);
+                m = new Message("The movie is already liked.", "E5A2", null);
                 res.setStatus(HttpServletResponse.SC_CONFLICT);
                 m.toJSON(res.getOutputStream());
             } else {
                 // generic database error
-                LOGGER.error("Unable to add 'I like' to the movie: unexpected database error.");
-                m = new Message("Unable to add 'I like' to the movie: unexpected database error.", "E5A1", ex.getMessage());
+                LOGGER.error("Unable to add 'I like' to the movie: unexpected database error.", e);
+                m = new Message("Unable to add 'I like' to the movie: unexpected database error.", "E5A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
-        } catch (Exception ex) {
-            LOGGER.error("Unable to add 'I like' to the movie: unexpected error.");
-            m = new Message("Unable to add 'I like' to the movie: unexpected error.", "E5A1", ex.getMessage());
+        } catch (Exception e) {
+            LOGGER.error("Unable to add 'I like' to the movie: unexpected error.", e);
+            m = new Message("Unable to add 'I like' to the movie: unexpected error.", "E5A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

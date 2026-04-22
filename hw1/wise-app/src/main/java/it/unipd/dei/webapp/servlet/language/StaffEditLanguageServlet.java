@@ -82,7 +82,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.EDIT_LANGUAGE);
 
-        int langId;
+        int langId = -1;
         String name = null;
         Language oldLanguage = null;
         Language language = null;

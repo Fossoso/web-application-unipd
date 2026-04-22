@@ -76,7 +76,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
         LogContext.setAction(Actions.EDIT_CATEGORY);
 
         // request parameters and models
-        int categoryId;
+        int categoryId = -1;
         String name = null;
         String description = null;
         Category oldCategory = null;

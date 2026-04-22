@@ -10,7 +10,7 @@ import it.unipd.dei.webapp.resource.Resource;
 public class Selectable<T extends Resource> extends AbstractResource {
 
     /**
-     * The selectable resource
+     * The selectable resource.
      */
     @JsonUnwrapped
     private final T resource;

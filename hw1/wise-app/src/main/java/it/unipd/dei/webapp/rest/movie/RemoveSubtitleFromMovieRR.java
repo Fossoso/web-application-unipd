@@ -22,7 +22,8 @@ public class RemoveSubtitleFromMovieRR extends AbstractRR {
 
     /**
      * Creates a new REST resource to remove a subtitle from a movie.
-     * * @param req the HTTP request.
+     * 
+     * @param req the HTTP request.
      * @param res the HTTP response.
      * @param con the database connection.
      */
@@ -37,7 +38,7 @@ public class RemoveSubtitleFromMovieRR extends AbstractRR {
         try {
             AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
-            // Check if user doest not have staff permissions (Role ID < 1)
+            // Check if user does not have staff permissions (Role ID < 1)
             if (loggedUser.getUserRole().getId() < 1) {
                 LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
                 m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
@@ -52,7 +53,7 @@ public class RemoveSubtitleFromMovieRR extends AbstractRR {
             final int movieId = Integer.parseInt(restParameters.get("param1"));
             final int languageId = Integer.parseInt(restParameters.get("param2"));
 
-            LogContext.setResource(movieId + ":" + languageId);
+            LogContext.setResource("Movie: " + movieId + ", Subtitle: " + languageId);
 
             final Boolean status = new RemoveSubtitleFromMovieDAO(con, movieId, languageId).access().getOutputParam();
 
@@ -62,33 +63,31 @@ public class RemoveSubtitleFromMovieRR extends AbstractRR {
                 m = new Message("Subtitle removed from movie.");
                 res.setStatus(HttpServletResponse.SC_OK);
                 m.toJSON(res.getOutputStream());
-
             } else {
                 // it is not possible to remove an audio from a movie it is not associated with
                 LOGGER.warn("Subtitle not associated with the movie. Cannot remove.");
                 m = new Message(String.format("Subtitle not associated with the movie %d. Cannot remove.", movieId), "E5A3", null);
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(res.getOutputStream());
-
             }
 
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException e) {
             // error while parsing parameters
-            LOGGER.warn("Unable to remove subtitle from movie: wrong format for the movie ID or language ID.");
-            m = new Message("Unable to remove subtitle from movie: wrong format for the movie ID or language ID.", "E4A7", ex.getMessage());
+            LOGGER.warn("Unable to remove subtitle from movie: wrong format for the movie ID or language ID.", e);
+            m = new Message("Unable to remove subtitle from movie: wrong format for the movie ID or language ID.", "E4A7", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
 
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // generic database error
-            LOGGER.error("Unable to remove subtitle from movie: unexpected database error.");
-            m = new Message("Unable to remove subtitle from movie: unexpected database error.", "E5A1", ex.getMessage());
+            LOGGER.error("Unable to remove subtitle from movie: unexpected database error.", e);
+            m = new Message("Unable to remove subtitle from movie: unexpected database error.", "E5A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
 
-        } catch (Exception ex) {
-            LOGGER.error("Unable to remove subtitle from movie: unexpected error.");
-            m = new Message("Unable to remove subtitle from movie: unexpected error.", "E5A1", ex.getMessage());
+        } catch (Exception e) {
+            LOGGER.error("Unable to remove subtitle from movie: unexpected error.", e);
+            m = new Message("Unable to remove subtitle from movie: unexpected error.", "E5A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
 

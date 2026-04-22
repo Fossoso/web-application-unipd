@@ -5,8 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
-import org.apache.logging.log4j.message.StringFormattedMessage;
-
 import it.unipd.dei.webapp.database.movie.GetCategoriesWithMoviesDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.movie.CategoryWithMovies;
@@ -25,11 +23,6 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
 
     /**
      * Retrieves a movie catalog.
-     *
-     * @param req the HTTP request from the client.
-     * @param res the HTTP response from the server.
-     * @throws ServletException if a server-side error occurs.
-     * @throws IOException      if any error occurs during client/server communication.
      */
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         // setup logging
@@ -47,13 +40,11 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
 
             m = new Message("Movie catalog successfully retrieved.");
 
-            LOGGER.info("Movie catalog successfully retrieved");
-        } catch (SQLException ex) {
-            // "E200" = generic system/database error
-            m = new Message("Cannot retrieve a movie catalog: unexpected error while accessing the database", "E200",
-                    ex.getMessage());
+            LOGGER.info("Movie catalog successfully retrieved.");
+        } catch (SQLException e) {
+            m = new Message("Cannot retrieve a movie catalog: system error.", "E200", null);
 
-            LOGGER.error("Cannot retrieve a movie catalog: unexpected error while accessing the database", ex);
+            LOGGER.error("Cannot retrieve a movie catalog: unexpected error while accessing the database.", e);
         }
 
         try {
@@ -61,10 +52,6 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-catalog-result.jsp").forward(req, res);
-        } catch (Exception ex) {
-            // critical error
-            LOGGER.error(new StringFormattedMessage("Unable to send response when retrieving a movie catalog"), ex);
-            throw ex;
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

@@ -8,52 +8,52 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class Movie extends AbstractResource {
     /**
-     * The unique identifier of the movie
+     * The unique identifier of the movie.
      */
     private final Integer id;
 
     /**
-     * The title of the movie (English version)
+     * The title of the movie (English version).
      */
     private final String title;
 
     /**
-     * The plot of the movie
+     * The plot of the movie.
      */
     private final String synopsis;
 
     /**
-     * The release year of the movie (in the United States)
+     * The release year of the movie (in the United States).
      */
     private final Integer releaseYear;
 
     /**
-     * The duration of the movie (in minutes)
+     * The duration of the movie (in minutes).
      */
     private final Integer runningTime;
 
     /**
-     * The age classification of the movie
+     * The age classification of the movie.
      */
     private final AgeRating ageRating;
 
     /**
-     * The basic price of the movie
+     * The basic price of the movie.
      */
     private final Double basePriceEur;
 
     /**
-     * The path of the poster image
+     * The path of the poster image.
      */
     private final String posterPic;
 
     /**
-     * The YouTube link of the trailer
+     * The YouTube link of the trailer.
      */
     private final String trailer;
 
     /**
-     * Indicates whether the movie is active
+     * Indicates whether the movie is active.
      */
     private final Boolean isActive;
 
@@ -191,7 +191,6 @@ public class Movie extends AbstractResource {
 
         /**
          * Creates a movie builder.
-         * <p>
          * This constructor is private to enforce the use of {@link Movie#builder()}.
          */
         private MovieBuilder() {
@@ -200,7 +199,7 @@ public class Movie extends AbstractResource {
         /**
          * Sets the unique identifier of the movie.
          *
-         * @param id the unique identifier.
+         * @param id the unique identifier of the movie.
          * @return the movie builder itself.
          */
         public MovieBuilder withId(Integer id) {
@@ -309,7 +308,7 @@ public class Movie extends AbstractResource {
 
         /**
          * Performs construction.
-         * * @return a new {@link Movie} instance.
+         * @return a new {@link Movie} instance.
          */
         public Movie build() {
             return new Movie(this);

@@ -32,7 +32,7 @@ public class StaffGenresWithStatusServlet extends AbstractDatabaseServlet {
 
         LOGGER.info("Showing Genre-Movie Association Page.");
 
-        int movieId;
+        int movieId = -1;
 
         try {
             // Retrieve the movie ID from the query string
@@ -56,7 +56,7 @@ public class StaffGenresWithStatusServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-genres-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve the genres with status. Missing or invalid ID.");
+            LOGGER.error("Cannot retrieve the genres with status. Missing or invalid movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+or+Invalid+Movie+ID");
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch genres with status from the database.", e);

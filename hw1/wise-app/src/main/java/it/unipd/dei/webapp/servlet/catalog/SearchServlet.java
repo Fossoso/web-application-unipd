@@ -1,7 +1,6 @@
 package it.unipd.dei.webapp.servlet.catalog;
 
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
@@ -39,7 +38,6 @@ public final class SearchServlet extends AbstractDatabaseServlet {
         // Set up the logging context with the specific action
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
-
         LogContext.setAction(Actions.SEARCH_MOVIES_BY_TEXT);
 
         LOGGER.info("Accessing the dynamic search catalog page.");
@@ -50,9 +48,7 @@ public final class SearchServlet extends AbstractDatabaseServlet {
 
         } catch (Exception e) {
             LOGGER.error("Error forwarding to the search page.", e);
-            req.setAttribute("message", new Message("Internal server error while loading the page.", "E500", e.getMessage()));
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error loading the search page.");
-
         } finally {
             // Clean up the logging context to prevent memory leaks or incorrect logs in thread pooling
             LogContext.removeIPAddress();

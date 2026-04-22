@@ -70,7 +70,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         LogContext.setAction(Actions.EDIT_AGE_RATING);
 
         // request parameters and models
-        int ageRatingId;
+        int ageRatingId = -1;
         String name = null;
         String description = null;
         int age;

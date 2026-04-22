@@ -22,12 +22,12 @@
     <hr>
     <h2>Movie</h2>
     <div style="display: flex; gap: 30px;">
+        <a href='<c:url value="/auth/staff/movies"/>'>Movies</a>
         <a href='<c:url value="/auth/staff/categories"/>'>Categories</a>
         <a href='<c:url value="/auth/staff/workers"/>'>Workers</a>
-        <a href='<c:url value="/auth/staff/age-ratings"/>'>Age Ratings</a>
-        <a href='<c:url value="/auth/staff/languages"/>'>Languages</a>
         <a href='<c:url value="/auth/staff/genres"/>'>Genres</a>
-        <a href='<c:url value="/auth/staff/movies"/>'>Movies</a>
+        <a href='<c:url value="/auth/staff/languages"/>'>Languages</a>
+        <a href='<c:url value="/auth/staff/age-ratings"/>'>Age Ratings</a>
     </div>
     <c:if test="${AppUser.userRole.id == 2}">
         <hr>

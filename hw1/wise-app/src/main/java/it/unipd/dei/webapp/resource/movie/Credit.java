@@ -7,12 +7,12 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class Credit extends AbstractResource {
     /**
-     * The accredited  worker
+     * The accredited  worker.
      */
     private final Worker worker;
 
     /**
-     * The role for which the worker is accredited
+     * The role for which the worker is accredited.
      */
     private final MovieRole role;
 

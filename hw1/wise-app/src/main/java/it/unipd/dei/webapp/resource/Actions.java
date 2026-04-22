@@ -10,9 +10,9 @@ public final class Actions {
     public static final String CREATE_AGE_RATING = "CREATE_AGE_RATING";
 
     /**
-     * Searching for a movie by its ID
+     * Get the details of a movie
      */
-    public static final String SEARCH_MOVIE_BY_ID = "SEARCH_MOVIE_BY_ID";
+    public static final String GET_MOVIE_DETAILS = "GET_MOVIE_DETAILS";
 
     /**
      * The extraction of a movie catalog.
@@ -109,10 +109,9 @@ public final class Actions {
      */
     public static final String REMOVE_SUBTITLE_FROM_MOVIE = "REMOVE_AUDIO_FROM_MOVIE";
 
-
     /**
-   * Add an audio to a movie
-   */
+    * Add an audio to a movie
+    */
     public static final String ADD_AUDIO_TO_MOVIE = "ADD_AUDIO_TO_MOVIE";
 
     /**

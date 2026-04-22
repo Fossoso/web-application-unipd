@@ -11,27 +11,27 @@ import java.util.List;
  */
 public class MovieDetails extends AbstractResource {
     /**
-     * The movie object
+     * The movie object.
      */
     private final Movie movie;
 
     /**
-     * The list of genres
+     * The list of genres.
      */
     private final List<Genre> genres;
 
     /**
-     * The list of audio languages
+     * The list of audio languages.
      */
     private final List<Language> audios;
 
     /**
-     * The list of subtitle languages
+     * The list of subtitle languages.
      */
     private final List<Language> subtitles;
 
     /**
-     * The list of credits
+     * The list of credits.
      */
     private final List<Credit> credits;
 
@@ -181,7 +181,7 @@ public class MovieDetails extends AbstractResource {
          */
         public MovieDetails build() {
             if (this.movie == null) {
-                throw new IllegalStateException("MovieDetails must be associated with a Movie object");
+                throw new IllegalStateException("MovieDetails must be associated with a Movie object.");
             }
             return new MovieDetails(this);
         }

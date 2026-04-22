@@ -7,22 +7,22 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class AgeRating extends AbstractResource {
     /**
-     * The unique identifier of the classification
+     * The unique identifier of the classification.
      */
     private final Integer id;
 
     /**
-     * The name of the classification
+     * The name of the classification.
      */
     private final String name;
 
     /**
-     * The description of the classification
+     * The description of the classification.
      */
     private final String description;
 
     /**
-     * The minimum age required or recommended for viewing
+     * The minimum age required or recommended for viewing.
      */
     private final int age;
 

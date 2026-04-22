@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
-import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.movie.GetTrendingMoviesDAO;
 import it.unipd.dei.webapp.resource.Actions;
@@ -27,11 +26,6 @@ public final class HomeServlet extends AbstractDatabaseServlet {
 
     /**
      * Retrieves trending movies.
-     *
-     * @param req the HTTP request from the client.
-     * @param res the HTTP response from the server.
-     * @throws ServletException if a server-side error occurs.
-     * @throws IOException      if any error occurs during client/server communication.
      */
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         // check if the user is already logged in: if so, I don't want him to see the welcome page
@@ -57,13 +51,10 @@ public final class HomeServlet extends AbstractDatabaseServlet {
 
             m = new Message("Trending movies successfully retrieved.");
 
-            LOGGER.info("%d trending movies successfully retrieved", movies.size());
-        } catch (SQLException ex) {
-            // "E200" = generic system/database error
-            m = new Message("Cannot extract trending movies: unexpected error while accessing the database", "E200",
-                    ex.getMessage());
-
-            LOGGER.error("Cannot extract trending movies: unexpected error while accessing the database", ex);
+            LOGGER.info("%d trending movies successfully retrieved.", movies.size());
+        } catch (SQLException e) {
+            m = new Message("Cannot extract trending movies: system error.", "E200", null);
+            LOGGER.error("Cannot extract trending movies: unexpected error while accessing the database.", e);
         }
 
         try {
@@ -71,10 +62,6 @@ public final class HomeServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/index.jsp").forward(req, res);
-        } catch (Exception ex) {
-            // critical error
-            LOGGER.error(new StringFormattedMessage("Unable to send response when retrieving trending movies"), ex);
-            throw ex;
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

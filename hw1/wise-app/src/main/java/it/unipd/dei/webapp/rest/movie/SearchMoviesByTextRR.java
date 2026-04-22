@@ -48,7 +48,6 @@ public final class SearchMoviesByTextRR extends AbstractRR {
             // 3. Send the response
             if (paginatedMovieList != null) {
                 LOGGER.info("Found " + paginatedMovieList.getMovies().size() + " movies.");
-
                 res.setStatus(HttpServletResponse.SC_OK);
                 paginatedMovieList.toJSON(res.getOutputStream());
             } else {
@@ -57,9 +56,9 @@ public final class SearchMoviesByTextRR extends AbstractRR {
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
-        } catch (Exception ex) {
-            LOGGER.error("Unexpected error while searching for movies.", ex);
-            Message m = new Message("Unexpected error while searching.", "E5A1", ex.getMessage());
+        } catch (Exception e) {
+            LOGGER.error("Unexpected error while searching for movies.", e);
+            Message m = new Message("Unexpected error while searching.", "E5A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

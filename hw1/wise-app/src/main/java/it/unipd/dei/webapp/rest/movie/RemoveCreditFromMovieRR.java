@@ -37,7 +37,7 @@ public class RemoveCreditFromMovieRR extends AbstractRR {
     try {
       AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
-      // Check if user doest not have staff permissions (Role ID < 1)
+      // Check if user does not have staff permissions (Role ID < 1)
       if (loggedUser.getUserRole().getId() < 1) {
         LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
         m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
@@ -53,7 +53,7 @@ public class RemoveCreditFromMovieRR extends AbstractRR {
       final int workerId = Integer.parseInt(restParameters.get("param2"));
       final int roleId = Integer.parseInt(restParameters.get("param3"));
 
-      LogContext.setResource(movieId + ":" + workerId + ":" + roleId);
+      LogContext.setResource("Movie: " + movieId + ", Worker: " + workerId + ", Role: " + roleId);
 
       final Boolean status = new RemoveCreditFromMovieDAO(con, movieId, workerId, roleId).access().getOutputParam();
 
@@ -70,21 +70,21 @@ public class RemoveCreditFromMovieRR extends AbstractRR {
         res.setStatus(HttpServletResponse.SC_NOT_FOUND);
         m.toJSON(res.getOutputStream());
       }
-    } catch (NumberFormatException ex) {
+    } catch (NumberFormatException e) {
       // error while parsing parameters
-      LOGGER.warn("Unable to remove credit from movie: wrong format for the movie ID, worker ID or role ID.");
-      m = new Message("Unable to remove credit from movie: wrong format for the movie ID, worker ID or role ID.", "E4A7", ex.getMessage());
+      LOGGER.error("Unable to remove credit from movie: wrong format for the movie ID, worker ID or role ID.", e);
+      m = new Message("Unable to remove credit from movie: wrong format for the movie ID, worker ID or role ID.", "E4A7", null);
       res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
       m.toJSON(res.getOutputStream());
-    } catch (SQLException ex) {
+    } catch (SQLException e) {
       // generic database error
-      LOGGER.error("Unable to remove credit from movie: unexpected database error.");
-      m = new Message("Unable to remove credit from movie: unexpected database error.", "E5A1", ex.getMessage());
+      LOGGER.error("Unable to remove credit from movie: unexpected database error.", e);
+      m = new Message("Unable to remove credit from movie: unexpected database error.", "E5A1", null);
       res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       m.toJSON(res.getOutputStream());
-    } catch (Exception ex) {
-      LOGGER.error("Unable to remove credit from movie: unexpected error.");
-      m = new Message("Unable to remove credit from movie: unexpected error.", "E5A1", ex.getMessage());
+    } catch (Exception e) {
+      LOGGER.error("Unable to remove credit from movie: unexpected error.", e);
+      m = new Message("Unable to remove credit from movie: unexpected error.", "E5A1", null);
       res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       m.toJSON(res.getOutputStream());
     }

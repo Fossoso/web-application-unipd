@@ -7,12 +7,12 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class Language extends AbstractResource {
     /**
-     * The unique identifier of the language
+     * The unique identifier of the language.
      */
     private final Integer id;
 
     /**
-     * The name of the language
+     * The name of the language.
      */
     private final String name;
 

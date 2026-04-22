@@ -38,7 +38,7 @@ public class StaffSubtitlesWithStatusServlet extends AbstractDatabaseServlet {
 
         LOGGER.info("Showing Subtitle-Movie Association Page.");
 
-        int movieId;
+        int movieId = -1;
 
         try {
             // Retrieve the movie ID from the query string
@@ -62,7 +62,7 @@ public class StaffSubtitlesWithStatusServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-subtitles-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve subtitle languages with status. Missing or invalid ID.");
+            LOGGER.error("Cannot retrieve subtitle languages with status. Missing or invalid movie ID.");
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+or+Invalid+Movie+ID");
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch subtitle languages with status from the database.", e);

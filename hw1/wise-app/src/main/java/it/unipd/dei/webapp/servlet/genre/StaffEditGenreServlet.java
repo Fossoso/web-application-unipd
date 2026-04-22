@@ -82,7 +82,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setAction(Actions.EDIT_GENRE);
 
-        int genreId;
+        int genreId = -1;
         String name = null;
         Genre oldGenre = null;
         Genre genre = null;

@@ -7,12 +7,12 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class Genre extends AbstractResource {
     /**
-     * The unique identifier of the genre
+     * The unique identifier of the genre.
      */
     private final Integer id;
 
     /**
-     * The name of the genre
+     * The name of the genre.
      */
     private final String name;
 

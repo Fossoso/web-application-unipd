@@ -9,7 +9,6 @@ import java.util.ArrayList;
  * Represents a category and its associated list of movies. Allows to provide cleaner JSON responses.
  */
 public class CategoryWithMovies extends AbstractResource {
-
     /**
      * The category details.
      */
@@ -33,7 +32,8 @@ public class CategoryWithMovies extends AbstractResource {
 
     /**
      * Returns the category details.
-     * * @return the category.
+     * 
+     * @return the category.
      */
     public Category getCategory() {
         return category;
@@ -41,7 +41,8 @@ public class CategoryWithMovies extends AbstractResource {
 
     /**
      * Returns the list of movies.
-     * * @return the list of movies.
+     * 
+     * @return the list of movies.
      */
     public List<Movie> getMovies() {
         return movies;

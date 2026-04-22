@@ -31,19 +31,29 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
     private static final String NAME_REGEX = "^[\\p{L}\\s\\-']{1,50}$";
     private static final Pattern NAME_PATTERN = Pattern.compile(NAME_REGEX);
 
+    /**
+     * Forwards to the worker creation view.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
         // LogContext.setAction(Actions.VIEW_CREATE_WORKER); // Optional: to track view actions
+
+        LOGGER.info("Showing worker add form.");
 
         try {
             // Forward to the JSP containing the form
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
+    /**
+     * Submits the new worker to the database safely.
+     */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
         LogContext.setIPAddress(req.getRemoteAddr());
@@ -71,8 +81,8 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
 
             if (m != null) {
                 // Validation failed, send back to form with error message
-                req.setAttribute("message", m);
-                req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
+                LOGGER.error("Validation failed while creating the worker: %s.", m.getMessage());
+                forwardWithError(req, res, m);
                 return;
             }
 
@@ -80,30 +90,30 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
             worker = new CreateWorkerDAO(getConnection(), worker).access().getOutputParam();
 
             if (worker == null) {
-                m = new Message("Cannot create the worker: unknown error.", "E200", null);
-                req.setAttribute("message", m);
-                req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
+                LOGGER.error("Worker object is null after DAO execution for create: %s %s.", name, surname);
+                m = new Message("Cannot create the worker. Please try again.", "E200", null);
+                forwardWithError(req, res, m);
             } else {
-                LOGGER.info("Worker %s (ID: %d) successfully created in the database",
-                        worker.getName() + " " + worker.getSurname(), worker.getId());
+                LOGGER.info("Worker %s %s (ID: %d) successfully created in the database.",
+                    worker.getName(), worker.getSurname(), worker.getId());
 
                 // Success: Redirect to the workers management page
                 res.sendRedirect(req.getContextPath() + "/auth/staff/workers?success=true");
             }
 
-        } catch (SQLException ex) {
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message(String.format("Cannot create the worker: %s %s already exists", name, surname), "E300", ex.getMessage());
-                LOGGER.error(new StringFormattedMessage("Cannot create the worker: %s %s already exists ", name, surname), ex);
+        } catch (SQLException e) {
+            if ("23505".equals(e.getSQLState())) {
+                m = new Message(String.format("Cannot create the worker: %s %s already exists.", name, surname), "E300", null);
+                LOGGER.error(new StringFormattedMessage("Cannot create the worker: %s %s already exists.", name, surname), e);
             } else {
-                m = new Message("Cannot create the worker: unexpected error while accessing the database", "E200", ex.getMessage());
-                LOGGER.error("Cannot create the worker: unexpected error while accessing the database", ex);
+                m = new Message("Cannot create the worker: unexpected database error.", "E200", null);
+                LOGGER.error("Cannot create the worker: unexpected error while accessing the database.", e);
             }
 
-            // Forward back to form on error
-            req.setAttribute("message", m);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
-
+            forwardWithError(req, res, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot create the worker: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Unexpected+error");
         } finally {
             // Clean up context to prevent memory leaks in thread pool
             LogContext.removeIPAddress();
@@ -113,9 +123,23 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
     }
 
     /**
-     * Validates the inputs to prevent injection and ensure data integrity.
-     * * @param worker the worker object to validate
+     * Utility method for forwarding errors back to the form.
      *
+     * @param req the HTTP request.
+     * @param res the HTTP response.
+     * @param m   the message Object.
+     * @throws ServletException if a server-side error occurs.
+     * @throws IOException      if any error occurs during client/server communication.
+     */
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
+        req.setAttribute("message", m);
+        req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
+    }
+
+    /**
+     * Validates the inputs to prevent injection and ensure data integrity.
+     * 
+     * @param worker the worker object to validate.
      * @return a Message object containing the error, or null if valid.
      */
     private Message validateInput(Worker worker) {

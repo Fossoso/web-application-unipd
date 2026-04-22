@@ -306,7 +306,7 @@ function createCreditRow(credit) {
   tr.classList.add('credit-row');
   tr.dataset.workerId = worker.id;
   tr.dataset.roleId = role.id;
-  tr.style.backgroundColor = '#ffee9c';
+  tr.style.backgroundColor = '#d3f5c1';
 
   const tdWorkerName = document.createElement('td');
   tdWorkerName.textContent = worker.name;

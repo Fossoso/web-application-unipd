@@ -5,8 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
-import org.apache.logging.log4j.message.StringFormattedMessage;
-
 import it.unipd.dei.webapp.database.movie.SearchMoviesByCategoryIdDAO;
 import it.unipd.dei.webapp.database.category.SearchCategoryByIdDAO;
 import it.unipd.dei.webapp.resource.Actions;
@@ -27,11 +25,6 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
 
     /**
      * Searches for movies and category details by the category's ID.
-     * * @param req the HTTP request from the client.
-     *
-     * @param res the HTTP response from the server.
-     * @throws ServletException if a server-side error occurs.
-     * @throws IOException      if any error occurs during client/server communication.
      */
     @Override
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -40,7 +33,7 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
         LogContext.setAction(Actions.SEARCH_MOVIES_BY_CATEGORY_ID);
 
         // request parameters and models
-        Integer categoryId = null;
+        int categoryId = -1;
         Category category = null;
         List<Movie> movies = null;
         Message m = null;
@@ -50,13 +43,12 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             // retrieves the request parameter
             categoryId = Integer.parseInt(req.getParameter("id"));
 
-            /// perform the operation on the database
+            // perform the operation on the database
             category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
 
             if (category == null) {
                 m = new Message("The requested category is not available.", "E404", null);
-                res.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                LOGGER.info("The category with ID %d is not avialable.", categoryId);
+                LOGGER.error("The category with ID %d is not available.", categoryId);
             } else {
                 // if category exists, fetch the filmography
                 movies = new SearchMoviesByCategoryIdDAO(getConnection(), categoryId).access().getOutputParam();
@@ -65,18 +57,14 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
 
                 LOGGER.info("Category and movies successfully searched by ID %d.", categoryId);
             }
-        } catch (NumberFormatException ex) {
-            // "E100" = validation error
-            m = new Message("Cannot search for a category. Invalid category ID. Please provide a valid integer number", "E100", ex.getMessage());
+        } catch (NumberFormatException e) {
+            m = new Message("Cannot search for a category. Missing or invalid ID. Please provide a valid integer number.", "E100", null);
 
-            LOGGER.error(
-                    new StringFormattedMessage("Cannot search for a category. The category ID %s is invalid: it must be an integer", req.getParameter("id")), ex);
-        } catch (SQLException ex) {
-            // "E200" = generic system/database error
-            m = new Message("Cannot search for a category: unexpected error while accessing the database", "E200",
-                    ex.getMessage());
+            LOGGER.error("Cannot search for a category. Missing or invalid ID. It must be an integer.", e);
+        } catch (SQLException e) {
+            m = new Message("Cannot search for a category: system error.", "E200", null);
 
-            LOGGER.error("Cannot search for a category: unexpected error while accessing the database", ex);
+            LOGGER.error("Cannot search for a category: unexpected error while accessing the database.", e);
         }
 
         try {
@@ -85,10 +73,6 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/auth/browse/category.jsp").forward(req, res);
-        } catch (Exception ex) {
-            // critical error
-            LOGGER.error(new StringFormattedMessage("Unable to send response when searching for a category by ID %d", categoryId), ex);
-            throw ex;
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

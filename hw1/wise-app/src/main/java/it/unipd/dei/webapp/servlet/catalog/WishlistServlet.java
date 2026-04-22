@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
-import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import it.unipd.dei.webapp.database.catalog.GetWishlistDAO;
 import it.unipd.dei.webapp.resource.Actions;
@@ -24,11 +23,6 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
 
     /**
      * Retrieves the wishlist.
-     *
-     * @param req the HTTP request from the client.
-     * @param res the HTTP response from the server.
-     * @throws ServletException if a server-side error occurs.
-     * @throws IOException      if any error occurs during client/server communication.
      */
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         // setup logging
@@ -50,13 +44,12 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
 
             m = new Message("Wishlist successfully retrieved.");
 
-            LOGGER.info("Wishlist successfully retrieved.");
-        } catch (SQLException ex) {
-            // "E200" = generic system/database error
-            m = new Message("Cannot retrieve the wishlist: unexpected error while accessing the database", "E200",
-                    ex.getMessage());
+            LOGGER.info("Wishlist successfully retrieved with %d movies.", movies.size());
+        } catch (SQLException e) {
+            m = new Message("Cannot retrieve the wishlist: system error.", "E200",
+                null);
 
-            LOGGER.error("Cannot retrieve the wishlist: unexpected error while accessing the database", ex);
+            LOGGER.error("Cannot retrieve the wishlist: unexpected error while accessing the database.", e);
         }
 
         try {
@@ -64,10 +57,6 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/WEB-INF/views/auth/browse/wishlist.jsp").forward(req, res);
-        } catch (Exception ex) {
-            // critical error
-            LOGGER.error(new StringFormattedMessage("Unable to send response when retrieving the wishlist"), ex);
-            throw ex;
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

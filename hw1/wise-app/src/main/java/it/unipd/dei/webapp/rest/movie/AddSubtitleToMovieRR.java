@@ -22,7 +22,8 @@ public class AddSubtitleToMovieRR extends AbstractRR {
 
     /**
      * Creates a new REST resource to add a subtitle to a movie.
-     * * @param req the HTTP request.
+     * 
+     * @param req the HTTP request.
      * @param res the HTTP response.
      * @param con the database connection.
      */
@@ -37,7 +38,7 @@ public class AddSubtitleToMovieRR extends AbstractRR {
         try {
             AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
 
-            // Check if user doest not have staff permissions (Role ID < 1)
+            // Check if user does not have staff permissions (Role ID < 1)
             if (loggedUser.getUserRole().getId() < 1) {
                 LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
                 m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
@@ -51,7 +52,7 @@ public class AddSubtitleToMovieRR extends AbstractRR {
             final int movieId = Integer.parseInt(restParameters.get("param1"));
             final int languageId = Integer.parseInt(restParameters.get("param2"));
 
-            LogContext.setResource(movieId + ":" + languageId);
+            LogContext.setResource("Movie: " + movieId + ", Subtitle: " + languageId);
 
             final Boolean status = new AddSubtitleToMovieDAO(con, movieId, languageId).access().getOutputParam();
 
@@ -61,45 +62,41 @@ public class AddSubtitleToMovieRR extends AbstractRR {
                 m = new Message("Subtitle added to movie.");
                 res.setStatus(HttpServletResponse.SC_CREATED);
                 m.toJSON(res.getOutputStream());
-
             } else {
                 LOGGER.error("Fatal error while adding subtitle to movie.");
                 m = new Message("Unable to add subtitle to movie.", "E5A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
-
             }
 
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException e) {
             // error while parsing parameters
-            LOGGER.warn("Unable to add subtitle to movie: wrong format for the movie ID or language ID.");
-            m = new Message("Unable to add subtitle to movie: wrong format for the movie ID or language ID.", "E4A7", ex.getMessage());
+            LOGGER.error("Unable to add subtitle to movie: wrong format for the movie ID or language ID.", e);
+            m = new Message("Unable to add subtitle to movie: wrong format for the movie ID or language ID.", "E4A7", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
 
-        } catch (SQLException ex) {
+        } catch (SQLException e) {
             // the audio is already associated with the movie
-            if ("23505".equals(ex.getSQLState())) {
-                LOGGER.warn("The subtitle is already associated with the movie.");
-                m = new Message("The subtitle is already associated with the movie.", "E5A2", ex.getMessage());
+            if ("23505".equals(e.getSQLState())) {
+                LOGGER.warn("The subtitle is already associated with the movie.", e);
+                m = new Message("The subtitle is already associated with the movie.", "E5A2", null);
                 res.setStatus(HttpServletResponse.SC_CONFLICT);
                 m.toJSON(res.getOutputStream());
 
             } else {
                 // generic database error
-                LOGGER.error("Unable to add subtitle to movie: unexpected database error.");
-                m = new Message("Unable to add subtitle to movie: unexpected database error.", "E5A1", ex.getMessage());
+                LOGGER.error("Unable to add subtitle to movie: unexpected database error.", e);
+                m = new Message("Unable to add subtitle to movie: unexpected database error.", "E5A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
-
             }
 
-        } catch (Exception ex) {
-            LOGGER.error("Unable to add subtitle to movie: unexpected error.");
-            m = new Message("Unable to add subtitle to movie: unexpected error.", "E5A1", ex.getMessage());
+        } catch (Exception e) {
+            LOGGER.error("Unable to add subtitle to movie: unexpected error.", e);
+            m = new Message("Unable to add subtitle to movie: unexpected error.", "E5A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
-
         }
     }
 }

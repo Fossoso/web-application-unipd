@@ -7,12 +7,12 @@ import it.unipd.dei.webapp.resource.AbstractResource;
  */
 public class MovieRole extends AbstractResource {
     /**
-     * The unique identifier of the role
+     * The unique identifier of the role.
      */
     private final Integer id;
 
     /**
-     * The name of the role
+     * The name of the role.
      */
     private final String name;
 
