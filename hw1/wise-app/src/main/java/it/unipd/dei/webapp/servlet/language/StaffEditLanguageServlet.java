@@ -128,7 +128,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
 
                 if (language == null) {
                     LOGGER.error("Language object is null after DAO execution for update: %s.", name);
-                    m = new Message("Cannot update the language. Please try again.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the language. Please try again or check the list.", "E200", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Language %s (ID: %d) successfully updated.", language.getName(), language.getId());

@@ -134,7 +134,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
 
                 if (worker == null) {
                     LOGGER.error("Worker object is null after DAO execution for update: %s %s.", name, surname);
-                    m = new Message("Cannot update the worker. Please try again.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the worker. Please try again or check the list.", "E200", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Worker %s %s (ID: %d) successfully updated.", worker.getName(), worker.getSurname(), worker.getId());

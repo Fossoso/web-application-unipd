@@ -91,7 +91,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
 
             if (worker == null) {
                 LOGGER.error("Worker object is null after DAO execution for create: %s %s.", name, surname);
-                m = new Message("Cannot create the worker. Please try again.", "E200", null);
+                m = new Message("The worker may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Worker %s %s (ID: %d) successfully created in the database.",

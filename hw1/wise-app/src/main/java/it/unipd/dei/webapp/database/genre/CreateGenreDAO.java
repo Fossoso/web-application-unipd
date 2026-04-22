@@ -1,4 +1,4 @@
-package it.unipd.dei.webapp.database.rentals;
+package it.unipd.dei.webapp.database.genre;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

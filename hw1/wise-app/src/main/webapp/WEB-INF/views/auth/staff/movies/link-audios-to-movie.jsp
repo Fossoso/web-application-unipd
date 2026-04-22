@@ -21,7 +21,7 @@
 
     <c:choose>
         <c:when test="${empty audios}">
-            <p>No audios found.</p>
+            <p>No audio languages found.</p>
         </c:when>
         <c:otherwise>
             <table border="1" id="entity-table" data-movie-id="${movie.id}" data-entity-type="audio">

@@ -18,10 +18,15 @@ import java.util.List;
  */
 public class StaffMoviesServlet extends AbstractDatabaseServlet {
 
+    /**
+     * Handles the HTTP GET request to list all movies.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
         LogContext.setResource(req.getRequestURI());
+        
+        LOGGER.info("Showing movies administration page.");
 
         try {
             // Check for PRG redirects containing alerts
@@ -46,10 +51,10 @@ public class StaffMoviesServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch movies from the database.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving movies.", "E500", null));
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movies.jsp").forward(req, res);
         } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred retrieving movies.", e);
+            LOGGER.error("Unexpected error occurred while retrieving movies.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         } finally {
             LogContext.removeIPAddress();

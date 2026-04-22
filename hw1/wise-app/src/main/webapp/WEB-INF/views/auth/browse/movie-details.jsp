@@ -48,14 +48,16 @@
             </li>
             <li>
                 <strong>Direction:</strong>
-                <c:forEach var="credit" items="${movieDetails.credits}">
-                <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
-                    <c:set var="worker" value="${credit.worker}"/>
-                <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
-                    <span class="prop-item"><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
-                </a>
-                </c:if>
-                </c:forEach>
+                <div style="display: inline-flex; gap: 5px;">
+                    <c:forEach var="credit" items="${movieDetails.credits}">
+                        <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
+                            <c:set var="worker" value="${credit.worker}"/>
+                            <a class="prop-item" href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
+                                <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
+                            </a>
+                        </c:if>
+                    </c:forEach>
+                </div>
             <li>
                 <strong>Audio: </strong>
                 <c:forEach var="audio" items="${movieDetails.audios}">
@@ -115,14 +117,16 @@
     </div>
     <div>
         <h3>Cast:</h3>
-        <c:forEach var="credit" items="${movieDetails.credits}">
-            <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
-                <c:set var="worker" value="${credit.worker}"/>
-                <a href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
-                    <span class="prop-item"><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></span>
-                </a>
-            </c:if>
-        </c:forEach>
+        <div style="display: inline-flex; gap: 5px;">
+            <c:forEach var="credit" items="${movieDetails.credits}">
+                <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
+                    <c:set var="worker" value="${credit.worker}"/>
+                    <a class="prop-item" href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
+                        <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
+                    </a>
+                </c:if>
+            </c:forEach>
+        </div>
     </div>
     <c:if test="${not empty movie.trailer}">
         <h3>Trailer:</h3>

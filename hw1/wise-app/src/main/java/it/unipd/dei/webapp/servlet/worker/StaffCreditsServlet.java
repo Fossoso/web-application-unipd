@@ -5,7 +5,6 @@ import it.unipd.dei.webapp.database.worker.GetAllMovieRolesDAO;
 import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
 import it.unipd.dei.webapp.resource.movie.Credit;
 import it.unipd.dei.webapp.resource.LogContext;
-import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.movie.MovieRole;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;

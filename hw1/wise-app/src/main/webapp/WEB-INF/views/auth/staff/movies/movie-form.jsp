@@ -5,14 +5,14 @@
 <html lang="en">
 <head>
     <c:import url="../../../include/head.jsp"/>
-    <title>${empty movie.id ? 'Add New Movie' : 'Edit Movie'}</title>
+    <title>${empty movie ? 'Add New Movie' : 'Edit Movie'}</title>
 </head>
 <body>
 
 <main>
     <c:import url="../../../include/header.jsp"/>
 
-    <h2>${empty movie.id ? 'Add New Movie' : 'Edit Movie: ' += movie.title}</h2>
+    <h2>${empty movie ? 'Add New Movie' : 'Edit Movie: ' += movie.title}</h2>
 
     <c:if test="${message.error}">
         <p style="color: red;"><strong><c:out value="${message.message}"/></strong></p>
@@ -20,35 +20,35 @@
 
     <form action="<c:url value='/auth/staff/movies/save-movie'/>" method="post" enctype="multipart/form-data">
 
-        <c:if test="${not empty movie.id}">
+        <c:if test="${not empty movie}">
             <input type="hidden" name="id" value="${movie.id}">
         </c:if>
 
         <p>
             <label for="title">Title:</label><br/>
-            <input type="text" id="title" name="title" value="<c:out value='${movie.title}'/>" required>
+            <input type="text" id="title" name="title" value="<c:out value='${not empty param.title ? param.title : movie.title}'/>" required>
         </p>
 
         <p>
             <label for="synopsis">Synopsis:</label><br/>
             <textarea id="synopsis" name="synopsis" rows="4" cols="50" required><c:out
-                    value='${movie.synopsis}'/></textarea>
+                    value='${not empty param.synopsis ? param.synopsis : movie.synopsis}'/></textarea>
         </p>
 
         <p>
             <label for="releaseYear">Release Year:</label><br/>
-            <input type="number" id="releaseYear" name="releaseYear" value="${movie.releaseYear}" min="1888" max="2100"
+            <input type="number" id="releaseYear" name="releaseYear" value="${not empty param.releaseYear ? param.releaseYear : movie.releaseYear}" min="1888" max="2100"
                    required>
         </p>
 
         <p>
             <label for="runningTime">Running Time (minutes):</label><br/>
-            <input type="number" id="runningTime" name="runningTime" value="${movie.runningTime}" min="1" required>
+            <input type="number" id="runningTime" name="runningTime" value="${not empty param.runningTime ? param.runningTime : movie.runningTime}" min="1" required>
         </p>
 
         <p>
             <label for="basePriceEur">Base Price (&euro;):</label><br/>
-            <input type="number" id="basePriceEur" name="basePriceEur" value="${movie.basePriceEur}" step="0.01" min="0"
+            <input type="number" id="basePriceEur" name="basePriceEur" value="${not empty param.basePriceEur ? param.basePriceEur : movie.basePriceEur}" step="0.01" min="0"
                    required>
         </p>
 
@@ -57,7 +57,7 @@
             <select id="rating" name="rating" required>
                 <option value="">-- Select Age Rating --</option>
                 <c:forEach var="ratingObj" items="${ageRatings}">
-                    <option value="${ratingObj.id}" ${ratingObj.id == movie.ageRating.id ? 'selected' : ''}>
+                    <option value="${ratingObj.id}" ${(not empty param.rating ? param.rating : movie.ageRating.id) == ratingObj.id ? 'selected' : ''}>
                             ${ratingObj.name}
                     </option>
                 </c:forEach>
@@ -66,7 +66,7 @@
 
         <p>
             <label for="trailer">Trailer (YouTube ID ONLY, e.g., dQw4w9WgXcQ):</label><br/>
-            <input type="text" id="trailer" name="trailer" value="<c:out value='${movie.trailer}'/>"
+            <input type="text" id="trailer" name="trailer" value="<c:out value='${not empty param.trailer ? param.trailer : movie.trailer}'/>"
                    pattern="[a-zA-Z0-9_\-]{11}" title="Please enter exactly the 11-character YouTube ID." required>
         </p>
 
@@ -79,12 +79,12 @@
             </c:if>
 
             <label for="posterPic">
-                ${empty movie.id ? 'Poster Image (Must be vertical (2:3)):' : 'New Poster Image (Leave empty to keep current. Must be vertical (2:3)):'}
+                ${empty movie ? 'Poster Image (Must be vertical (2:3)):' : 'New Poster Image (Leave empty to keep current. Must be vertical (2:3)):'}
             </label><br/>
-            <input type="file" id="posterPic" name="posterPic" accept=".png, .jpg, .jpeg, .webp, image/png, image/jpeg, image/webp" ${empty movie.id ? 'required' : ''}>
+            <input type="file" id="posterPic" name="posterPic" accept=".png, .jpg, .jpeg, image/png, image/jpeg" ${empty movie ? 'required' : ''}>
         </p>
 
-        <button type="submit">${empty movie.id ? 'Create Movie' : 'Update Movie'}</button>
+        <button type="submit">${empty movie ? 'Create Movie' : 'Update Movie'}</button>
         <a href="<c:url value='/auth/staff/movies'/>">Cancel</a>
 
     </form>

@@ -18,12 +18,14 @@ public final class UpdateMovieDAO extends AbstractDAO<Movie> {
                                             "   UPDATE Movie SET title = ?, synopsis = ?, release_year = ?, running_time = ?, " +
                                             "   rating = ?, base_price_eur = ?, poster_pic = ?, trailer = ? " +
                                             "   WHERE movie_id = ? " +
-                                            "   RETURNING movie_id " +
+                                            "   RETURNING * " +
                                             ") " +
-                                            "SELECT m.* " +
-                                            "FROM movie_with_rating AS m " +
-                                            "INNER JOIN updated_movie AS um ON m.movie_id = um.movie_id ";
-
+                                            "SELECT um.*, " +
+                                            "       ar.name        AS rating_name, " +
+                                            "       ar.description AS rating_description, " +
+                                            "       ar.age         AS rating_age " +
+                                            "FROM updated_movie AS um " +
+                                            "INNER JOIN Agerating AS ar ON um.rating = ar.rating_id";
 
 
     private final Movie movie;

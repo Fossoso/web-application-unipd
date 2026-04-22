@@ -123,7 +123,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
 
                 if (ar == null) {
                     LOGGER.error("AgeRating object is null after DAO execution for update: %s.", name);
-                    m = new Message("Cannot update the age rating. Please try again.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the age rating. Please try again or check the list.", "E200", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Age rating %s (ID: %d) successfully updated.", ar.getName(), ar.getId());

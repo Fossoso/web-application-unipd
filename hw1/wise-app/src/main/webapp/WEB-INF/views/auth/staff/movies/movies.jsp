@@ -38,13 +38,12 @@
 
     <c:choose>
         <c:when test="${empty movies}">
-            <p>No active movies found.</p>
+            <p>No movies found.</p>
         </c:when>
         <c:otherwise>
             <table border="1">
                 <thead>
                 <tr>
-                    <th>Poster</th>
                     <th>ID</th>
                     <th>Title</th>
                     <th>Year</th>
@@ -57,12 +56,6 @@
                 <tbody>
                 <c:forEach var="movie" items="${movies}">
                     <tr>
-                        <td>
-                            <c:if test="${not empty movie.posterPic}">
-                                <c:set var="posterPath" value="${movie.posterPic}"/>
-                                <img src="<c:url value='/uploads/${posterPath}'/>" alt="Poster" height="50">
-                            </c:if>
-                        </td>
                         <td><c:out value="${movie.id}"/></td>
                         <td><strong><c:out value="${movie.title}"/></strong></td>
                         <td><c:out value="${movie.releaseYear}"/></td>
@@ -79,11 +72,11 @@
                         </td>
                         <td>
                             <div style="display: flex; flex-direction: column; gap: 5px;">
+                                <a href="<c:url value='/auth/staff/movies/link-credits-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Credits</a>
                                 <a href="<c:url value='/auth/staff/movies/link-genres-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Genres</a>
                                 <a href="<c:url value='/auth/staff/movies/link-audios-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Audios</a>
                                 <a href="<c:url value='/auth/staff/movies/link-subtitles-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Subtitles</a>
                                 <a href="<c:url value='/auth/staff/movies/link-categories-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Categories</a>
-                                <a href="<c:url value='/auth/staff/movies/link-credits-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Credits</a>
                             </div>
                         </td>
                         <td>

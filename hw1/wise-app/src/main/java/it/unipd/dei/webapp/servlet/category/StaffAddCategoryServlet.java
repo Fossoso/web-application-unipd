@@ -73,7 +73,7 @@ public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
 
             if (cat == null) {
                 LOGGER.error("Category object is null after DAO execution for create: %s.", name);
-                m = new Message("Cannot create the category. Please try again.", "E200", null);
+                m = new Message("The category may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Category %s (ID: %d) created successfully in the database.", cat.getName(), cat.getId());

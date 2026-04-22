@@ -127,7 +127,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
 
                 if (cat == null) {
                     LOGGER.info("Category object is null after DAO execution for update: %s.", name);
-                    m = new Message("Cannot update the category. Please try again.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the category. Please try again or check the list.", "E200", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Category %s (ID: %d) successfully updated.", cat.getName(), cat.getId());

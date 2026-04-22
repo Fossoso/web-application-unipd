@@ -81,7 +81,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
 
             if (language == null) {
                 LOGGER.error("Language object is null after DAO execution for create: %s.", name);
-                m = new Message("Cannot create the language. Please try again.", "E200", null);
+                m = new Message("The language may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Language %s (ID: %d) created successfully.", language.getName(), language.getId());

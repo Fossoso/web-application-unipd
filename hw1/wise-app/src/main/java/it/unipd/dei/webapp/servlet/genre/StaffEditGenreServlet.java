@@ -129,7 +129,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
 
                 if (genre == null) {
                     LOGGER.error("Genre object is null after DAO execution for update: %s.", name);
-                    m = new Message("Cannot update the genre. Please try again.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the genre. Please try again or check the list.", "E200", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Genre %s (ID: %d) successfully updated.", genre.getName(), genre.getId());

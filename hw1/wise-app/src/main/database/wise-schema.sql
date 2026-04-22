@@ -93,7 +93,7 @@ CREATE TABLE Movie
     rating         INT            NOT NULL,
     base_price_eur DECIMAL(10, 2) NOT NULL,
     poster_pic     VARCHAR(150)   NOT NULL,
-    trailer        VARCHAR(150),
+    trailer        VARCHAR(150)   NOT NULL,
     is_active      BOOLEAN        NOT NULL DEFAULT false
 );
 

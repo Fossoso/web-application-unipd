@@ -22,11 +22,14 @@ public final class CreateMovieDAO extends AbstractDAO<Movie> {
     private static final String STATEMENT = "WITH inserted_movie AS ( " +
                                             "   INSERT INTO Movie (title, synopsis, release_year, running_time, rating, base_price_eur, poster_pic, trailer, is_active) " +
                                             "   VALUES (?, ?, ?, ?, ?, ?, ?, ?, FALSE) " +
-                                            "   RETURNING movie_id " +
+                                            "   RETURNING * " +
                                             ") " +
-                                            "SELECT m.* " +
-                                            "FROM movie_with_rating AS m " +
-                                            "INNER JOIN inserted_movie AS im ON m.movie_id = im.movie_id ";
+                                            "SELECT im.*, " +
+                                            "       ar.name        AS rating_name, " +
+                                            "       ar.description AS rating_description, " +
+                                            "       ar.age         AS rating_age " +
+                                            "FROM inserted_movie AS im " +
+                                            "INNER JOIN Agerating AS ar ON im.rating = ar.rating_id";
 
     /**
      * The movie to insert.
@@ -74,6 +77,8 @@ public final class CreateMovieDAO extends AbstractDAO<Movie> {
 
                     LOGGER.info("Movie '%s' successfully created with ID %d.",
                         returningMovie.getTitle(), returningMovie.getId());
+                } else {
+                    LOGGER.warn("Movie inserted but not found.");
                 }
             }
         }

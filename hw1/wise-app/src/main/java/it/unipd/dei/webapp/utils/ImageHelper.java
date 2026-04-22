@@ -59,8 +59,7 @@ public final class ImageHelper {
         }
         boolean isValidMime = photoMediaType != null && (
             photoMediaType.equals("image/jpeg") ||
-            photoMediaType.equals("image/png") ||
-            photoMediaType.equals("image/webp")
+            photoMediaType.equals("image/png")
         );
 
         if (!isValidMime) {

@@ -77,7 +77,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
 
             if (ar == null) {
                 LOGGER.error("AgeRating object is null after DAO execution for create: %s.", name);
-                m = new Message("Cannot create the age rating. Please try again.", "E200", null);
+                m = new Message("The age rating may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Age rating %s (ID: %d) created successfully in the database.", ar.getName(), ar.getId());

@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.regex.Pattern;
 
+import org.apache.logging.log4j.message.StringFormattedMessage;
+
 import it.unipd.dei.webapp.database.movie.CreateMovieDAO;
 import it.unipd.dei.webapp.database.agerating.GetAllAgeRatingsDAO;
 import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;
@@ -24,7 +26,6 @@ import jakarta.servlet.http.Part;
 
 /**
  * Handles both the creation of new movies and the modification of existing ones.
- * Safely parses inputs to ensure state preservation on validation errors.
  * <p>
  * <strong>Architecture Note on Input Parsing:</strong><br>
  * Even though the form is submitted as {@code multipart/form-data} (which is required for file uploads and
@@ -35,7 +36,7 @@ import jakarta.servlet.http.Part;
  * {@code req.getPart()}, abstracting away boundary detection and character encoding complexities.
  * </p>
  */
-@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 3, maxRequestSize = 1024 * 1024 * 10)
+@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 5, maxRequestSize = 1024 * 1024 * 10)
 public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
     /**
@@ -51,20 +52,24 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
     private static final String YOUTUBE_ID_REGEX = "^[a-zA-Z0-9_-]{11}$";
     private static final Pattern YOUTUBE_ID_PATTERN = Pattern.compile(YOUTUBE_ID_REGEX);
 
+    /**
+     * Forwards to the movie creation/update view.
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
+        LogContext.setResource(req.getRequestURI());
+
+        LOGGER.info("Showing movie save form.");
 
         try {
             String idParam = req.getParameter("id");
-
-            // If an ID is provided, we are in EDIT mode. Fetch the movie.
             if (idParam != null && !idParam.trim().isEmpty()) {
                 int movieId = Integer.parseInt(idParam);
                 Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
                 if (movie == null) {
-                    LOGGER.warn("Cannot retrieve a movie with ID %d for updating.", movieId);
+                    LOGGER.error("Movie with ID %d not found for editing.", movieId);
                     res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
                     return;
                 }
@@ -78,120 +83,149 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movie-form.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
-            LOGGER.error("Cannot retrieve a movie for updating. Invalid ID.", e);
+            LOGGER.error("Cannot retrieve the movie for editing. Invalid ID.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
-        } catch (SQLException ex) {
-            LOGGER.error("Cannot load required data for the movie form", ex);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+Error");
+        } catch (SQLException e) {
+            LOGGER.error("Cannot load data for saving movie: database error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
         } finally {
             LogContext.removeIPAddress();
+            LogContext.removeResource();
         }
     }
 
+    /**
+     * Persists the changes to the database.
+     */
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         LogContext.setIPAddress(req.getRemoteAddr());
 
-        Movie movie = null;
-        Message m = null;
         String idParam = req.getParameter("id");
         boolean isEditMode = (idParam != null && !idParam.trim().isEmpty());
+        Integer movieId = null;
+        String title = null;
         String oldPosterPath = null;
         String newPosterPath = null;
-        //String applicationPath = req.getServletContext().getRealPath("");
+        Movie oldMovie = null;
+        Movie movie = null;
+        Message m = null;
 
         LogContext.setAction(isEditMode ? Actions.EDIT_MOVIE : Actions.CREATE_MOVIE);
 
         try {
-            Integer movieId = isEditMode ? Integer.parseInt(idParam) : null;
-
-            // If editing, preserve the old poster path in case a new one isn't uploaded
             if (isEditMode) {
-                Movie oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
-                if (oldMovie != null) {
-                    oldPosterPath = oldMovie.getPosterPic();
-                }
-            }
-
-            // Build the movie object
-            movie = buildMovieFromRequest(req, movieId, oldPosterPath);
-
-            LogContext.setResource(movie.getTitle() + (isEditMode ? " (ID: " + movieId + ")" : ""));
-
-            // Validate standard text/number inputs
-            m = validateInput(movie);
-            if (m != null) {
-                forwardWithError(req, res, movie, m);
-                return;
-            }
-
-            // Handle Image Validation
-            Part filePart = req.getPart("posterPic");
-            boolean isNewFileUploaded = (filePart != null && filePart.getSize() > 0);
-            
-            // If creating, image is strictly required. If editing, it's optional.
-            if (!isEditMode && !isNewFileUploaded) {
-                forwardWithError(req, res, movie, new Message("A poster image is required for new movies.", "E400", null));
-                return;
-            }
-
-            // Validate dimensions if a file was actually uploaded            
-            if (isNewFileUploaded) {
-                m = ImageHelper.validatePoster(filePart);
-                if (m != null) {
-                    forwardWithError(req, res, movie, m);
+                // check the ID first
+                try {
+                    movieId = Integer.parseInt(idParam);
+                } catch (NumberFormatException e) {
+                    LOGGER.error("Movie update failed: ID is missing or not valid.", e);
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+or+Invalid+ID");
                     return;
                 }
 
-                newPosterPath = ImageHelper.savePoster(filePart);
+                oldMovie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-                movie = Movie.builder()
-                    .withId(movie.getId())
-                    .withTitle(movie.getTitle())
-                    .withSynopsis(movie.getSynopsis())
-                    .withReleaseYear(movie.getReleaseYear())
-                    .withRunningTime(movie.getRunningTime())
-                    .withBasePriceEur(movie.getBasePriceEur())
-                    .withAgeRating(movie.getAgeRating())
-                    .withTrailer(movie.getTrailer())
-                    .withPosterPic(newPosterPath)
-                    .build();
-            }
-
-            // Execute Database Operations
-            if (isEditMode) {
-                movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
-
-                if (isNewFileUploaded && oldPosterPath != null) {
-                    ImageHelper.deletePoster(oldPosterPath);
+                if (oldMovie == null) {
+                    LOGGER.error("Update failed: movie with ID %d not found.", movieId);
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
+                    return;
                 }
-            } else {
-                // Handle Create
-                movie = new CreateMovieDAO(getConnection(), movie).access().getOutputParam();
+                
+                oldPosterPath = oldMovie.getPosterPic();
+                req.setAttribute("movie", oldMovie);
+                LogContext.setResource(oldMovie.getTitle() + " (ID: " + oldMovie.getId() + ")");
             }
 
-            if (movie == null) {
-                forwardWithError(req, res, movie, new Message("Cannot save the movie: unknown error.", "E200", null));
-                return;
-            }
+            // Parse and validate new data
+            try {
+                // Build the movie object
+                movie = buildMovieFromRequest(req, movieId, oldPosterPath);
+                title = movie.getTitle();
 
-            LOGGER.info("Movie %s (ID: %d) saved successfully", movie.getTitle(), movie.getId());
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?success=true");
+                if (!isEditMode) {
+                    LogContext.setResource(title);
+                }
 
-        } catch (NumberFormatException e) {
-            forwardWithError(req, res, movie, new Message("Numeric fields (Movie ID, Year, Time, Price) must be valid numbers.", "E400", null));
-        } catch (SQLException ex) {
-            if (newPosterPath != null) {
-                ImageHelper.deletePoster(newPosterPath);
-            }
+                // Validate standard text/number inputs
+                m = validateInput(movie);
+                if (m != null) {
+                    LOGGER.error("Validation failed while saving the movie: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
 
-            if ("23505".equals(ex.getSQLState())) {
-                m = new Message("Cannot save: a movie with this title already exists.", "E300", ex.getMessage());
-            } else {
-                m = new Message("Cannot save movie due to a database error.", "E200", ex.getMessage());
+                // Handle Image Validation
+                Part filePart = req.getPart("posterPic");
+                boolean isNewFileUploaded = (filePart != null && filePart.getSize() > 0);
+                
+                // If creating, image is strictly required. If editing, it's optional.
+                if (!isEditMode && !isNewFileUploaded) {
+                    m = new Message("A poster image is required for new movies.", "E400", null);
+                    LOGGER.error("Validation failed while creating the movie: %s.", m.getMessage());
+                    forwardWithError(req, res, m);
+                    return;
+                }
+
+                // Validate dimensions if a file was actually uploaded            
+                if (isNewFileUploaded) {
+                    m = ImageHelper.validatePoster(filePart);
+                    if (m != null) {
+                        LOGGER.error("Validation failed while saving the movie: %s.", m.getMessage());
+                        forwardWithError(req, res, m);
+                        return;
+                    }
+
+                    newPosterPath = ImageHelper.savePoster(filePart);
+
+                    movie = Movie.builder()
+                        .withId(movie.getId())
+                        .withTitle(movie.getTitle())
+                        .withSynopsis(movie.getSynopsis())
+                        .withReleaseYear(movie.getReleaseYear())
+                        .withRunningTime(movie.getRunningTime())
+                        .withBasePriceEur(movie.getBasePriceEur())
+                        .withAgeRating(movie.getAgeRating())
+                        .withTrailer(movie.getTrailer())
+                        .withPosterPic(newPosterPath)
+                        .build();
+                }
+
+                // Execute Database Operations
+                if (isEditMode) {
+                    movie = new UpdateMovieDAO(getConnection(), movie).access().getOutputParam();
+
+                    if (isNewFileUploaded && oldPosterPath != null) {
+                        ImageHelper.deletePoster(oldPosterPath);
+                    }
+                } else {
+                    // Handle Create
+                    movie = new CreateMovieDAO(getConnection(), movie).access().getOutputParam();
+                }
+
+                if (movie == null) {
+                    LOGGER.error("Movie object is null after DAO execution for save: %s.", title);
+                    forwardWithError(req, res, new Message("The movie data may have been saved, but the system was unable to confirm it. Please check the list.", "E200", null));
+                } else {
+                    LOGGER.info("Movie %s (ID: %d) saved successfully.", movie.getTitle(), movie.getId());
+                    res.sendRedirect(req.getContextPath() + "/auth/staff/movies?success=true");
+                }
+
+            } catch (NumberFormatException e) {
+                LOGGER.error("Cannot save the movie: wrong number format(s).", e);
+                forwardWithError(req, res, new Message("Numeric fields (Year, Time, Price) must be valid numbers.", "E400", null));
+            } catch (SQLException e) {
+                if (newPosterPath != null) {
+                    ImageHelper.deletePoster(newPosterPath);
+                }
+
+                m = new Message("Cannot save the movie due to a database error.", "E200", null);
+                LOGGER.error("Cannot save the movie: unexpected error while accessing the database.", e);
+                forwardWithError(req, res, m);
             }
-            LOGGER.error("Database error while saving movie.", ex);
-            forwardWithError(req, res, movie, m);
+        } catch (Exception e) {
+            LOGGER.error("Cannot save the movie: unexpected fatal error.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();
@@ -204,17 +238,16 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
      *
      * @param req   The HTTP request.
      * @param res   The HTTP response.
-     * @param movie The current state of the movie object to preserve user inputs.
      * @param m     The error message.
      */
-    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Movie movie, Message m) throws ServletException, IOException {
+    private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         try {
             req.setAttribute("ageRatings", new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam());
         } catch (SQLException e) {
             LOGGER.error("Could not reload age ratings for error view.", e);
+            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
         }
         req.setAttribute("message", m);
-        req.setAttribute("movie", movie);
         req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movie-form.jsp").forward(req, res);
     }
 
@@ -231,7 +264,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
         /* if (!TEXT_PATTERN.matcher(movie.getTitle()).matches()) {
             return new Message("Invalid title format. Contains unsupported characters.", "E400", null);
         } */
-       if (movie.getSynopsis() == null || movie.getSynopsis().isEmpty()) {
+        if (movie.getSynopsis() == null || movie.getSynopsis().isEmpty()) {
             return new Message("Movie synopsis cannot be empty.", "E400", null);
         }
         if (movie.getReleaseYear() < 1888 || movie.getReleaseYear() > 2100) {
@@ -246,10 +279,11 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
         if (movie.getAgeRating() == null || movie.getAgeRating().getId() == null || movie.getAgeRating().getId() <= 0) {
             return new Message("A valid age rating must be selected.", "E400", null);
         }
-        if (movie.getTrailer() != null && !movie.getTrailer().trim().isEmpty()) {
-            if (!YOUTUBE_ID_PATTERN.matcher(movie.getTrailer().trim()).matches()) {
-                return new Message("Invalid trailer format. Please provide only the 11-character YouTube ID (e.g., dQw4w9WgXcQ).", "E400", null);
-            }
+        if (movie.getTrailer() == null || movie.getTrailer().isEmpty()) {
+            return new Message("Trailer missing.", "E400", null);
+        }
+        if (!YOUTUBE_ID_PATTERN.matcher(movie.getTrailer()).matches()) {
+            return new Message("Invalid trailer format. Please provide only the 11-character YouTube ID (e.g., dQw4w9WgXcQ).", "E400", null);
         }
         return null;
     }
@@ -263,15 +297,20 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
      * @return a Movie object.
      */
     private final Movie buildMovieFromRequest(HttpServletRequest req, Integer movieId, String oldPosterPath) {
+        String synopsis = req.getParameter("synopsis");
+        synopsis = (synopsis != null) ? synopsis.trim() : "";
+        String trailer = req.getParameter("trailer");
+        trailer = (trailer != null) ? trailer.trim() : "";
+
         return Movie.builder()
             .withId(movieId)
             .withTitle(NameFormatter.formatName(req.getParameter("title")))
-            .withSynopsis(req.getParameter("synopsis"))
+            .withSynopsis(synopsis)
             .withReleaseYear(Integer.parseInt(req.getParameter("releaseYear")))
             .withRunningTime(Integer.parseInt(req.getParameter("runningTime")))
             .withBasePriceEur(Double.parseDouble(req.getParameter("basePriceEur")))
             .withAgeRating(new AgeRating(Integer.parseInt(req.getParameter("rating"))))
-            .withTrailer(req.getParameter("trailer"))
+            .withTrailer(trailer)
             .withPosterPic(oldPosterPath)
             .build();
     }

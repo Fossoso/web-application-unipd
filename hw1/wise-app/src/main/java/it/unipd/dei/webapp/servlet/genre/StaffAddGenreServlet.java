@@ -8,7 +8,7 @@ import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.NameFormatter;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-import it.unipd.dei.webapp.database.rentals.CreateGenreDAO;
+import it.unipd.dei.webapp.database.genre.CreateGenreDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.movie.Genre;
 import it.unipd.dei.webapp.resource.LogContext;
@@ -81,7 +81,7 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
 
             if (genre == null) {
                 LOGGER.error("Genre object is null after DAO execution for create: %s.", name);
-                m = new Message("Cannot create the genre. Please try again.", "E200", null);
+                m = new Message("The genre may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Genre %s (ID: %d) created successfully in the database.", genre.getName(), genre.getId());
