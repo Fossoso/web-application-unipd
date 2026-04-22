@@ -1,11 +1,11 @@
 package it.unipd.dei.webapp.servlet.rentals;
 
 import it.unipd.dei.webapp.database.rentals.GetActiveRentalsDAO;
-import it.unipd.dei.webapp.database.GetMovieDetailsDAO;
+import it.unipd.dei.webapp.database.movie.GetMovieDetailsDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
-import it.unipd.dei.webapp.resource.MovieDetails;
+import it.unipd.dei.webapp.resource.movie.MovieDetails;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -77,7 +77,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
             if (movieDetails == null || movieDetails.getMovie().getTrailer() == null || movieDetails.getMovie().getTrailer().isBlank()) {
                 // the movie exists and was rented, but the media link is missing
                 req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/movie-details.jsp").forward(req, res);
+                req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-details.jsp").forward(req, res);
                 return;
             }
 

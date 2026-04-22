@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', function () {
     console.log("Event listener added to Wishlist Container.");
 });
 
+let toastTimer;
+
 /**
  * Utility function to get a cookie value by name.
  *
@@ -16,6 +18,24 @@ function getCookie(name) {
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop().split(';').shift();
     return null;
+}
+
+// Helper function to show the toast
+function showToast(message, isError) {
+    // Get the 'toast' element to display the message
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.borderColor = isError ? '#721C24' : '#155724';
+    toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
+    toast.style.display = 'block';
+
+    // Clear the previous timer
+    clearTimeout(toastTimer);
+
+    // Start a new timer.
+    toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
 }
 
 // Handle clicks in the wishlist container
@@ -60,31 +80,19 @@ async function removeFromWishlist(movieCard) {
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-            console.log(result);
-            showToast(result.message, '#F8D7DA', '#721C24');
+            console.log("Error:", result);
+            showToast(result.message, true);
             return;
         }
+
+        console.log("Success:", result);
+        showToast(result.message, false);
 
         // Remove the 'Movie' element from the DOM
         movieCard.remove();
 
-        showToast(result.message, '#bff3cb', '#155724');
         console.log(`HTTP DELETE request successfully performed and processed.`);
     } catch (error) {
         console.error("Network error:", error);
     }
-}
-
-// Helper function to show the toast
-function showToast(message, bgColor, borderColor) {
-    // Get the 'toast' element to display the message
-    const toast = document.getElementById('toast');
-
-    toast.textContent = message;
-    toast.style.borderColor = borderColor;
-    toast.style.backgroundColor = bgColor;
-    toast.style.display = 'block';
-    setTimeout(() => {
-        toast.style.display = 'none';
-    }, 3000);
 }

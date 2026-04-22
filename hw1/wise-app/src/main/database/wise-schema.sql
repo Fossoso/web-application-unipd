@@ -37,6 +37,7 @@ CREATE TABLE Wishlist
 (
     user_id  int,
     movie_id int,
+    added_at timestamp DEFAULT now(),
     PRIMARY KEY (user_id, movie_id)
 );
 
@@ -92,7 +93,7 @@ CREATE TABLE Movie
     rating         INT            NOT NULL,
     base_price_eur DECIMAL(10, 2) NOT NULL,
     poster_pic     VARCHAR(150)   NOT NULL,
-    trailer        VARCHAR(150),
+    trailer        VARCHAR(150)   NOT NULL,
     is_active      BOOLEAN        NOT NULL DEFAULT false
 );
 
@@ -141,7 +142,8 @@ CREATE TABLE Worker
 (
     worker_id SERIAL PRIMARY KEY,
     name      VARCHAR(50) NOT NULL,
-    surname   VARCHAR(50) NOT NULL
+    surname   VARCHAR(50) NOT NULL,
+    CONSTRAINT worker_name_surname_unique UNIQUE (name, surname)
 );
 
 CREATE TABLE MovieRole

@@ -1,11 +1,9 @@
 package it.unipd.dei.webapp.database.stats;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
-import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieFactory;
-import it.unipd.dei.webapp.resource.stats.RentalTrend;
+import it.unipd.dei.webapp.resource.movie.Movie;
+import it.unipd.dei.webapp.resource.movie.MovieFactory;
 import org.javatuples.Pair;
-import org.javatuples.Tuple;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

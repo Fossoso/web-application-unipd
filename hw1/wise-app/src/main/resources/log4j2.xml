@@ -21,7 +21,8 @@ And the Console Logs should be able to be viewed LIVE by using the following com
         <!-- Folder where all log files will be saved to -->
         <Property name="LOG_DIR">${sys:catalina.base}/logs/wise-app</Property>
         <!-- Text format for every log entry -->
-        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %highlight{%-5level} %logger{36} - %msg%n</Property>
+        <!-- <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %highlight{%-5level} %logger{36} - %msg%n</Property> -->
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %highlight{%-5level} %logger{36}.%method(%file:%line)%n\tIP = %X{IP}; USER = %X{USER}; ACTION = %X{ACTION}; RESOURCE = %X{RESOURCE}%n\t%msg%n%throwable</Property>
     </Properties>
 
     <Appenders>

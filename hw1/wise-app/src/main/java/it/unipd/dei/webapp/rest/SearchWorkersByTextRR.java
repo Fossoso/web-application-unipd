@@ -1,10 +1,10 @@
 package it.unipd.dei.webapp.rest;
 
-import it.unipd.dei.webapp.database.SearchWorkersByTextDAO;
+import it.unipd.dei.webapp.database.worker.SearchWorkersByTextDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.ResourceList;
-import it.unipd.dei.webapp.resource.Worker;
+import it.unipd.dei.webapp.resource.movie.Worker;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 

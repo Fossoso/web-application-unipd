@@ -43,7 +43,7 @@
 
     <servlet>
         <servlet-name>Home</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.HomeServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.catalog.HomeServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -93,37 +93,37 @@
 
     <servlet>
         <servlet-name>StaffAddAgeRatingServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddAgeRatingServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.agerating.StaffAddAgeRatingServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffEditAgeRatingServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditAgeRatingServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.agerating.StaffEditAgeRatingServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffDeleteAgeRatingServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteAgeRatingServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.agerating.StaffDeleteAgeRatingServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffAgeRatingsServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAgeRatingsServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.agerating.StaffAgeRatingsServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>GetMovieDetailsServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.GetMovieDetailsServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.movie.GetMovieDetailsServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>MovieCatalog</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.MovieCatalogServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.catalog.MovieCatalogServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Person</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.PersonServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.PersonServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -138,12 +138,12 @@
 
     <servlet>
         <servlet-name>SearchServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.SearchServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.catalog.SearchServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>CategoryServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.CategoryServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.CategoryServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -158,7 +158,7 @@
 
     <servlet>
         <servlet-name>WishlistServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.WishlistServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.catalog.WishlistServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -168,112 +168,112 @@
 
     <servlet>
         <servlet-name>Workers</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffWorkersServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.StaffWorkersServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>AddWorker</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddWorkerServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.StaffAddWorkerServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>EditWorker</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditWorkerServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.StaffEditWorkerServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>DeleteWorker</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteWorkerServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.StaffDeleteWorkerServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Genres</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffGenresServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.genre.StaffGenresServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>AddGenre</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddGenreServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.genre.StaffAddGenreServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>EditGenre</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditGenreServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.genre.StaffEditGenreServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>DeleteGenre</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteGenreServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.genre.StaffDeleteGenreServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>Languages</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffLanguagesServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffLanguagesServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>AddLanguage</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddLanguageServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffAddLanguageServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>EditLanguage</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditLanguageServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffEditLanguageServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>DeleteLanguage</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffDeleteLanguageServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffDeleteLanguageServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffMovies</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffMoviesServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.movie.StaffMoviesServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>SaveMovie</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffSaveMovieServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.movie.StaffSaveMovieServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>ToggleMovie</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffToggleMovieServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.movie.StaffToggleMovieServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffToggleCategoryServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffToggleCategoryServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.StaffToggleCategoryServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffCategoriesServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.StaffCategoriesServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffAddCategoryServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAddCategoryServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.StaffAddCategoryServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffEditCategoryServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffEditCategoryServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.StaffEditCategoryServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffGenresWithStatusServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffGenresWithStatusServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.genre.StaffGenresWithStatusServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffCategoriesWithStatusServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffCategoriesWithStatusServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.category.StaffCategoriesWithStatusServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffCreditsServlet</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffCreditsServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.worker.StaffCreditsServlet</servlet-class>
     </servlet>
 
     <servlet>
@@ -298,12 +298,12 @@
 
     <servlet>
         <servlet-name>StaffAudiosWithStatus</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffAudiosWithStatusServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffAudiosWithStatusServlet</servlet-class>
     </servlet>
 
     <servlet>
         <servlet-name>StaffSubtitlesWithStatus</servlet-name>
-        <servlet-class>it.unipd.dei.webapp.servlet.StaffSubtitlesWithStatusServlet</servlet-class>
+        <servlet-class>it.unipd.dei.webapp.servlet.language.StaffSubtitlesWithStatusServlet</servlet-class>
     </servlet>
 
 

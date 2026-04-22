@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unipd.dei.webapp.database.AbstractDAO;
-import it.unipd.dei.webapp.resource.Movie;
-import it.unipd.dei.webapp.resource.MovieFactory;
+import it.unipd.dei.webapp.resource.movie.Movie;
+import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Gets all the movies in the wishlist.
@@ -22,7 +22,8 @@ public final class GetWishlistDAO extends AbstractDAO<List<Movie>> {
             "SELECT m.* " +
                     "FROM movie_with_rating AS m " +
                     "INNER JOIN Wishlist AS w ON m.movie_id = w.movie_id " +
-                    "WHERE w.user_id = ? AND m.is_active = true";
+                    "WHERE w.user_id = ? AND m.is_active = true " +
+                    "ORDER BY w.added_at DESC";
 
     /**
      * The unique identifier of the user.
