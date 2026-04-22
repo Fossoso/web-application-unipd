@@ -16,7 +16,7 @@ public final class DeleteWorkerDAO extends AbstractDAO<Worker> {
     /**
      * The SQL statement to delete a worker and return their details.
      */
-    private static final String STATEMENT = "DELETE FROM Worker WHERE worker_id = ? RETURNING worker_id, name, surname";
+    private static final String STATEMENT = "DELETE FROM Worker WHERE worker_id = ? RETURNING *";
 
     /**
      * The ID of the worker to delete.
@@ -42,15 +42,15 @@ public final class DeleteWorkerDAO extends AbstractDAO<Worker> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     // Populate the output parameter with the deleted worker's data for logging
-                    this.outputParam = new Worker(
+                    outputParam = new Worker(
                             rs.getInt("worker_id"),
                             rs.getString("name"),
                             rs.getString("surname")
                     );
-                    LOGGER.info("Worker %s %s (ID: %d) was successfully deleted.", this.outputParam.getName(), this.outputParam.getSurname(), this.outputParam.getId());
+                    LOGGER.info("Worker %s %s (ID: %d) was successfully deleted.", outputParam.getName(), outputParam.getSurname(), outputParam.getId());
                 } else {
                     LOGGER.warn("Worker with ID %d not found for deletion.", workerId);
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

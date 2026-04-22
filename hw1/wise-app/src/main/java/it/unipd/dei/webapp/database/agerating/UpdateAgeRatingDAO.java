@@ -50,7 +50,7 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new AgeRating(
+                    outputParam = new AgeRating(
                             rs.getInt("rating_id"),
                             rs.getString("name"),
                             rs.getString("description"),
@@ -58,10 +58,10 @@ public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
                     );
 
                     LOGGER.info("Age Rating %s (ID: %d) successfully updated.",
-                            this.outputParam.getName(), this.outputParam.getId());
+                        outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Age Rating with ID %d not found for update.", ageRating.getId());
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

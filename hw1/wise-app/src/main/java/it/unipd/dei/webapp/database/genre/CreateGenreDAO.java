@@ -19,7 +19,7 @@ public final class CreateGenreDAO extends AbstractDAO<Genre> {
      * The SQL statement to insert the genre and return the new record.
      */
     private static final String STATEMENT =
-            "INSERT INTO Genre (name) VALUES (?) RETURNING genre_id, name";
+            "INSERT INTO Genre (name) VALUES (?) RETURNING *";
 
     /**
      * The genre data to be stored.
@@ -31,7 +31,6 @@ public final class CreateGenreDAO extends AbstractDAO<Genre> {
      *
      * @param con   the database connection.
      * @param genre the genre to be stored.
-     * @throws NullPointerException if the genre is null.
      */
     public CreateGenreDAO(final Connection con, final Genre genre) {
         super(con);
@@ -56,7 +55,7 @@ public final class CreateGenreDAO extends AbstractDAO<Genre> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Genre(
+                    outputParam = new Genre(
                             rs.getInt("genre_id"),
                             rs.getString("name")
                     );

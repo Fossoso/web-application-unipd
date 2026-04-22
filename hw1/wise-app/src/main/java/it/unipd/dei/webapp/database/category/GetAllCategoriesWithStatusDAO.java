@@ -69,6 +69,6 @@ public class GetAllCategoriesWithStatusDAO extends AbstractDAO<List<Selectable<C
             }
         }
 
-        this.outputParam = categories;
+        outputParam = categories;
     }
 }

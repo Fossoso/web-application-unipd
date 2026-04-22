@@ -16,7 +16,7 @@ public final class UpdateWorkerDAO extends AbstractDAO<Worker> {
     /**
      * The SQL statement to update the worker and return the updated record.
      */
-    private static final String STATEMENT = "UPDATE Worker SET name = ?, surname = ? WHERE worker_id = ? RETURNING worker_id, name, surname";
+    private static final String STATEMENT = "UPDATE Worker SET name = ?, surname = ? WHERE worker_id = ? RETURNING *";
 
     /**
      * The worker data to be updated.
@@ -28,7 +28,6 @@ public final class UpdateWorkerDAO extends AbstractDAO<Worker> {
      *
      * @param con    the database connection.
      * @param worker the worker containing the updated data.
-     * @throws NullPointerException if the worker is null.
      */
     public UpdateWorkerDAO(final Connection con, final Worker worker) {
         super(con);
@@ -50,17 +49,17 @@ public final class UpdateWorkerDAO extends AbstractDAO<Worker> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Worker(
+                    outputParam = new Worker(
                             rs.getInt("worker_id"),
                             rs.getString("name"),
                             rs.getString("surname")
                     );
 
                     LOGGER.info("Worker %s %s (ID: %d) successfully updated.",
-                            this.outputParam.getName(), this.outputParam.getSurname(), this.outputParam.getId());
+                            outputParam.getName(), outputParam.getSurname(), outputParam.getId());
                 } else {
                     LOGGER.warn("Worker with ID %d not found for update.", worker.getId());
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

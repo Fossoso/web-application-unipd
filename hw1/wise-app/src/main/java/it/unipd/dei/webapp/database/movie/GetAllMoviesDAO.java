@@ -47,6 +47,6 @@ public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
             LOGGER.info("%d movies have been successfully retrieved.", movies.size());
         }
 
-        this.outputParam = movies;
+        outputParam = movies;
     }
 }

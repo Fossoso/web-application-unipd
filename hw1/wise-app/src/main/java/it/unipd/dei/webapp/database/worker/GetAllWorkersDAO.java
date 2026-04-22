@@ -19,7 +19,7 @@ public class GetAllWorkersDAO extends AbstractDAO<List<Worker>> {
      * The SQL statement to be executed to retrieve all workers, ordered by surname and name.
      */
     private static final String STATEMENT =
-            "SELECT worker_id, name, surname FROM Worker ORDER BY surname, name";
+            "SELECT * FROM Worker ORDER BY surname, name";
 
     /**
      * Creates a new object for listing all workers.
@@ -57,6 +57,6 @@ public class GetAllWorkersDAO extends AbstractDAO<List<Worker>> {
         }
 
         // Set the output parameter to be returned by the DAO
-        this.outputParam = workers;
+        outputParam = workers;
     }
 }

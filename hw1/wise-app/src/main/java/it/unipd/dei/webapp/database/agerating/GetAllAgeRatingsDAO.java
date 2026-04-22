@@ -52,6 +52,6 @@ public class GetAllAgeRatingsDAO extends AbstractDAO<List<AgeRating>> {
             LOGGER.info("%d age ratings have been successfully retrieved.", ratings.size());
         }
 
-        this.outputParam = ratings;
+        outputParam = ratings;
     }
 }

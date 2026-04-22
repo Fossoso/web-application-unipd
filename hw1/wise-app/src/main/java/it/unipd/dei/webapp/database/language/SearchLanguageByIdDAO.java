@@ -17,7 +17,7 @@ public final class SearchLanguageByIdDAO extends AbstractDAO<Language> {
      * The SQL statement to retrieve the language information.
      */
     private static final String STATEMENT =
-            "SELECT lang_id, name FROM Language WHERE lang_id = ?";
+            "SELECT * FROM Language WHERE lang_id = ?";
 
     /**
      * The unique identifier of the language.
@@ -55,6 +55,6 @@ public final class SearchLanguageByIdDAO extends AbstractDAO<Language> {
                 }
             }
         }
-        this.outputParam = language;
+        outputParam = language;
     }
 }

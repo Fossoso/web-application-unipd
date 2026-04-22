@@ -14,6 +14,10 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
  */
 public final class UpdateMovieDAO extends AbstractDAO<Movie> {
 
+    /**
+     * SQL statement to update a movie.
+     * Note: 'rating' is a foreign key to AgeRating(rating_id).
+     */
     private static final String STATEMENT = "WITH updated_movie AS ( " +
                                             "   UPDATE Movie SET title = ?, synopsis = ?, release_year = ?, running_time = ?, " +
                                             "   rating = ?, base_price_eur = ?, poster_pic = ?, trailer = ? " +
@@ -27,9 +31,17 @@ public final class UpdateMovieDAO extends AbstractDAO<Movie> {
                                             "FROM updated_movie AS um " +
                                             "INNER JOIN Agerating AS ar ON um.rating = ar.rating_id";
 
-
+    /**
+     * The movie to update.
+     */
     private final Movie movie;
 
+    /**
+     * Creates a new DAO for movie update.
+     * 
+     * @param con the database connection.
+     * @param movie the movie object containing data to be stored.
+     */
     public UpdateMovieDAO(final Connection con, final Movie movie) {
         super(con);
 

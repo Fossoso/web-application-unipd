@@ -51,6 +51,6 @@ public class GetAllCategoriesDAO extends AbstractDAO<List<Category>> {
             LOGGER.info("%d categories have been successfully retrieved.", categories.size());
         }
 
-        this.outputParam = categories;
+        outputParam = categories;
     }
 }

@@ -19,7 +19,7 @@ public final class SearchGenreByIdDAO extends AbstractDAO<Genre> {
      * The SQL statement to retrieve the genre's information.
      */
     private static final String STATEMENT =
-            "SELECT genre_id, name FROM Genre WHERE genre_id = ?";
+            "SELECT * FROM Genre WHERE genre_id = ?";
 
     /**
      * The unique identifier of the genre.
@@ -52,12 +52,12 @@ public final class SearchGenreByIdDAO extends AbstractDAO<Genre> {
                             rs.getString("name")
                     );
 
-                    LOGGER.info("Genre with ID {} successfully found.", genre.getId());
+                    LOGGER.info("Genre with ID %d successfully found.", genre.getId());
                 } else {
-                    LOGGER.warn("Genre with ID {} not found in the database.", id);
+                    LOGGER.warn("Genre with ID %d not found in the database.", id);
                 }
             }
         }
-        this.outputParam = genre;
+        outputParam = genre;
     }
 }

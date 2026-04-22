@@ -63,6 +63,6 @@ public class GetAllSubtitlesWithStatusDAO extends AbstractDAO<List<Selectable<La
                 LOGGER.info("%d subtitle languages have been successfully retrieved.", subtitles.size());
             }
         }
-        this.outputParam = subtitles;
+        outputParam = subtitles;
     }
 }

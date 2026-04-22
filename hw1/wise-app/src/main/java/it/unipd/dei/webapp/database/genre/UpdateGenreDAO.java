@@ -17,7 +17,7 @@ public final class UpdateGenreDAO extends AbstractDAO<Genre> {
      * The SQL statement to update the genre and return the updated record.
      */
     private static final String STATEMENT =
-            "UPDATE Genre SET name = ? WHERE genre_id = ? RETURNING genre_id, name";
+            "UPDATE Genre SET name = ? WHERE genre_id = ? RETURNING *";
 
     /**
      * The genre data to be updated.
@@ -29,7 +29,6 @@ public final class UpdateGenreDAO extends AbstractDAO<Genre> {
      *
      * @param con   the database connection.
      * @param genre the genre containing the updated data.
-     * @throws NullPointerException if the genre is null.
      */
     public UpdateGenreDAO(final Connection con, final Genre genre) {
         super(con);
@@ -50,16 +49,16 @@ public final class UpdateGenreDAO extends AbstractDAO<Genre> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Genre(
+                    outputParam = new Genre(
                             rs.getInt("genre_id"),
                             rs.getString("name")
                     );
 
                     LOGGER.info("Genre '%s' (ID: %d) successfully updated.",
-                            this.outputParam.getName(), this.outputParam.getId());
+                            outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Genre with ID %d not found for update.", genre.getId());
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

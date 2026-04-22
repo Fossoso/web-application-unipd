@@ -19,7 +19,7 @@ public class GetAllLanguagesDAO extends AbstractDAO<List<Language>> {
      * The SQL statement to be executed to retrieve all languages, ordered alphabetically by name.
      */
     private static final String STATEMENT =
-            "SELECT lang_id, name FROM Language ORDER BY name";
+            "SELECT * FROM Language ORDER BY name";
 
     /**
      * Creates a new object for listing all languages.
@@ -32,8 +32,6 @@ public class GetAllLanguagesDAO extends AbstractDAO<List<Language>> {
 
     /**
      * Accesses the database to fetch the list of languages.
-     *
-     * @throws SQLException if an error occurs while accessing the database.
      */
     @Override
     protected final void doAccess() throws SQLException {
@@ -58,6 +56,6 @@ public class GetAllLanguagesDAO extends AbstractDAO<List<Language>> {
         }
 
         // Set the output parameter to be returned by the DAO
-        this.outputParam = languages;
+        outputParam = languages;
     }
 }

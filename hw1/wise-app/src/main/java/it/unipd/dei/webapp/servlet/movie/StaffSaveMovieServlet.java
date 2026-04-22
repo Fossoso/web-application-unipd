@@ -4,8 +4,6 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.regex.Pattern;
 
-import org.apache.logging.log4j.message.StringFormattedMessage;
-
 import it.unipd.dei.webapp.database.movie.CreateMovieDAO;
 import it.unipd.dei.webapp.database.agerating.GetAllAgeRatingsDAO;
 import it.unipd.dei.webapp.database.movie.SearchMovieByIdDAO;

@@ -49,7 +49,7 @@ public final class UpdateCategoryDAO extends AbstractDAO<Category> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Category(
+                    outputParam = new Category(
                             rs.getInt("category_id"),
                             rs.getString("name"),
                             rs.getString("description"),
@@ -57,10 +57,10 @@ public final class UpdateCategoryDAO extends AbstractDAO<Category> {
                     );
 
                     LOGGER.info("Category %s (ID: %d) successfully updated.",
-                            this.outputParam.getName(), this.outputParam.getId());
+                            outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Category with ID %d not found for update.", category.getId());
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

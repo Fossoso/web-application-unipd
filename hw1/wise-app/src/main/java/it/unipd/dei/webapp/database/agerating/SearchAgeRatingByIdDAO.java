@@ -56,6 +56,6 @@ public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
                 }
             }
         }
-        this.outputParam = ageRating;
+        outputParam = ageRating;
     }
 }

@@ -40,16 +40,16 @@ public final class DeleteAgeRatingDAO extends AbstractDAO<AgeRating> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new AgeRating(
+                    outputParam = new AgeRating(
                             rs.getInt("rating_id"),
                             rs.getString("name"),
                             rs.getString("description"),
                             rs.getInt("age")
                     );
-                    LOGGER.info("Age Rating %s (ID: %d) was successfully deleted.", this.outputParam.getName(), this.outputParam.getId());
+                    LOGGER.info("Age Rating %s (ID: %d) was successfully deleted.", outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Age Rating with ID %d not found for deletion.", ageRatingId);
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

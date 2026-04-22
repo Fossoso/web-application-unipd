@@ -26,10 +26,10 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
      * The SQL statement(s) to be executed
      */
     private static final String STATEMENT = "SELECT m.* FROM movie_with_rating AS m WHERE m.movie_id = ? AND m.is_active = TRUE";
-    private static final String STATEMENT_GENRES = "SELECT Genre.name FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
-    private static final String STATEMENT_AUDIOS = "SELECT Language.name FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
-    private static final String STATEMENT_SUBTITLES = "SELECT Language.name FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";
-    private static final String STATEMENT_CREDITS = "SELECT Worker.worker_id AS worker_id, Worker.name AS worker_name, Worker.surname AS worker_surname, MovieRole.name AS role FROM Worker INNER JOIN Credit ON Worker.worker_id = Credit.worker_id INNER JOIN MovieRole ON Credit.role_id = MovieRole.role_id WHERE Credit.movie_id = ?";
+    private static final String STATEMENT_GENRES = "SELECT Genre.* FROM Genre INNER JOIN HasGenre ON Genre.genre_id = HasGenre.genre_id WHERE HasGenre.movie_id = ?";
+    private static final String STATEMENT_AUDIOS = "SELECT Language.* FROM Language INNER JOIN Audio ON Language.lang_id = Audio.lang WHERE Audio.movie_id = ?";
+    private static final String STATEMENT_SUBTITLES = "SELECT Language.* FROM Language INNER JOIN Subtitle ON Language.lang_id = Subtitle.lang WHERE Subtitle.movie_id = ?";
+    private static final String STATEMENT_CREDITS = "SELECT Worker.worker_id, Worker.name AS worker_name, Worker.surname AS worker_surname, MovieRole.role_id, MovieRole.name AS role FROM Worker INNER JOIN Credit ON Worker.worker_id = Credit.worker_id INNER JOIN MovieRole ON Credit.role_id = MovieRole.role_id WHERE Credit.movie_id = ?";
 
     /**
      * The unique identifier of the movie
@@ -92,7 +92,7 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
             // try-with-resources
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    genres.add(new Genre(rs.getString("name")));
+                    genres.add(new Genre(rs.getInt("genre_id"), rs.getString("name")));
                 }
             }
         }
@@ -116,7 +116,7 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
             // try-with-resources
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    audios.add(new Language(rs.getString("name")));
+                    audios.add(new Language(rs.getInt("lang_id"), rs.getString("name")));
                 }
             }
         }
@@ -140,7 +140,7 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
             // try-with-resources
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    subtitles.add(new Language(rs.getString("name")));
+                    subtitles.add(new Language(rs.getInt("lang_id"), rs.getString("name")));
                 }
             }
         }
@@ -166,7 +166,7 @@ public final class GetMovieDetailsDAO extends AbstractDAO<MovieDetails> {
                 while (rs.next()) {
                     credits.add(new Credit(
                             new Worker(rs.getInt("worker_id"), rs.getString("worker_name"), rs.getString("worker_surname")),
-                            new MovieRole(rs.getString("role"))
+                            new MovieRole(rs.getInt("role_id"), rs.getString("role"))
                     ));
                 }
             }

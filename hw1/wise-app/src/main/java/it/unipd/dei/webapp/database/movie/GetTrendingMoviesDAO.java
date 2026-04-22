@@ -62,6 +62,6 @@ public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
             }
         }
 
-        this.outputParam = movies;
+        outputParam = movies;
     }
 }

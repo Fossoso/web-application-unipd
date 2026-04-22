@@ -10,8 +10,8 @@ import it.unipd.dei.webapp.resource.movie.Category;
 
 /**
  * Searches for a category in the database using its unique identifier.
- * * <p>If the category is found, a {@link Category} object is created and stored as the output parameter.
- * * If no category matches the provided ID, the output parameter is set to {@code null}.</p>
+ * <p>If the category is found, a {@link Category} object is created and stored as the output parameter.
+ * If no category matches the provided ID, the output parameter is set to {@code null}.</p>
  */
 public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
@@ -38,7 +38,6 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
     /**
      * Accesses the database to find the category details.
-     * * @throws SQLException if an error occurs while accessing the database.
      */
     @Override
     protected final void doAccess() throws SQLException {
@@ -57,16 +56,13 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
                             rs.getBoolean("is_active")
                     );
 
-                    LOGGER.info("Category with ID {} successfully found.", categoryId);
+                    LOGGER.info("Category with ID %d successfully found.", categoryId);
                 } else {
-                    LOGGER.warn("Category with ID {} not found in the database.", categoryId);
+                    LOGGER.warn("Category with ID %d not found in the database.", categoryId);
                 }
             }
-        } catch (SQLException e) {
-            LOGGER.error("Unable to search for category ID {}.", categoryId, e);
-            throw e;
         }
 
-        this.outputParam = category;
+        outputParam = category;
     }
 }

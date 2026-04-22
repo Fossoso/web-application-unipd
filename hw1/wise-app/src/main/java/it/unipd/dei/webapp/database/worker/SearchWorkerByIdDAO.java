@@ -8,10 +8,9 @@ import java.sql.SQLException;
 import it.unipd.dei.webapp.database.AbstractDAO;
 import it.unipd.dei.webapp.resource.movie.Worker;
 
-
 /**
  * Searches for a worker in the database using their unique identifier.
- * * <p>If the worker is found, a {@link Worker} object is created and stored as the output parameter.
+ * <p>If the worker is found, a {@link Worker} object is created and stored as the output parameter.
  * If no worker matches the provided ID, the output parameter is set to {@code null}.</p>
  */
 public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
@@ -20,7 +19,7 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
      * The SQL statement to retrieve the worker's personal information.
      */
     private static final String STATEMENT =
-            "SELECT worker_id, name, surname FROM Worker WHERE worker_id = ?";
+            "SELECT * FROM Worker WHERE worker_id = ?";
 
     /**
      * The unique identifier of the worker.
@@ -40,7 +39,6 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
 
     /**
      * Accesses the database to find the worker details.
-     * * @throws SQLException if an error occurs while accessing the database.
      */
     @Override
     protected final void doAccess() throws SQLException {
@@ -58,12 +56,12 @@ public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
                             rs.getString("surname")
                     );
 
-                    LOGGER.info("Worker with ID {} successfully found.", worker.getId());
+                    LOGGER.info("Worker with ID %d successfully found.", worker.getId());
                 } else {
-                    LOGGER.warn("Worker with ID {} not found in the database.", id);
+                    LOGGER.warn("Worker with ID %d not found in the database.", id);
                 }
             }
         }
-        this.outputParam = worker;
+        outputParam = worker;
     }
 }

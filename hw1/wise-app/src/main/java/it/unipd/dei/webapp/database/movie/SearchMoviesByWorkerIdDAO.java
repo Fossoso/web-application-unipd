@@ -33,8 +33,8 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
 
     /**
      * Creates a new object to search for movies associated with a worker.
-     * * @param con the database connection.
-     *
+     * 
+     * @param con the database connection.
      * @param workerId the ID of the worker.
      */
     public SearchMoviesByWorkerIdDAO(final Connection con, final Integer workerId) {
@@ -57,14 +57,14 @@ public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
                 }
             }
 
-            LOGGER.info("Successfully retrieved {} movies for worker with ID {}", movies.size(), workerId);
+            LOGGER.info("Successfully retrieved %d movies for worker with ID %d", movies.size(), workerId);
 
         } catch (SQLException e) {
-            LOGGER.error("Unable to search movies for worker ID {}.", workerId, e);
+            LOGGER.error("Unable to search movies for worker ID %d.", workerId, e);
             throw e;
         }
 
         // Sets the output parameter that can be retrieved by getOutputParam()
-        this.outputParam = movies;
+        outputParam = movies;
     }
 }

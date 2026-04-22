@@ -64,6 +64,6 @@ public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre
             }
         }
 
-        this.outputParam = genres;
+        outputParam = genres;
     }
 }

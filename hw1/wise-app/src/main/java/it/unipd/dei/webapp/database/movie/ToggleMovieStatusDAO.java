@@ -19,11 +19,14 @@ public final class ToggleMovieStatusDAO extends AbstractDAO<Movie> {
      */
     private static final String STATEMENT = "WITH toggled_movie AS ( " +
                                             "   UPDATE Movie SET is_active = ? WHERE movie_id = ? " +
-                                            "   RETURNING movie_id " +
+                                            "   RETURNING * " +
                                             ") " +
-                                            "SELECT m.* " +
-                                            "FROM movie_with_rating AS m " +
-                                            "INNER JOIN toggled_movie AS tm ON m.movie_id = tm.movie_id ";
+                                            "SELECT tm.*, " +
+                                            "       ar.name        AS rating_name, " +
+                                            "       ar.description AS rating_description, " +
+                                            "       ar.age         AS rating_age " +
+                                            "FROM toggled_movie AS tm " +
+                                            "INNER JOIN Agerating AS ar ON tm.rating = ar.rating_id";
 
     /**
      * The unique identifier of the movie.

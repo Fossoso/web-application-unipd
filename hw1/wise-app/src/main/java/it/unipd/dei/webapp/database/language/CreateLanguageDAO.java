@@ -19,7 +19,7 @@ public final class CreateLanguageDAO extends AbstractDAO<Language> {
      * The SQL statement to insert the language and return the new record.
      */
     private static final String STATEMENT =
-            "INSERT INTO Language (name) VALUES (?) RETURNING lang_id, name";
+            "INSERT INTO Language (name) VALUES (?) RETURNING *";
 
     /**
      * The language data to be stored.
@@ -31,7 +31,6 @@ public final class CreateLanguageDAO extends AbstractDAO<Language> {
      *
      * @param con      the database connection.
      * @param language the language to be stored.
-     * @throws NullPointerException if the language is null.
      */
     public CreateLanguageDAO(final Connection con, final Language language) {
         super(con);
@@ -51,7 +50,7 @@ public final class CreateLanguageDAO extends AbstractDAO<Language> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Language(
+                    outputParam = new Language(
                             rs.getInt("lang_id"),
                             rs.getString("name")
                     );

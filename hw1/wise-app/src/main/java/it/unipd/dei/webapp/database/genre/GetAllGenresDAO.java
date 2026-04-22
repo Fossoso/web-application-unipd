@@ -19,7 +19,7 @@ public class GetAllGenresDAO extends AbstractDAO<List<Genre>> {
      * The SQL statement to be executed to retrieve all genres, ordered alphabetically by name.
      */
     private static final String STATEMENT =
-            "SELECT genre_id, name FROM Genre ORDER BY name";
+            "SELECT * FROM Genre ORDER BY name";
 
     /**
      * Creates a new object for listing all genres.
@@ -32,8 +32,6 @@ public class GetAllGenresDAO extends AbstractDAO<List<Genre>> {
 
     /**
      * Accesses the database to fetch the list of genres.
-     *
-     * @throws SQLException if an error occurs while accessing the database.
      */
     @Override
     protected final void doAccess() throws SQLException {

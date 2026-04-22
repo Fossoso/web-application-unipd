@@ -64,6 +64,6 @@ public class GetAllAudiosWithStatusDAO extends AbstractDAO<List<Selectable<Langu
                 LOGGER.info("%d audio languages have been successfully retrieved.", audios.size());
             }
         }
-        this.outputParam = audios;
+        outputParam = audios;
     }
 }

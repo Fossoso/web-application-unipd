@@ -16,7 +16,7 @@ public final class DeleteGenreDAO extends AbstractDAO<Genre> {
     /**
      * The SQL statement to delete a genre and return its details.
      */
-    private static final String STATEMENT = "DELETE FROM Genre WHERE genre_id = ? RETURNING genre_id, name";
+    private static final String STATEMENT = "DELETE FROM Genre WHERE genre_id = ? RETURNING *";
 
     /**
      * The ID of the genre to delete.
@@ -41,15 +41,15 @@ public final class DeleteGenreDAO extends AbstractDAO<Genre> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Genre(
+                    outputParam = new Genre(
                             rs.getInt("genre_id"),
                             rs.getString("name")
                     );
                     LOGGER.info("Genre '%s' (ID: %d) was successfully deleted.",
-                            this.outputParam.getName(), this.outputParam.getId());
+                            outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Genre with ID %d not found for deletion.", genreId);
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

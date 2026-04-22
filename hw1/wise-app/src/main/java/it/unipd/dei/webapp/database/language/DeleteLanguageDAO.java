@@ -16,7 +16,7 @@ public final class DeleteLanguageDAO extends AbstractDAO<Language> {
     /**
      * The SQL statement to delete a language and return its details.
      */
-    private static final String STATEMENT = "DELETE FROM Language WHERE lang_id = ? RETURNING lang_id, name";
+    private static final String STATEMENT = "DELETE FROM Language WHERE lang_id = ? RETURNING *";
 
     /**
      * The ID of the language to delete.
@@ -41,15 +41,15 @@ public final class DeleteLanguageDAO extends AbstractDAO<Language> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Language(
+                    outputParam = new Language(
                             rs.getInt("lang_id"),
                             rs.getString("name")
                     );
                     LOGGER.info("Language '%s' (ID: %d) was successfully deleted.",
-                            this.outputParam.getName(), this.outputParam.getId());
+                            outputParam.getName(), outputParam.getId());
                 } else {
                     LOGGER.warn("Language with ID %d not found for deletion.", languageId);
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

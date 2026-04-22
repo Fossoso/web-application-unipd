@@ -83,7 +83,7 @@ public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMov
             }
         }
 
-        this.outputParam = collections;
+        outputParam = collections;
     }
 
     /**

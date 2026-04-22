@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
     updateTotalPrice();
 });
 
+let toastTimer;
+
 /**
  * Utility function to get a cookie value by name.
  *
@@ -31,7 +33,25 @@ function getCookie(name) {
     return null;
 }
 
-// Dunction to dynamically update the total price displayed within the button based on the number of days selected
+// Helper function to show the toast
+function showToast(message, isError) {
+  // Get the 'toast' element to display the message
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.borderColor = isError ? '#721C24' : '#155724';
+  toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
+  toast.style.display = 'block';
+
+  // Clear the previous timer
+  clearTimeout(toastTimer);
+
+  // Start a new timer.
+  toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 3000);
+}
+
+// Function to dynamically update the total price displayed within the button based on the number of days selected
 function updateTotalPrice() {
     const days = parseInt(document.getElementById('rent-days').value) || 1;
     const basePrice = parseFloat(document.getElementById('rent-btn').dataset.price);
@@ -97,8 +117,10 @@ async function MovieLikeOrWishlist(event) {
     const url = (button.id === 'like-btn') ? `${CONTEXT_PATH}/rest/movie/${movieId}/like` : `${CONTEXT_PATH}/rest/wishlist/movie/${movieId}`;
     console.log(`Request URL: ${url}.`);
 
+    const isAdded = icon.dataset.value === 'true';
+
     // POST to add, DELETE to remove
-    const method = (icon.dataset.value === 'false') ? 'POST' : 'DELETE';
+    const method = !isAdded ? 'POST' : 'DELETE';
 
     try {
         console.log(`Performing the HTTP ${method} request.`);
@@ -107,33 +129,19 @@ async function MovieLikeOrWishlist(event) {
         const response = await fetch(url, getInitObjForLikeOrWishlist(method));
         // read the contents of the server response
         const result = await response.json();
-        // get the 'toast' element to display the message
-        const toast = document.getElementById('toast');
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
             console.log(result);
-            toast.textContent = result.message;
-            toast.style.backgroundColor = '#F8D7DA';
-            toast.style.borderColor = '#721C24';
-            toast.style.display = 'block';
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3000);
+            showToast(result.message, true);
             return;
         }
 
         console.log("Success:", result);
-        toast.textContent = result.message;
-        toast.style.borderColor = '#155724';
-        toast.style.backgroundColor = '#bff3cb';
-        toast.style.display = 'block';
-        setTimeout(() => {
-            toast.style.display = 'none';
-        }, 3000);
+        showToast(result.message, false);
 
         // change data-* and class attributes
-        icon.dataset.value = (method === 'POST') ? 'true' : 'false';
+        icon.dataset.value = !isAdded ? 'true' : 'false';
         icon.classList.toggle('fa-regular');
         icon.classList.toggle('fa-solid');
 

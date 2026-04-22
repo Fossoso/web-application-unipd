@@ -47,6 +47,6 @@ public class GetAllMovieRolesDAO extends AbstractDAO<List<MovieRole>> {
             LOGGER.info("%d movie roles have been successfully retrieved.", movieRoles.size());
         }
 
-        this.outputParam = movieRoles;
+        outputParam = movieRoles;
     }
 }

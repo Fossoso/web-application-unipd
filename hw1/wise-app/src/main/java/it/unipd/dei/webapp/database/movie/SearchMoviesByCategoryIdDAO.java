@@ -12,7 +12,7 @@ import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
- * Searches fo.r all movies belonging to a specific category
+ * Searches for all movies belonging to a specific category
  */
 public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> {
 
@@ -34,8 +34,8 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
 
     /**
      * Creates a new object to search for movies by category ID.
-     * * @param con the database connection.
-     *
+     * 
+     * @param con the database connection.
      * @param categoryId the ID of the category.
      */
     public SearchMoviesByCategoryIdDAO(final Connection con, final Integer categoryId) {
@@ -58,14 +58,11 @@ public final class SearchMoviesByCategoryIdDAO extends AbstractDAO<List<Movie>> 
                 }
             }
 
-            LOGGER.info("Successfully retrieved {} movies for category with ID {}", movies.size(), categoryId);
+            LOGGER.info("Successfully retrieved %d movies for category with ID %d", movies.size(), categoryId);
 
-        } catch (SQLException e) {
-            LOGGER.error("Unable to search movies for category ID {}.", categoryId, e);
-            throw e;
         }
 
         // Sets the output parameter that can be retrieved by getOutputParam()
-        this.outputParam = movies;
+        outputParam = movies;
     }
 }

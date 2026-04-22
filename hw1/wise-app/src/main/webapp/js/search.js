@@ -26,7 +26,7 @@ const doneTypingInterval = 300; // Time to wait after the user stops typing (in 
 
 // This function runs every single time a key is pressed
 function handleTyping(event) {
-    query = event.currentTarget.value;
+    query = event.currentTarget.value.trim();
 
     // Clear the previous timer
     clearTimeout(typingTimer);

@@ -17,7 +17,7 @@ public final class UpdateLanguageDAO extends AbstractDAO<Language> {
      * The SQL statement to update the language and return the updated record.
      */
     private static final String STATEMENT =
-            "UPDATE Language SET name = ? WHERE lang_id = ? RETURNING lang_id, name";
+            "UPDATE Language SET name = ? WHERE lang_id = ? RETURNING *";
 
     /**
      * The language data to be updated.
@@ -29,7 +29,6 @@ public final class UpdateLanguageDAO extends AbstractDAO<Language> {
      *
      * @param con      the database connection.
      * @param language the language containing the updated data.
-     * @throws NullPointerException if the language is null.
      */
     public UpdateLanguageDAO(final Connection con, final Language language) {
         super(con);
@@ -50,7 +49,7 @@ public final class UpdateLanguageDAO extends AbstractDAO<Language> {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    this.outputParam = new Language(
+                    outputParam = new Language(
                             rs.getInt("lang_id"),
                             rs.getString("name")
                     );
@@ -58,7 +57,7 @@ public final class UpdateLanguageDAO extends AbstractDAO<Language> {
                     LOGGER.info("Language '%s' (ID: %d) successfully updated.", this.outputParam.getName(), this.outputParam.getId());
                 } else {
                     LOGGER.warn("Language with ID %d not found for update.", language.getId());
-                    this.outputParam = null;
+                    outputParam = null;
                 }
             }
         }

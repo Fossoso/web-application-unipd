@@ -55,6 +55,6 @@ public final class SearchMoviesByTitleDAO extends AbstractDAO<List<Movie>> {
         }
 
         LOGGER.info("Successfully retrieved %d movies matching the title: %s", movies.size(), title);
-        this.outputParam = movies;
+        outputParam = movies;
     }
 }
