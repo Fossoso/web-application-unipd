@@ -128,7 +128,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
             final int rentId = rent.getId();
             new ExtendRentExpirationDAO(getConnection(), rentId, days, rent.getExpiration()).access().getOutputParam();
-            new InsertTransactionDAO(getConnection(), rentId, serverCalculatedTotal, "rent").access();
+            new InsertTransactionDAO(getConnection(), rentId, serverCalculatedTotal, "extension").access();
 
             LOGGER.info("Rent extension processed successfully for user %d and movie %d (%d days, total: %.2f EUR).", userId, movieId, days, serverCalculatedTotal);
 

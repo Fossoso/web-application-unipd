@@ -12,8 +12,10 @@ Concrete DAOs extend the \texttt{AbstractDAO} class to inherit standardized conn
 This hierarchical structure ensures Database Management System independence and prevents resource leaks by centralizing the \texttt{access()} and \texttt{closeConnection()} logic.
 
 \subsubsection{REST Classes Diagram}
+\includegraphics[width=\textwidth]{images/ClassUML_rest}
 
-The \textbf{REST} layer is responsible for the REST API of our application. Each REST class extends the \texttt{AbstractRR} class, which implements the serve method of the \texttt{RestResource} interface. \texttt{AbstractRR} handles the lifecycle of a single REST operation, performing validation and calling the doServe method (implemented by each REST class). Validation includes checking the HTTP method and input/output media type (JSON is required). When it comes to handling the REST API, there are two main classes: \texttt{Route} and \texttt{RestDispatcherServlet} (see the Servlet section below).
+
+The \textbf{REST} layer is responsible for the REST API of our application. Each REST class extends the \texttt{AbstractRR} class, which implements the serve method of the \texttt{RestResource} interface. \texttt{AbstractRR} handles the lifecycle of a single REST operation, performing validation and calling the doServe method (implemented by each REST class). Validation includes checking the HTTP method and input/output media type (JSON is required). When it comes to handling the REST API, there are two main classes: \texttt{Route} and \texttt{RestDispatcherServlet} (see the Servlet section \ref{subsubsec:servlet_classes}).
 
 \vspace{10pt}
 \noindent We implemented the following operations:
@@ -27,7 +29,7 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
     \item Search Workers by a composite text query.
 \end{itemize}
 
-\subsubsection{Servlets Classes Diagram}
+\subsubsection{Servlets Classes Diagram} \label{subsubsec:servlet_classes}
 
 \textbf{Servlets} handle HTTP requests, perform business logic, and generate dynamic responses. Each Servlet class extends the \texttt{AbstractDatabaseServlet} class, which manages the connection pool to the database. Operations are performed within doGet and doPost methods, that are properly overridden by the Servlets.
 
@@ -35,4 +37,41 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \noindent Our Servlets are organized as follows:
 \begin{itemize}
     \item \textbf{REST-related Servlets}: The \texttt{Route} class binds an HTTP method and a URI to a REST resource. This class is used by the \texttt{RestDispatcherServlet} class to register all routes. By using regular expressions and Java reflection, the dispatcher can dynamically forward requests to the proper REST resource, without hardcoding anything in the overridden service method.
+    \item \textbf{HomeServlet}: This class gets a list of trending movies to display on the welcome page of our application, visible to non-logged-in users. It overrides the doGet method and uses \texttt{GetTrendingMoviesDAO} to perform this operation. The list is conceived as a top 10, taking into account release year and numer of "likes".
+    \item \textbf{CatalogServlet}: This class retrieves a list of categories (or collections) to make it easier to browse movies. It overrides the doGet method and uses \texttt{GetCategoriesWithMoviesDAO} to perform this operation. Each category contains a list of movies, which represents a preview that can then be expanded to view all the movies in the collection.
+    \item \textbf{GetMovieDetailsServlet}: This class retrieves the details of the movie with the specified ID. It overrides the doGet method and uses \texttt{GetMovieDetailsDAO} to perform this operation. It also uses three other DAOs:
+    \begin{itemize}
+        \item \texttt{CheckLikeDAO}: check if the user has liked the movie
+        \item \texttt{CheckWishlistDAO}: check if the user has added the movie to his wishlist
+        \item \texttt{GetActiveRentalsDAO}: check if the user has an active rental associated with the movie
+    \end{itemize}
+    \item \textbf{WishlistServlet}: This class retrieves all the movies in the user's wishlist, sorted by most recently added. It overrides the doGet method and uses \texttt{GetWishlistDAO} to perform this operation.
+    \item \textbf{SearchServlet}: This class, inside the overridden doGet method, simply forwards the request to the search.jsp page.
+    \item \textbf{Movie Servlets}: These servlets provide staff users with a CRUD lifecycle to manage movies. While \texttt{StaffMoviesServlet} and \texttt{StaffSaveMovieServlet} handle retrieving, creating, and updating movie records, the \texttt{StaffToggleMovieServlet} allows staff to enable or disable movies without permanent deletion.
+    \item \textbf{Genre Servlets}: These servlets facilitate administrative CRUD operations for the genre resource through specialized classes. \texttt{StaffGenresServlet} and \texttt{StaffGenresWithStatusServlet} handle the retrieval of genres, with the latter focusing on their relational status to specific movies. Creation and modification are managed by \texttt{StaffAddGenreServlet} and \texttt{StaffEditGenreServlet}, which enforce strict data integrity through regular expression validation and the \texttt{NameFormatter} utility. Finally, \texttt{StaffDeleteGenreServlet} manages the removal of records while handling database constraints to prevent the deletion of genres actively linked to movies.
+    \item \textbf{Language Servlets}: These servlets follow the same CRUD structure as the genre management suite, utilizing \texttt{StaffLanguagesServlet}, \texttt{StaffAddLanguageServlet}, and \texttt{StaffEditLanguageServlet}. The primary distinction lies in the dual-purpose nature of the resource: \texttt{StaffAudiosWithStatusServlet} and \texttt{StaffSubtitlesWithStatusServlet} allow the same language entity to be linked to a movie specifically as either an audio track or a subtitle
+    \item \textbf{Age Rating Servlets}: Similar to the genre logic, \texttt{StaffAgeRatingsServlet}, \texttt{StaffAddAgeRatingServlet}, and \texttt{StaffEditAgeRatingServlet} manage the lifecycle of classification records. Beyond name sanitization, these servlets validate a numerical \texttt{age} field, restricting input to a range between 0 and 18.
+    \item \textbf{Worker Servlets}: This group of servlets manage the database of movie personnel (actors and directors). While \texttt{StaffWorkersServlet}, \texttt{StaffAddWorkerServlet}, and \texttt{StaffEditWorkerServlet} follow the established CRUD pattern, they include specialized logic to handle both a name and a surname using the \texttt{NameFormatter} utility and a specific regular expression that permits apostrophes. Beyond standard administrative tools, \texttt{PersonServlet} provides a public-facing interface that retrieves a worker's profile alongside their complete filmography. Relationship management is extended by \texttt{StaffCreditsServlet}, which facilitates linking workers to movies through specific roles. Finally, \texttt{StaffDeleteWorkerServlet} implements an integrity check using \texttt{CheckWorkerCreditsDAO} to prevent the deletion of any worker currently credited in a film.
+    \item \textbf{Category  Servlets}: This suite manages the classification of movies by implementing the standard CRUD lifecycle with a soft-deletion mechanism. While \texttt{StaffCategoriesServlet}, \texttt{StaffAddCategoryServlet}, and \texttt{StaffEditCategoryServlet} handle administrative record-keeping, the \texttt{StaffToggleCategoryServlet} allows staff to enable or disable categories without permanent deletion. Similar to workers, the \texttt{CategoryServlet} provides a public-facing interface to browse specific categories and their associated filmographies. Additionally, \texttt{StaffCategoriesWithStatusServlet} manages the many-to-many relationship by tracking which categories are currently assigned to specific movies.
+    \item \textbf{Authentication Servlet Folder}: This folder contains all the servlets required for the correct execution of the user authentication process. It includes the classes responsible for user registration, login, logout, and password recovery functionalities.
+    \item \textbf{Rentals Servlet Folder}:This folder contains all the classes required to support the rental-related functionalities of the platform.
+    The \texttt{PaymentServlet} is responsible for handling rental payments, while the \texttt{ExtendRentServlet} manages rental extension requests. The \texttt{RefundRentServlet} handles financial refund operations for rentals; it acts as a secure controller between the frontend refund modal and the database layer, performing strict validation checks such as user authentication, role-based authorization, and logical constraints before delegating the transaction to the DAO layer.
+    The \texttt{WatchMovieServlet} allows users to access the movie playback page, enforcing security by verifying user authentication and active rental authorization before granting access to the video stream. Finally, the \texttt{RentalsServlet} is responsible for managing and displaying all rentals and is accessible only to users with Staff or Admin roles.
+    \item \textbf{Users Servlet Folder}: This folder contains all the classes responsible for managing user profile functionalities.
+    The \texttt{ViewProfileServlet} allows users to view their own profile page. This servlet handles two distinct paths: /auth/profile, which renders the logged‑in user’s personal profile, and /auth/profile/{id}, which renders the profile of a specified user ID and is restricted to Staff and Admin roles only.
+    The \texttt{UpdateProfileServlet} enables users to update their profile information by modifying their first and last name, while the \texttt{ChangePasswordServlet} allows users to change their authentication password.
+    The \texttt{ProfilesServlet} is responsible for displaying a list of all user profiles and is accessible only to Staff and Admin users. Finally, the \texttt{ChangeUserRoleServlet} manages user role modifications; it handles both the display of the role change form (GET request) and the processing of role update submissions (POST request).
+
+\end{itemize}
+
+\subsubsection{Resources Classes Diagram}
+
+Below are briefly discussed some of our \textbf{Resource} classes. 
+
+\begin{itemize}
+    \item \textbf{Movie, MovieDetails and AppUser}: To help us construct these complex objects, we decided to use the Builder pattern.
+    \item \textbf{Selectable}: In the staff pages about entity-movie associations, when we retrieve entities, we need to know whether they are already linked with the movie. The \texttt{Selectable} class wraps a generic resource (a genre, a category, etc.) along with a flag indicating the selection status.
+    \item \textbf{PaginatedMovieList}: This class encapsulates a paginated list of movies along with a numeric field containing the total number of movies in the whole context. This is useful, for instance, when dealing with paginated searches.
+    \item \textbf{Rental}: The Rental class represents a movie rental within the application domain. It extends AbstractResource and models all the information related to a rental transaction, including user details, movie data, payment information, and rental validity.
+    The class provides two constructors to support different use cases: one for displaying rentals in a user’s personal profile view and another for administrative or general views, which include full user identification details. Getter methods are exposed to safely access rental attributes such as rental ID, user information, movie title, checkout date, amount paid, and expiration date.
 \end{itemize}

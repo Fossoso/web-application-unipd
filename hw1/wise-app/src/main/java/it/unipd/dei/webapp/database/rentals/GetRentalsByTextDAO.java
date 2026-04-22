@@ -55,10 +55,11 @@ public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
 
         // Query
         StringBuilder sql = new StringBuilder(
-                "SELECT r.id, r.user_id, a.email, a.first_name, a.last_name, r.movie_id, m.title, r.checkout " +
+                "SELECT r.id, r.user_id, a.email, a.first_name, a.last_name, r.movie_id, m.title, r.checkout, re.expiration " +
                         "FROM rent AS r " +
                         "JOIN movie AS m ON r.movie_id = m.movie_id " +
-                        "JOIN appuser AS a ON a.id = r.user_id WHERE "
+                        "JOIN appuser AS a ON a.id = r.user_id " +
+                        "LEFT JOIN (SELECT rent, MAX(expiration) AS expiration FROM rent_expiration GROUP BY rent) AS re ON r.id = re.rent WHERE "
         );
 
         // dinamic logic for the 'where' filter
@@ -94,7 +95,7 @@ public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
                             rs.getInt("movie_id"),
                             rs.getString("title"),
                             rs.getTimestamp("checkout"),
-                            null
+                            rs.getTimestamp("expiration")
                     ));
                 }
             }

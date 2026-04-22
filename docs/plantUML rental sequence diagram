@@ -1,0 +1,168 @@
+@startuml
+autonumber
+actor Client
+
+box "Filters & Security" #LightCyan
+participant AuthFilter
+participant JWTUtils
+end box
+
+box "Servlets & Controllers" #LightGreen
+participant PaymentServlet
+participant LogContext
+participant EmailSender
+end box
+
+
+box "Database Layer" #LightPink
+participant AbstractDatabaseServlet
+
+participant AbstractDAO
+participant GetActiveRentalsByUserAndMovieIdDAO
+participant SearchMovieByIdDAO
+participant InsertRentDAO
+participant InsertRentExpirationDAO
+participant InsertTransactionDAO
+database PostgreSQL
+end box
+
+box "Models & Resources" #LightYellow
+participant Movie
+participant Rental
+end box
+
+
+== Authentication (AuthFilter) ==
+Client -> AuthFilter: POST /auth/payment
+activate AuthFilter
+
+AuthFilter -> JWTUtils: getUserFromCookies(req)
+activate JWTUtils
+JWTUtils --> AuthFilter: AppUser (loggedUser)
+deactivate JWTUtils
+
+AuthFilter -> AuthFilter: req.setAttribute("AppUser", loggedUser)
+
+== Request Initialization ==
+AuthFilter -> PaymentServlet: doPost(req, res)
+activate PaymentServlet
+
+PaymentServlet -> LogContext: setIPAddress(req.getRemoteAddr())
+PaymentServlet -> LogContext: setResource(req.getRequestURI())
+
+== Database Execution (Rental Validation) ==
+PaymentServlet -> AbstractDatabaseServlet: getConnection()
+activate AbstractDatabaseServlet
+AbstractDatabaseServlet --> PaymentServlet: Connection (con)
+deactivate AbstractDatabaseServlet
+
+PaymentServlet -> AbstractDAO: access(new GetActiveRentalsByUserAndMovieIdDAO(con, userId, movieId))
+activate AbstractDAO
+AbstractDAO -> GetActiveRentalsByUserAndMovieIdDAO: doAccess()
+activate GetActiveRentalsByUserAndMovieIdDAO
+GetActiveRentalsByUserAndMovieIdDAO -> PostgreSQL: executeQuery(STATEMENT)
+activate PostgreSQL
+PostgreSQL --> GetActiveRentalsByUserAndMovieIdDAO: ResultSet
+deactivate PostgreSQL
+GetActiveRentalsByUserAndMovieIdDAO -> Rental: fromDBRow(rs)
+activate Rental
+Rental --> GetActiveRentalsByUserAndMovieIdDAO: Rental
+deactivate Rental
+GetActiveRentalsByUserAndMovieIdDAO --> AbstractDAO
+deactivate GetActiveRentalsByUserAndMovieIdDAO
+AbstractDAO --> PaymentServlet: Rental (previous_rental)
+deactivate AbstractDAO
+
+alt previous_rental != null
+    PaymentServlet -> Client: res.sendRedirect("/auth/watch/{movieId}")
+
+else previous_rental == null
+    == Database Execution (Rental Creation) ==
+    PaymentServlet -> AbstractDatabaseServlet: getConnection()
+    activate AbstractDatabaseServlet
+    AbstractDatabaseServlet --> PaymentServlet: Connection (con)
+    deactivate AbstractDatabaseServlet
+
+    PaymentServlet -> AbstractDAO: access(new SearchMovieByIdDAO(con, movieId))
+    activate AbstractDAO
+    AbstractDAO -> SearchMovieByIdDAO: doAccess()
+    activate SearchMovieByIdDAO
+    SearchMovieByIdDAO -> PostgreSQL: executeQuery(STATEMENT)
+    activate PostgreSQL
+    PostgreSQL --> SearchMovieByIdDAO: ResultSet
+    deactivate PostgreSQL
+    SearchMovieByIdDAO -> Movie: fromDBRow(rs)
+    activate Movie
+    Movie --> SearchMovieByIdDAO: Movie
+    deactivate Movie
+    SearchMovieByIdDAO --> AbstractDAO
+    deactivate SearchMovieByIdDAO
+    AbstractDAO --> PaymentServlet: Movie (movie)
+    deactivate AbstractDAO
+
+    PaymentServlet -> AbstractDatabaseServlet: getConnection()
+    activate AbstractDatabaseServlet
+    AbstractDatabaseServlet --> PaymentServlet: Connection (con)
+    deactivate AbstractDatabaseServlet
+
+    PaymentServlet -> AbstractDAO: access(new InsertRentDAO(con, userId, movieId))
+    activate AbstractDAO
+    AbstractDAO -> InsertRentDAO: doAccess()
+    activate InsertRentDAO
+    InsertRentDAO -> PostgreSQL: executeQuery(STATEMENT)
+    activate PostgreSQL
+    PostgreSQL --> InsertRentDAO: ResultSet (id)
+    deactivate PostgreSQL
+    InsertRentDAO --> AbstractDAO
+    deactivate InsertRentDAO
+    AbstractDAO --> PaymentServlet: rentId
+    deactivate AbstractDAO
+
+    PaymentServlet -> AbstractDatabaseServlet: getConnection()
+    activate AbstractDatabaseServlet
+    AbstractDatabaseServlet --> PaymentServlet: Connection (con)
+    deactivate AbstractDatabaseServlet
+
+    PaymentServlet -> AbstractDAO: access(new InsertRentExpirationDAO(con, rentId, days))
+    activate AbstractDAO
+    AbstractDAO -> InsertRentExpirationDAO: doAccess()
+    activate InsertRentExpirationDAO
+    InsertRentExpirationDAO -> PostgreSQL: executeQuery(STATEMENT)
+    activate PostgreSQL
+    PostgreSQL --> InsertRentExpirationDAO: ResultSet (id)
+    deactivate PostgreSQL
+    InsertRentExpirationDAO --> AbstractDAO
+    deactivate InsertRentExpirationDAO
+    AbstractDAO --> PaymentServlet
+    deactivate AbstractDAO
+
+    PaymentServlet -> AbstractDatabaseServlet: getConnection()
+    activate AbstractDatabaseServlet
+    AbstractDatabaseServlet --> PaymentServlet: Connection (con)
+    deactivate AbstractDatabaseServlet
+
+    PaymentServlet -> AbstractDAO: access(new InsertTransactionDAO(con, rentId, total, "rent"))
+    activate AbstractDAO
+    AbstractDAO -> InsertTransactionDAO: doAccess()
+    activate InsertTransactionDAO
+    InsertTransactionDAO -> PostgreSQL: executeUpdate(STATEMENT)
+    activate PostgreSQL
+    PostgreSQL --> InsertTransactionDAO: OK
+    deactivate PostgreSQL
+    InsertTransactionDAO --> AbstractDAO
+    deactivate InsertTransactionDAO
+    AbstractDAO --> PaymentServlet
+    deactivate AbstractDAO
+
+    == Confirmation & Redirect ==
+    PaymentServlet -> EmailSender: sendEmail(userEmail, subject, body)
+    PaymentServlet -> Client: res.sendRedirect("/auth/movie?id={movieId}")
+end
+
+== Cleanup ==
+PaymentServlet -> LogContext: removeIPAddress()
+PaymentServlet -> LogContext: removeResource()
+
+deactivate PaymentServlet
+deactivate AuthFilter
+@enduml

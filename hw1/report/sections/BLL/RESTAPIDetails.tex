@@ -2,6 +2,8 @@
 
 %List here a few resources retrievable via REST API
 
+We report here the specific details of four requests handled in our application.
+
 \subsubsection*{A resource}
 
 % the description of the resource
@@ -68,22 +70,93 @@ The following endpoint adds a movie to the user wishlist.
 \item Error Response:
 \begin{itemize}
 \item \textbf{Code:} 500 Internal Server Error
-\item \textbf{Content:} \texttt{\{"message": "Unable to add movie to wishlist.", "error-code": "E5A1", "error": "true"\}}
-\item \textbf{When:} The is a SQLException or an Exception
+\item \textbf{Content:} \texttt{\{"message": "Unable to add movie to wishlist: <dynamic error message>.", "error-code": "E5A1", "error": "true"\}}
+\item \textbf{When:} There is a SQLException or a generic Exception
 \end{itemize}
+\vspace{5pt}
 \begin{itemize}
 \item \textbf{Code:} 400 BAD REQUEST
 \item \textbf{Content:} \texttt{\{"message": "Unable to add movie to wishlist: wrong format for the movie ID.", "error-code": "E4A7", "error": "true"\}}
 \item \textbf{When:} There is a NumberFormat Exception
 \end{itemize}
+\vspace{5pt}
 \begin{itemize}
 \item \textbf{Code:} 409 CONFLICT
 \item \textbf{Content:} \texttt{\{"message": "The movie is already in the wishlist.", "error-code": "E5A2", "error": "true"\}}
+\item \textbf{When:} There is a SQLException
+\end{itemize}
+\end{itemize}
+
+\subsubsection*{Add Credit to Movie}
+
+The following endpoint adds a credit (worker and role) to a movie.
+
+\begin{itemize}
+\item URL: \texttt{/rest/movie/\{id\}/worker/\{id\}/role/\{id\}}
+\item Method: \texttt{POST}
+\item URL Parameters:
+\begin{itemize}
+\item \texttt{id}: The movie ID
+\item \texttt{id}: The worker ID
+\item \texttt{id}: The role ID
+\end{itemize}
+\item Data Parameters: \texttt{NONE}
+\item Success Response:
+\begin{itemize}
+\item \textbf{Code:} 201 CREATED
+\item \textbf{Content:} a JSON object containing the credit just associated with the movie
+\end{itemize}
+\item Error Response:
+\begin{itemize}
+\item \textbf{Code:} 500 Internal Server Error
+\item \textbf{Content:} \texttt{\{"message": "Unable to add credit to movie: <dynamic error message>.", "error-code": "E5A1", "error": "true"\}}
+\item \textbf{When:} There is a SQLException or a generic Exception
+\end{itemize}
+\vspace{5pt}
+\begin{itemize}
+\item \textbf{Code:} 400 BAD REQUEST
+\item \textbf{Content:} \texttt{\{"message": "Unable to add credit to movie: wrong format for the movie ID, worker ID or role ID.", "error-code": "E4A7", "error": "true"\}}
 \item \textbf{When:} There is a NumberFormat Exception
 \end{itemize}
+\vspace{5pt}
+\begin{itemize}
+\item \textbf{Code:} 409 CONFLICT
+\item \textbf{Content:} \texttt{\{"message": "The credit is already associated with the movie.", "error-code": "E5A2", "error": "true"\}}
+\item \textbf{When:} There is a SQLException
+\end{itemize}
 \end{itemize}
 
-\subsubsection*{Add Credit to Wishlist}
-
 \subsubsection*{Remove Like to Movie}
+
+\begin{itemize}
+\item URL: \texttt{/rest/like/movie/\{id\}}
+\item Method: \texttt{DELETE}
+\item URL Parameters:
+\begin{itemize}
+\item \texttt{id}: The movie ID
+\end{itemize}
+\item Data Parameters: \texttt{NONE}
+\item Success Response:
+\begin{itemize}
+\item \textbf{Code:} 200 OK
+\item \textbf{Content:} \texttt{\{"message": "'I like' removed from the movie.", "error": false\}}
+\end{itemize}
+\item Error Response:
+\begin{itemize}
+\item \textbf{Code:} 404 NOT FOUND
+\item \textbf{Content:} \texttt{\{"message": "'I like' not found attached to the movie \texttt{id}. Cannot remove.", "error-code": "E5A3", "error": "true"\}}
+\item \textbf{When:} Attempting to unlike a movie that is not currently liked
+\end{itemize}
+\begin{itemize}
+\item \textbf{Code:} 400 BAD REQUEST
+\item \textbf{Content:} \texttt{\{"message": "Unable to remove 'I like' from the movie: wrong format for the movie ID.", "error-code": "E4A7", "error": "true"\}}
+\item \textbf{When:} There is a \texttt{NumberFormatException} while parsing the movie ID
+\end{itemize}
+\begin{itemize}
+\item \textbf{Code:} 500 Internal Server Error
+\item \textbf{Content:} \texttt{\{"message": "Unable to remove 'I like' from the movie: unexpected database error.", "error-code": "E5A1", "error": "true"\}}
+\item \textbf{When:} There is an \texttt{SQLException} or a generic unexpected \texttt{Exception}
+\end{itemize}
+\end{itemize}
+
 
