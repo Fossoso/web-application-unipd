@@ -14,8 +14,15 @@ document.addEventListener('DOMContentLoaded', function () {
         .addEventListener('click', MovieLikeOrWishlist);
     console.log("Event listener added to Wishlist Button.");
 
-    document.getElementById('rent-days').addEventListener('input', updateTotalPrice);
-    updateTotalPrice();
+    const rentDaysInput = document.getElementById('rent-days');
+    if (rentDaysInput) {
+        rentDaysInput.addEventListener('input', updateTotalPrice);
+        console.log("Event listener added to Rent Days Input.");
+    }
+    /* 
+        TO-DO: WHAT IS THIS CALL FOR??
+        updateTotalPrice(); 
+    */
 });
 
 let toastTimer;

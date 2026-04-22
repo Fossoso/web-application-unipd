@@ -44,7 +44,7 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             categoryId = Integer.parseInt(req.getParameter("id"));
 
             // perform the operation on the database
-            category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
+            category = new SearchCategoryByIdDAO(getConnection(), categoryId, true).access().getOutputParam();
 
             if (category == null) {
                 m = new Message("The requested category is not available.", "E404", null);
