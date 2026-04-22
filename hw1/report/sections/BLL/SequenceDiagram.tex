@@ -1,3 +1,5 @@
+
+\newpage
 \subsection{Sequence Diagram}
 
 %\includegraphics[draft]{sequenceDiagram.pdf}
@@ -8,10 +10,29 @@
 
 \includegraphics[width=\textwidth]{images/Sequence Diagram CreateMovie}
 
+
+\newpage
 \textbf{Movie catalog servlet get}: includes: authenticating the user, fetching categories and their associated movies from the database, and setting up the catalog result page.
 
 
-
 \includegraphics[width=\textwidth]{images/Sequence Diagram GetCatalog}
+
+\newpage
+\textbf{Movie rent}: Authentication, rental validation, rental creation with related expiration and transaction.
+
+
+\includegraphics[width=\textwidth]{images/SequenceDiagram_Rent}
+
+\newpage
+\textbf{Rent refund}: Authentication, authorization, refund validation, and refund execution.
+
+
+\includegraphics[width=\textwidth]{images/SequenceDiagram_Refund}
+
+\newpage
+\textbf{Magic link authentication}: Token retrieval and validation, cookie initialization and session creation.
+
+
+\includegraphics[width=\textwidth]{images/SequenceDiagram_Rent}
 
 %describe here the sequence diagram

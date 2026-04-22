@@ -1,0 +1,137 @@
+@startuml
+autonumber
+actor Client
+
+box "Filters & Security" #LightCyan
+participant AuthFilter
+participant JWTUtils
+participant RoleBuilder
+participant UserBuilder
+end box
+
+box "Servlets & Controllers" #LightGreen
+participant RefundRentServlet
+participant LogContext
+end box
+
+box "Models & Resources" #LightYellow
+participant AppUser
+end box
+
+box "Database Layer" #LightPink
+participant AbstractDatabaseServlet
+participant ProcessRefundDAO
+participant AbstractDAO
+database PostgreSQL
+end box
+
+== Authentication (AuthFilter) ==
+Client -> AuthFilter: POST /auth/refund-rent
+activate AuthFilter
+
+AuthFilter -> JWTUtils: getUserFromCookies(req)
+activate JWTUtils
+JWTUtils -> JWTUtils: validateToken(cookieValue)
+activate JWTUtils
+
+JWTUtils -> RoleBuilder: new RoleBuilder().id().description().build()
+activate RoleBuilder
+RoleBuilder --> JWTUtils: UserRole
+deactivate RoleBuilder
+
+JWTUtils -> UserBuilder: new UserBuilder().id().email().role()...build()
+activate UserBuilder
+UserBuilder --> JWTUtils: AppUser
+deactivate UserBuilder
+
+JWTUtils --> JWTUtils: AppUser
+deactivate JWTUtils
+JWTUtils --> AuthFilter: AppUser
+deactivate JWTUtils
+
+AuthFilter -> AuthFilter: req.setAttribute("AppUser", loggedUser)
+
+== Request Initialization ==
+AuthFilter -> RefundRentServlet: doPost(req, res)
+activate RefundRentServlet
+
+RefundRentServlet -> LogContext: setIPAddress(req.getRemoteAddr())
+activate LogContext
+LogContext --> RefundRentServlet
+deactivate LogContext
+
+RefundRentServlet -> LogContext: setResource(req.getRequestURI())
+activate LogContext
+LogContext --> RefundRentServlet
+deactivate LogContext
+
+== Validation & Authorization ==
+RefundRentServlet -> AppUser: getUserRole().getId()
+activate AppUser
+AppUser --> RefundRentServlet: roleId
+deactivate AppUser
+
+alt roleId == 0 (Standard User)
+    RefundRentServlet -> Client: res.sendError(403, "Forbidden")
+else staff/admin
+    RefundRentServlet -> RefundRentServlet: check if targetUserId == loggedUserId
+    alt targetUserId == loggedUserId
+        RefundRentServlet -> Client: res.sendError(403, "Action denied")
+    else valid request
+        == Database Execution (Refund) ==
+        RefundRentServlet -> AbstractDatabaseServlet: getConnection()
+        activate AbstractDatabaseServlet
+        AbstractDatabaseServlet --> RefundRentServlet: Connection (con)
+        deactivate AbstractDatabaseServlet
+
+        RefundRentServlet -> ProcessRefundDAO: new ProcessRefundDAO(con, rentId, requestedAmount)
+        activate ProcessRefundDAO
+        ProcessRefundDAO --> RefundRentServlet
+        deactivate ProcessRefundDAO
+
+        RefundRentServlet -> AbstractDAO: access()
+        activate AbstractDAO
+        
+        AbstractDAO -> ProcessRefundDAO: doAccess()
+        activate ProcessRefundDAO
+        
+        ProcessRefundDAO -> PostgreSQL: executeUpdate(STATEMENT)
+        activate PostgreSQL
+        PostgreSQL --> ProcessRefundDAO: rowsAffected
+        deactivate PostgreSQL
+        
+        ProcessRefundDAO -> ProcessRefundDAO: outputParam = (rowsAffected == 1)
+        ProcessRefundDAO --> AbstractDAO
+        deactivate ProcessRefundDAO
+        
+        AbstractDAO -> AbstractDAO: closeConnection()
+        AbstractDAO --> RefundRentServlet
+        deactivate AbstractDAO
+        
+        RefundRentServlet -> AbstractDAO: getOutputParam()
+        activate AbstractDAO
+        AbstractDAO --> RefundRentServlet: success
+        deactivate AbstractDAO
+
+        alt success == true
+            RefundRentServlet -> Client: res.sendRedirect("/auth/profile/{targetUserId}")
+        else success == false (Limit Exceeded)
+            RefundRentServlet -> Client: res.sendError(400, "Limit exceeded")
+        end
+    end
+end
+
+== Cleanup ==
+RefundRentServlet -> LogContext: removeIPAddress()
+activate LogContext
+LogContext --> RefundRentServlet
+deactivate LogContext
+
+RefundRentServlet -> LogContext: removeResource()
+activate LogContext
+LogContext --> RefundRentServlet
+deactivate LogContext
+
+deactivate RefundRentServlet
+deactivate AuthFilter
+@enduml

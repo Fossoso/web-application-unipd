@@ -1,0 +1,116 @@
+@startuml
+autonumber
+actor Client
+
+box "Filters & Security" #LightCyan
+participant JWTUtils
+end box
+
+box "Servlets & Controllers" #LightGreen
+participant MagicLinkValidationServlet
+participant LogContext
+end box
+
+
+box "Database Layer" #LightPink
+participant AbstractDatabaseServlet
+participant AbstractDAO
+participant GetMagicLinkByToken
+participant GetProfileByIDDAO
+
+database PostgreSQL
+end box
+
+box "Models & Resources" #LightYellow
+participant MagicLink
+participant AppUser
+participant Message
+end box
+
+
+== Request Initialization ==
+Client -> MagicLinkValidationServlet: GET /login-help-validation/{token}
+activate MagicLinkValidationServlet
+
+MagicLinkValidationServlet -> LogContext: setIPAddress(req.getRemoteAddr())
+MagicLinkValidationServlet -> LogContext: setResource(req.getRequestURI())
+
+== Database Execution (Token Validation) ==
+MagicLinkValidationServlet -> AbstractDatabaseServlet: getConnection()
+activate AbstractDatabaseServlet
+AbstractDatabaseServlet --> MagicLinkValidationServlet: Connection (con)
+deactivate AbstractDatabaseServlet
+
+MagicLinkValidationServlet -> AbstractDAO: access(new GetMagicLinkByToken(con, token))
+activate AbstractDAO
+
+AbstractDAO -> GetMagicLinkByToken: doAccess()
+activate GetMagicLinkByToken
+
+GetMagicLinkByToken -> PostgreSQL: executeQuery(STATEMENT)
+activate PostgreSQL
+PostgreSQL --> GetMagicLinkByToken: ResultSet
+deactivate PostgreSQL
+
+GetMagicLinkByToken -> MagicLink: fromDBRow(rs)
+activate MagicLink
+MagicLink --> GetMagicLinkByToken: MagicLink
+deactivate MagicLink
+
+GetMagicLinkByToken --> AbstractDAO
+deactivate GetMagicLinkByToken
+
+AbstractDAO --> MagicLinkValidationServlet: MagicLink (magicLink)
+deactivate AbstractDAO
+
+alt magicLink == null OR expired
+    MagicLinkValidationServlet -> Message: new Message("Error message")
+    activate Message
+    Message --> MagicLinkValidationServlet: Message (m)
+    deactivate Message
+
+    MagicLinkValidationServlet -> MagicLinkValidationServlet: req.setAttribute("message", m)
+    MagicLinkValidationServlet -> Client: forward(/WEB-INF/views/passwordless-login.jsp)
+
+else magicLink valid
+    == User Profile Retrieval ==
+    MagicLinkValidationServlet -> AbstractDatabaseServlet: getConnection()
+    activate AbstractDatabaseServlet
+    AbstractDatabaseServlet --> MagicLinkValidationServlet: Connection (con)
+    deactivate AbstractDatabaseServlet
+
+    MagicLinkValidationServlet -> AbstractDAO: access(new GetProfileByIDDAO(con, magicLink.getUser_id()))
+    activate AbstractDAO
+
+    AbstractDAO -> GetProfileByIDDAO: doAccess()
+    activate GetProfileByIDDAO
+
+    GetProfileByIDDAO -> PostgreSQL: executeQuery(STATEMENT)
+    activate PostgreSQL
+    PostgreSQL --> GetProfileByIDDAO: ResultSet
+    deactivate PostgreSQL
+
+    GetProfileByIDDAO -> AppUser: fromDBRow(rs)
+    activate AppUser
+    AppUser --> GetProfileByIDDAO: AppUser (loggedUser)
+    deactivate AppUser
+
+    GetProfileByIDDAO --> AbstractDAO
+    deactivate GetProfileByIDDAO
+
+    AbstractDAO --> MagicLinkValidationServlet: AppUser (loggedUser)
+    deactivate AbstractDAO
+
+    == Login & Redirection ==
+    MagicLinkValidationServlet -> JWTUtils: setJWTCookieAndRedirect(loggedUser, req, res, "/auth/profile")
+    activate JWTUtils
+    JWTUtils -> Client: res.sendRedirect("/auth/profile")
+    deactivate JWTUtils
+end
+
+== Cleanup ==
+MagicLinkValidationServlet -> LogContext: removeIPAddress()
+MagicLinkValidationServlet -> LogContext: removeResource()
+
+deactivate MagicLinkValidationServlet
+@enduml
