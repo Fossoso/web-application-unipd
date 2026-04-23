@@ -68,7 +68,7 @@ public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 
                     LOGGER.info("Category with ID %d successfully found.", categoryId);
                 } else {
-                    LOGGER.warn("Category with ID %d not found in the database.", categoryId);
+                    LOGGER.warn("Category with ID %d not found.", categoryId);
                 }
             }
         }

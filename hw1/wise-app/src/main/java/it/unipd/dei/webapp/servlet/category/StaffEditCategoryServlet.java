@@ -43,7 +43,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
             int categoryId = Integer.parseInt(idParam);
 
             // Fetch the category from the database
-            Category category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
+            Category category = new SearchCategoryByIdDAO(getConnection(), categoryId, false).access().getOutputParam();
 
             if (category == null) {
                 LOGGER.error("Category with ID %d not found for editing.", categoryId);
@@ -93,7 +93,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            oldCategory = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
+            oldCategory = new SearchCategoryByIdDAO(getConnection(), categoryId, false).access().getOutputParam();
 
             if (oldCategory == null) {
                 LOGGER.error("Update failed: category with ID %d not found.", categoryId);

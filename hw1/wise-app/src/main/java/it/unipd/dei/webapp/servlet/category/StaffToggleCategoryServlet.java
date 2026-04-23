@@ -38,7 +38,7 @@ public final class StaffToggleCategoryServlet extends AbstractDatabaseServlet {
             
             int categoryId = Integer.parseInt(idParam);
 
-            Category category = new SearchCategoryByIdDAO(getConnection(), categoryId).access().getOutputParam();
+            Category category = new SearchCategoryByIdDAO(getConnection(), categoryId, false).access().getOutputParam();
 
             if (category == null) {
                 LOGGER.error("Category with ID %d not found for activation/deactivation.", categoryId);
