@@ -15,6 +15,39 @@
     <description>Web Applications Project 2025/26</description>
     <url>https://bitbucket.org/upd-dei-stud-prj/wa2526-wise</url>
 
+    <organization>
+        <name>Università di Padova</name>
+        <url>https://www.unipd.it</url>
+    </organization>
+
+    <developers>
+        <developer>
+            <id>cavalli</id>
+            <name>Cavalli Riccardo</name>
+            <email>riccardo.cavalli@studenti.unipd.it</email>
+        </developer>
+        <developer>
+            <id>fossato</id>
+            <name>Fossato Gianmarco</name>
+            <email>gianmarco.fossato@studenti.unipd.it</email>
+        </developer>
+        <developer>
+            <id>tiberio</id>
+            <name>Tiberio Filippo</name>
+            <email>filippo.tiberio@studenti.unipd.it</email>
+        </developer>
+        <developer>
+            <id>zanatta</id>
+            <name>Zanatta Riccardo</name>
+            <email>riccardo.zanatta@studenti.unipd.it</email>
+        </developer>
+        <developer>
+            <id>zonta</id>
+            <name>Zonta Angelica</name>
+            <email>angelica.zonta@studenti.unipd.it</email>
+        </developer>
+    </developers>
+
     <!-- project properties -->
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -131,20 +164,23 @@
                 </configuration>
             </plugin>
 
-            <!-- generate Javadoc -->
+        </plugins>
+    </build>
+
+    <reporting>
+        <outputDirectory>${basedir}/site</outputDirectory>
+        <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>${javadoc.plugin.version}</version>
                 <configuration>
-                    <reportOutputDirectory>${basedir}/javadoc</reportOutputDirectory>
                     <author>true</author>
-                    <!-- include protected methods -->
                     <show>protected</show>
                     <doctitle>${project.name} ${project.version} - Web Applications Project</doctitle>
                     <windowtitle>${project.artifactId} ${project.version}</windowtitle>
                 </configuration>
             </plugin>
         </plugins>
-    </build>
+    </reporting>
 </project>

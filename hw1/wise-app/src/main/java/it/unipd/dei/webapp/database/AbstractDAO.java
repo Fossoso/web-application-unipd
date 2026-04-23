@@ -11,7 +11,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /**
  * Provides support for the actual implementation of a DAO object.
  *
- * <p>
  * {@code AbstractDAO} is designed to achieve two primary goals:
  * <ol>
  * <li>a consistent way of accessing the database and managing exceptions is
@@ -22,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * transparently change the underlying DBMS, without the need of modifying their
  * code.
  * </ol>
- * </p>
+
  *
  * <p>
  * With respect to the first goal, {@code AbstractDAO}
@@ -175,7 +174,7 @@ public abstract class AbstractDAO<T> implements DataAccessObject<T> {
 
     /**
      * Closes the database connection.
-     * * @throws SQLException if a database access error occurs.
+     * @throws SQLException if a database access error occurs.
      */
     private void closeConnection() throws SQLException {
         if (con != null && !con.isClosed()) {

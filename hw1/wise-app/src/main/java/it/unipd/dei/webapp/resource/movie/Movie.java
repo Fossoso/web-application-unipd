@@ -298,7 +298,7 @@ public class Movie extends AbstractResource {
         /**
          * Sets the active status of the movie.
          *
-         * @param active the active status.
+         * @param isActive the active status.
          * @return the movie builder itself.
          */
         public MovieBuilder withIsActive(Boolean isActive) {
