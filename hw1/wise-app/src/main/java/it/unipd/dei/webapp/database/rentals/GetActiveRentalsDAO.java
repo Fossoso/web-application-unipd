@@ -11,6 +11,9 @@ import java.sql.Timestamp;
  * DAO used to verify if a user has a currently active and valid rental for a specific movie.
  * It queries the database to find the latest expiration date for a given user and movie,
  * ensuring the rental has not been manually deactivated and the expiration date is still in the future.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetActiveRentalsDAO extends AbstractDAO<Timestamp> {
 

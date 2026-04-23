@@ -16,6 +16,9 @@ import java.util.List;
 /**
  * Manages the retrieval and display of languages.
  * Access is restricted to administrators and staff members.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffLanguagesServlet extends AbstractDatabaseServlet {
 

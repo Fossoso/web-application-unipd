@@ -4,6 +4,9 @@ import it.unipd.dei.webapp.resource.AbstractResource;
 
 /**
  * Represents a worker.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class Worker extends AbstractResource {
     /**

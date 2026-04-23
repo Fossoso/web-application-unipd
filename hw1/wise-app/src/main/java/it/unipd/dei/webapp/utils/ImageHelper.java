@@ -13,6 +13,9 @@ import java.util.UUID;
 
 /**
  * Utility class for handling image validation and storage.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class ImageHelper {
 

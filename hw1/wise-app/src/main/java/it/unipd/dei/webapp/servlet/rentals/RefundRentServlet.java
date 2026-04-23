@@ -16,6 +16,9 @@ import java.io.IOException;
  * and the database layer. It performs strict validation checks (Authentication,
  * Role-Based Authorization, and logical bounds) before delegating the actual
  * transaction to the DAO.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class RefundRentServlet extends AbstractDatabaseServlet {
 

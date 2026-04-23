@@ -16,6 +16,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * A REST resource to remove a category from a movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class RemoveCategoryFromMovieRR extends AbstractRR {
 

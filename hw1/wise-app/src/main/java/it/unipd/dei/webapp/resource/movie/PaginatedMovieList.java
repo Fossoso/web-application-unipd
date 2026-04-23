@@ -6,6 +6,9 @@ import java.util.List;
 
 /**
  * Represents a paginated list of movies.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class PaginatedMovieList extends AbstractResource {
     /**

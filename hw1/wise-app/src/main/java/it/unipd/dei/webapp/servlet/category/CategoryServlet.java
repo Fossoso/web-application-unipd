@@ -19,6 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Searches for a category and associated movies by the category ID.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "CategoryServlet", value = "/category")
 public final class CategoryServlet extends AbstractDatabaseServlet {

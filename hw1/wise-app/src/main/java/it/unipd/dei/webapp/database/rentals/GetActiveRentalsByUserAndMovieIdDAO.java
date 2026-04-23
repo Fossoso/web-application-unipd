@@ -11,15 +11,16 @@ import java.sql.Timestamp;
 
 /**
  * Retrieves the active rental for a given user and movie from the database.
- *
+ * 
  * <p>
  * This DAO searches for an active rental (where {@code is_active} is true and the expiration date is in the future)
  * for a specific user and movie. If multiple active rentals exist (which shouldn't happen by design, but is handled),
  * it returns the one with the furthest expiration date.
  * </p>
- *
- * @author WISE Project Team
+ * 
+ * @author Wise Team
  * @version 1.0
+ * @since 1.0
  */
 public final class GetActiveRentalsByUserAndMovieIdDAO extends AbstractDAO<Rental> {
 

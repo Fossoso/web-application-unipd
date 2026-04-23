@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Provides support for the actual implementation of a DAO object.
- *
+ * 
  * {@code AbstractDAO} is designed to achieve two primary goals:
  * <ol>
  * <li>a consistent way of accessing the database and managing exceptions is
@@ -21,22 +21,22 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * transparently change the underlying DBMS, without the need of modifying their
  * code.
  * </ol>
-
  *
+ * 
  * <p>
  * With respect to the first goal, {@code AbstractDAO}
  * provides a basic infrastructure which manages the connection, the commitment
  * of transactions (or the roll-back), if needed, and any exception that may be
  * thrown while accessing the database.
  * </p>
- *
+ * 
  * <p>
  * With respect to the second goal,{@code AbstractDAO} is the
  * root of a hierarchy of helper classes, which isolate as much as possible the
  * DBMS-dependent code.
  * </p>
- *
- *
+ * 
+ * 
  * <p>
  * Concrete subclasses have to implement the abstract method
  * {@link #doAccess()} in order to define the needed
@@ -44,7 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * {@link AbstractDAO#access()}, which provides a consistent way of
  * accessing the database and managing exceptions.
  * </p>
- *
+ * 
  * <p>
  * Concrete subclasses may also override {@link AbstractDAO#access()}
  * in order to provide a
@@ -53,10 +53,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * providing a pre-packed logic for connection and transaction management, that
  * is what {@link AbstractDAO#access()} does.
  * </p>
- *
+ * 
  * @param <T> the type of the output parameter returned by the DAO (e.g., a JavaBean or List).
- * @author WISE Project Team
- * @version 2.0
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public abstract class AbstractDAO<T> implements DataAccessObject<T> {
 

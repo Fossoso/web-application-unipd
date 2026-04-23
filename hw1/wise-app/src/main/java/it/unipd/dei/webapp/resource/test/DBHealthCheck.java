@@ -1,6 +1,12 @@
 package it.unipd.dei.webapp.resource.test;
 
 import java.time.LocalDateTime;
+/**
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
+ */
+
 
 public class DBHealthCheck {
     /**

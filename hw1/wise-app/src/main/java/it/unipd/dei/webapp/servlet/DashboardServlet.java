@@ -10,6 +10,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Manages access to the dashboard.
  * Access is restricted to administrators only.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class DashboardServlet extends AbstractDatabaseServlet {
 

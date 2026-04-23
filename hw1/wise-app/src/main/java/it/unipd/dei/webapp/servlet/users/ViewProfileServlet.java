@@ -23,6 +23,9 @@ import java.util.Map;
  * 1. "/auth/profile" -> Renders the logged-in user's personal profile.
  * 2. "/auth/profile/{id}" -> Renders the profile of the specified user ID
  * (Restricted to Staff and Admins only).
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class ViewProfileServlet extends AbstractDatabaseServlet {
 

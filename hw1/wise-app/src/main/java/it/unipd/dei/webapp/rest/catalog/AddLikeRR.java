@@ -16,6 +16,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * A REST resource to add 'I like' to a movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class AddLikeRR extends AbstractRR {
     /**

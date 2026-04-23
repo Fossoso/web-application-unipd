@@ -6,6 +6,9 @@ package it.unipd.dei.webapp.utils;
  * This class is designed to standardize text inputs, specifically focusing on
  * proper noun capitalization across the application.
  * </p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class NameFormatter {
 

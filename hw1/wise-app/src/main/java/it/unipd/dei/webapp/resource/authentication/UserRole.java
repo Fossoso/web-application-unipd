@@ -10,10 +10,10 @@ import java.sql.Timestamp;
 
 /**
  * Represents a user role in the application.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class UserRole extends AbstractResource implements Serializable {
     @Serial

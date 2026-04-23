@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.Worker;
 
 /**
  * Inserts a new worker into the database and retrieves the auto-generated ID.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CreateWorkerDAO extends AbstractDAO<Worker> {
 

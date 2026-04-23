@@ -15,6 +15,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Retrieves a movie catalog from the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetCategoriesWithMoviesDAO extends AbstractDAO<List<CategoryWithMovies>> {
     /**

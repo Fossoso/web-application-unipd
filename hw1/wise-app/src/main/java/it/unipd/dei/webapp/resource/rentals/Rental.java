@@ -6,7 +6,10 @@ import java.sql.Timestamp;
 
 /**
  * Represents a rental for the application.
- *
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class Rental extends AbstractResource {
     /**

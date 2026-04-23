@@ -21,6 +21,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the modification of an existing worker.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "EditWorker", value = "/workers/edit-worker")
 public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {

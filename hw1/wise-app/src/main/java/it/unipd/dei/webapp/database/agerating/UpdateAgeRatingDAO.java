@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.AgeRating;
 
 /**
  * Updates an existing age rating.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class UpdateAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**

@@ -20,6 +20,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Retrieves trending movies.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "Home", value = "/home")
 public final class HomeServlet extends AbstractDatabaseServlet {

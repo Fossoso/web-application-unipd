@@ -12,8 +12,8 @@ import java.util.ArrayList;
 
 /**
  * Retrieves the rental trends from the database, grouped by month.
- *
- * @author WISE-App Team
+ * 
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

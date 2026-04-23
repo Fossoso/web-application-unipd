@@ -11,6 +11,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Search a movie by its unique identifier.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchMovieByIdDAO extends AbstractDAO<Movie> {
 

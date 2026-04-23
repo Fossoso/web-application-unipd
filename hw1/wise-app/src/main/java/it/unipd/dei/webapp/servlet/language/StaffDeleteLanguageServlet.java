@@ -18,6 +18,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the removal of a language from the system.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "DeleteLanguage", value = "/languages/delete-language")
 public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {

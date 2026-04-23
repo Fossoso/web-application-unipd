@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * A REST resource to add a credit to a movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class AddCreditToMovieRR extends AbstractRR {
 

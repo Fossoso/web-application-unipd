@@ -16,6 +16,9 @@ import java.io.IOException;
  * deployment descriptor. It simply forwards the user to the search view, which then
  * handles the actual dynamic searching via AJAX and the REST API.
  * </p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchServlet extends AbstractDatabaseServlet {
 

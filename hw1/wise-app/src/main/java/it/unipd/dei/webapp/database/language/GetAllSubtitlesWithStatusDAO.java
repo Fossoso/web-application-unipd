@@ -15,6 +15,9 @@ import java.util.List;
  * Lists all subtitle languages available in the database, with their selection status for a specific movie.
  * It performs a LEFT JOIN between the Language table and the Subtitle junction table to determine
  * if each language is currently linked to the given movie as a subtitle.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllSubtitlesWithStatusDAO extends AbstractDAO<List<Selectable<Language>>> {
 

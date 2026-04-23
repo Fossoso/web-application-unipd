@@ -15,6 +15,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Toggle a category in the system.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class StaffToggleCategoryServlet extends AbstractDatabaseServlet {
 

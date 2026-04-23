@@ -23,6 +23,9 @@ import java.util.List;
 /**
  * Servlet for displaying application statistics.
  * Accessible only to administrators.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "Stats", value = "/auth/staff/stats")
 public class StatsServlet extends AbstractDatabaseServlet {

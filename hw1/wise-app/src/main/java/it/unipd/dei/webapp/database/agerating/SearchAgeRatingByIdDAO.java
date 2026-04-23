@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.AgeRating;
 
 /**
  * Search an age rating by its unique identifier.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchAgeRatingByIdDAO extends AbstractDAO<AgeRating> {
     /**

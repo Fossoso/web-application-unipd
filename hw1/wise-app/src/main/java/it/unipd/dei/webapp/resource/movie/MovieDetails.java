@@ -8,6 +8,9 @@ import java.util.List;
 /**
  * Represents the details of a movie.
  * Since this is a complex object, the Builder pattern helps you construct it (by providing a Fluent API).
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class MovieDetails extends AbstractResource {
     /**

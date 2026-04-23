@@ -21,6 +21,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Gets the details of a movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
 

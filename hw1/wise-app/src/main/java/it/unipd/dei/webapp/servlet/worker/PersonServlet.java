@@ -19,6 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Searches for a worker and their associated filmography by the worker's ID.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "PersonServlet", value = "/person")
 public final class PersonServlet extends AbstractDatabaseServlet {

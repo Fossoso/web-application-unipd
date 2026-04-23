@@ -9,6 +9,9 @@ import java.sql.Timestamp;
 
 /**
  * Inserts a new rental expiration into the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class InsertRentExpirationDAO extends AbstractDAO<Integer> {
 

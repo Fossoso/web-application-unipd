@@ -14,6 +14,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Lists all the active movies available in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetAllMoviesDAO extends AbstractDAO<List<Movie>> {
     /**

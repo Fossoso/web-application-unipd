@@ -18,6 +18,9 @@ import java.util.List;
 /**
  * Manages the retrieval and display of all genres, with their selection status.
  * Access is restricted to staff and administrators.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffGenresWithStatusServlet extends AbstractDatabaseServlet {
 

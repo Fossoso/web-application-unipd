@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.Genre;
  * Searches for a genre in the database using its unique identifier.
  * <p>If the genre is found, a {@link Genre} object is created and stored as the output parameter.
  * If no genre matches the provided ID, the output parameter is set to {@code null}.</p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchGenreByIdDAO extends AbstractDAO<Genre> {
 

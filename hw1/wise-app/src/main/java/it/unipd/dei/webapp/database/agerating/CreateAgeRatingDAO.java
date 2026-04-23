@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.AgeRating;
 
 /**
  * Creates a new age rating in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CreateAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**

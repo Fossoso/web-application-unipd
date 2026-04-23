@@ -10,14 +10,15 @@ import java.sql.Timestamp;
 
 /**
  * Extends the expiration date of an existing rental by inserting a new expiration record.
- *
+ * 
  * <p>
  * This DAO calculates the new expiration date based on the current expiration and the number of days to extend.
  * It then inserts this new record into the {@code rent_expiration} table.
  * </p>
- *
- * @author WISE Project Team
+ * 
+ * @author Wise Team
  * @version 1.0
+ * @since 1.0
  */
 public final class ExtendRentExpirationDAO extends AbstractDAO<Integer> {
 

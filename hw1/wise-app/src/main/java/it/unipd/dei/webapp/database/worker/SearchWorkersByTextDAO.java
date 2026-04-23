@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.Worker;
 
 /**
  * Searches workers by text (name and surname).
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchWorkersByTextDAO extends AbstractDAO<List<Worker>> {
 

@@ -12,10 +12,10 @@ import java.io.IOException;
 
 /**
  * Handles user logout by clearing the JWT cookie.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class LogoutServlet extends AbstractDatabaseServlet {
 

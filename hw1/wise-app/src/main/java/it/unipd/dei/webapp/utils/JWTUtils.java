@@ -16,8 +16,10 @@ import java.util.Date;
 
 /**
  * Utility class for managing JSON Web Tokens (JWT).
- *
- * @author WISE Project Team
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class JWTUtils {
 

@@ -15,10 +15,10 @@ import java.sql.SQLException;
 
 /**
  * Gets the {@code DataSource} for managing the connection pool to the database.
- *
- * @author Nicola Ferro (ferro@dei.unipd.it)
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public abstract class AbstractDatabaseServlet extends HttpServlet {
 

@@ -13,6 +13,9 @@ import java.util.List;
 
 /**
  * Lists all genres available in the database, with their selection status.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllGenresWithStatusDAO extends AbstractDAO<List<Selectable<Genre>>> {
 

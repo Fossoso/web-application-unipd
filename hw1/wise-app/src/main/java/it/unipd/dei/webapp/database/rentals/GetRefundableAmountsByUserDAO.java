@@ -13,6 +13,9 @@ import java.util.Map;
  * Returns a Map where the key is the rent ID and the value is a Double array:
  * Index [0] = max_refundable  (the total remaining amount that can still be refunded)
  * Index [1] = total_refunded (the absolute magnitude of money that has been refunded)
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetRefundableAmountsByUserDAO extends AbstractDAO<Map<Integer, Double[]>> {
 

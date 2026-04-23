@@ -33,6 +33,9 @@ import jakarta.servlet.http.Part;
  * extract standard text fields using {@code req.getParameter()} and binary file data using 
  * {@code req.getPart()}, abstracting away boundary detection and character encoding complexities.
  * </p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 5, maxRequestSize = 1024 * 1024 * 10)
 public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {

@@ -11,6 +11,9 @@ import java.util.List;
 
 /**
  * Gets all the rentals for a specific user.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetRentalsByUserDAO extends AbstractDAO<List<Rental>> {
 

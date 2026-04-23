@@ -12,10 +12,10 @@ import java.util.List;
 
 /**
  * Searches for users in the database by a text query.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchUsersByTextDAO extends AbstractDAO<List<AppUser>> {
 

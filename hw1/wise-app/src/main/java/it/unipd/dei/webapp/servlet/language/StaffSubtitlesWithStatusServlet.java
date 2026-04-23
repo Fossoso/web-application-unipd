@@ -19,6 +19,9 @@ import java.util.List;
  * Manages the retrieval and display of all subtitle languages, with their selection
  * status relative to a specific movie.
  * Access to this servlet is restricted to staff and administrators.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffSubtitlesWithStatusServlet extends AbstractDatabaseServlet {
 

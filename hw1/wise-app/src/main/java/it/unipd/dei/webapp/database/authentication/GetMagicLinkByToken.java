@@ -7,10 +7,10 @@ import java.sql.*;
 
 /**
  * Retrieves a magic link from the database by its token.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetMagicLinkByToken extends AbstractDAO<MagicLink> {
     /**

@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Retrieves a movie catalog.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "MovieCatalog", value = "/catalog")
 public final class MovieCatalogServlet extends AbstractDatabaseServlet {

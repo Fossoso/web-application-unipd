@@ -2,7 +2,10 @@ package it.unipd.dei.webapp.resource;
 
 /**
  * Represents a message or an error message.
- *
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class Message extends AbstractResource {
 

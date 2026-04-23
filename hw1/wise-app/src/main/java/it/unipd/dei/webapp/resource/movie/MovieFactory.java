@@ -5,6 +5,9 @@ import java.sql.SQLException;
 
 /**
  * Manages the construction of a complex movie object from external resources.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class MovieFactory {
     /**

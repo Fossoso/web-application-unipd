@@ -15,10 +15,10 @@ import java.sql.Connection;
 
 /**
  * Updates the profile of a user.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class UpdateProfileServlet extends AbstractDatabaseServlet {
 

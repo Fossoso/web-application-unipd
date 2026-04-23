@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.Worker;
  * Searches for a worker in the database using their unique identifier.
  * <p>If the worker is found, a {@link Worker} object is created and stored as the output parameter.
  * If no worker matches the provided ID, the output parameter is set to {@code null}.</p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchWorkerByIdDAO extends AbstractDAO<Worker> {
 

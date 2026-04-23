@@ -16,6 +16,9 @@ import java.util.List;
 /**
  * Manages the retrieval and display of genres.
  * Access is restricted to staff and administrators.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffGenresServlet extends AbstractDatabaseServlet {
 

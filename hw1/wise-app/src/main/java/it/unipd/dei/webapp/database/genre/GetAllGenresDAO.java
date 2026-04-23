@@ -12,6 +12,9 @@ import java.util.List;
 
 /**
  * Lists all the genres available in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllGenresDAO extends AbstractDAO<List<Genre>> {
 

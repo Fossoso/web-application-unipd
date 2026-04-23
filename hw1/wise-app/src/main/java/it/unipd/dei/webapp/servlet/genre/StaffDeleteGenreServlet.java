@@ -19,6 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Handles the deletion of a genre.
  * If the genre is assigned to movies, the foreign key constraint (23503) will block it.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "DeleteGenre", value = "/genres/delete-genre")
 public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {

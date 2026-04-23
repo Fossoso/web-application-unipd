@@ -9,6 +9,9 @@ import java.sql.SQLException;
 /**
  * Remove an audio language from a movie.
  * This Data Access Object (DAO) deletes a specific record from the Audio linking table.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class RemoveAudioFromMovieDAO extends AbstractDAO<Boolean> {
 

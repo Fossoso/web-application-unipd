@@ -21,6 +21,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Creates a new genre in the database with strict input sanitization.
  * Relies on database constraints to prevent duplicate entries.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "AddGenre", value = "/genres/add-genre")
 public final class StaffAddGenreServlet extends AbstractDatabaseServlet {

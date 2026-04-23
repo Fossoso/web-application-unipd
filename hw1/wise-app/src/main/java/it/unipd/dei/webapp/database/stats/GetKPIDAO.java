@@ -10,8 +10,8 @@ import java.sql.SQLException;
 
 /**
  * Retrieves Key Performance Indicators (KPIs) from the database.
- *
- * @author WISE-App Team
+ * 
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

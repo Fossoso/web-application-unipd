@@ -12,6 +12,9 @@ import java.util.List;
 
 /**
  * Lists all the workers (actors and directors) available in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllWorkersDAO extends AbstractDAO<List<Worker>> {
 

@@ -12,6 +12,9 @@ import java.util.List;
 
 /**
  * Lists all the categories available in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllCategoriesDAO extends AbstractDAO<List<Category>> {
     /**

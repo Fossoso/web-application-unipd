@@ -9,6 +9,9 @@ import java.sql.SQLException;
 
 /**
  * Check if a movie is in the wishlist.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CheckWishlistDAO extends AbstractDAO<Boolean> {
     /**

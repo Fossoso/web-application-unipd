@@ -13,6 +13,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Gets the trending movies in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetTrendingMoviesDAO extends AbstractDAO<List<Movie>> {
     /**

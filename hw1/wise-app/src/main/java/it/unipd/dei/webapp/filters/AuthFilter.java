@@ -15,6 +15,9 @@ import org.apache.logging.log4j.message.StringFormatterMessageFactory;
  * Filter that ensures a user is authenticated.
  * It checks for the presence of a valid JWT token in the cookies and, if present,
  * sets the corresponding user as a request attribute.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class AuthFilter implements Filter {
 

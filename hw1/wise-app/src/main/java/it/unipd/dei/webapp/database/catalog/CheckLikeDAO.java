@@ -9,6 +9,9 @@ import java.sql.SQLException;
 
 /**
  * Check if a movie is liked.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CheckLikeDAO extends AbstractDAO<Boolean> {
     /**

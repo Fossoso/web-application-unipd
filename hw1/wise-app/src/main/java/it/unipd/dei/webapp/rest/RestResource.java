@@ -4,6 +4,9 @@ import java.io.IOException;
 
 /**
  * Represents a generic REST resource.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public interface RestResource {
     /**

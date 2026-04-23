@@ -16,10 +16,10 @@ import java.io.OutputStream;
  * Abstract base class for all REST resources in the application.
  * It provides the common infrastructure for JSON serialization, setting up
  * the JSON factory and Object Mapper, and handling standard I/O validation and logging.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public abstract class AbstractResource implements Resource {
     /**

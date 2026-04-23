@@ -11,6 +11,9 @@ import java.sql.PreparedStatement;
  * refund in a single, secure database operation.
  * * @returns A Boolean: {@code true} if the refund was successfully inserted,
  * {@code false} if it was rejected.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class ProcessRefundDAO extends AbstractDAO<Boolean> {
 

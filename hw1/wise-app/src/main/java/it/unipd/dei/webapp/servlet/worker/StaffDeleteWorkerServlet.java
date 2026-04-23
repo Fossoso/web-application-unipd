@@ -19,6 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the deletion of a worker, ensuring proper confirmation and referential integrity checks.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "DeleteWorker", value = "/workers/delete-worker")
 public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {

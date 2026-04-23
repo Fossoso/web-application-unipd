@@ -21,6 +21,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the modification of a language with strict input validation.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "EditLanguage", value = "/languages/edit-language")
 public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {

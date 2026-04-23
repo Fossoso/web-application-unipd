@@ -8,8 +8,8 @@ import java.sql.Timestamp;
 
 /**
  * Represents the rental trends of the application, grouped by month.
- *
- * @author WISE-App Team
+ * 
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

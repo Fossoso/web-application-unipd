@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 /**
  * Inserts a new movie into the database, handling the age rating and initial active status.
  * Retrieves the auto-generated ID and the full record upon successful insertion.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CreateMovieDAO extends AbstractDAO<Movie> {
 

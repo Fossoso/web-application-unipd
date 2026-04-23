@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the deletion of an age rating.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
 

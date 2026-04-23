@@ -13,6 +13,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Gets all the movies in the wishlist.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetWishlistDAO extends AbstractDAO<List<Movie>> {
     /**

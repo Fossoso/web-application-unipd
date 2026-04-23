@@ -14,6 +14,9 @@ import java.util.List;
 
 /**
  * Searches movies by title, genre, or worker name/surname using a text query.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchMoviesByTextDAO extends AbstractDAO<PaginatedMovieList> {
 

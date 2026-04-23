@@ -16,6 +16,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * A REST resource to add a movie to the wishlist.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class AddToWishlistRR extends AbstractRR {
     /**

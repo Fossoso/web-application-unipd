@@ -8,6 +8,9 @@ import java.sql.SQLException;
 
 /**
  * Add a movie to the wishlist.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class AddToWishlistDAO extends AbstractDAO<Boolean> {
     /**

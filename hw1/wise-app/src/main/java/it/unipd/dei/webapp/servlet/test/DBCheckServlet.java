@@ -14,6 +14,12 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.SQLException;
+/**
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
+ */
+
 
 
 @WebServlet(name = "DBCheckServlet", value = "/db_check")

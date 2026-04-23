@@ -16,6 +16,9 @@ import java.util.List;
 /**
  * Manages the retrieval and display of workers (actors, directors).
  * Access is restricted to staff and administrators to manage the movie industry personnel database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffWorkersServlet extends AbstractDatabaseServlet {
 

@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.Category;
 
 /**
  * Updates an existing category.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class UpdateCategoryDAO extends AbstractDAO<Category> {
     /**

@@ -13,6 +13,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Searches for all movies in which a specific worker participated.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchMoviesByWorkerIdDAO extends AbstractDAO<List<Movie>> {
 

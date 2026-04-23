@@ -9,6 +9,9 @@ import java.sql.SQLException;
 /**
  * Remove a subtitle language from a movie.
  * This Data Access Object (DAO) deletes a specific record from the Subtitle linking table.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class RemoveSubtitleFromMovieDAO extends AbstractDAO<Boolean> {
 

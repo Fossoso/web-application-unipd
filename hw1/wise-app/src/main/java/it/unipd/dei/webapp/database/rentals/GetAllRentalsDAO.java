@@ -11,6 +11,9 @@ import java.util.List;
 
 /**
  * Gets all the rentals from the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetAllRentalsDAO extends AbstractDAO<List<Rental>> {
 

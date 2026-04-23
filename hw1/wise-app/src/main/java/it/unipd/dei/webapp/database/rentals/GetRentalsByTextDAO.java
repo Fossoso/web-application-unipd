@@ -11,6 +11,9 @@ import java.util.List;
 
 /**
  * Searches for rentals in the database by a text query.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class GetRentalsByTextDAO extends AbstractDAO<List<Rental>> {
 

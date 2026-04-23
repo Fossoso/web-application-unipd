@@ -20,6 +20,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Creates a new worker (actor/director) in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "AddWorker", value = "/workers/add-worker")
 public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {

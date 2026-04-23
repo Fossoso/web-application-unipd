@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.Genre;
  * Inserts a new genre into the database and retrieves the auto-generated ID.
  * <p>If a genre with the same name already exists, the database's UNIQUE constraint
  * will trigger an SQLException.</p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class CreateGenreDAO extends AbstractDAO<Genre> {
 

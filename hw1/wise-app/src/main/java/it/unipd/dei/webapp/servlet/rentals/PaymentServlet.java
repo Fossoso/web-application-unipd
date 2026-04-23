@@ -21,8 +21,8 @@ import java.sql.SQLException;
 
 /**
  * Servlet for handling movie rental payments.
- *
- * @author WISE Project Team
+ * 
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

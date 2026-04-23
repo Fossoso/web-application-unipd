@@ -13,6 +13,9 @@ import java.util.List;
 
 /**
  * A REST resource for searching rentals by text via AJAX.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchRentalsByTextRR extends AbstractRR {
 

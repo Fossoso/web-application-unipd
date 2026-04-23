@@ -18,10 +18,10 @@ import java.sql.SQLException;
 
 /**
  * Validates a magic link and logs the user in if the link is valid and not expired.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class MagicLinkValidationServlet extends AbstractDatabaseServlet {
 

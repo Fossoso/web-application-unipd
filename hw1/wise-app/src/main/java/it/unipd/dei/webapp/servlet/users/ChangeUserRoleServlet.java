@@ -16,6 +16,9 @@ import java.sql.SQLException;
  * Servlet responsible for managing user role modifications.
  * This servlet handles both displaying the role change form (GET) and processing
  * the role update submission (POST).
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 

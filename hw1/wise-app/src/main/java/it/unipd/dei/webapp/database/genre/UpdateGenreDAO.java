@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.Genre;
 
 /**
  * Updates an existing genre's information in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class UpdateGenreDAO extends AbstractDAO<Genre> {
 

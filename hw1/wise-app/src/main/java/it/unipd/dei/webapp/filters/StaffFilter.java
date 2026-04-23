@@ -14,6 +14,9 @@ import org.apache.logging.log4j.message.StringFormatterMessageFactory;
 /**
  * Filter that ensures the authenticated user has staff permissions.
  * It checks the user's role and allows access only if the role ID is 1 or higher.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffFilter implements Filter {
 

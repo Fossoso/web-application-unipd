@@ -6,6 +6,9 @@ import it.unipd.dei.webapp.rest.RestResource;
 
 /**
  * Binds an HTTP method and a URI to a REST resource.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class Route {
     /**

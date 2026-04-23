@@ -18,6 +18,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Retrieves the wishlist.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class WishlistServlet extends AbstractDatabaseServlet {
 

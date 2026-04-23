@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * A REST resource to remove an audio from a movie.
  * Extracts path parameters and delegates database operations to the corresponding DAO.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class RemoveAudioFromMovieRR extends AbstractRR {
 

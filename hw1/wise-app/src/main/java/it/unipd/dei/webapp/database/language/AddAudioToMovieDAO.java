@@ -10,6 +10,9 @@ import java.sql.SQLException;
  * Add an audio language to a movie.
  * This Data Access Object (DAO) inserts a new record into the Audio linking table,
  * which connects a Movie to a Language.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class AddAudioToMovieDAO extends AbstractDAO<Boolean> {
 

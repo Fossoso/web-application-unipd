@@ -6,6 +6,9 @@ import it.unipd.dei.webapp.resource.Resource;
 
 /**
  * Represents a resource with a selection status.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class Selectable<T extends Resource> extends AbstractResource {
 

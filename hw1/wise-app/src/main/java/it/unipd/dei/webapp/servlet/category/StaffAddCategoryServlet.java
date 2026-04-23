@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Creates a new category in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
 

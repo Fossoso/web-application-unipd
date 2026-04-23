@@ -12,6 +12,9 @@ import it.unipd.dei.webapp.resource.movie.Category;
  * Searches for a category in the database using its unique identifier.
  * <p>If the category is found, a {@link Category} object is created and stored as the output parameter.
  * If no category matches the provided ID, the output parameter is set to {@code null}.</p>
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchCategoryByIdDAO extends AbstractDAO<Category> {
 

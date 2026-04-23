@@ -18,6 +18,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Handles the modification of an existing category.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
 

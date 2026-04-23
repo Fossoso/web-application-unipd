@@ -19,6 +19,9 @@ import java.sql.Timestamp;
  * It enforces security by verifying user authentication and active rental authorization
  * before allowing access to the video stream.
  * This servlet is mapped to /auth/watch/* via web.xml
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class WatchMovieServlet extends AbstractDatabaseServlet {
 

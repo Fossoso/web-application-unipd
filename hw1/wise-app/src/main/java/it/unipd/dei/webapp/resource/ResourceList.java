@@ -5,8 +5,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  * A generic container for a collection of resources.
  * It serializes the collection as a JSON object containing a "resource-list" array.
- *
+ * 
  * @param <T> the type of resource contained in the list, must extend {@link AbstractResource}.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class ResourceList<T extends AbstractResource> extends AbstractResource {
     /**

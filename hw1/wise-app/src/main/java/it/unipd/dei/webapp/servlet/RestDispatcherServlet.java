@@ -32,6 +32,9 @@ import jakarta.servlet.http.HttpServletResponse;
  * The dispatcher uses:
  * - Regular expressions to find the route.
  * - Java Reflection to instantiate the required REST resource dynamically.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class RestDispatcherServlet extends AbstractDatabaseServlet {
     /**

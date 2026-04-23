@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * A REST resource to add a subtitle language to a movie.
  * Extracts path parameters and delegates database operations to the corresponding DAO.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class AddSubtitleToMovieRR extends AbstractRR {
 

@@ -15,6 +15,9 @@ import java.util.List;
  * Lists all audio languages available in the database, with their selection status for a specific movie.
  * It performs a LEFT JOIN between the Language table and the Audio junction table to determine
  * if each language is currently linked to the given movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllAudiosWithStatusDAO extends AbstractDAO<List<Selectable<Language>>> {
 

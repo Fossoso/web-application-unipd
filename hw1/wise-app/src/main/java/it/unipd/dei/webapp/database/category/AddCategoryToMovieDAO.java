@@ -8,6 +8,9 @@ import java.sql.SQLException;
 
 /**
  * Add a category to a movie.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class AddCategoryToMovieDAO extends AbstractDAO<Boolean> {
 

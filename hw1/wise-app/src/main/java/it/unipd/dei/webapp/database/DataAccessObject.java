@@ -7,9 +7,9 @@ import java.sql.SQLException;
  * Represents a generic Data Access Object (DAO). The {@link #access()} method performs the actual access to the
  * database, while the {@link #getOutputParam()} allows for retrieving any output parameters resulting from the access,
  * if any.
- *
+ * 
  * @param <T> the type of the output parameter returned by the DAO.
- * @author Nicola Ferro (ferro@dei.unipd.it)
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

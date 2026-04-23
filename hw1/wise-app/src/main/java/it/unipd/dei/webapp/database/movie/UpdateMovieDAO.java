@@ -11,6 +11,9 @@ import it.unipd.dei.webapp.resource.movie.MovieFactory;
 
 /**
  * Updates an existing movie's core information in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class UpdateMovieDAO extends AbstractDAO<Movie> {
 

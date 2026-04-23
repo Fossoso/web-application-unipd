@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.Language;
 
 /**
  * Searches for a language in the database using its unique identifier.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class SearchLanguageByIdDAO extends AbstractDAO<Language> {
 

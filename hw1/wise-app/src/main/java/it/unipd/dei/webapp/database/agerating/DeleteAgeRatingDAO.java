@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.AgeRating;
 
 /**
  * Deletes an age rating from the database and returns the deleted record.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class DeleteAgeRatingDAO extends AbstractDAO<AgeRating> {
     /**

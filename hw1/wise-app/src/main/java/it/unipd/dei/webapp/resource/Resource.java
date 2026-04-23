@@ -5,6 +5,9 @@ import java.io.OutputStream;
 
 /**
  * Represents a resource able to serialize itself to JSON.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public interface Resource {
     /**

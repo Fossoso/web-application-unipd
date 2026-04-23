@@ -11,10 +11,10 @@ import java.util.List;
 
 /**
  * Retrieves all user profiles from the database.
- *
- * @author WISE Project Team
- * @version 1.00
- * @since 1.00
+ * 
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllProfilesDAO extends AbstractDAO<List<AppUser>> {
 

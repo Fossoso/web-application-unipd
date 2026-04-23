@@ -20,6 +20,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Creates a new language in the database with strict input validation.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "AddLanguage", value = "/languages/add-language")
 public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {

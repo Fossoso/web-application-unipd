@@ -1,5 +1,6 @@
 package it.unipd.dei.webapp.rest;
 
+import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +15,9 @@ import java.util.Set;
 
 /**
  * Strictly manages the lifecycle of a single REST operation.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public abstract class AbstractRR implements RestResource {
     /**

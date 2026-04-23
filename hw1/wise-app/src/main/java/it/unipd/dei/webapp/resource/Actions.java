@@ -2,6 +2,9 @@ package it.unipd.dei.webapp.resource;
 
 /**
  * Central dictionary for all application actions
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class Actions {
     /**

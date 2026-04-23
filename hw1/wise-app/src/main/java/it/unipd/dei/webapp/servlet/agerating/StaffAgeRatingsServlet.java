@@ -16,6 +16,9 @@ import java.util.List;
 /**
  * Manages the retrieval and display of age ratings.
  * Access is restricted to administrators only.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
 

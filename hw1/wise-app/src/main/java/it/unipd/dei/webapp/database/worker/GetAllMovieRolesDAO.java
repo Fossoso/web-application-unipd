@@ -12,6 +12,9 @@ import java.util.List;
 
 /**
  * Lists all the movie roles available in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public class GetAllMovieRolesDAO extends AbstractDAO<List<MovieRole>> {
 

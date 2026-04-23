@@ -1,6 +1,12 @@
 package it.unipd.dei.webapp.resource;
 
 import org.apache.logging.log4j.ThreadContext;
+/**
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
+ */
+
 
 public final class LogContext {
 

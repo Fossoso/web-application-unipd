@@ -16,8 +16,8 @@ import java.util.List;
 
 /**
  * Servlet for managing and displaying all rentals (staff/admin only).
- *
- * @author WISE
+ * 
+ * @author Wise Team
  * @version 1.0
  * @since 1.0
  */

@@ -22,6 +22,9 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Handles the modification of an existing genre with strict sanitization.
  * Catching SQL state 23505 protects against renaming a genre to one that already exists.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 @WebServlet(name = "EditGenre", value = "/genres/edit-genre")
 public final class StaffEditGenreServlet extends AbstractDatabaseServlet {

@@ -10,6 +10,9 @@ import it.unipd.dei.webapp.resource.movie.Language;
 
 /**
  * Updates an existing language's information in the database.
+ * @author Wise Team
+ * @version 1.0
+ * @since 1.0
  */
 public final class UpdateLanguageDAO extends AbstractDAO<Language> {
 
