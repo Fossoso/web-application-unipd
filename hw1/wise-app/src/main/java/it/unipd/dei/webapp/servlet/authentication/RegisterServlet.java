@@ -1,6 +1,8 @@
 package it.unipd.dei.webapp.servlet.authentication;
 
 
+
+import org.mindrot.jbcrypt.BCrypt;
 import it.unipd.dei.webapp.database.authentication.RegisterDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
@@ -96,9 +98,10 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 lastName = null;
             }
 
+            String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
             AppUser newUser = new AppUser.UserBuilder()
                     .email(email)
-                    .password(password)
+                    .password(hashedPassword)
                     .firstName(firstName)
                     .lastName(lastName)
                     .isActive(true)

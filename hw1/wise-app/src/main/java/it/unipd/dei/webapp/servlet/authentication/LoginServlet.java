@@ -9,6 +9,7 @@ import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -79,7 +80,7 @@ public class LoginServlet extends AbstractDatabaseServlet {
             AppUser loggedUser = new LoginDAO(getConnection(), new AppUser(email, password)).access().getOutputParam();
             LOGGER.info("Authentication result for email %s: %s", email, loggedUser != null ? "Success" : "Failure");
 
-            if (loggedUser == null) {
+            if (loggedUser == null || !BCrypt.checkpw(password, loggedUser.getPassword())) {
                 // User not found or wrong password
                 req.getRequestDispatcher("/WEB-INF/views/login.jsp?error=true").forward(req, res);
             } else if (!loggedUser.isActive()) {
@@ -90,6 +91,7 @@ public class LoginServlet extends AbstractDatabaseServlet {
             } else {
                 // User is active and credentials are correct
                 try {
+                    loggedUser.resetPassword();
                     JWTUtils.setJWTCookieAndRedirect(loggedUser, req, res, req.getContextPath() + "/auth/profile");
                 } catch (Exception e) {
                     LOGGER.error("Unable to generate JWT.", e);

@@ -26,7 +26,7 @@ public final class LoginDAO extends AbstractDAO<AppUser> {
             "SELECT u.*, r.description " +
                     "FROM appuser u " +
                     "JOIN userrole r ON u.role = r.id " +
-                    "WHERE u.email = ? AND u.password = ?";
+                    "WHERE u.email = ?";
 
     /**
      * The user to be authenticated.
@@ -58,12 +58,12 @@ public final class LoginDAO extends AbstractDAO<AppUser> {
 
         try (PreparedStatement pstmt = con.prepareStatement(STATEMENT)) {
             pstmt.setString(1, loginUser.getEmail());
-            pstmt.setString(2, loginUser.getPassword());
+//            pstmt.setString(2, loginUser.getPassword());
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     loggedUser = AppUser.fromDBRow(rs);
-                    loggedUser.resetPassword();
+//                    loggedUser.resetPassword();
                     LOGGER.info("User %s successfully authenticated.", loggedUser.getEmail());
                 } else {
                     LOGGER.warn("Authentication failed for user %s: wrong credentials.", loginUser.getEmail());

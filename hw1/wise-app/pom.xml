@@ -134,6 +134,12 @@
             <version>${nimbus-jose-jwt.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
         <!-- Syncs Log4j with Tomcat's lifecycle, preventing memory leaks by safely stopping background threads during local app reloads -->
         <!-- <dependency>
             <groupId>org.apache.logging.log4j</groupId>

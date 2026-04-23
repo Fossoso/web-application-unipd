@@ -321,13 +321,13 @@ SELECT movie_id, (SELECT lang_id FROM Language WHERE name = 'Spanish') FROM Movi
 
 -- 13. AppUser
 INSERT INTO AppUser (password, email, first_name, last_name, role, created, last_update, is_active) VALUES
-    ('12345678', 'admin@gmail.com', 'admin', 'admin',
+    ('$2a$10$UTbQcPfb0hMhkXuK/gn17eRRfEh7oxkwACeU1j7gBq6O2CpXAhKx6', 'admin@gmail.com', 'admin', 'admin',
     (SELECT id FROM UserRole WHERE description = 'Admin'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true), 
-    ('12345678', 'staff@gmail.com', 'staff', 'staff',
+    ('$2a$10$UTbQcPfb0hMhkXuK/gn17eRRfEh7oxkwACeU1j7gBq6O2CpXAhKx6', 'staff@gmail.com', 'staff', 'staff',
     (SELECT id FROM UserRole WHERE description = 'Staff'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true), 
-    ('12345678', 'prova@gmail.com', 'prova', 'prova',
+    ('$2a$10$UTbQcPfb0hMhkXuK/gn17eRRfEh7oxkwACeU1j7gBq6O2CpXAhKx6', 'prova@gmail.com', 'prova', 'prova',
     (SELECT id FROM UserRole WHERE description = 'Standard User'),
     CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, true);
 
