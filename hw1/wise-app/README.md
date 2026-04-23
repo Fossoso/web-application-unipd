@@ -24,6 +24,11 @@ Create an `.env` file in the root folder and, starting from the `env.example` te
 - **PGTZ:** Time zone for PostgreSQL
 - **APP_PORT:** Host port mapping to the Tomcat container port
 - **APP_ARTIFACT_ID / APP_VERSION:** used by `docker-compose.dev.yml` to get your locally generated `.war` file (see `pom.xml`)
+- **JWT_SECRET:** Secret key for JWT generation (at least 32 characters recommended)
+- **MAIL_USER:** SMTP username (email address)
+- **MAIL_PASS:** SMTP password or App Password
+- **MAIL_HOST:** SMTP server hostname (e.g., `smtp.gmail.com`)
+- **MAIL_PORT:** SMTP server port (e.g., `587`)
 
 ### 2. Running the Application
 
@@ -69,6 +74,10 @@ Once the application is up and running, you can access it at `http://localhost:8
 ### 4. Troubleshooting
 
 Use these commands to resolve common issues.
+
+### Email Issues (TLS)
+
+Sometimes antiviruses or firewalls try to block TLS when sending emails. If you encounter problems with email delivery, try disabling them temporarily to verify if they are causing the issue.
 
 ### Stop the Application
 

@@ -20,5 +20,8 @@ data/
 # Env
 .env
 
+# Maven Site
+site/
+
 # Log
 *.log

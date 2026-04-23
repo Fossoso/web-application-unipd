@@ -37,12 +37,19 @@ public class EmailSender {
 
         LOGGER.info("Sending email to: %s", to);
 
-        final String from = "filippotiberio.recap@gmail.com";
-        final String password = "qczn tktg gupj yncz"; // NOT your real password
+        final String from = System.getenv("MAIL_USER");
+        final String password = System.getenv("MAIL_PASS");
+        final String host = System.getenv("MAIL_HOST");
+        final String port = System.getenv("MAIL_PORT");
+
+        if (from == null || password == null || host == null || port == null) {
+            LOGGER.error("Email configuration is missing in environment variables.");
+            throw new Exception("Email configuration missing.");
+        }
 
         Properties props = new Properties();
-        props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.port", "587");
+        props.put("mail.smtp.host", host);
+        props.put("mail.smtp.port", port);
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
 
