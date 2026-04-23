@@ -47,7 +47,7 @@ public class LoginServlet extends AbstractDatabaseServlet {
 
             if (loggedIn) {
                 LOGGER.info("User already logged in. Redirecting to profile.");
-                response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");
+                response.sendRedirect(request.getContextPath() + "/auth/profile");
                 return;
             }
 

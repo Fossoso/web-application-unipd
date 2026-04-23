@@ -47,7 +47,7 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
             boolean loggedIn = (loggedUser != null);
 
             if (loggedIn) {
-                response.sendRedirect(request.getContextPath() + "/auth/auth.jsp");
+                response.sendRedirect(request.getContextPath() + "/auth/profile");
                 return;
             }
 

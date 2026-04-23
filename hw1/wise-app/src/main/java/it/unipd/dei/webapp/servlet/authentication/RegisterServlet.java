@@ -128,7 +128,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 EmailSender.sendEmail(newUser.getEmail(), "Welcome in WISE!", "Thank for your registration!");
 
                 try {
-                    JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/auth.jsp");
+                    JWTUtils.setJWTCookieAndRedirect(registeredUser, req, res, req.getContextPath() + "/auth/profile");
 
                 } catch (Exception e) {
                     LOGGER.error("Unable to generate JWT after registration for %s.", email, e);
