@@ -4,15 +4,19 @@
 
 \subsubsection{Movie soft deletion}
 
-The inclusion of the \texttt{is\_active} attribute is a design choice intended to implement a soft deletion mechanism,
-instead of physically removing records from the database.
-This approach is intended mainly to preserve historical consistency: if a movie were permanently deleted,
-the system would lose the foreign key references required to maintain accurate records of past \texttt{Rent} instances
-and \texttt{Transactions}.
+The introduction of the \texttt{is\_active} attribute represents a deliberate design choice aimed at implementing a
+\emph{soft deletion} mechanism rather than physically removing movie records from the database.
+This approach is primarily intended to preserve historical consistency: permanently deleting a movie would result
+in the loss of foreign key references required to maintain accurate records of past \texttt{Rent} instances and
+associated \texttt{Transactions}.
 
-Furthermore, deactivation allows the staff to temporarily hide a title due to licensing or maintenance issues
-and restore it instantly without re-entering complex metadata, such as cast credits or genre associations.
+\noindent In addition, deactivating a movie allows staff members to temporarily hide a title from the public catalog due to
+licensing constraints or maintenance activities, while enabling immediate restoration without the need to reinsert
+complex metadata such as cast credits or genre associations.
 
-\subsubsection{Extensions-Transactions mechanism}
-Instead of maintaining a single record/value for the due date and the amount paid, we opted to model two one-to-many
-relationships to preserve the temporal evolution of the rental. In case of refund, the amount of the transaction is negative.
+\subsubsection{Extensions--Transactions mechanism}
+
+Instead of maintaining a single attribute for the rental due date and the amount paid, the system models two
+separate one-to-many relationships in order to preserve the temporal evolution of each rental.
+This design choice enables the platform to track multiple extensions and financial operations over time.
+In the case of a refund, the corresponding transaction amount is stored as a negative value.

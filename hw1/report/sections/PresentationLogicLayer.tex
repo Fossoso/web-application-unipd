@@ -14,18 +14,15 @@ The presentation logic layer of our web application consists of several pages th
 
 \includegraphics[width=\textwidth]{images/mockups/[U]starting_page}
 
-The Starting page acts as the entry point for unauthenticated users, providing options for both login and registration.
-It features a showcase of \"Trending movies\", displaying a carousel of the top 10 movies with the highest
-number of likes on the platform.
+\noindent The Starting page acts as the main entry point for unauthenticated users, providing access to both login and registration functionalities.
+It also features a showcase of \texttt{Trending movies}, presented as a carousel highlighting the top 10 movies with the highest number of likes on the platform.
 
 \subsection{Catalog Page}
-
 \includegraphics[width=\textwidth]{images/mockups/[M]catalog}
 
-The Catalog page serves as the main browsing interface for authenticated users once they access.
-It displays various thematic categories, each featuring a horizontal scroll containing a subset of its associated movies.
-Users can click the \"Show more\" button next to a category title to navigate to a dedicated category page, which lists
-all the movies belonging to that collection in a layout similar to the Actor page.
+\noindent The Catalog page serves as the primary browsing interface for authenticated users after logging in.
+It presents multiple thematic categories, each displayed as a horizontally scrollable list containing a selection of related movies.
+By clicking the \texttt{Show more} button next to a category title, users are redirected to a dedicated category page, where all movies belonging to that collection are displayed using a layout consistent with the Actor page.
 
 \subsection{Movie Details Page}
 
@@ -41,40 +38,37 @@ all the movies belonging to that collection in a layout similar to the Actor pag
     \end{minipage}
 \end{figure}
 
-The Movie Details page provides in-depth information about a specific film.
-Users can interact dynamically with the page to like the movie or add it to their personal wishlist.
-Furthermore, users can rent the movie for a specific number of days, the rental price changes based on the selected duration.
-If a movie is already actively rented by the user, the interface shows a \"Watch Now\" option alongside the rental expiration details.
+\noindent The Movie Details page presents comprehensive information about a selected film.
+Users can interact with the page by liking the movie or adding it to their personal wishlist.
+Additionally, users can rent the movie for a chosen number of days, with the rental price dynamically adjusting based on the selected duration.
+If the movie is already actively rented by the user, the interface displays a \texttt{Watch Now} option along with the rental expiration details.
 
 \subsection{Actor Page}
-
 \includegraphics[width=\textwidth]{images/mockups/[M]actor_page}
 
-The Actor page, displays a comprehensive grid of all the movies in which a specific actor/director has participated in.
+\noindent The Actor page displays a comprehensive grid of all the movies in which a specific actor/director has participated in.
 
 \subsection{Wishlist Page}
 
 \includegraphics[width=\textwidth]{images/mockups/[M]wishlist}
 
-The Wishlist page provides a centralized view where users can browse all the movies they have saved for later.
+\noindent The Wishlist page provides a centralized view where users can browse all the movies they have saved for later.
 Users can manage their list directly from this interface by removing titles they are no longer interested in watching.
 
 \subsection{Search Page}
-
 \includegraphics[width=\textwidth]{images/mockups/[M]search}
 
-When a user inputs a keyword, the system queries the database to find matches based on a strict ranking order:
+\noindent When a user inputs a keyword, the system queries the database to find matches according to a strict priority ranking:
 \begin {enumerate}
     \item Movies where the title contains the search keyword (e.g., searching ``tri'' returns ``Matrix'').
     \item Movies where an associated worker's (actor or director) first name, last name, or full name contains the keyword.
     \item Movies associated with a genre matching the keyword.
 \end{enumerate}
 
-The results are deduplicated and displayed according to the priority ranking.
-A \"Load More\" button at the bottom allows for pagination, fetching the next set of results without interrupting the user experience.
+\noindent The results are deduplicated and displayed according to the priority ranking.
+A \texttt{Load More} button at the bottom of the page enables pagination, allowing additional results to be fetched incrementally without disrupting the user experience.
 
 \subsection{'Link Credits to Movie' Page}
-
 \includegraphics[width=\textwidth]{images/mockups/[M]link_movie_credit.png}
 
 \noindent This page is divided into two parts:
@@ -100,23 +94,18 @@ A \"Load More\" button at the bottom allows for pagination, fetching the next se
 \includegraphics[width=\textwidth]{images/mockups/[U]register}
 The registration page is designed to allow new users to create an account on the platform.
 During the registration process, entering a first name and last name is optional; users may choose to provide this information at a later stage.
-It is not possible to register the same user more than once using the same password.
-Upon successful completion of the registration, a welcome email will be automatically sent to the user, and the user will be redirected to the welcome page.
+It is not possible to register the same user more than once using the same email.
+Upon successful completion of the registration, a welcome email will be automatically sent to the user, and the user will be redirected to the his profile page.
 By default, each newly created account is assigned the role of Standard User.
 Users can also navigate to the login page by clicking the text button displayed below the registration form.
 
-\subsection{Welcome page}
-\includegraphics[width=\textwidth]{images/mockups/[U]login_auth}
-The welcome page, displayed after a successful registration, provides a summary of the newly created user profile.
-To proceed to the platform’s movie catalog, users are required to click the Watch button.
-By clicking the Logout button, the user will be disconnected from their account.
 
 \subsection{Login page}
 \includegraphics[width=\textwidth]{images/mockups/[U]login}
 The login page allows users to access the platform by entering the email address and password used during registration.
-After clicking the Login button, users with valid credentials will be redirected to the /profile page of their account.
+After clicking the \texttt{Login} button, users with valid credentials will be redirected to the profile page of their account.
 If a user has forgotten their account password, they can navigate to the password recovery page by clicking the link displayed below the login button.
-If the user does not yet have an account, they can access the registration page by clicking the second link available below the Login button.
+If the user does not yet have an account, they can access the registration page by clicking the second link available below the \texttt{Login} button.
 
 \subsection{Password recovery page}
 \includegraphics[width=\textwidth]{images/mockups/[U]magic_link}
@@ -129,8 +118,8 @@ Alternatively, if the user remembers their login credentials, they can return to
 \includegraphics[width=\textwidth]{images/mockups/[U]profile}
 The user profile page provides an overview of the account information and related activities.
 By scrolling the page, users will first find a section displaying their profile details.
-In this section, by clicking the Edit Profile button, users can modify their first and last name.
-To apply the changes, the Save Change button must be pressed; alternatively, the operation can be canceled by clicking Cancel.
+In this section, by clicking the \texttt{Edit Profile} button, users can modify their first and last name.
+To apply the changes, the \texttt{Save Change} button must be pressed; alternatively, the operation can be canceled by clicking the \texttt{Cancel} button.
 The second section contains a table displaying the user’s rental history.
 The table columns include:
 \begin {enumerate}
@@ -139,31 +128,32 @@ The table columns include:
     \item Checkout: payment date
     \item Amount: price paid for the rental
     \item Expiration: rental expiration date
-    \item Refunded: indicates whether a refund has been issued, with values true or false)
-    \item Watch. The Watch column includes a button that redirects the user to the movie playback page; this button is visible only if the rental has not yet expired.
+    \item Refunded: indicates whether a refund has been issued, with values true or false
+    \item Watch: this column includes a button that redirects the user to the movie playback page; this button is visible only if the rental has not yet expired.
 \end{enumerate}
 The following section provides instructions on how to request a movie refund through the platform.
 In the final section, users can change their account password.
-By clicking the Change Password button, the input fields are enabled; to save the new password, users must click Update Password, or alternatively select Cancel to discard the changes.
+By clicking the \texttt{Change Password} button, the input fields are enabled; to save the new password, users must click \texttt{Update Password},
+or alternatively select \texttt{Cancel} to discard the changes.
 
 \subsection{Profiles page}
 \includegraphics[width=\textwidth]{images/mockups/[U]manage_users}
-The /profiles page is accessible only to users with the Staff or Admin role.
+The Profiles page is accessible only to users with the Staff or Admin role.
 This page displays a table containing all users registered on the platform.
-By clicking the View Profile button, it is possible to access an individual user’s profile to view detailed information about their rental history.
-The Set Role button is visible only when logged in with an account that has the Admin role.
+By clicking the \texttt{View Profile} button, it is possible to access an individual user’s profile to view detailed information about their rental history.
+The \texttt{Set Role} button is visible only when logged in with an account that has the Admin role.
 Through this button, administrators can modify user roles by assigning them as User, Staff, or Admin.
-The Activate/Deactivate button is visible only when logged in with an account that has the Admin role.
+The \texttt{Activate/Deactivate} button is visible only when logged in with an account that has the Admin role.
 Through this button, administrators can deactivate profiles or activate profiles that were previously suspended.
 The administrator who is visualizing the page can't edit their role or deactivate their account.
 Additionally, a search box located above the table allows users to search for registered accounts using email address, first name, or last name.
 
 \subsection{Payment page}
 \includegraphics[width=\textwidth]{images/mockups/[U]payment}
-The payment page is accessed from the movie details page when a user clicks the "Rent" button.
+The payment page is accessed from the movie details page when a user clicks the \texttt{Rent} button.
 This page simulates a standard checkout process where the user must fill a form with their credit card details.
 All three fields (Card Number, Expiration Date, and CVV) are mandatory; therefore, the user is required to complete them
-before the Confirm Payment button is enabled.
+before the \texttt{Confirm Payment} button is enabled.
 Once the payment is confirmed, the user is redirected back to the movie details page, where they can watch the rented movie.
 
 \subsection{Rentals page}
