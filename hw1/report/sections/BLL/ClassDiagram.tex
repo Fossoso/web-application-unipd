@@ -21,7 +21,7 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \noindent We implemented the following operations:
 \begin{itemize}
     \item Add Movie to Wishlist and Remove Movie From Wishlist;
-    \item Add 'I like' to Movie and Remove 'I like' from Movie;
+    \item Add \'I like\' to Movie and Remove \'I like\' from Movie;
     \item Add entity to Movie and Remove entity from Movie, where entity is a Genre, a Category, an Audio Language, a Subtitle Language and a Credit (worker + role);
     \item Search Movie by a composite text query;
     \item Search Users by a composite text query:
@@ -30,6 +30,7 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \end{itemize}
 
 \subsubsection{Servlets Classes Diagram} \label{subsubsec:servlet_classes}
+\includegraphics[width=\textwidth]{images/ClassUML_Servlets}
 
 \textbf{Servlets} handle HTTP requests, perform business logic, and generate dynamic responses. Each Servlet class extends the \texttt{AbstractDatabaseServlet} class, which manages the connection pool to the database. Operations are performed within doGet and doPost methods, that are properly overridden by the Servlets.
 
