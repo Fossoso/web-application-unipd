@@ -26,9 +26,17 @@ Create an `.env` file in the root folder and, starting from the `env.example` te
 - **APP_ARTIFACT_ID / APP_VERSION:** used by `docker-compose.dev.yml` to get your locally generated `.war` file (see `pom.xml`)
 - **JWT_SECRET:** Secret key for JWT generation (at least 32 characters recommended)
 - **MAIL_USER:** SMTP username (email address)
-- **MAIL_PASS:** SMTP password or App Password
+- **MAIL_PASS:** This should not be your account email address. If you use Gmail, you can generate an "App Password" from your Google Account security settings (under 2-Step Verification)
 - **MAIL_HOST:** SMTP server hostname (e.g., `smtp.gmail.com`)
 - **MAIL_PORT:** SMTP server port (e.g., `587`)
+
+### Some ready-made data to try
+
+  ```env
+  JWT_SECRET=62d78754ae1493f93eb94d6bc730fb93064a06cc080b192a44b7f3036b43d1a3
+  MAIL_USER=filippotiberio.recap@gmail.com
+  MAIL_PASS="qczn tktg gupj yncz"
+  ```
 
 ### 2. Running the Application
 
@@ -72,8 +80,6 @@ Ideal for rapid and dynamic development. In this mode, you explicitly compile th
 Once the application is up and running, you can access it at `http://localhost:8080`.
 
 ### 4. Troubleshooting
-
-Use these commands to resolve common issues.
 
 ### Email Issues (TLS)
 

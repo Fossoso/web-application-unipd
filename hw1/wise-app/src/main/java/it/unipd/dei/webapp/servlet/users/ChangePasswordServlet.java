@@ -9,6 +9,7 @@ import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -84,7 +85,8 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
             }
 
             try (Connection con = getConnection()) {
-                AppUser updatedUser = new ChangePasswordDAO(con, id, password).access().getOutputParam();
+                String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+                AppUser updatedUser = new ChangePasswordDAO(con, id, hashedPassword).access().getOutputParam();
 
                 if (updatedUser != null) {
                     LOGGER.info("Password for user with ID %d successfully changed.", id);

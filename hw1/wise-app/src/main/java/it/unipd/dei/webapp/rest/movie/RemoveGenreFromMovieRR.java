@@ -43,7 +43,7 @@ public class RemoveGenreFromMovieRR extends AbstractRR {
             // Check if user does not have staff permissions (Role ID < 1)
             if (loggedUser.getUserRole().getId() < 1) {
                 LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
-                m = new Message("Access denied: insufficient permissions.", "E2A1", null); // TO DO: fix error code
+                m = new Message("Access denied: insufficient permissions.", "E2A1", null);
                 res.setStatus(HttpServletResponse.SC_FORBIDDEN);
                 m.toJSON(res.getOutputStream());
                 return;
