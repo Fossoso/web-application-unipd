@@ -18,19 +18,18 @@ The movie entity represents the films available on the platform for users to bro
   \item \texttt{release\_year} (type: \texttt{INT}): the year in which the movie was released in the United States
   \item \texttt{running\_time} (type: \texttt{INT}): the duration of the movie expressed in minutes
   \item \texttt{is\_active} (type: \texttt{BOOLEAN}): a flag indicating whether the movie is currently visible and available in the public catalog
-  %\item \texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{AgeRating} entity.
 \end{itemize}
 
 \vspace{10pt}
 \noindent Each movie is associated with exactly one rating (1-1 relation: \texttt{HasRating} relationship) and can belong to 1-N genres (\texttt{HasGenre} relationship).
 Additionally, each movie can belong to 0-N categories (\texttt{HasCategory} relationship).
-Movies also have 0-N audio languages and 0-N subtitle languages, represented by the \texttt{Dub} and \texttt{Subtitle} relationships respectively.
+Movies also have 0-N audio languages and 0-N subtitle languages, represented by the \texttt{Audio} and \texttt{Subtitle} relationships respectively.
 This design accounts for the possibility of silent films being present in the catalog, potentially offering subtitles only.
 
 %\noindent Given the cardinalities, the tuples of
 %\texttt{HasGenre},
 %\texttt{HasCategory},
-%\texttt{Dub}, and
+%\texttt{Audio}, and
 %\texttt{Subtitle}
 %relationships store \texttt{movie\_ID} alongside their %respective foreign keys.
 
@@ -38,8 +37,7 @@ This design accounts for the possibility of silent films being present in the ca
 
 The \texttt{AgeRating} entity represents the age classification assigned to a movie (e.g., PG-13). Its attributes include
 \texttt{rating\_ID} which serves as the primary key (type: \texttt{SERIAL}),
-\texttt{name} (type: \texttt{VARCHAR}), and
-\texttt{description} (type: \texttt{TEXT}).
+\texttt{name} (type: \texttt{VARCHAR}), \texttt{description} (type: \texttt{TEXT}), and \texttt{age} (type: \texttt{INT}). The age attribute is very useful, for example, for managing age warnings and/or restrictions when watching movies.
 This entity maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning that a single age classification can be associated with multiple movies.
 %Because of the 1-N cardinality between \texttt{AgeRating} %and \texttt{Movie}, the \texttt{HasRating} relationship %collapses into the \texttt{Movie} entity, which stores the %\texttt{rating\_ID} as a foreign key.
 
@@ -61,13 +59,13 @@ This design choice allows staff members to create and manage empty categories, e
 \subsubsection*{Language}
 
 The \texttt{Language} entity represents the languages associated with a movie, covering to both audio tracks and subtitles.
-It includes \texttt{lang\_id} (type: \texttt{SERIAL}, an auto-incrementing number) as the primary key, and \texttt{name} (type: \texttt{VARCHAR}) with possible values such English, Italian.
-The entity maintains two distinct 0-N relationships with the \texttt{Movie} entity: one for audio languages (\texttt{Dub}) and one for subtitle languages (\texttt{Subtitle}).
+It includes \texttt{lang\_id} (type: \texttt{SERIAL}, an auto-incrementing number) as the primary key, and \texttt{name} (type: \texttt{VARCHAR}) with possible values such as English, Italian.
+The entity maintains two distinct 0-N relationships with the \texttt{Movie} entity: one for audio languages (\texttt{Audio}) and one for subtitle languages (\texttt{Subtitle}).
 
 \subsubsection*{Worker}
 
 The \texttt{Worker} entity represents individuals involved in film industry such as actors and directors.
-Since a person may perform multiple roles across different movies —or even multiple roles within the same movie— a generic Worker entity is used.
+Since a person may perform multiple roles across different movies — or even multiple roles within the same movie — a generic Worker entity is used.
 The attributes include \texttt{worker\_id} (type: SERIAL, an auto-incrementing number) as primary key, \texttt{name} (type: \texttt{VARCHAR}) and \texttt{surname} (type: \texttt{VARCHAR}).
 
 \subsubsection*{MovieRole}
@@ -204,7 +202,7 @@ This is a many-to-many relationship, as:
 
 \subsubsection*{Wishlist}
 
-The \texttt{Wishlist} relationship connectsthe  \texttt{User} and \texttt{Movie} entities and represents the action of a user adding a movie to their personal wishlist for future viewing.
+The \texttt{Wishlist} relationship connects the  \texttt{User} and \texttt{Movie} entities and represents the action of a user adding a movie to their personal wishlist for future viewing. It has an attribute named \texttt{added\_at} (type: \texttt{DATETIME}), which indicates when the movie was added to the wishlist (useful for sorting purposes).
 This is a many-to-many relationship, as:
 \begin{itemize}
   \item A user can add 0-N movies to his wishlist
