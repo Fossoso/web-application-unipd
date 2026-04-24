@@ -2,26 +2,29 @@
 
 %Describe here the class diagram of your project
 
-\noindent To enforce separation of concerns and reduce potential development conflicts, we decided to keep each class as simple and task-specific as possible, following the Single Responsibility Principle. This choice allowed us to handle operation-specific errors, including complex scenarios (e.g., different status codes, exceptions, and response messages) without compromising the readability of the classes. Given the relatively high number of classes, we organized them into logical sections (subfolders). The main components of the application are described below.
+\noindent To enforce a clear separation of concerns and minimize potential development conflicts, each class was designed to be as simple and task-specific as possible,
+in accordance with the Single Responsibility Principle.
+This approach made it easier to handle operation‑specific error management, including complex scenarios involving different status codes, exceptions, and response messages, without compromising code readability or maintainability.
+Given the relatively large number of classes, they were organized into logical sections (subfolders) to improve structure and clarity.
+The main components of the application are described in the following sections.
 
 \subsubsection{DAO (Data Access Object) Classes Diagram}
 \includegraphics[width=\textwidth]{images/ClassUML_DAOs}
 
-\textbf{Data Access Objects (DAOs)} provide a consistent abstraction for database operations by isolating SQL logic from the application's business layers.
+\noindent \textbf{Data Access Objects (DAOs)} provide a consistent abstraction for database operations by isolating SQL logic from the application's business layers.
 Concrete DAOs extend the \texttt{AbstractDAO} class to inherit standardized connection management, transaction handling, and automated error recovery.
 This hierarchical structure ensures Database Management System independence and prevents resource leaks by centralizing the \texttt{access()} and \texttt{closeConnection()} logic.
 
 \subsubsection{REST Classes Diagram}
 \includegraphics[width=\textwidth]{images/ClassUML_rest}
 
-
-The \textbf{REST} layer is responsible for the REST API of our application. Each REST class extends the \texttt{AbstractRR} class, which implements the serve method of the \texttt{RestResource} interface. \texttt{AbstractRR} handles the lifecycle of a single REST operation, performing validation and calling the doServe method (implemented by each REST class). Validation includes checking the HTTP method and input/output media type (JSON is required). When it comes to handling the REST API, there are two main classes: \texttt{Route} and \texttt{RestDispatcherServlet} (see the Servlet section \ref{subsubsec:servlet_classes}).
+\noindent The \textbf{REST} layer is responsible for the REST API of our application. Each REST class extends the \texttt{AbstractRR} class, which implements the serve method of the \texttt{RestResource} interface. \texttt{AbstractRR} handles the lifecycle of a single REST operation, performing validation and calling the doServe method (implemented by each REST class). Validation includes checking the HTTP method and input/output media type (JSON is required). When it comes to handling the REST API, there are two main classes: \texttt{Route} and \texttt{RestDispatcherServlet} (see the Servlet section \ref{subsubsec:servlet_classes}).
 
 \vspace{10pt}
 \noindent We implemented the following operations:
 \begin{itemize}
     \item Add Movie to Wishlist and Remove Movie From Wishlist;
-    \item Add \'I like\' to Movie and Remove \'I like\' from Movie;
+    \item Add \'I like\' to Movie and Remove \texttt{I like} from Movie;
     \item Add entity to Movie and Remove entity from Movie, where entity is a Genre, a Category, an Audio Language, a Subtitle Language and a Credit (worker + role);
     \item Search Movie by a composite text query;
     \item Search Users by a composite text query:
@@ -32,22 +35,38 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \subsubsection{Servlets Classes Diagram} \label{subsubsec:servlet_classes}
 \includegraphics[width=\textwidth]{images/ClassUML_Servlets}
 
-\textbf{Servlets} handle HTTP requests, perform business logic, and generate dynamic responses. Each Servlet class extends the \texttt{AbstractDatabaseServlet} class, which manages the connection pool to the database. Operations are performed within doGet and doPost methods, that are properly overridden by the Servlets.
+\noindent\textbf{Servlets} are responsible for handling HTTP requests,  executing the application’s business logic, and generating dynamic responses.
+Each Servlet class extends the \texttt{AbstractDatabaseServlet} class, which provides centralized management of the database connection pool.
+Request handling logic is implemented by overriding the doGet and doPost methods, allowing each Servlet to explicitly define the behavior associated with different HTTP operations.
 
 \vspace{10pt}
-\noindent Our Servlets are organized as follows:
+\noindent The application’s Servlets are organized into logical groups based on their responsibilities, ensuring modularity, clarity, and ease of maintenance.
+The main Servlet categories are outlined below.
 \begin{itemize}
-    \item \textbf{REST-related Servlets}: The \texttt{Route} class binds an HTTP method and a URI to a REST resource. This class is used by the \texttt{RestDispatcherServlet} class to register all routes. By using regular expressions and Java reflection, the dispatcher can dynamically forward requests to the proper REST resource, without hardcoding anything in the overridden service method.
-    \item \textbf{HomeServlet}: This class gets a list of trending movies to display on the welcome page of our application, visible to non-logged-in users. It overrides the doGet method and uses \texttt{GetTrendingMoviesDAO} to perform this operation. The list is conceived as a top 10, taking into account release year and numer of "likes".
-    \item \textbf{CatalogServlet}: This class retrieves a list of categories (or collections) to make it easier to browse movies. It overrides the doGet method and uses \texttt{GetCategoriesWithMoviesDAO} to perform this operation. Each category contains a list of movies, which represents a preview that can then be expanded to view all the movies in the collection.
+    \item \textbf{REST-related Servlets}: REST request handling is based on a routing mechanism defined by the \texttt{Route} class, which binds an HTTP method and a URI pattern to a specific REST resource.
+    All routes are registered within the \texttt{RestDispatcherServlet}.
+    By leveraging regular expressions and Java reflection,
+    the dispatcher dynamically forwards incoming requests to the appropriate REST resource without requiring hard‑coded mappings in the overridden service method.
+
+    \item \textbf{HomeServlet}: The HomeServlet retrieves and displays a list of trending movies on the application’s welcome page, which is accessible to unauthenticated users.
+    It overrides the doGet method and relies on the \texttt{GetTrendingMoviesDAO} to fetch the data.
+    The trending list is limited to the top 10 movies, determined by a combination of release year and number of received likes.
+
+    \item \textbf{CatalogServlet}: The texttt{CatalogServlet} is responsible for retrieving the list of available categories (collections) to facilitate movie browsing.
+    It overrides the doGet method and uses the texttt{GetCategoriesWithMoviesDAO}.
+    Each category includes a preview subset of associated movies, which can be expanded by the user to display the full collection.
+
+
     \item \textbf{GetMovieDetailsServlet}: This class retrieves the details of the movie with the specified ID. It overrides the doGet method and uses \texttt{GetMovieDetailsDAO} to perform this operation. It also uses three other DAOs:
     \begin{itemize}
         \item \texttt{CheckLikeDAO}: check if the user has liked the movie
         \item \texttt{CheckWishlistDAO}: check if the user has added the movie to his wishlist
         \item \texttt{GetActiveRentalsDAO}: check if the user has an active rental associated with the movie
     \end{itemize}
-    \item \textbf{WishlistServlet}: This class retrieves all the movies in the user's wishlist, sorted by most recently added. It overrides the doGet method and uses \texttt{GetWishlistDAO} to perform this operation.
-    \item \textbf{SearchServlet}: This class, inside the overridden doGet method, simply forwards the request to the search.jsp page.
+    \item \textbf{WishlistServlet}: This class retrieves all the movies in the user's wishlist, sorted by most recently added.
+    This functionality is implemented in the overridden doGet method using the \texttt{GetWishlistDAO}.
+
+    \item \textbf{SearchServlet}: The SearchServlet acts as a simple controller that forwards incoming requests directly to the search.jsp view within the overridden doGet method.
     \item \textbf{Movie Servlets}: These servlets provide staff users with a CRUD lifecycle to manage movies. While \texttt{StaffMoviesServlet} and \texttt{StaffSaveMovieServlet} handle retrieving, creating, and updating movie records, the \texttt{StaffToggleMovieServlet} allows staff to enable or disable movies without permanent deletion.
     \item \textbf{Genre Servlets}: These servlets facilitate administrative CRUD operations for the genre resource through specialized classes. \texttt{StaffGenresServlet} and \texttt{StaffGenresWithStatusServlet} handle the retrieval of genres, with the latter focusing on their relational status to specific movies. Creation and modification are managed by \texttt{StaffAddGenreServlet} and \texttt{StaffEditGenreServlet}, which enforce strict data integrity through regular expression validation and the \texttt{NameFormatter} utility. Finally, \texttt{StaffDeleteGenreServlet} manages the removal of records while handling database constraints to prevent the deletion of genres actively linked to movies.
     \item \textbf{Language Servlets}: These servlets follow the same CRUD structure as the genre management suite, utilizing \texttt{StaffLanguagesServlet}, \texttt{StaffAddLanguageServlet}, and \texttt{StaffEditLanguageServlet}. The primary distinction lies in the dual-purpose nature of the resource: \texttt{StaffAudiosWithStatusServlet} and \texttt{StaffSubtitlesWithStatusServlet} allow the same language entity to be linked to a movie specifically as either an audio track or a subtitle
@@ -66,13 +85,12 @@ The \textbf{REST} layer is responsible for the REST API of our application. Each
 \end{itemize}
 
 \subsubsection{Resources Classes Diagram}
-
-Below are briefly discussed some of our \textbf{Resource} classes. 
+Some of the main Resource classes used by the application are briefly described below.
 
 \begin{itemize}
-    \item \textbf{Movie, MovieDetails and AppUser}: To help us construct these complex objects, we decided to use the Builder pattern.
-    \item \textbf{Selectable}: In the staff pages about entity-movie associations, when we retrieve entities, we need to know whether they are already linked with the movie. The \texttt{Selectable} class wraps a generic resource (a genre, a category, etc.) along with a flag indicating the selection status.
-    \item \textbf{PaginatedMovieList}: This class encapsulates a paginated list of movies along with a numeric field containing the total number of movies in the whole context. This is useful, for instance, when dealing with paginated searches.
+    \item \textbf{Movie, MovieDetails and AppUser}: due to the complexity of these domain objects and the number of optional and derived attributes involved, the Builder design pattern was adopted. This choice improves readability, supports flexible object construction, and reduces the likelihood of errors when instantiating resource objects.
+    \item \textbf{Selectable}: This resource is used within Staff management pages that handle associations between movies and related entities (such as genres or categories). When retrieving these entities, it is necessary to determine whether they are already linked to a specific movie. The Selectable class wraps a generic resource together with a boolean flag indicating its selection status, simplifying both backend logic and frontend rendering.
+    \item \textbf{PaginatedMovieList}: This class encapsulates a paginated collection of movies together with a numeric attribute representing the total number of movies available in the overall context. This information is particularly useful for implementing pagination logic, for example when handling search results that span multiple pages.
     \item \textbf{Rental}: The Rental class represents a movie rental within the application domain. It extends AbstractResource and models all the information related to a rental transaction, including user details, movie data, payment information, and rental validity.
     The class provides two constructors to support different use cases: one for displaying rentals in a user’s personal profile view and another for administrative or general views, which include full user identification details. Getter methods are exposed to safely access rental attributes such as rental ID, user information, movie title, checkout date, amount paid, and expiration date.
 \end{itemize}

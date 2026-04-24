@@ -2,29 +2,30 @@
 
 \subsection{Entity-Relationship (ER) Schema Description}
 
-\subsubsection*{Entity}
-The ER schema contains the following entities:
+\subsubsection{Entity}
+The Entity–Relationship (ER) schema is composed of the following core entities, each representing a key component of the system:
 
 \subsubsection*{Movie}
 
 The movie entity represents the films available on the platform for users to browse and rent. The attributes include:
 \begin{itemize}
-  \item \texttt{movie\_ID}, which serves as the primary key and is a \texttt{SERIAL} number that auto-increments as soon as a new movie instance is added (type: \texttt{INT})
-  \item \texttt{title} (type: \texttt{VARCHAR}), which is the English version of the movie title (not necessarily the original title)
-  \item \texttt{synopsis} (type: \texttt{TEXT}), representing the plot
-  \item \texttt{base\_price\_eur} (type: \texttt{REAL}), representing the basic price of the movie
-  \item \texttt{trailer} (type: \texttt{VARCHAR}), storing the YouTube link
-  \item \texttt{poster\_pic} (type: \texttt{VARCHAR}), storing the path of the image
-  \item \texttt{release\_year} (type: \texttt{INT}), which is the year of release in the United States
-  \item \texttt{running\_time} (type: \texttt{INT}), storing the duration in minutes
-  \item \texttt{is\_active} (type: \texttt{BOOLEAN}), a flag indicating whether the movie is currently available in the public catalog.
+  \item \texttt{movie\_ID} (type: \texttt{INT}): the primary key of the entity, definided as a \texttt{SERIAL} value that automatically increments when a new movie record is created
+  \item \texttt{title} (type: \texttt{VARCHAR}): the English title of the movie, which may differ from the original release title
+  \item \texttt{synopsis} (type: \texttt{TEXT}): a textual description of the movie’s plot
+  \item \texttt{base\_price\_eur} (type: \texttt{REAL}): the standard rental price of the movie
+  \item \texttt{trailer} (type: \texttt{VARCHAR}): the URL linking to the movie’s trailer hosted on YouTube
+  \item \texttt{poster\_pic} (type: \texttt{VARCHAR}): the path to the image representing the movie poster
+  \item \texttt{release\_year} (type: \texttt{INT}): the year in which the movie was released in the United States
+  \item \texttt{running\_time} (type: \texttt{INT}): the duration of the movie expressed in minutes
+  \item \texttt{is\_active} (type: \texttt{BOOLEAN}): a flag indicating whether the movie is currently visible and available in the public catalog
   %\item \texttt{rating} (type: \texttt{INT}) which serves as a foreign key referencing the \texttt{AgeRating} entity.
 \end{itemize}
 
 \vspace{10pt}
-\noindent Each movie must have one rating (1-1 relation: \texttt{HasRating} relationship), and can belong to 1-N genres (\texttt{HasGenre} relationship).
+\noindent Each movie is associated with exactly one rating (1-1 relation: \texttt{HasRating} relationship) and can belong to 1-N genres (\texttt{HasGenre} relationship).
 Additionally, each movie can belong to 0-N categories (\texttt{HasCategory} relationship).
-Movies also have 0-N audio languages and 0-N subtitle languages, represented respectively by the \texttt{Dub} and \texttt{Subtitle} relationships (we assumed there can be silent films in the catalogue,  therefore only with subtitles).
+Movies also have 0-N audio languages and 0-N subtitle languages, represented by the \texttt{Dub} and \texttt{Subtitle} relationships respectively.
+This design accounts for the possibility of silent films being present in the catalog, potentially offering subtitles only.
 
 %\noindent Given the cardinalities, the tuples of
 %\texttt{HasGenre},
@@ -35,98 +36,105 @@ Movies also have 0-N audio languages and 0-N subtitle languages, represented res
 
 \subsubsection*{AgeRating}
 
-This entity represents the age classification of the movie (e.g., PG-13). The attributes include:
-\texttt{rating\_ID}, which serves as the primary key (type: \texttt{SERIAL}),
+The \texttt{AgeRating} entity represents the age classification assigned to a movie (e.g., PG-13). Its attributes include
+\texttt{rating\_ID} which serves as the primary key (type: \texttt{SERIAL}),
 \texttt{name} (type: \texttt{VARCHAR}), and
 \texttt{description} (type: \texttt{TEXT}).
-It maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning a single age classification can be associated with multiple movies.
+This entity maintains a 0-N relationship (\texttt{HasRating}) with the \texttt{Movie} entity, meaning that a single age classification can be associated with multiple movies.
 %Because of the 1-N cardinality between \texttt{AgeRating} %and \texttt{Movie}, the \texttt{HasRating} relationship %collapses into the \texttt{Movie} entity, which stores the %\texttt{rating\_ID} as a foreign key.
 
 \subsubsection*{Genre}
-
-This entity represents the genre of a movie. \texttt{Genre} has a 0-N relationship (\texttt{HasGenre}) with \texttt{Movie}. The attributes are \texttt{genre\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "horror", "action", and so on.
+The \texttt{Genre} entity represents the genre of a movie. \texttt{Genre} has a 0-N relationship (\texttt{HasGenre}) with \texttt{Movie}.
+Its attributes include \texttt{genre\_id} (type: \texttt{SERIAL}, an auto-incrementing number) as primary key, and \texttt{name} (type: \texttt{VARCHAR}) which can represent values as "horror", "action", and similar categories.
 
 \subsubsection*{Category}
 
-This entity represents the collections (such as ``OSCAR\textsuperscript{\textregistered} nominated and award-winning movies'') to which staff can add or remove movies. The attributes are
-\texttt{category\_ID} as the primary key (type: \texttt{SERIAL}),
+The \texttt{Category} entity represents curated collections of movies (such as ``OSCAR\textsuperscript{\textregistered} nominated and award-winning movies'') that staff can manage by adding or removing movies.
+Its attributes include
+\texttt{category\_ID} (type: \texttt{SERIAL, primary key}),
 \texttt{name} (type: \texttt{VARCHAR}),
-\texttt{description} (type: \texttt{TEXT}), and \texttt{is\_active} (type: \texttt{BOOLEAN}), a flag indicating whether the category is currently available in the public catalog. This entity maintains a 0-N relationship with the \texttt{Movie} entity. This choice makes it easier for staff to manage categories, as they can create empty collections (for future use, for example).
+\texttt{description} (type: \texttt{TEXT}), and \texttt{is\_active} (type: \texttt{BOOLEAN}), which indicates whether the category is visible in the public catalog.
+This entity maintains a 0-N relationship with the \texttt{Movie} entity.
+This design choice allows staff members to create and manage empty categories, enabling flexibility for future collection planning.
 %with the tuples of the \texttt{HasCategory} relationship %storing \texttt{category\_ID} and \texttt{movie\_ID}.
 
 \subsubsection*{Language}
 
-This entity represents the language of a movie, referring to both audio and subtitles. The attributes are \texttt{lang\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "English", "Italian", and so on. \texttt{Language} has two 0-N relationships with \texttt{Movie}, one for audio (\texttt{Dub}) and one for subtitles (\texttt{Subtitle}).
+The \texttt{Language} entity represents the languages associated with a movie, covering to both audio tracks and subtitles.
+It includes \texttt{lang\_id} (type: \texttt{SERIAL}, an auto-incrementing number) as the primary key, and \texttt{name} (type: \texttt{VARCHAR}) with possible values such English, Italian.
+The entity maintains two distinct 0-N relationships with the \texttt{Movie} entity: one for audio languages (\texttt{Dub}) and one for subtitle languages (\texttt{Subtitle}).
 
 \subsubsection*{Worker}
 
-This entity represents a person who works in the film industry (actor, director, etc.). A worker can play multiple roles in the film industry (perhaps a director in one film, an actor in another), but he can also play multiple roles within the same movie (for example, both director and actor). Hence the idea of ​​creating a generic \texttt{Worker} entity. The primary key is \texttt{worker\_id} (type: SERIAL, an auto-incrementing number), then there are other attributes, such as: \texttt{name} (type: \texttt{VARCHAR}) and \texttt{surname} (type: \texttt{VARCHAR}).
+The \texttt{Worker} entity represents individuals involved in film industry such as actors and directors.
+Since a person may perform multiple roles across different movies —or even multiple roles within the same movie— a generic Worker entity is used.
+The attributes include \texttt{worker\_id} (type: SERIAL, an auto-incrementing number) as primary key, \texttt{name} (type: \texttt{VARCHAR}) and \texttt{surname} (type: \texttt{VARCHAR}).
 
 \subsubsection*{MovieRole}
 
-This entity represents the role a \texttt{Worker} is credited for in a \texttt{Movie}. The attributes are \texttt{role\_id} (type: \texttt{SERIAL}, an auto-incrementing number), which is the primary key, and \texttt{name} (type: \texttt{VARCHAR}), which can be "actor", "director", and so on. As mentioned previously, there is a ternary relationship (\texttt{Credit}) between \texttt{MovieRole}, \texttt{Worker,,} and \texttt{Movie}.
-
+The \texttt{MovieRole} entity represents the specific role a \texttt{Worker} is credited for in a \texttt{Movie}.
+Its attributes consists of \texttt{role\_id} (type: \texttt{SERIAL}, an auto-incrementing number) as primary key, and \texttt{name} (type: \texttt{VARCHAR}), such as "actor", "director", and similar roles.
+This entity takes part in a ternary relationship (\texttt{Credit}) involving \texttt{MovieRole}, \texttt{Worker}, and \texttt{Movie}, enabling the system to accurately model complex credit associations within the film industry.
 %%%%%%%%%%%%%
 
 \subsubsection*{User}
 
-The \texttt{User} entity represents the users registered on the platform who can browse, like, and rent movies. The attributes include:
+The \texttt{User} entity represents all users registered on the platform who are authorized to browse, like, and rent movies. The entity includes the following attributes:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
   \item \texttt{first\_name} (type: \texttt{VARCHAR})
   \item \texttt{last\_name} (type: \texttt{VARCHAR})
-  \item \texttt{email} (type: \texttt{VARCHAR}), which must be unique for authentication purposes
-  \item \texttt{password} (type: \texttt{VARCHAR}), storing the hashed password
+  \item \texttt{email} (type: \texttt{VARCHAR}): a unique attribute used for user identification and authentication
+  \item \texttt{password} (type: \texttt{VARCHAR}): stores the user’s hashed authentication password
 \end{itemize}
 
-Each user must have exactly one role.
-Users can interact with movies in multiple ways:
+\noindent Each user is associated with exactly one role, which defines their level of access within the system.
+Users can interact with movies in several ways:
 \begin{itemize}
   \item They can like movies through the \texttt{Likes} relationship (M-N)
   \item They can add movies to a wishlist through the \texttt{Wishlist} relationship (M-N)
   \item They can rent movies through the \texttt{RENT} relationship (M-N from user to rent)
 \end{itemize}
 
-Additionally, users can request authentication links and authenticate through the \texttt{Request} and \texttt{Verify} relationships with the \texttt{MagicLink} entity.
-
+\noindent Additionally, users can request password‑less authentication by interacting with the MagicLink entity through the \texttt{Request} and \texttt{Verify} relationships, enabling secure access via \texttt{MagicLink} entity.
 \subsubsection*{Role}
 
-The \texttt{Role} entity defines the role assigned to a user within the platform (e.g., ``user'', ``admin'', ``staff''). The attributes include:
+The \texttt{Role} entity defines the access level assigned to a user within the platform (e.g., ``user'', ``admin'', ``staff''). Its attributes include:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
   \item \texttt{description} (type: \texttt{VARCHAR})
 \end{itemize}
 
-This entity has a 1-N relationship with \texttt{User}, meaning that each role can be assigned to multiple users, but each user has exactly one role.
+\noindent This entity maintains a 1-N relationship with the \texttt{User} entity, meaning that a single role can be associated with multiple users, while each user is assigned exactly one role.
 
 \subsubsection*{MagicLink}
 
-The \texttt{MagicLink} entity represents temporary authentication links used for login or verification purposes. The attributes include:
+The \texttt{MagicLink} entity represents temporary authentication links used for login or verification purposes. Its attributes include:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
-  \item \texttt{user\_id} (type: \texttt{SERIAL}) a foreign key referencing \texttt{AppUser}
-  \item \texttt{token}, which serves as the random unique identifier for authentication (type: \texttt{SERIAL})
-  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the magic link was created
-  \item \texttt{exp} (type: \texttt{DATETIME}), indicating when the magic link will expire
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
+  \item \texttt{user\_id} (type: \texttt{SERIAL}): a foreign key referencing the \texttt{AppUser} entity
+  \item \texttt{token} which serves as the random unique identifier for authentication (type: \texttt{SERIAL})
+  \item \texttt{created} (type: \texttt{DATETIME}) indicating when the magic link was created
+  \item \texttt{exp} (type: \texttt{DATETIME}) indicating when the magic link will expire
 \end{itemize}
 
-It participates in two relationships with the \texttt{User} entity:
+The \texttt{MagicLink} entity participates in two relationships with the \texttt{User} entity:
 \begin{itemize}
   \item \texttt{Request}: a user can request 0-N magic links
   \item \texttt{Verify}: a user can authenticate using a magic link
 \end{itemize}
 
-This mechanism enables passwordless, assisted authentication and password recovery workflows.
+\noindent This mechanism enables passwordless, assisted authentication and password recovery workflows.
 
 \subsubsection*{Rent}
 
 The \texttt{Rent} entity represents the rental of a movie by a user. It acts as an associative entity between \texttt{User} and \texttt{Movie}, enriched with additional attributes. The attributes include:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
-  \item \texttt{user} (type: \texttt{INT}), a foreign key referencing \texttt{User}
-  \item \texttt{movie} (type: \texttt{INT}), a foreign key referencing \texttt{Movie}
-  \item \texttt{checkout} (type: \texttt{DATETIME}), representing when the rental started
-  \item \texttt{is\_active} (type: \texttt{BOOLEAN}), indicating whether the rental is currently active
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
+  \item \texttt{user} (type: \texttt{INT}): a foreign key referencing \texttt{User}
+  \item \texttt{movie} (type: \texttt{INT}): a foreign key referencing \texttt{Movie}
+  \item \texttt{checkout} (type: \texttt{DATETIME}) representing when the rental started
+  \item \texttt{is\_active} (type: \texttt{BOOLEAN}) indicating whether the rental is currently active
 \end{itemize}
 
 The relationships are defined as:
@@ -138,37 +146,37 @@ The relationships are defined as:
 Each rental may also be associated with expirations and transactions.
 
 \subsubsection*{Rent\_Expiration}
-
-This entity represents the expiration information of a rental. The attributes include:
+The \texttt{Rent expiration} entity represents the expiration information of a rental. Its attributes include:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
-  \item \texttt{rent} (type: \texttt{INT}), a foreign key referencing \texttt{Rent}
-  \item \texttt{expiration} (type: \texttt{DATETIME}), indicating when the rental expires
-  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the expiration record was created
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
+  \item \texttt{rent} (type: \texttt{INT}): a foreign key referencing \texttt{Rent}
+  \item \texttt{expiration} (type: \texttt{DATETIME}) indicating when the rental expires
+  \item \texttt{created} (type: \texttt{DATETIME}) indicating when the expiration record was created
 \end{itemize}
 
 This entity has a 1-N relationship with \texttt{Rent}, as each rental is associated with multiple expiration record.
 
 \subsubsection*{Transactions}
 
-The \texttt{Transactions} entity represents financial operations related to a rental. The attributes include:
+The \texttt{Transactions} entity represents financial operations related to a rental. Its attributes include:
 \begin{itemize}
-  \item \texttt{id}, which serves as the primary key (type: \texttt{SERIAL})
-  \item \texttt{rent} (type: \texttt{INT}), a foreign key referencing \texttt{Rent}
-  \item \texttt{amount} (type: \texttt{REAL}), representing the transaction amount. This is negative for refund transactions.
-  \item \texttt{type} (type: \texttt{ENUM}), representing the type of transaction (e.g., payment, refund)
-  \item \texttt{created} (type: \texttt{DATETIME}), indicating when the transaction occurred
+  \item \texttt{id} (type: \texttt{SERIAL}): the primary key of the entity
+  \item \texttt{rent} (type: \texttt{INT}): a foreign key referencing \texttt{Rent}
+  \item \texttt{amount} (type: \texttt{REAL}) representing the transaction amount. This is negative for refund transactions.
+  \item \texttt{type} (type: \texttt{ENUM}) representing the type of transaction (e.g., payment, refund)
+  \item \texttt{created} (type: \texttt{DATETIME}) indicating when the transaction occurred
 \end{itemize}
 
-This entity has a 1-N relationship with \texttt{Rent}, meaning that each rental can have multiple associated transactions (e.g., initial payment, extensions, and possible refunds).
+\noindent This entity has a 1-N relationship with \texttt{Rent}, meaning that each rental can have multiple associated transactions (e.g., initial payment, extensions, and possible refunds).
 
 \vspace{20pt}
-\subsubsection*{Relation}
-In this section, some slightly more complex relationships are described.
+\subsubsection{Relation}
+The following section introduces and explains a number of more complex relationships within the model.
 
 \subsubsection*{Credit}
 
-This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities. It represents the specific cast and crew information, tracking which worker played which role in a specific movie. The constraints are defined as follows:
+The \texttt{Credit} relationship is a ternary relationship that connects the \texttt{Movie}, \texttt{Worker}, and \texttt{MovieRole} entities.
+It models  cast and crew information by specifying which worker performed a particular role in a given movie. The relationship is defined by the following constraints:
 \begin{itemize}
   \item \texttt{Worker}: 0-N relationship, meaning that a worker can be associated with zero or more credits across different movies and roles
   \item \texttt{MovieRole}: 0-N relationship, meaning that a specific role can be associated with zero or more workers across different movies
@@ -181,7 +189,8 @@ This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, a
 
 \subsubsection*{Likes}
 
-\texttt{Likes} is a relationship between \texttt{User} and \texttt{Movie}. It represents whether a user has liked a specific movie. This is a many-to-many relationship, as:
+The \texttt{Likes} relationship connects the \texttt{User} and \texttt{Movie} entities and represents whether a user has expressed a positive preference for a specific movie.
+This is a many-to-many relationship, as:
 \begin{itemize}
   \item A user can like 0-N movies
   \item A movie can be liked by 0-N users
@@ -195,7 +204,8 @@ This is a ternary relationship connecting the \texttt{Movie}, \texttt{Worker}, a
 
 \subsubsection*{Wishlist}
 
-\texttt{Wishlist} is a relationship between \texttt{User} and \texttt{Movie}. It represents whether a user has added a specific movie to his wishlist. This is a many-to-many relationship, as:
+The \texttt{Wishlist} relationship connectsthe  \texttt{User} and \texttt{Movie} entities and represents the action of a user adding a movie to their personal wishlist for future viewing.
+This is a many-to-many relationship, as:
 \begin{itemize}
   \item A user can add 0-N movies to his wishlist
   \item A movie can be added to the wishlist by 0-N users
