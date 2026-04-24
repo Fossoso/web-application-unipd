@@ -24,7 +24,7 @@ public class DashboardServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing Administration Page.");
 
         try {
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/dashboard.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/dashboard.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();

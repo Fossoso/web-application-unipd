@@ -47,7 +47,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
 
         try {
             // Forward to the JSP containing the form
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/workers/add-worker.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -136,7 +136,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/add-worker.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/workers/add-worker.jsp").forward(req, res);
     }
 
     /**

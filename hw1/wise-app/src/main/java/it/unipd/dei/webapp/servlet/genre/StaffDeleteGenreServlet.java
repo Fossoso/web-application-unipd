@@ -54,7 +54,7 @@ public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("genre", genre);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/delete-genre.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/genres/delete-genre.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading genre for deletion. Wrong format for the ID.", e);

@@ -64,7 +64,7 @@ public final class HomeServlet extends AbstractDatabaseServlet {
             req.setAttribute("movies", movies);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/index.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/index.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

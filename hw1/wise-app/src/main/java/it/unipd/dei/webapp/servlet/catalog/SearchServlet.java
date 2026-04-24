@@ -47,7 +47,7 @@ public final class SearchServlet extends AbstractDatabaseServlet {
 
         try {
             // Forward the request to your search JSP page.
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/search.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/search.jsp").forward(req, res);
 
         } catch (Exception e) {
             LOGGER.error("Error forwarding to the search page.", e);

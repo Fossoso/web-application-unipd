@@ -80,7 +80,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
             if (movieDetails == null || movieDetails.getMovie().getTrailer() == null || movieDetails.getMovie().getTrailer().isBlank()) {
                 // the movie exists and was rented, but the media link is missing
                 req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-details.jsp").forward(req, res);
+                req.getRequestDispatcher("/auth/browse/movie-details.jsp").forward(req, res);
                 return;
             }
 
@@ -91,7 +91,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
             LOGGER.info("User %d started watching movie %d (rent expires at %s).",
                     userId, movieId, activeRentExpiration.toString());
 
-            req.getRequestDispatcher("/WEB-INF/views/watch-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/watch-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             // handles cases where a user types a non-numeric ID in the URL

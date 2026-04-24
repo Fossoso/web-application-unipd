@@ -60,7 +60,7 @@ public class StaffCreditsServlet extends AbstractDatabaseServlet {
             req.setAttribute("movie", movie);
             req.setAttribute("movieRoles", movieRoles);
             req.setAttribute("credits", credits);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-credits-to-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/link-credits-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Unable to fetch credits. Invalid or missing movie ID.");

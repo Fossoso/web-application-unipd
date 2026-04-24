@@ -54,7 +54,7 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
             req.setAttribute("collections", collections);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-catalog-result.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/movie-catalog-result.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

@@ -76,7 +76,7 @@ public final class PersonServlet extends AbstractDatabaseServlet {
             req.setAttribute("movies", movies);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/person.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/person.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

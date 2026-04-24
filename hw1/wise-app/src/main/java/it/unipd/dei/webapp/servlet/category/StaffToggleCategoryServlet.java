@@ -50,7 +50,7 @@ public final class StaffToggleCategoryServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("category", category);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/toggle-category.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/categories/toggle-category.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading category for activation/deactivation. Invalid ID.");

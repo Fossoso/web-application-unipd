@@ -59,7 +59,7 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
             req.setAttribute("movies", movies);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/wishlist.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/wishlist.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

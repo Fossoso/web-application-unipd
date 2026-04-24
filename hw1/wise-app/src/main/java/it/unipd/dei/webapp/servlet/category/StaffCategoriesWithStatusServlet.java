@@ -56,7 +56,7 @@ public class StaffCategoriesWithStatusServlet extends AbstractDatabaseServlet {
             // Success: set attributes and forward to the view
             req.setAttribute("movie", movie);
             req.setAttribute("categories", categories);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-categories-to-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/link-categories-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve categories with status. Missing or invalid movie ID.");

@@ -63,7 +63,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("genre", genre);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/edit-genre.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/genres/edit-genre.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve genre for editing: ID is not valid.", e);
@@ -170,7 +170,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/edit-genre.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/genres/edit-genre.jsp").forward(req, res);
     }
 
     /**

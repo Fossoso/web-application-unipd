@@ -58,14 +58,14 @@ public class ProfilesServlet extends AbstractDatabaseServlet {
             LOGGER.info("Retrieved %d profiles for the list.", users != null ? users.size() : 0);
 
             req.setAttribute("users", users);
-            req.getRequestDispatcher("/WEB-INF/views/profiles.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/profiles.jsp").forward(req, res);
 
             LOGGER.info("Profiles page successfully served to user %s.", loggedUser.getEmail());
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch users from database.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/profiles.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/profiles.jsp").forward(req, res);
 
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while loading profiles.", e);

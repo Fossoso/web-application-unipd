@@ -34,7 +34,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing age rating add form.");
 
         try {
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -123,7 +123,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/age-ratings/add-age-rating.jsp").forward(req, res);
     }
 
     /**

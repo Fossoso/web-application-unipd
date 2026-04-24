@@ -70,12 +70,12 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
             LOGGER.info("Extension page prepared for movie %d.", movieId);
 
-            req.getRequestDispatcher("/WEB-INF/views/extend_movies.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/extend_movies.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Invalid movie ID format.", e);
             req.setAttribute("message", new Message("Invalid number format provided.", "E400", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to access the database to retrieve movie details.", e);
@@ -122,7 +122,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             if (rent == null) {
                 LOGGER.error("No active rent found for user %d and movie %d.", userId, movieId);
                 req.setAttribute("message", new Message("No active rental found to extend.", "E404", null));
-                req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+                req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
                 return;
             }
 
@@ -137,7 +137,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         } catch (Exception e) {
             LOGGER.error("Unable to process rent extension.", e);
             req.setAttribute("message", new Message("An error occurred while processing the rent extension.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/payment.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } finally {
             LogContext.removeIPAddress();
