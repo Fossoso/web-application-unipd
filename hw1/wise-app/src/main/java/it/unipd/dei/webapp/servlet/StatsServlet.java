@@ -61,7 +61,7 @@ public class StatsServlet extends AbstractDatabaseServlet {
             LOGGER.info("Statistics successfully retrieved.");
 
         } catch (SQLException e) {
-            m = new Message("Cannot retrieve statistics: unexpected error while accessing the database", "E200", e.getMessage());
+            m = new Message("Cannot retrieve statistics: unexpected error while accessing the database", "E0A1", e.getMessage());
             LOGGER.error("Cannot retrieve statistics: unexpected error while accessing the database", e);
         } finally {
             LogContext.removeIPAddress();

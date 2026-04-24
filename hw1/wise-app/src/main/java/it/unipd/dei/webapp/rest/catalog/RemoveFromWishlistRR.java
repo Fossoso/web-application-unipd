@@ -58,25 +58,25 @@ public class RemoveFromWishlistRR extends AbstractRR {
             } else {
                 // it is not possible to delete a movie that is not in the user wishlist
                 LOGGER.warn("Movie not found in wishlist. Cannot delete.");
-                m = new Message(String.format("Movie %d not found in the wishlist. Cannot delete.", movieId), "E5A3", null);
+                m = new Message(String.format("Movie %d not found in the wishlist. Cannot delete.", movieId), "E1A4", null);
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(res.getOutputStream());
             }
         } catch (NumberFormatException e) {
             // error while parsing parameters
             LOGGER.error("Unable to remove movie from wishlist: wrong format for the movie ID.", e);
-            m = new Message("Unable to remove movie from wishlist: wrong format for the movie ID.", "E4A7", null);
+            m = new Message("Unable to remove movie from wishlist: wrong format for the movie ID.", "E1A2", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
         } catch (SQLException e) {
             // generic database error
             LOGGER.error("Unable to remove movie from wishlist: unexpected database error.", e);
-            m = new Message("Unable to remove movie from wishlist: unexpected database error.", "E5A1", null);
+            m = new Message("Unable to remove movie from wishlist: unexpected database error.", "E0A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         } catch (Exception e) {
             LOGGER.error("Unable to remove movie from wishlist: unexpected error.", e);
-            m = new Message("Unable to remove movie from wishlist: unexpected error.", "E5A1", null);
+            m = new Message("Unable to remove movie from wishlist: unexpected error.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

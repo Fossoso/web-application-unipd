@@ -52,13 +52,13 @@ public final class SearchMoviesByTextRR extends AbstractRR {
                 paginatedMovieList.toJSON(res.getOutputStream());
             } else {
                 LOGGER.error("Failed to retrieve movies from the database.");
-                Message m = new Message("Failed to retrieve movies.", "E5A1", null);
+                Message m = new Message("Failed to retrieve movies.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
         } catch (Exception e) {
             LOGGER.error("Unexpected error while searching for movies.", e);
-            Message m = new Message("Unexpected error while searching.", "E5A1", null);
+            Message m = new Message("Unexpected error while searching.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

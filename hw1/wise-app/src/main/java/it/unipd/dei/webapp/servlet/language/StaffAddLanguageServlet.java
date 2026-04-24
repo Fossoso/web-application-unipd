@@ -84,7 +84,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
 
             if (language == null) {
                 LOGGER.error("Language object is null after DAO execution for create: %s.", name);
-                m = new Message("The language may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
+                m = new Message("The language may have been created, but the system was unable to confirm it. Please check the list.", "E0A1", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Language %s (ID: %d) created successfully.", language.getName(), language.getId());
@@ -93,10 +93,10 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
         } catch (SQLException e) {
             // "23505" = Unique Violation
             if ("23505".equals(e.getSQLState())) {
-                m = new Message(String.format("Cannot create the language: %s already exists.", name), "E300", null);
+                m = new Message(String.format("Cannot create the language: %s already exists.", name), "E1A5", null);
                 LOGGER.error(new StringFormattedMessage("Cannot create the language: %s already exists.", name), e);
             } else {
-                m = new Message("Cannot create the language: unexpected database error.", "E200", null);
+                m = new Message("Cannot create the language: unexpected database error.", "E0A1", null);
                 LOGGER.error("Cannot create the language: unexpected error while accessing the database.", e);
             }
             forwardWithError(req, res, m);
@@ -132,11 +132,11 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Language language) {
         if (language.getName() == null || language.getName().isEmpty()) {
-            return new Message("Language name cannot be empty.", "E400", null);
+            return new Message("Language name cannot be empty.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(language.getName()).matches()) {
-            return new Message("Invalid language name format. Only letters, spaces, and hyphens are allowed (max 50 characters).", "E400", null);
+            return new Message("Invalid language name format. Only letters, spaces, and hyphens are allowed (max 50 characters).", "E1A1", null);
         }
 
         return null;

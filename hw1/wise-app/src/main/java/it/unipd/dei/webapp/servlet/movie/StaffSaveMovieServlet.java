@@ -162,7 +162,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
                 
                 // If creating, image is strictly required. If editing, it's optional.
                 if (!isEditMode && !isNewFileUploaded) {
-                    m = new Message("A poster image is required for new movies.", "E400", null);
+                    m = new Message("A poster image is required for new movies.", "E1A1", null);
                     LOGGER.error("Validation failed while creating the movie: %s.", m.getMessage());
                     forwardWithError(req, res, m);
                     return;
@@ -206,7 +206,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
                 if (movie == null) {
                     LOGGER.error("Movie object is null after DAO execution for save: %s.", title);
-                    forwardWithError(req, res, new Message("The movie data may have been saved, but the system was unable to confirm it. Please check the list.", "E200", null));
+                    forwardWithError(req, res, new Message("The movie data may have been saved, but the system was unable to confirm it. Please check the list.", "E0A1", null));
                 } else {
                     LOGGER.info("Movie %s (ID: %d) saved successfully.", movie.getTitle(), movie.getId());
                     res.sendRedirect(req.getContextPath() + "/auth/staff/movies?success=true");
@@ -214,13 +214,13 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
 
             } catch (NumberFormatException e) {
                 LOGGER.error("Cannot save the movie: wrong number format(s).", e);
-                forwardWithError(req, res, new Message("Numeric fields (Year, Time, Price) must be valid numbers.", "E400", null));
+                forwardWithError(req, res, new Message("Numeric fields (Year, Time, Price) must be valid numbers.", "E1A1", null));
             } catch (SQLException e) {
                 if (newPosterPath != null) {
                     ImageHelper.deletePoster(newPosterPath);
                 }
 
-                m = new Message("Cannot save the movie due to a database error.", "E200", null);
+                m = new Message("Cannot save the movie due to a database error.", "E0A1", null);
                 LOGGER.error("Cannot save the movie: unexpected error while accessing the database.", e);
                 forwardWithError(req, res, m);
             }
@@ -260,31 +260,31 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Movie movie) {
         if (movie.getTitle() == null || movie.getTitle().isEmpty()) {
-            return new Message("Movie title cannot be empty.", "E400", null);
+            return new Message("Movie title cannot be empty.", "E1A1", null);
         }
         /* if (!TEXT_PATTERN.matcher(movie.getTitle()).matches()) {
-            return new Message("Invalid title format. Contains unsupported characters.", "E400", null);
+            return new Message("Invalid title format. Contains unsupported characters.", "E1A1", null);
         } */
         if (movie.getSynopsis() == null || movie.getSynopsis().isEmpty()) {
-            return new Message("Movie synopsis cannot be empty.", "E400", null);
+            return new Message("Movie synopsis cannot be empty.", "E1A1", null);
         }
         if (movie.getReleaseYear() < 1888 || movie.getReleaseYear() > 2100) {
-            return new Message("Invalid release year.", "E400", null);
+            return new Message("Invalid release year.", "E1A1", null);
         }
         if (movie.getRunningTime() <= 0 || movie.getRunningTime() > 1000) {
-            return new Message("Invalid running time.", "E400", null);
+            return new Message("Invalid running time.", "E1A1", null);
         }
         if (movie.getBasePriceEur() < 0) {
-            return new Message("Price cannot be negative.", "E400", null);
+            return new Message("Price cannot be negative.", "E1A1", null);
         }
         if (movie.getAgeRating() == null || movie.getAgeRating().getId() == null || movie.getAgeRating().getId() <= 0) {
-            return new Message("A valid age rating must be selected.", "E400", null);
+            return new Message("A valid age rating must be selected.", "E1A1", null);
         }
         if (movie.getTrailer() == null || movie.getTrailer().isEmpty()) {
-            return new Message("Trailer missing.", "E400", null);
+            return new Message("Trailer missing.", "E1A1", null);
         }
         if (!YOUTUBE_ID_PATTERN.matcher(movie.getTrailer()).matches()) {
-            return new Message("Invalid trailer format. Please provide only the 11-character YouTube ID (e.g., dQw4w9WgXcQ).", "E400", null);
+            return new Message("Invalid trailer format. Please provide only the 11-character YouTube ID (e.g., dQw4w9WgXcQ).", "E1A1", null);
         }
         return null;
     }

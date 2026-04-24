@@ -36,7 +36,7 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
             // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
-                req.setAttribute("message", new Message(errorParam, "E400", null));
+                req.setAttribute("message", new Message(errorParam, "E0A2", null));
             }
 
             String successParam = req.getParameter("success");
@@ -55,8 +55,7 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch age ratings from the database.", e);
-            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving age ratings.", 
-            "E500", null));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving age ratings.", "E0A1", null));
             req.getRequestDispatcher("/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving age ratings.", e);

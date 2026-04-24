@@ -79,7 +79,7 @@ public class WatchMovieServlet extends AbstractDatabaseServlet {
 
             if (movieDetails == null || movieDetails.getMovie().getTrailer() == null || movieDetails.getMovie().getTrailer().isBlank()) {
                 // the movie exists and was rented, but the media link is missing
-                req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E404", null));
+                req.setAttribute("message", new Message("Sorry, the video stream for this movie is currently unavailable.", "E1A4", null));
                 req.getRequestDispatcher("/auth/browse/movie-details.jsp").forward(req, res);
                 return;
             }

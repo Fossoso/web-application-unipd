@@ -130,7 +130,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
 
                 if (cat == null) {
                     LOGGER.info("Category object is null after DAO execution for update: %s.", name);
-                    m = new Message("An unexpected error occurred while updating the category. Please try again or check the list.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the category. Please try again or check the list.", "E0A1", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Category %s (ID: %d) successfully updated.", cat.getName(), cat.getId());
@@ -139,10 +139,10 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
             } catch (SQLException e) {
                 // "23505" = Unique Violation
                 if ("23505".equals(e.getSQLState())) {
-                    m = new Message(String.format("Cannot update the category: %s already exists", name), "E300", null);
+                    m = new Message(String.format("Cannot update the category: %s already exists", name), "E1A5", null);
                     LOGGER.error(new StringFormattedMessage("Cannot update the category: %s already exists ", name), e);
                 } else {
-                    m = new Message("Cannot update the category due to a database error.", "E200", null);
+                    m = new Message("Cannot update the category due to a database error.", "E0A1", null);
                     LOGGER.error("Cannot update the category: unexpected error while accessing the database.", e);
                 }
 
@@ -180,11 +180,11 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Category cat) {
         if (cat.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (cat.getDescription().isEmpty()) {
-            return new Message("Description missing.", "E400", null);
+            return new Message("Description missing.", "E1A1", null);
         }
 
         return null;

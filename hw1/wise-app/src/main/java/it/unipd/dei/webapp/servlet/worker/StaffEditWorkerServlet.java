@@ -137,7 +137,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
 
                 if (worker == null) {
                     LOGGER.error("Worker object is null after DAO execution for update: %s %s.", name, surname);
-                    m = new Message("An unexpected error occurred while updating the worker. Please try again or check the list.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the worker. Please try again or check the list.", "E0A1", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Worker %s %s (ID: %d) successfully updated.", worker.getName(), worker.getSurname(), worker.getId());
@@ -146,10 +146,10 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
 
             } catch (SQLException e) {
                 if ("23505".equals(e.getSQLState())) {
-                    m = new Message(String.format("Cannot update the worker: %s %s already exists.", name, surname), "E300", null);
+                    m = new Message(String.format("Cannot update the worker: %s %s already exists.", name, surname), "E1A5", null);
                     LOGGER.error(new StringFormattedMessage("Cannot update the worker: %s %s already exists.", name, surname), e);
                 } else {
-                    m = new Message("Cannot update the worker due to a database error.", "E200", null);
+                    m = new Message("Cannot update the worker due to a database error.", "E0A1", null);
                     LOGGER.error("Cannot update the worker: unexpected error while accessing the database.", e);
                 }
 
@@ -187,19 +187,19 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Worker worker) {
         if (worker.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (worker.getSurname().isEmpty()) {
-            return new Message("Surname missing.", "E400", null);
+            return new Message("Surname missing.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(worker.getName()).matches()) {
-            return new Message("Invalid name format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E400", null);
+            return new Message("Invalid name format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(worker.getSurname()).matches()) {
-            return new Message("Invalid surname format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E400", null);
+            return new Message("Invalid surname format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E1A1", null);
         }
 
         return null;

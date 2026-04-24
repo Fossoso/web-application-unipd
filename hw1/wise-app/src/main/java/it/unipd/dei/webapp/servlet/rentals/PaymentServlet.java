@@ -55,7 +55,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
             if (movieIdStr == null || daysStr == null || movieIdStr.isBlank() || daysStr.isBlank()) {
                 LOGGER.error("Invalid payment request: missing movieId or days.");
-                req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E400", null));
+                req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E4A0", null));
                 req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
                 return;
             }
@@ -75,7 +75,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
             if (movie == null) {
                 LOGGER.error("Movie with ID %d not found.", movieId);
-                req.setAttribute("message", new Message("Movie not found.", "E404", null));
+                req.setAttribute("message", new Message("Movie not found.", "E1A4", null));
                 req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
                 return;
             }
@@ -93,7 +93,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
         } catch (NumberFormatException e) {
             LOGGER.error("Invalid format for movieId or days.", e);
-            req.setAttribute("message", new Message("Invalid number format provided.", "E400", e.getMessage()));
+            req.setAttribute("message", new Message("Invalid number format provided.", "E1A0", e.getMessage()));
             req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
@@ -157,7 +157,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
         } catch (Exception e) {
             LOGGER.error("Unable to process payment.", e);
-            req.setAttribute("message", new Message("An error occurred while processing payment.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while processing payment.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } finally {

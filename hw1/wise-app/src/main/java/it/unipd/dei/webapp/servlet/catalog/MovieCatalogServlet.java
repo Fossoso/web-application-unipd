@@ -45,7 +45,7 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
 
             LOGGER.info("Movie catalog successfully retrieved.");
         } catch (SQLException e) {
-            m = new Message("Cannot retrieve a movie catalog: system error.", "E200", null);
+            m = new Message("Cannot retrieve a movie catalog: system error.", "E0A1", null);
 
             LOGGER.error("Cannot retrieve a movie catalog: unexpected error while accessing the database.", e);
         }

@@ -49,7 +49,7 @@ public final class WishlistServlet extends AbstractDatabaseServlet {
 
             LOGGER.info("Wishlist successfully retrieved with %d movies.", movies.size());
         } catch (SQLException e) {
-            m = new Message("Cannot retrieve the wishlist: system error.", "E200",
+            m = new Message("Cannot retrieve the wishlist: system error.", "E0A1",
                 null);
 
             LOGGER.error("Cannot retrieve the wishlist: unexpected error while accessing the database.", e);

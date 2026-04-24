@@ -106,7 +106,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException | NumberFormatException e) {
             LOGGER.error("Unable to change user role.", e);
-            req.setAttribute("message", new Message("An error occurred while updating the role.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while updating the role.", "E0A1", e.getMessage()));
 
             try {
                 req.getRequestDispatcher("/auth/change-user-role.jsp").forward(req, res);

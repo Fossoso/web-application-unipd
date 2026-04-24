@@ -55,13 +55,13 @@ public final class SearchUsersByTextRR extends AbstractRR {
                 new ResourceList<>(users).toJSON(res.getOutputStream());
             } else {
                 LOGGER.error("Failed to retrieve users from the database.");
-                Message m = new Message("Failed to retrieve users.", "E5A1", null);
+                Message m = new Message("Failed to retrieve users.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
         } catch (Exception ex) {
             LOGGER.error("Unexpected error while searching users.", ex);
-            Message m = new Message("Unexpected error while searching.", "E5A1", ex.getMessage());
+            Message m = new Message("Unexpected error while searching.", "E0A2", ex.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

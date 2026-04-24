@@ -49,7 +49,7 @@ public final class PersonServlet extends AbstractDatabaseServlet {
             worker = new SearchWorkerByIdDAO(getConnection(), workerId).access().getOutputParam();
 
             if (worker == null) {
-                m = new Message("Nothing retrieved. The ID is not associated with any worker.");
+                m = new Message("Nothing retrieved. The ID is not associated with any worker.", "E1A4", null);
 
                 LOGGER.info("Nothing retrieved. There is no worker with ID %d.", workerId);
             } else {
@@ -61,11 +61,11 @@ public final class PersonServlet extends AbstractDatabaseServlet {
                 LOGGER.info("Worker and movies successfully searched by ID %d.", workerId);
             }
         } catch (NumberFormatException e) {
-            m = new Message("Cannot search for a worker. Missing or invalid ID. Please provide a valid integer number.", "E100", null);
+            m = new Message("Cannot search for a worker. Missing or invalid ID. Please provide a valid integer number.", "E1A0", null);
 
             LOGGER.error("Cannot search for a worker. Missing or invalid ID. It must be an integer.", e);
         } catch (SQLException e) {
-            m = new Message("Cannot search for a worker: system error.", "E200",
+            m = new Message("Cannot search for a worker: system error.", "E0A1",
                 null);
 
             LOGGER.error("Cannot search for a worker: unexpected error while accessing the database.", e);

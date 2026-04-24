@@ -50,7 +50,7 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             category = new SearchCategoryByIdDAO(getConnection(), categoryId, true).access().getOutputParam();
 
             if (category == null) {
-                m = new Message("The requested category is not available.", "E404", null);
+                m = new Message("The requested category is not available.", "E1A4", null);
                 LOGGER.error("The category with ID %d is not available.", categoryId);
             } else {
                 // if category exists, fetch the filmography
@@ -61,11 +61,11 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
                 LOGGER.info("Category and movies successfully searched by ID %d.", categoryId);
             }
         } catch (NumberFormatException e) {
-            m = new Message("Cannot search for a category. Missing or invalid ID. Please provide a valid integer number.", "E100", null);
+            m = new Message("Cannot search for a category. Missing or invalid ID. Please provide a valid integer number.", "E1A0", null);
 
             LOGGER.error("Cannot search for a category. Missing or invalid ID. It must be an integer.", e);
         } catch (SQLException e) {
-            m = new Message("Cannot search for a category: system error.", "E200", null);
+            m = new Message("Cannot search for a category: system error.", "E0A1", null);
 
             LOGGER.error("Cannot search for a category: unexpected error while accessing the database.", e);
         }

@@ -38,7 +38,7 @@ public class StaffWorkersServlet extends AbstractDatabaseServlet {
             // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
-                req.setAttribute("message", new Message(errorParam, "E400", null));
+                req.setAttribute("message", new Message(errorParam, "E2A2", null));
             }
 
             String successParam = req.getParameter("success");
@@ -58,7 +58,7 @@ public class StaffWorkersServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch workers from the database.", e);
-            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving workers.", "E500", null));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving workers.", "E0A1", null));
             // Forwarding to the same JSP so the user still sees the UI skeleton instead of a blank 500 page
             req.getRequestDispatcher("/auth/staff/workers/workers.jsp").forward(req, res);
         } catch (Exception e) {

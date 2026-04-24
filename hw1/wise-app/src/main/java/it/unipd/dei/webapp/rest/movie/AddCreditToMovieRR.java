@@ -45,7 +45,7 @@ public class AddCreditToMovieRR extends AbstractRR {
       // Check if user does not have staff permissions (Role ID < 1)
       if (loggedUser.getUserRole().getId() < 1) {
         LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
-        m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
+        m = new Message("Access denied: insufficient permissions.", "E2A1", null); // TO DO: fix error code
         res.setStatus(HttpServletResponse.SC_FORBIDDEN);
         m.toJSON(res.getOutputStream());
         return;
@@ -69,33 +69,33 @@ public class AddCreditToMovieRR extends AbstractRR {
         credit.toJSON(res.getOutputStream());
       } else {
         LOGGER.error("Fatal error while adding credit to movie.");
-        m = new Message("Unable to add credit to movie.", "E5A1", null);
+        m = new Message("Unable to add credit to movie.", "E0A1", null);
         res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         m.toJSON(res.getOutputStream());
       }
     } catch (NumberFormatException e) {
       // error while parsing parameters
       LOGGER.error("Unable to add credit to movie: wrong format for the movie ID, worker ID or role ID.", e);
-      m = new Message("Unable to add credit to movie: wrong format for the movie ID, worker ID or role ID.", "E4A7", null);
+      m = new Message("Unable to add credit to movie: wrong format for the movie ID, worker ID or role ID.", "E1A1", null);
       res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
       m.toJSON(res.getOutputStream());
     } catch (SQLException e) {
       // the credit is already associated with the movie
       if ("23505".equals(e.getSQLState())) {
         LOGGER.warn("The credit is already associated with the movie.", e);
-        m = new Message("The credit is already associated with the movie.", "E5A2", null);
+        m = new Message("The credit is already associated with the movie.", "E1A5", null);
         res.setStatus(HttpServletResponse.SC_CONFLICT);
         m.toJSON(res.getOutputStream());
       } else {
         // generic database error
         LOGGER.error("Unable to add credit to movie: unexpected database error.", e);
-        m = new Message("Unable to add credit to movie: unexpected database error.", "E5A1", null);
+        m = new Message("Unable to add credit to movie: unexpected database error.", "E0A1", null);
         res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         m.toJSON(res.getOutputStream());
       }
     } catch (Exception e) {
       LOGGER.error("Unable to add credit to movie: unexpected error.", e);
-      m = new Message("Unable to add credit to movie: unexpected error.", "E5A1", null);
+      m = new Message("Unable to add credit to movie: unexpected error.", "E0A2", null);
       res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       m.toJSON(res.getOutputStream());
     }

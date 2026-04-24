@@ -117,7 +117,7 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                     res.sendRedirect(redirectUrl);
                 } else {
                     LOGGER.warn("Failed to update profile for user ID %d.", id);
-                    req.setAttribute("message", new Message("Update failed.", "E500", "User not found or database error."));
+                    req.setAttribute("message", new Message("Update failed.", "E0A1", "User not found or database error."));
                     String redirectUrl = "/auth/profile";
                     if (currentUser.getId() != id) {
                         redirectUrl += "/" + id;
@@ -132,7 +132,7 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
 
         } catch (Exception e) {
             LOGGER.error("Unable to update user profile: unexpected error occurred.", e);
-            req.setAttribute("message", new Message("An error occurred while updating the profile.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while updating the profile.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/auth/profile").forward(req, res);
 
         } finally {

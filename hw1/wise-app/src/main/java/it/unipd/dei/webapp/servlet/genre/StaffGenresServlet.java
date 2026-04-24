@@ -36,7 +36,7 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
             // Check for PRG redirects containing alerts
             String errorParam = req.getParameter("error");
             if (errorParam != null && !errorParam.trim().isEmpty()) {
-                req.setAttribute("message", new Message(errorParam, "E400", null));
+                req.setAttribute("message", new Message(errorParam, "E2A2", null));
             }
 
             String successParam = req.getParameter("success");
@@ -56,7 +56,7 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch genres from the database.", e);
-            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving genres.", "E500", null));
+            req.setAttribute("message", new Message("Unexpected database error occurred while retrieving genres.", "E0A1", null));
             req.getRequestDispatcher("/auth/staff/genres/genres.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving genres.", e);

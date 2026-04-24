@@ -50,7 +50,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
             if (movieIdStr.isBlank()) {
                 LOGGER.error("Invalid payment request: missing movie ID in the URI.");
-                req.setAttribute("message", new Message("Invalid payment request. Missing movie.", "E400", null));
+                req.setAttribute("message", new Message("Invalid payment request. Missing movie.", "E4A0", null));
                 res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
@@ -60,7 +60,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
             if (movie == null) {
                 LOGGER.error("Movie with ID %d not found.", movieId);
-                req.setAttribute("message", new Message("Movie not found.", "E404", null));
+                req.setAttribute("message", new Message("Movie not found.", "E1A4", null));
                 res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
@@ -74,7 +74,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
         } catch (NumberFormatException e) {
             LOGGER.error("Invalid movie ID format.", e);
-            req.setAttribute("message", new Message("Invalid number format provided.", "E400", e.getMessage()));
+            req.setAttribute("message", new Message("Invalid number format provided.", "E1A0", e.getMessage()));
             req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } catch (SQLException e) {
@@ -121,7 +121,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
             if (rent == null) {
                 LOGGER.error("No active rent found for user %d and movie %d.", userId, movieId);
-                req.setAttribute("message", new Message("No active rental found to extend.", "E404", null));
+                req.setAttribute("message", new Message("No active rental found to extend.", "E4A1", null));
                 req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
                 return;
             }
@@ -136,7 +136,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
 
         } catch (Exception e) {
             LOGGER.error("Unable to process rent extension.", e);
-            req.setAttribute("message", new Message("An error occurred while processing the rent extension.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while processing the rent extension.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
 
         } finally {

@@ -52,11 +52,11 @@ public final class SearchRentalsByTextRR extends AbstractRR {
                 new ResourceList<>(rentals).toJSON(res.getOutputStream());
             } else {
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-                new Message("Failed to retrieve rents.", "E5A1", null).toJSON(res.getOutputStream());
+                new Message("Failed to retrieve rents.", "E0A1", null).toJSON(res.getOutputStream());
             }
         } catch (Exception ex) {
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            new Message("Unexpected error.", "E5A1", ex.getMessage()).toJSON(res.getOutputStream());
+            new Message("Unexpected error.", "E0A2", ex.getMessage()).toJSON(res.getOutputStream());
         }
     }
 }

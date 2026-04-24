@@ -92,7 +92,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
             // checks if the user is logged in (since our operations are under auth)
             if (!loggedIn) {
                 LOGGER.warn("Unauthorized REST access attempt to: %s", req.getRequestURI());
-                final Message m = new Message("Authentication required.", "E4A1", null);
+                final Message m = new Message("Authentication required.", "E2A0", null);
                 res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 m.toJSON(out);
                 return;
@@ -134,13 +134,13 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
                 rr.serve();
             } else {
                 LOGGER.warn("Unknown resource requested: %s %s.", method, req.getRequestURI());
-                final Message m = new Message("Unknown resource requested.", "E4A6", String.format("No route matches %s %s.", method, path));
+                final Message m = new Message("Unknown resource requested.", "E0A6", String.format("No route matches %s %s.", method, path));
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(out);
             }
         } catch (Throwable t) {
             LOGGER.error("Unexpected error while processing REST resource.", t);
-            final Message m = new Message("Unexpected error.", "E5A1", t.getMessage());
+            final Message m = new Message("Unexpected error.", "E0A2", t.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(out);
         } finally {

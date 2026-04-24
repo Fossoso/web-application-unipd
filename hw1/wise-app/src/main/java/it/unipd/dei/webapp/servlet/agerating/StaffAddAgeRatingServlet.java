@@ -80,7 +80,7 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
 
             if (ar == null) {
                 LOGGER.error("AgeRating object is null after DAO execution for create: %s.", name);
-                m = new Message("The age rating may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
+                m = new Message("The age rating may have been created, but the system was unable to confirm it. Please check the list.", "E0A1", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Age rating %s (ID: %d) created successfully in the database.", ar.getName(), ar.getId());
@@ -88,16 +88,16 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
             }
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot create the age rating: wrong number format(s).", e);
-            m = new Message("Cannot create the age rating: wrong number format(s).", "E400", null);
+            m = new Message("Cannot create the age rating: wrong number format(s).", "E1A1", null);
             forwardWithError(req, res, m);
         } catch (SQLException e) {
             // "23505" = Unique Violation
             if ("23505".equals(e.getSQLState())) {
-                m = new Message(String.format("Cannot create the age rating: %s already exists.", name), "E300",
+                m = new Message(String.format("Cannot create the age rating: %s already exists.", name), "E1A5",
                     null);
                 LOGGER.error(new StringFormattedMessage("Cannot create the age rating: %s already exists.", name), e);
             } else {
-                m = new Message("Cannot create the age rating: unexpected database error.", "E200", null);
+                m = new Message("Cannot create the age rating: unexpected database error.", "E0A1", null);
                 LOGGER.error("Cannot create the age rating: unexpected error while accessing the database.", e);
             }
 
@@ -134,15 +134,15 @@ public final class StaffAddAgeRatingServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(AgeRating ar) {
         if (ar.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (ar.getDescription().isEmpty()) {
-            return new Message("Description missing.", "E400", null);
+            return new Message("Description missing.", "E1A1", null);
         }
 
         if (ar.getAge() < 0 || ar.getAge() > 18) {
-            return new Message("Age must be between 0 and 18.", "E400", null);
+            return new Message("Age must be between 0 and 18.", "E1A1", null);
         }
 
         return null;

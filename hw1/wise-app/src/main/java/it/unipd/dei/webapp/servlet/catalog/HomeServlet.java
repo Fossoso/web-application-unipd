@@ -56,7 +56,7 @@ public final class HomeServlet extends AbstractDatabaseServlet {
 
             LOGGER.info("%d trending movies successfully retrieved.", movies.size());
         } catch (SQLException e) {
-            m = new Message("Cannot extract trending movies: system error.", "E200", null);
+            m = new Message("Cannot extract trending movies: system error.", "E0A1", null);
             LOGGER.error("Cannot extract trending movies: unexpected error while accessing the database.", e);
         }
 

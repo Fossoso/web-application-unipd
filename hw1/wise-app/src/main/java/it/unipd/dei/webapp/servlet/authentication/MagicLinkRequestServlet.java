@@ -92,11 +92,11 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
             req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } catch (SQLException e) {
             LOGGER.error("Unable to request magic link.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E0A1", e.getMessage()));
             req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("An unexpected error occurred while requesting magic link.", e);
-            req.setAttribute("message", new Message("An unexpected error occurred.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An unexpected error occurred.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();

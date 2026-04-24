@@ -58,25 +58,25 @@ public class RemoveLikeRR extends AbstractRR {
             } else {
                 // it is not possible to unlike a movie that is not liked
                 LOGGER.warn("'I like' not found attached to the movie. Cannot remove.");
-                m = new Message(String.format("'I like' not found attached to the movie %d. Cannot remove.", movieId), "E5A3", null);
+                m = new Message(String.format("'I like' not found attached to the movie %d. Cannot remove.", movieId), "E1A4", null);
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(res.getOutputStream());
             }
         } catch (NumberFormatException e) {
             // error while parsing parameters
             LOGGER.error("Unable to remove 'I like' from the movie: wrong format for the movie ID.", e);
-            m = new Message("Unable to remove 'I like' from the movie: wrong format for the movie ID.", "E4A7", null);
+            m = new Message("Unable to remove 'I like' from the movie: wrong format for the movie ID.", "E1A2", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
         } catch (SQLException e) {
             // generic database error
             LOGGER.error("Unable to remove 'I like' from the movie: unexpected database error.", e);
-            m = new Message("Unable to remove 'I like' from the movie: unexpected database error.", "E5A1", null);
+            m = new Message("Unable to remove 'I like' from the movie: unexpected database error.", "E0A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         } catch (Exception e) {
             LOGGER.error("Unable to remove 'I like' from the movie: unexpected error.", e);
-            m = new Message("Unable to remove 'I like' from the movie: unexpected error.", "E5A1", null);
+            m = new Message("Unable to remove 'I like' from the movie: unexpected error.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

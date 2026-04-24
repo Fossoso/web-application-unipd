@@ -52,7 +52,7 @@ public class RentalsServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch rentals.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E0A1", e.getMessage()));
             req.getRequestDispatcher("/auth/rentals.jsp").forward(req, res);
 
         } finally {

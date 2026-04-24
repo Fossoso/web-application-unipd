@@ -55,7 +55,7 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
             movieDetails = new GetMovieDetailsDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movieDetails == null) {
-                m = new Message("The requested movie is not available.", "E404", null);
+                m = new Message("The requested movie is not available.", "E1A4", null);
                 LOGGER.error("The movie with ID %d is not available.", movieId);
             } else {
                 Movie movie = movieDetails.getMovie();
@@ -71,11 +71,11 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
                 LOGGER.info("Movie details successfully retrieved by ID %d. Is movie liked: %b. Is movie in wishlist: %b. Has movie an active rent: %b.", movieId, isLiked, isInWishlist, (activeRentExpiration != null));
             }
         } catch (NumberFormatException e) {
-            m = new Message("Cannot search for movie details. Missing or invalid ID. Please provide a valid integer number.", "E100", null);
+            m = new Message("Cannot search for movie details. Missing or invalid ID. Please provide a valid integer number.", "E1A0", null);
 
             LOGGER.error("Cannot search for movie details. Missing or invalid ID. It must be an integer.", e);
         } catch (SQLException e) {
-            m = new Message("Cannot search for movie details: system error.", "E200", null);
+            m = new Message("Cannot search for movie details: system error.", "E0A1", null);
 
             LOGGER.error("Cannot search for movie details: unexpected error while accessing the database.", e);
         }

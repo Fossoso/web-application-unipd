@@ -40,7 +40,7 @@ public class DBCheckServlet extends AbstractDatabaseServlet {
 
             String last_check = "never";
             if (check == null) {
-                m = new Message("No db check available", "E200", "No db check available");
+                m = new Message("No db check available", "E0A1", "No db check available");
                 LOGGER.error(new StringFormattedMessage("problems with fields:  %s.", m.getMessage()));
             } else {
                 last_check = check.getDatetime().toString();
@@ -77,7 +77,7 @@ public class DBCheckServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException | IOException e) {
 
-            m = new Message("An error occurred SQL, SERVLET", "E200", e.getMessage());
+            m = new Message("An error occurred SQL, SERVLET", "E0A1", e.getMessage());
             LOGGER.error("stacktrace:", e);
 
         } finally {

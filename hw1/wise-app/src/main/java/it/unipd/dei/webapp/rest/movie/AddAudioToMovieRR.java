@@ -44,7 +44,7 @@ public class AddAudioToMovieRR extends AbstractRR {
             // Check if user does not have staff permissions (Role ID < 1)
             if (loggedUser.getUserRole().getId() < 1) {
                 LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
-                m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
+                m = new Message("Access denied: insufficient permissions.", "E2A1", null); // TO DO: fix error code
                 res.setStatus(HttpServletResponse.SC_FORBIDDEN);
                 m.toJSON(res.getOutputStream());
                 return;
@@ -67,7 +67,7 @@ public class AddAudioToMovieRR extends AbstractRR {
                 m.toJSON(res.getOutputStream());
             } else {
                 LOGGER.error("Fatal error while adding audio to movie.");
-                m = new Message("Unable to add audio to movie.", "E5A1", null);
+                m = new Message("Unable to add audio to movie.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
@@ -75,7 +75,7 @@ public class AddAudioToMovieRR extends AbstractRR {
         } catch (NumberFormatException e) {
             // error while parsing parameters
             LOGGER.error("Unable to add audio to movie: wrong format for the movie ID or language ID.", e);
-            m = new Message("Unable to add audio to movie: wrong format for the movie ID or language ID.", "E4A7", null);
+            m = new Message("Unable to add audio to movie: wrong format for the movie ID or language ID.", "E1A1", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
 
@@ -83,21 +83,21 @@ public class AddAudioToMovieRR extends AbstractRR {
             // the audio is already associated with the movie
             if ("23505".equals(e.getSQLState())) {
                 LOGGER.warn("The audio is already associated with the movie.", e);
-                m = new Message("The audio is already associated with the movie.", "E5A2", null);
+                m = new Message("The audio is already associated with the movie.", "E1A5", null);
                 res.setStatus(HttpServletResponse.SC_CONFLICT);
                 m.toJSON(res.getOutputStream());
 
             } else {
                 // generic database error
                 LOGGER.error("Unable to add audio to movie: unexpected database error.", e);
-                m = new Message("Unable to add audio to movie: unexpected database error.", "E5A1", null);
+                m = new Message("Unable to add audio to movie: unexpected database error.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
 
             }
         } catch (Exception e) {
             LOGGER.error("Unable to add audio to movie: unexpected error.", e);
-            m = new Message("Unable to add audio to movie: unexpected error.", "E5A1", null);
+            m = new Message("Unable to add audio to movie: unexpected error.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
 

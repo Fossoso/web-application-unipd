@@ -57,33 +57,33 @@ public class AddLikeRR extends AbstractRR {
                 m.toJSON(res.getOutputStream());
             } else {
                 LOGGER.error("Fatal error while adding 'I like' to the movie.");
-                m = new Message("Unable to add 'I like' to the movie.", "E5A1", null);
+                m = new Message("Unable to add 'I like' to the movie.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
         } catch (NumberFormatException e) {
             // error while parsing parameters
             LOGGER.error("Unable to add 'I like' to the movie: wrong format for the movie ID.", e);
-            m = new Message("Unable to add 'I like' to the movie: wrong format for the movie ID.", "E4A7", null);
+            m = new Message("Unable to add 'I like' to the movie: wrong format for the movie ID.", "E1A1", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
         } catch (SQLException e) {
             // the movie is already liked
             if ("23505".equals(e.getSQLState())) {
                 LOGGER.warn("The movie is already liked.", e);
-                m = new Message("The movie is already liked.", "E5A2", null);
+                m = new Message("The movie is already liked.", "E1A5", null);
                 res.setStatus(HttpServletResponse.SC_CONFLICT);
                 m.toJSON(res.getOutputStream());
             } else {
                 // generic database error
                 LOGGER.error("Unable to add 'I like' to the movie: unexpected database error.", e);
-                m = new Message("Unable to add 'I like' to the movie: unexpected database error.", "E5A1", null);
+                m = new Message("Unable to add 'I like' to the movie: unexpected database error.", "E0A1", null);
                 res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 m.toJSON(res.getOutputStream());
             }
         } catch (Exception e) {
             LOGGER.error("Unable to add 'I like' to the movie: unexpected error.", e);
-            m = new Message("Unable to add 'I like' to the movie: unexpected error.", "E5A1", null);
+            m = new Message("Unable to add 'I like' to the movie: unexpected error.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

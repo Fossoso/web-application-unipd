@@ -132,7 +132,7 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
 
                 if (genre == null) {
                     LOGGER.error("Genre object is null after DAO execution for update: %s.", name);
-                    m = new Message("An unexpected error occurred while updating the genre. Please try again or check the list.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the genre. Please try again or check the list.", "E0A1", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Genre %s (ID: %d) successfully updated.", genre.getName(), genre.getId());
@@ -141,10 +141,10 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
             } catch (SQLException e) {
                 // "23505" = Unique Violation
                 if ("23505".equals(e.getSQLState())) {
-                    m = new Message(String.format("Cannot update the genre: %s already exists.", name), "E300", null);
+                    m = new Message(String.format("Cannot update the genre: %s already exists.", name), "E1A5", null);
                     LOGGER.error(new StringFormattedMessage("Cannot update the genre: %s already exists ", name), e);
                 } else {
-                    m = new Message("Cannot update the genre due to a database error.", "E200", null);
+                    m = new Message("Cannot update the genre due to a database error.", "E0A1", null);
                     LOGGER.error("Cannot update the genre: unexpected error while accessing the database.", e);
                 }
                 forwardWithError(req, res, m);
@@ -181,11 +181,11 @@ public final class StaffEditGenreServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Genre genre) {
         if (genre.getName() == null || genre.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(genre.getName()).matches()) {
-            return new Message("Invalid genre name format. Only letters, spaces, and hyphens are allowed (max 50 characters).", "E400", null);
+            return new Message("Invalid genre name format. Only letters, spaces, and hyphens are allowed (max 50 characters).", "E1A1", null);
         }
 
         return null;

@@ -45,8 +45,8 @@ services:
       - "${APP_PORT}:8080"
     environment:
       # special environment variable (used by catalina.sh)
-#      CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://db:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
-      CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://57.131.35.60:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
+      CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://db:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
+      #CATALINA_OPTS: "-DDB_URL=jdbc:postgresql://57.131.35.60:5432/${PG_DB} -DDB_USER=${PG_USER} -DDB_PASS=${PG_PASSWORD}"
       JWT_SECRET: ${JWT_SECRET}
       MAIL_USER: ${MAIL_USER}
       MAIL_PASS: ${MAIL_PASS}

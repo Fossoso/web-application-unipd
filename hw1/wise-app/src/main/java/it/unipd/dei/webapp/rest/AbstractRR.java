@@ -114,7 +114,7 @@ public abstract class AbstractRR implements RestResource {
             doServe();
         } catch (Throwable t) {
             LOGGER.error("Unexpected error while processing the REST request.", t);
-            final Message m = new Message(String.format("Unable to serve the REST request: %s.", action), "E5A1", t.getMessage());
+            final Message m = new Message(String.format("Unable to serve the REST request: %s.", action), "E0A3", t.getMessage());
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         } finally {
@@ -142,7 +142,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (accept == null) {
             LOGGER.error("Cannot determine output media type: the Accept request header is missing.");
-            final Message m = new Message("Cannot determine output media type.", "E4A1", "The Accept request header is missing.");
+            final Message m = new Message("Cannot determine output media type.", "E0A7", "The Accept request header is missing.");
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(out);
             return false;
@@ -150,7 +150,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (!accept.contains(JSON_MEDIA_TYPE) && !accept.equals(ALL_MEDIA_TYPE)) {
             LOGGER.error("Unsupported output media type: {}. Only application/json is supported.", accept);
-            final Message m = new Message("Unsupported output media type.", "E4A2", String.format("The format %s is not supported. Use application/json", accept));
+            final Message m = new Message("Unsupported output media type.", "E0A8", String.format("The format %s is not supported. Use application/json", accept));
             res.setStatus(HttpServletResponse.SC_NOT_ACCEPTABLE);
             m.toJSON(out);
             return false;
@@ -171,7 +171,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (contentType == null) {
             LOGGER.error("Cannot determine input media type: the Content-Type request header is missing.");
-            final Message m = new Message("Cannot determine input media type.", "E4A3", "The Content-Type request header is missing.");
+            final Message m = new Message("Cannot determine input media type.", "E0A7", "The Content-Type request header is missing.");
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(out);
             return false;
@@ -179,7 +179,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (!contentType.contains(JSON_MEDIA_TYPE)) {
             LOGGER.error("Unsupported input media type: {}. Only application/json is supported.", contentType);
-            final Message m = new Message("Unsupported input media type.", "E4A4", String.format("The format %s is not supported. Use application/json", contentType));
+            final Message m = new Message("Unsupported input media type.", "E0A8", String.format("The format %s is not supported. Use application/json", contentType));
             res.setStatus(HttpServletResponse.SC_UNSUPPORTED_MEDIA_TYPE);
             m.toJSON(out);
             return false;
@@ -200,7 +200,7 @@ public abstract class AbstractRR implements RestResource {
 
         if (!SUPPORTED_METHODS.contains(method)) {
             LOGGER.error("Unsupported operation: {}. Only {} are supported.", method, SUPPORTED_METHODS.toString());
-            final Message m = new Message("Unsupported operation.", "E4A5", String.format("The operation %s is not supported. Choose between %s", method, SUPPORTED_METHODS.toString()));
+            final Message m = new Message("Unsupported operation.", "E0A9", String.format("The operation %s is not supported. Choose between %s", method, SUPPORTED_METHODS.toString()));
             res.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             m.toJSON(out);
             return false;

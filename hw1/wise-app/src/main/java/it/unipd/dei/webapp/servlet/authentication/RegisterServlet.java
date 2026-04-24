@@ -86,7 +86,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             // Check if passwords match
             if (password == null || !password.equals(confirmPassword)) {
                 LOGGER.info("Registration failed for email %s: passwords do not match.", email);
-                req.setAttribute("message", new Message("Passwords do not match. Please try again.", "E400", null));
+                req.setAttribute("message", new Message("Passwords do not match. Please try again.", "E2A5", null));
                 req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
                 return;
             }
@@ -113,11 +113,11 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             if (registeredUser == null) {
                 if (registerDAO.isDuplicateEmail()) {
                     LOGGER.info("Registration failed: email %s already registered.", email);
-                    req.setAttribute("message", new Message("Email already registered. Please login.", "E409", null));
+                    req.setAttribute("message", new Message("Email already registered. Please login.", "E2A6", null));
 
                 } else {
                     LOGGER.error("Registration failed for user %s: unknown database error.", email);
-                    req.setAttribute("message", new Message("Registration failed. Please try again.", "E500", null));
+                    req.setAttribute("message", new Message("Registration failed. Please try again.", "E0A1", null));
 
                 }
                 req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
@@ -139,7 +139,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             LOGGER.error("Unable to register user.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E0A1", e.getMessage()));
             req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
 
         } catch (Exception e) {

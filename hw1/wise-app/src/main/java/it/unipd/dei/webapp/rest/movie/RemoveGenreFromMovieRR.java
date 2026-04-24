@@ -43,7 +43,7 @@ public class RemoveGenreFromMovieRR extends AbstractRR {
             // Check if user does not have staff permissions (Role ID < 1)
             if (loggedUser.getUserRole().getId() < 1) {
                 LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
-                m = new Message("Access denied: insufficient permissions.", "E4A3", null); // TO DO: fix error code
+                m = new Message("Access denied: insufficient permissions.", "E2A1", null); // TO DO: fix error code
                 res.setStatus(HttpServletResponse.SC_FORBIDDEN);
                 m.toJSON(res.getOutputStream());
                 return;
@@ -67,25 +67,25 @@ public class RemoveGenreFromMovieRR extends AbstractRR {
             } else {
                 // it is not possible to remove a genre from a movie it is not associated with
                 LOGGER.warn("Genre not associated with the movie. Cannot remove.");
-                m = new Message(String.format("Genre not associated with the movie %d. Cannot remove.", movieId), "E5A3", null);
+                m = new Message(String.format("Genre not associated with the movie %d. Cannot remove.", movieId), "E1A4", null);
                 res.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 m.toJSON(res.getOutputStream());
             }
         } catch (NumberFormatException e) {
             // error while parsing parameters
             LOGGER.error("Unable to remove genre from movie: wrong format for the movie ID or genre ID.", e);
-            m = new Message("Unable to remove genre from movie: wrong format for the movie ID or genre ID.", "E4A7", null);
+            m = new Message("Unable to remove genre from movie: wrong format for the movie ID or genre ID.", "E1A2", null);
             res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             m.toJSON(res.getOutputStream());
         } catch (SQLException e) {
             // generic database error
             LOGGER.error("Unable to remove genre from movie: unexpected database error.", e);
-            m = new Message("Unable to remove genre from movie: unexpected database error.", "E5A1", null);
+            m = new Message("Unable to remove genre from movie: unexpected database error.", "E0A1", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         } catch (Exception e) {
             LOGGER.error("Unable to remove genre from movie: unexpected error.", e);
-            m = new Message("Unable to remove genre from movie: unexpected error.", "E5A1", null);
+            m = new Message("Unable to remove genre from movie: unexpected error.", "E0A2", null);
             res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             m.toJSON(res.getOutputStream());
         }

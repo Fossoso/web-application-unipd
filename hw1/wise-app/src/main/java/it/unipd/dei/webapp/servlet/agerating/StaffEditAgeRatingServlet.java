@@ -53,7 +53,6 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve age rating for editing: ID is missing or not valid.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+or+Invalid+ID");
-            return;
         } catch (SQLException e) {
             LOGGER.error("Cannot retrieve age rating for editing: database error.", e);
             res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Database+error");
@@ -126,7 +125,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
 
                 if (ar == null) {
                     LOGGER.error("AgeRating object is null after DAO execution for update: %s.", name);
-                    m = new Message("An unexpected error occurred while updating the age rating. Please try again or check the list.", "E200", null);
+                    m = new Message("An unexpected error occurred while updating the age rating. Please try again or check the list.", "E0A1", null);
                     forwardWithError(req, res, m);
                 } else {
                     LOGGER.info("Age rating %s (ID: %d) successfully updated.", ar.getName(), ar.getId());
@@ -134,15 +133,15 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
                 }
             } catch (NumberFormatException e) {
                 LOGGER.error("Cannot update the age rating: wrong number format(s).", e);
-                m = new Message("Cannot update the age rating: wrong number format(s).", "E400", null);
+                m = new Message("Cannot update the age rating: wrong number format(s).", "E1A1", null);
                 forwardWithError(req, res, m);
             } catch (SQLException e) {
                 // "23505" = Unique Violation
                 if ("23505".equals(e.getSQLState())) {
-                    m = new Message(String.format("Cannot update the age rating: %s already exists.", name), "E300", null);
+                    m = new Message(String.format("Cannot update the age rating: %s already exists.", name), "E1A5", null);
                     LOGGER.error(new StringFormattedMessage("Cannot update the age rating: %s already exists.", name), e);
                 } else {
-                    m = new Message("Cannot update the age rating due to a database error.", "E200", null);
+                    m = new Message("Cannot update the age rating due to a database error.", "E0A1", null);
                     LOGGER.error("Cannot update the age rating: unexpected database error.", e);
                 }
 
@@ -180,15 +179,15 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(AgeRating ar) {
         if (ar.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (ar.getDescription().isEmpty()) {
-            return new Message("Description missing.", "E400", null);
+            return new Message("Description missing.", "E1A1", null);
         }
 
         if (ar.getAge() < 0 || ar.getAge() > 18) {
-            return new Message("Age must be between 0 and 18.", "E400", null);
+            return new Message("Age must be between 0 and 18.", "E1A1", null);
         }
 
         return null;

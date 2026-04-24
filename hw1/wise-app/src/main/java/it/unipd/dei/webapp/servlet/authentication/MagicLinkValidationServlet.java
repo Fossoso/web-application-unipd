@@ -44,7 +44,7 @@ public class MagicLinkValidationServlet extends AbstractDatabaseServlet {
             String pathInfo = req.getPathInfo();
             if (pathInfo == null || pathInfo.length() <= 1) {
                 LOGGER.warn("Missing token in magic link validation request.");
-                req.setAttribute("message", new Message("Token mancante.", "E400", "Missing token."));
+                req.setAttribute("message", new Message("Missing token.", "E3A1", null));
                 req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
                 return;
             }
@@ -55,11 +55,11 @@ public class MagicLinkValidationServlet extends AbstractDatabaseServlet {
 
             if (magicLink == null) {
                 LOGGER.warn("Invalid magic link token: %s", token);
-                req.setAttribute("message", new Message("Il token fornito non è valido.", "E404", "Magic link not found."));
+                req.setAttribute("message", new Message("Token not valid.", "E3A2", null));
                 req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
             } else if (magicLink.getExp().before(new java.sql.Timestamp(System.currentTimeMillis()))) {
                 LOGGER.warn("Expired magic link token: %s for user ID: %d", token, magicLink.getUser_id());
-                req.setAttribute("message", new Message("Il link di accesso è scaduto. Richiedine uno nuovo.", "E401", "Magic link expired."));
+                req.setAttribute("message", new Message("The login link has expired. Request a new one.", "E3A3", null));
                 req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
             } else {
                 LOGGER.info("Magic link valid for user ID: %d. Logging in.", magicLink.getUser_id());
@@ -70,11 +70,11 @@ public class MagicLinkValidationServlet extends AbstractDatabaseServlet {
             }
         } catch (SQLException e) {
             LOGGER.error("Database error during magic link validation.", e);
-            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while accessing the database.", "E0A1", e.getMessage()));
             req.getRequestDispatcher("/jsp/login.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error during magic link validation.", e);
-            req.setAttribute("message", new Message("An unexpected error occurred.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An unexpected error occurred.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/jsp/login.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();

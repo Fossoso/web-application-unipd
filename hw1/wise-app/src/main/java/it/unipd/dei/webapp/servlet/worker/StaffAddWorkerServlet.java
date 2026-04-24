@@ -94,7 +94,7 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
 
             if (worker == null) {
                 LOGGER.error("Worker object is null after DAO execution for create: %s %s.", name, surname);
-                m = new Message("The worker may have been created, but the system was unable to confirm it. Please check the list.", "E200", null);
+                m = new Message("The worker may have been created, but the system was unable to confirm it. Please check the list.", "E0A1", null);
                 forwardWithError(req, res, m);
             } else {
                 LOGGER.info("Worker %s %s (ID: %d) successfully created in the database.",
@@ -106,10 +106,10 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
 
         } catch (SQLException e) {
             if ("23505".equals(e.getSQLState())) {
-                m = new Message(String.format("Cannot create the worker: %s %s already exists.", name, surname), "E300", null);
+                m = new Message(String.format("Cannot create the worker: %s %s already exists.", name, surname), "E1A5", null);
                 LOGGER.error(new StringFormattedMessage("Cannot create the worker: %s %s already exists.", name, surname), e);
             } else {
-                m = new Message("Cannot create the worker: unexpected database error.", "E200", null);
+                m = new Message("Cannot create the worker: unexpected database error.", "E0A1", null);
                 LOGGER.error("Cannot create the worker: unexpected error while accessing the database.", e);
             }
 
@@ -147,19 +147,19 @@ public final class StaffAddWorkerServlet extends AbstractDatabaseServlet {
      */
     private Message validateInput(Worker worker) {
         if (worker.getName().isEmpty()) {
-            return new Message("Name missing.", "E400", null);
+            return new Message("Name missing.", "E1A1", null);
         }
 
         if (worker.getSurname().isEmpty()) {
-            return new Message("Surname missing.", "E400", null);
+            return new Message("Surname missing.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(worker.getName()).matches()) {
-            return new Message("Invalid name format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E400", null);
+            return new Message("Invalid name format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E1A1", null);
         }
 
         if (!NAME_PATTERN.matcher(worker.getSurname()).matches()) {
-            return new Message("Invalid surname format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E400", null);
+            return new Message("Invalid surname format. Only letters, spaces, hyphens, and apostrophes are allowed.", "E1A1", null);
         }
 
         return null;

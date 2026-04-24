@@ -51,7 +51,7 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
 
             if (idString == null || password == null || confirmPassword == null || password.trim().isEmpty() || confirmPassword.trim().isEmpty()) {
                 LOGGER.warn("Missing required fields for password change: id=%s", idString);
-                req.setAttribute("message", new Message("Password and confirmation are required.", "E400", "Missing fields."));
+                req.setAttribute("message", new Message("Password and confirmation are required.", "E1A0", "Missing fields."));
 
                 String redirectUrl = "/auth/profile";
                 if (idString != null && !idString.equals(String.valueOf(currentUser.getId()))) {
@@ -63,7 +63,7 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
 
             if (!password.equals(confirmPassword)) {
                 LOGGER.warn("Passwords do not match for user ID %s", idString);
-                req.setAttribute("message", new Message("Passwords do not match.", "E400", "Passwords must be identical."));
+                req.setAttribute("message", new Message("Passwords do not match.", "E2A5", "Passwords must be identical."));
 
                 String redirectUrl = "/auth/profile";
                 if (idString != null && !idString.equals(String.valueOf(currentUser.getId()))) {
@@ -89,7 +89,7 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
                 if (updatedUser != null) {
                     LOGGER.info("Password for user with ID %d successfully changed.", id);
 
-                    // Se l'utente ha aggiornato se stesso, emettiamo un nuovo JWT
+                    // If user updated his password, create a new JWT
                     if (currentUser.getId() == id) {
                         try {
                             JWTUtils.setJWTCookie(updatedUser, req, res);
@@ -109,7 +109,7 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
                     req.getRequestDispatcher(redirectUrl).forward(req, res);
                 } else {
                     LOGGER.warn("Failed to change password for user ID %d.", id);
-                    req.setAttribute("message", new Message("Password change failed.", "E500", "User not found or database error."));
+                    req.setAttribute("message", new Message("Password change failed.", "E0A2", "User not found or database error."));
 
                     String redirectUrl = "/auth/profile";
                     if (currentUser.getId() != id) {
@@ -124,7 +124,7 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
             res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID.");
         } catch (Exception e) {
             LOGGER.error("Unable to change user password: unexpected error occurred.", e);
-            req.setAttribute("message", new Message("An error occurred while changing the password.", "E500", e.getMessage()));
+            req.setAttribute("message", new Message("An error occurred while changing the password.", "E0A2", e.getMessage()));
             req.getRequestDispatcher("/auth/profile").forward(req, res);
         } finally {
             LogContext.removeIPAddress();

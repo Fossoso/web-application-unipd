@@ -66,7 +66,7 @@ public final class ImageHelper {
         );
 
         if (!isValidMime) {
-            return new Message( String.format("Unsupported MIME media type %s for poster.", photoMediaType), "E400", null);
+            return new Message( String.format("Unsupported MIME media type %s for poster.", photoMediaType), "E1A1", null);
         }
 
         // Obtain an InputStream to read Part bytes
@@ -76,14 +76,14 @@ public final class ImageHelper {
 
             // Check if the file is actually an image
             if (image == null) {
-                return new Message("The uploaded file is not a valid image.", "E400", null);
+                return new Message("The uploaded file is not a valid image.", "E1A1", null);
             }
 
             // Check minimum dimensions
             if (image.getWidth() < MIN_WIDTH) {
                 return new Message(
                     String.format("Poster too small. Minimum size is %dpx.", MIN_WIDTH),
-                    "E400", null);
+                    "E1A1", null);
             }
 
             double ratio = (double) image.getWidth() / image.getHeight();
@@ -91,10 +91,10 @@ public final class ImageHelper {
             if (Math.abs(ratio - POSTER_RATIO) > TOLERANCE) {
                 return new Message(
                     String.format("Invalid aspect ratio. Provide a vertical poster."),
-                    "E400", null);
+                    "E1A1", null);
             }
         } catch (IOException e) {
-            return new Message("Error reading the image file.", "E500", e.getMessage());
+            return new Message("Error reading the image file.", "E0A2", e.getMessage());
         }
 
         // Image is perfectly valid
