@@ -51,13 +51,13 @@ public class StaffAgeRatingsServlet extends AbstractDatabaseServlet {
             List<AgeRating> ratings = new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam();
 
             req.setAttribute("ratings", ratings);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch age ratings from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving age ratings.", 
             "E500", null));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/age-ratings/age-ratings.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving age ratings.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

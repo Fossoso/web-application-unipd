@@ -62,7 +62,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("worker", worker);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/edit-worker.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/workers/edit-worker.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve the worker for editing: ID is not valid.", e);
@@ -176,7 +176,7 @@ public final class StaffEditWorkerServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/edit-worker.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/workers/edit-worker.jsp").forward(req, res);
     }
 
     /**

@@ -49,7 +49,7 @@ public final class StaffToggleMovieServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("movie", movie);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/toggle-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/toggle-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading movie for activation/deactivation. Invalid ID.");

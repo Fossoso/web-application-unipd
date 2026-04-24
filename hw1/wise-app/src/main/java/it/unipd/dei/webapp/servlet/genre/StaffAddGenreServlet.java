@@ -44,7 +44,7 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing genre add form.");
 
         try {
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/add-genre.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/genres/add-genre.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -121,7 +121,7 @@ public final class StaffAddGenreServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/add-genre.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/genres/add-genre.jsp").forward(req, res);
     }
 
     /**

@@ -75,7 +75,7 @@ public final class CategoryServlet extends AbstractDatabaseServlet {
             req.setAttribute("movies", movies);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/category.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/category.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

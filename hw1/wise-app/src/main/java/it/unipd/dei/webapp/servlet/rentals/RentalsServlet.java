@@ -48,12 +48,12 @@ public class RentalsServlet extends AbstractDatabaseServlet {
 
             LOGGER.info("Successfully fetched %d rentals for staff/admin user %d.", rentals.size(), loggedUser.getId());
 
-            req.getRequestDispatcher("/WEB-INF/views/rentals.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/rentals.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch rentals.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/rentals.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/rentals.jsp").forward(req, res);
 
         } finally {
             LogContext.removeIPAddress();

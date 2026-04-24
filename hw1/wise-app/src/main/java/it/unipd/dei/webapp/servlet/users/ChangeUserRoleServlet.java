@@ -51,7 +51,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
 
             // attach the target user ID to the request and forward to the form view
             req.setAttribute("targetUserId", targetUserId);
-            req.getRequestDispatcher("/WEB-INF/views/change-user-role.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/change-user-role.jsp").forward(req, res);
 
         } catch (Exception e) {
             LOGGER.error("Error displaying change role page.", e);
@@ -109,7 +109,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
             req.setAttribute("message", new Message("An error occurred while updating the role.", "E500", e.getMessage()));
 
             try {
-                req.getRequestDispatcher("/WEB-INF/views/change-user-role.jsp").forward(req, res);
+                req.getRequestDispatcher("/auth/change-user-role.jsp").forward(req, res);
 
             } catch (ServletException | IOException ex) {
                 LOGGER.error("Failed to forward to JSP.", ex);

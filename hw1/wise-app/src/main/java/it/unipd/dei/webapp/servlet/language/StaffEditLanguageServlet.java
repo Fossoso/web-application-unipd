@@ -62,7 +62,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("language", language);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/edit-language.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/languages/edit-language.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve the language for editing: ID is not valid.", e);
@@ -169,7 +169,7 @@ public final class StaffEditLanguageServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/edit-language.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/languages/edit-language.jsp").forward(req, res);
     }
 
     /**

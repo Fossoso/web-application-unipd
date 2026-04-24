@@ -45,7 +45,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing language add form.");
 
         try {
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/add-language.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/languages/add-language.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -121,7 +121,7 @@ public final class StaffAddLanguageServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/add-language.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/languages/add-language.jsp").forward(req, res);
     }
 
     /**

@@ -56,7 +56,7 @@ public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("worker", worker);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/delete-worker.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/workers/delete-worker.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading worker for deletion. Wrong format for the ID.", e);
