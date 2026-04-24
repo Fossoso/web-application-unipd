@@ -26,7 +26,7 @@ Create an `.env` file in the root folder and, starting from the `env.example` te
 - **APP_ARTIFACT_ID / APP_VERSION:** used by `docker-compose.dev.yml` to get your locally generated `.war` file (see `pom.xml`)
 - **JWT_SECRET:** Secret key for JWT generation (at least 32 characters recommended)
 - **MAIL_USER:** SMTP username (email address)
-- **MAIL_PASS:** This should not be your account email address. If you use Gmail, you can generate an "App Password" from your Google Account security settings (under 2-Step Verification)
+- **MAIL_PASS:** This should not be your email account password. If you use Gmail, you can generate an "App Password" from your Google Account security settings (under 2-Step Verification)
 - **MAIL_HOST:** SMTP server hostname (e.g., `smtp.gmail.com`)
 - **MAIL_PORT:** SMTP server port (e.g., `587`)
 

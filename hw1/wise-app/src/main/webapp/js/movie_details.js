@@ -19,10 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
         rentDaysInput.addEventListener('input', updateTotalPrice);
         console.log("Event listener added to Rent Days Input.");
     }
-    /* 
-        TO-DO: WHAT IS THIS CALL FOR??
-        updateTotalPrice(); 
-    */
 });
 
 let toastTimer;
