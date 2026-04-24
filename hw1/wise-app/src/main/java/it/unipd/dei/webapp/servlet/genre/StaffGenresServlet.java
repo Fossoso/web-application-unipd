@@ -52,12 +52,12 @@ public class StaffGenresServlet extends AbstractDatabaseServlet {
 
             // Success: set attributes and forward to the view
             req.setAttribute("genres", genres);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/genres.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/genres/genres.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch genres from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving genres.", "E500", null));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/genres/genres.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/genres/genres.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving genres.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

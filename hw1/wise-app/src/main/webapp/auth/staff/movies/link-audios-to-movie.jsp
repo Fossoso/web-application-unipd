@@ -1,0 +1,59 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <c:import url="/jsp/include/head.jsp"/>
+    <title>Link Audios to Movie</title>
+</head>
+<body>
+
+<main>
+    <c:import url="/jsp/include/header.jsp"/>
+    <h2>Link Audios to <c:out value="${movie.title}"/> (<c:out value="${movie.releaseYear}"/>)</h2>
+
+    <c:if test="${not empty message}">
+        <div role="alert" style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
+            <strong><c:out value="${message.message}"/></strong>
+        </div>
+    </c:if>
+
+    <c:choose>
+        <c:when test="${empty audios}">
+            <p>No audio languages found.</p>
+        </c:when>
+        <c:otherwise>
+            <table border="1" id="entity-table" data-movie-id="${movie.id}" data-entity-type="audio">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <c:forEach var="audio" items="${audios}">
+                    <c:set var="resource" value="${audio.resource}"/>
+                    <tr class="entity-row" data-entity-id="${resource.id}">
+                        <td><c:out value="${resource.id}"/></td>
+                        <td><strong><c:out value="${resource.name}"/></strong></td>
+                        <td>
+                            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;">
+                                <button type="button" class="action-button" style="color: ${audio.selected ? '#665f5f' : '#000'}; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;">
+                                    <i class="action-icon ${audio.selected ? 'fa-solid fa-circle-minus' : 'fa-solid fa-circle-plus'}" data-type="action-icon" data-value="${audio.selected}"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </c:otherwise>
+    </c:choose>
+</main>
+<c:import url="/jsp/include/toast.jsp"/>
+<c:import url="/jsp/include/foot.jsp"/>
+<script type="text/javascript" src='<c:url value="/js/link_entity_to_movie.js"/>'></script>
+</body>
+</html>

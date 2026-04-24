@@ -110,7 +110,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
                     req.setAttribute("refundableAmounts", refundableAmounts);
                     req.setAttribute("AppUser", profile);
                     req.setAttribute("rentals", rentals);
-                    req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
+                    req.getRequestDispatcher("/auth/profile.jsp").forward(req, res);
 
                     return;
 
@@ -137,7 +137,7 @@ public class ViewProfileServlet extends AbstractDatabaseServlet {
             // attach personal data to the request and forward to the JSP
             req.setAttribute("AppUser", currentUser);
             req.setAttribute("rentals", rentals);
-            req.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/profile.jsp").forward(req, res);
 
         } catch (Exception e) {
             LOGGER.error("Unable to load user profile: unexpected error occurred.", e);

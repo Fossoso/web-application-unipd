@@ -50,12 +50,12 @@ public class StaffMoviesServlet extends AbstractDatabaseServlet {
             List<Movie> movies = new GetAllMoviesDAO(getConnection()).access().getOutputParam();
 
             req.setAttribute("movies", movies);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movies.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/movies.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch movies from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving movies.", "E500", null));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movies.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/movies.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving movies.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

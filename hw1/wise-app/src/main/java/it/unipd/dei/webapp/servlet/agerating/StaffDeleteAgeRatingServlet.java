@@ -52,7 +52,7 @@ public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("ageRating", ageRating);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/delete-age-rating.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/age-ratings/delete-age-rating.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading age rating for deletion. Wrong format for the ID.", e);

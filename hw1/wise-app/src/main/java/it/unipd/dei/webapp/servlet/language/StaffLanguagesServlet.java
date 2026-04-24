@@ -51,12 +51,12 @@ public class StaffLanguagesServlet extends AbstractDatabaseServlet {
             List<Language> languages = new GetAllLanguagesDAO(getConnection()).access().getOutputParam();
 
             req.setAttribute("languages", languages);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/languages.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/languages/languages.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch languages from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving languages.", "E500", null));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/languages.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/languages/languages.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving languages.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

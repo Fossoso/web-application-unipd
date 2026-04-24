@@ -52,12 +52,12 @@ public class StaffCategoriesServlet extends AbstractDatabaseServlet {
 
             // Success: set attributes and forward to the view
             req.setAttribute("categories", categories);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/categories.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/categories/categories.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch categories from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving categories.", "E500", null));
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/categories.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/categories/categories.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving categories.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

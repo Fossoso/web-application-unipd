@@ -48,7 +48,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("ageRating", ageRating);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve age rating for editing: ID is missing or not valid.", e);
@@ -169,7 +169,7 @@ public final class StaffEditAgeRatingServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/age-ratings/edit-age-rating.jsp").forward(req, res);
     }
 
     /**

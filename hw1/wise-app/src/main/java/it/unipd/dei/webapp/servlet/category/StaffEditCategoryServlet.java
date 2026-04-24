@@ -55,7 +55,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("category", category);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/edit-category.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/categories/edit-category.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve category for editing: ID is not valid.", e);
@@ -169,7 +169,7 @@ public final class StaffEditCategoryServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/edit-category.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/categories/edit-category.jsp").forward(req, res);
     }
 
     /**

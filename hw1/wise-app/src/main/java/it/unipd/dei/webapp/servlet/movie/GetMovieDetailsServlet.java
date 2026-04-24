@@ -86,7 +86,7 @@ public final class GetMovieDetailsServlet extends AbstractDatabaseServlet {
             req.setAttribute("isInWishlist", isInWishlist);
             req.setAttribute("message", m);
 
-            req.getRequestDispatcher("/WEB-INF/views/auth/browse/movie-details.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/browse/movie-details.jsp").forward(req, res);
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

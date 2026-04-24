@@ -34,7 +34,7 @@ public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
         LOGGER.info("Showing category add form.");
 
         try {
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/add-category.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/categories/add-category.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -114,7 +114,7 @@ public final class  StaffAddCategoryServlet extends AbstractDatabaseServlet {
      */
     private void forwardWithError(HttpServletRequest req, HttpServletResponse res, Message m) throws ServletException, IOException {
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/categories/add-category.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/categories/add-category.jsp").forward(req, res);
     }
 
     /**

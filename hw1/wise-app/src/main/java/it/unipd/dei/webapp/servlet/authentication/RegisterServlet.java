@@ -54,7 +54,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            request.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(request, response);
+            request.getRequestDispatcher("/jsp/register.jsp").forward(request, response);
         }  finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -87,7 +87,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             if (password == null || !password.equals(confirmPassword)) {
                 LOGGER.info("Registration failed for email %s: passwords do not match.", email);
                 req.setAttribute("message", new Message("Passwords do not match. Please try again.", "E400", null));
-                req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
+                req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
                 return;
             }
 
@@ -120,7 +120,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                     req.setAttribute("message", new Message("Registration failed. Please try again.", "E500", null));
 
                 }
-                req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
+                req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
 
             } else {
                 LOGGER.info("User %s successfully registered. Redirecting to home.", email);
@@ -140,7 +140,7 @@ public class RegisterServlet extends AbstractDatabaseServlet {
         } catch (SQLException e) {
             LOGGER.error("Unable to register user.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
 
         } catch (Exception e) {
             throw new RuntimeException(e);

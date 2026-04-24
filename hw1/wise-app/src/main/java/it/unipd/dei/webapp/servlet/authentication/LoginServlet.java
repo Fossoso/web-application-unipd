@@ -51,7 +51,7 @@ public class LoginServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
+            request.getRequestDispatcher("/jsp/login.jsp").forward(request, response);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -82,12 +82,12 @@ public class LoginServlet extends AbstractDatabaseServlet {
 
             if (loggedUser == null || !BCrypt.checkpw(password, loggedUser.getPassword())) {
                 // User not found or wrong password
-                req.getRequestDispatcher("/WEB-INF/views/login.jsp?error=true").forward(req, res);
+                req.getRequestDispatcher("/jsp/login.jsp?error=true").forward(req, res);
             } else if (!loggedUser.isActive()) {
                 // User is found but suspended
                 LOGGER.warn("Login denied: User %s is suspended.", email);
                 req.setAttribute("message", new Message("Your account has been suspended. Please contact support.", "E403", "Account is inactive"));
-                req.getRequestDispatcher("/WEB-INF/views/login.jsp?suspended=true").forward(req, res);
+                req.getRequestDispatcher("/jsp/login.jsp?suspended=true").forward(req, res);
             } else {
                 // User is active and credentials are correct
                 try {
@@ -96,13 +96,13 @@ public class LoginServlet extends AbstractDatabaseServlet {
                 } catch (Exception e) {
                     LOGGER.error("Unable to generate JWT.", e);
                     req.setAttribute("message", new Message("An error occurred while generating the authentication token.", "E500", e.getMessage()));
-                    req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
+                    req.getRequestDispatcher("/jsp/login.jsp").forward(req, res);
                 }
             }
         } catch (SQLException e) {
             LOGGER.error("Unable to login user.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/login.jsp").forward(req, res);
 
         } finally {
             LogContext.removeIPAddress();

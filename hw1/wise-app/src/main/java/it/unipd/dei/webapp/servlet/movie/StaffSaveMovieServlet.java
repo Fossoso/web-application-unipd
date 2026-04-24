@@ -81,7 +81,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             req.setAttribute("ageRatings", new GetAllAgeRatingsDAO(getConnection()).access().getOutputParam());
 
             // Forward to the unified form
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movie-form.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/movie-form.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve the movie for editing. Invalid ID.", e);
@@ -249,7 +249,7 @@ public final class StaffSaveMovieServlet extends AbstractDatabaseServlet {
             res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
         }
         req.setAttribute("message", m);
-        req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/movie-form.jsp").forward(req, res);
+        req.getRequestDispatcher("/auth/staff/movies/movie-form.jsp").forward(req, res);
     }
 
     /**

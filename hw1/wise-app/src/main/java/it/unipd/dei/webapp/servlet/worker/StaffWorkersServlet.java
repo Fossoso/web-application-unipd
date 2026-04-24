@@ -54,13 +54,13 @@ public class StaffWorkersServlet extends AbstractDatabaseServlet {
 
             // Forward to the JSP view
             req.setAttribute("workers", workers);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/workers.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/workers/workers.jsp").forward(req, res);
 
         } catch (SQLException e) {
             LOGGER.error("Unable to fetch workers from the database.", e);
             req.setAttribute("message", new Message("Unexpected database error occurred while retrieving workers.", "E500", null));
             // Forwarding to the same JSP so the user still sees the UI skeleton instead of a blank 500 page
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/workers/workers.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/workers/workers.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("Unexpected error occurred while retrieving workers.", e);
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred.");

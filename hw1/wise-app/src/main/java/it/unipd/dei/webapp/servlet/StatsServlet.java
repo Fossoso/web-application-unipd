@@ -73,6 +73,6 @@ public class StatsServlet extends AbstractDatabaseServlet {
         req.setAttribute("mostRentedFilms", mostRentedFilms);
         req.setAttribute("message", m);
 
-        req.getRequestDispatcher("/WEB-INF/views/stats.jsp").forward(req, resp);
+        req.getRequestDispatcher("/auth/stats.jsp").forward(req, resp);
     }
 }

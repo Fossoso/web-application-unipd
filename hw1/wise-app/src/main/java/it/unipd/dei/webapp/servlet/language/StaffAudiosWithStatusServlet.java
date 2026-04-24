@@ -61,7 +61,7 @@ public class StaffAudiosWithStatusServlet extends AbstractDatabaseServlet {
             // Set attributes and forward to the corresponding JSP view
             req.setAttribute("movie", movie);
             req.setAttribute("audios", audios);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/movies/link-audios-to-movie.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/movies/link-audios-to-movie.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Cannot retrieve audio languages with status. Missing or invalid movie ID.");

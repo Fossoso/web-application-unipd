@@ -53,7 +53,7 @@ public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("language", language);
-            req.getRequestDispatcher("/WEB-INF/views/auth/staff/languages/delete-language.jsp").forward(req, res);
+            req.getRequestDispatcher("/auth/staff/languages/delete-language.jsp").forward(req, res);
 
         } catch (NumberFormatException e) {
             LOGGER.error("Error while loading language for deletion. Wrong format for the ID.", e);

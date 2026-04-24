@@ -51,7 +51,7 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
                 return;
             }
 
-            request.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(request, response);
+            request.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(request, response);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
@@ -89,15 +89,15 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
             }
 
             req.setAttribute("message", new Message("If there is an account linked to the email address you entered, you will receive a link to log in without a password.", "E200", ""));
-            req.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } catch (SQLException e) {
             LOGGER.error("Unable to request magic link.", e);
             req.setAttribute("message", new Message("An error occurred while accessing the database.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } catch (Exception e) {
             LOGGER.error("An unexpected error occurred while requesting magic link.", e);
             req.setAttribute("message", new Message("An unexpected error occurred.", "E500", e.getMessage()));
-            req.getRequestDispatcher("/WEB-INF/views/passwordless-login.jsp").forward(req, res);
+            req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();
