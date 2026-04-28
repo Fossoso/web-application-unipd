@@ -30,7 +30,7 @@
           - "webAppMount" is the virtual path through which uploads will be accessible from the browser.
         -->
         <PostResources className="org.apache.catalina.webresources.DirResourceSet"
-                       base="/usr/local/tomcat/uploads"
+                       base="${UPLOAD_PATH}"
                        webAppMount="/uploads"
         />
     </Resources>

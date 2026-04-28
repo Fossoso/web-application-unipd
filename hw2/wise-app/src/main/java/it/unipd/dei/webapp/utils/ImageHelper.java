@@ -37,7 +37,7 @@ public final class ImageHelper {
     /**
      * The folder to upload posters to.
      */
-    public static final String UPLOAD_DIR = "/usr/local/tomcat/uploads";
+    public static final String UPLOAD_DIR = System.getProperty("UPLOAD_PATH");
 
     private ImageHelper() {
         // Prevent instantiation of utility class

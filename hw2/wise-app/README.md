@@ -20,11 +20,14 @@ Create an `.env` file in the root folder and, starting from the `env.example` te
 - **PG_PORT:** Host port mapping to the database container port
 - **PG_USER:** PostgreSQL user 
 - **PG_PASSWORD:** PostgreSQL password
+- **APP_DB_USER:** The app user connecting to the database
+- **APP_DB_PASS:** The app user's password for connecting to the database
 - **TZ:** System time zone
 - **PGTZ:** Time zone for PostgreSQL
 - **APP_PORT:** Host port mapping to the Tomcat container port
-- **APP_ARTIFACT_ID / APP_VERSION:** used by `docker-compose.dev.yml` to get your locally generated `.war` file (see `pom.xml`)
+- **APP_ARTIFACT_ID / APP_VERSION:** Used by `docker-compose.dev.yml` to get your locally generated `.war` file (see `pom.xml`)
 - **JWT_SECRET:** Secret key for JWT generation (at least 32 characters recommended)
+- **UPLOAD_PATH:** Absolute path inside the container for storing uploaded images (recommended: `/usr/local/tomcat/uploads`)
 - **MAIL_USER:** SMTP username (email address)
 - **MAIL_PASS:** This should not be your email account password. If you use Gmail, you can generate an "App Password" from your Google Account security settings (under 2-Step Verification)
 - **MAIL_HOST:** SMTP server hostname (e.g., `smtp.gmail.com`)
