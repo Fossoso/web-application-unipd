@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 
 import it.unipd.dei.webapp.resource.authentication.AppUser;
+import it.unipd.dei.webapp.database.movie.SearchMoviesByTitleDAO;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 //import it.unipd.dei.webapp.rest.*;
@@ -61,6 +62,7 @@ public class RestDispatcherServlet extends AbstractDatabaseServlet {
         ROUTES.add(new Route("POST", "/movie/([0-9]+)/like/?", AddLikeRR.class));
         ROUTES.add(new Route("DELETE", "/movie/([0-9]+)/like/?", RemoveLikeRR.class));
         ROUTES.add(new Route("GET", "/search/?", SearchMoviesByTextRR.class));
+        ROUTES.add(new Route("GET", "/movies/?", StaffSearchMoviesByTextRR.class));
         ROUTES.add(new Route("GET", "/workers/?", SearchWorkersByTextRR.class));
         ROUTES.add(new Route("GET", "/profiles/?", SearchUsersByTextRR.class));
         ROUTES.add(new Route("GET", "/rentals/?", SearchRentalsByTextRR.class));

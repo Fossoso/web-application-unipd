@@ -48,6 +48,11 @@ public final class Actions {
     public static final String SEARCH_MOVIES_BY_TEXT = "SEARCH_MOVIES_BY_TEXT";
 
     /**
+     * Searching for movies by title
+     */
+    public static final String SEARCH_MOVIES_BY_TITLE = "SEARCH_MOVIES_BY_TITLE";
+
+    /**
      * Searching for workers by a text query
      */
     public static final String SEARCH_WORKERS_BY_TEXT = "SEARCH_WORKERS_BY_TEXT";

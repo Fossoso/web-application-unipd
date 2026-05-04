@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.sql.Connection;
 
 /**
- * A REST resource for searching movies by title via AJAX.
+ * A REST resource for searching movies by text via AJAX.
  * 
  * @author Wise Team
  * @version 1.0
