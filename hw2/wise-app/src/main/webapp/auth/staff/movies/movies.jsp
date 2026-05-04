@@ -12,7 +12,13 @@
 <main>
     <c:import url="/jsp/include/header.jsp"/>
 
-    <h2>Manage Movies</h2>
+    <div>
+        <h1>Manage Movies</h1>
+        <input type="text" id="search-input" placeholder="Search Movie by title, actor or genre..." autocomplete="off"
+            autofocus>
+    </div>
+
+    <hr>
 
     <c:if test="${not empty message}">
         <c:choose>
@@ -36,68 +42,27 @@
         <a href="<c:url value='/auth/staff/movies/save-movie'/>">Add New Movie</a>
     </div>
 
-    <c:choose>
-        <c:when test="${empty movies}">
-            <p>No movies found.</p>
-        </c:when>
-        <c:otherwise>
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Title</th>
-                    <th>Year</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th>Relations</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="movie" items="${movies}">
-                    <tr>
-                        <td><c:out value="${movie.id}"/></td>
-                        <td><strong><c:out value="${movie.title}"/></strong></td>
-                        <td><c:out value="${movie.releaseYear}"/></td>
-                        <td>&euro;<c:out value="${movie.basePriceEur}"/></td>
-                        <td>
-                            <c:choose>
-                                <c:when test="${movie.active}">
-                                    <span style="color: green;">Active</span>
-                                </c:when>
-                                <c:otherwise>
-                                    <span style="color: red;">Inactive</span>
-                                </c:otherwise>
-                            </c:choose>
-                        </td>
-                        <td>
-                            <div style="display: flex; flex-direction: column; gap: 5px;">
-                                <a href="<c:url value='/auth/staff/movies/link-credits-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Credits</a>
-                                <a href="<c:url value='/auth/staff/movies/link-genres-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Genres</a>
-                                <a href="<c:url value='/auth/staff/movies/link-audios-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Audios</a>
-                                <a href="<c:url value='/auth/staff/movies/link-subtitles-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Subtitles</a>
-                                <a href="<c:url value='/auth/staff/movies/link-categories-to-movie'><c:param name='id' value='${movie.id}'/></c:url>">Categories</a>
-                            </div>
-                        </td>
-                        <td>
-                            <div style="display: flex; gap: 15px;">
-                                <a href="<c:url value='/auth/staff/movies/save-movie'><c:param name='id' value='${movie.id}'/></c:url>">Edit</a>
-
-                                <a href="<c:url value='/auth/staff/movies/toggle-movie'><c:param name='id' value='${movie.id}'/></c:url>">
-                                    <c:choose>
-                                        <c:when test="${movie.active}">Disable</c:when>
-                                        <c:otherwise>Enable</c:otherwise>
-                                    </c:choose>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                </c:forEach>
-                </tbody>
-            </table>
-        </c:otherwise>
-    </c:choose>
+    <div id="result-container">
+        <table id="movie-table" border="1">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Relations</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="pagination-area" style="margin: 10px;">
+            <ol style="display: flex; justify-content: center;"></ol>
+        </div>
+    </div> 
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+<script src="${pageContext.request.contextPath}/js/search_movies.js"></script>
 </body>
 </html>

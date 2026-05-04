@@ -43,7 +43,7 @@ public final class SearchMoviesByTextRR extends AbstractRR {
             LOGGER.info("Searching for movies using a text query: " + query);
 
             // 2. Execute the DAO
-            PaginatedMovieList paginatedMovieList = new SearchMoviesByTextDAO(con, query, limit, offset).access().getOutputParam();
+            PaginatedMovieList paginatedMovieList = new SearchMoviesByTextDAO(con, query, limit, offset, true).access().getOutputParam();
 
             // 3. Send the response
             if (paginatedMovieList != null) {

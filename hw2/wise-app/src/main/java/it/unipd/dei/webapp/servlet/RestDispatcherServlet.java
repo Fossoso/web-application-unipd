@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.regex.Matcher;
 
 import it.unipd.dei.webapp.resource.authentication.AppUser;
-import it.unipd.dei.webapp.database.movie.SearchMoviesByTitleDAO;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
 //import it.unipd.dei.webapp.rest.*;

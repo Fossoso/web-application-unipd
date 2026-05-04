@@ -1,10 +1,10 @@
 package it.unipd.dei.webapp.rest.movie;
 
 import it.unipd.dei.webapp.database.movie.SearchMoviesByTextDAO;
-import it.unipd.dei.webapp.database.movie.SearchMoviesByTitleDAO;
 import it.unipd.dei.webapp.resource.Actions;
 import it.unipd.dei.webapp.resource.Message;
 import it.unipd.dei.webapp.resource.movie.PaginatedMovieList;
+import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.rest.AbstractRR;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -28,7 +28,7 @@ public final class StaffSearchMoviesByTextRR extends AbstractRR {
      * @param res the HTTP response.
      * @param con the connection to the database.
      */
-    public SearchMoviesByTextRR(final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
+    public StaffSearchMoviesByTextRR(final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
         super(Actions.SEARCH_MOVIES_BY_TEXT, req, res, con);
     }
 
@@ -36,15 +36,26 @@ public final class StaffSearchMoviesByTextRR extends AbstractRR {
     protected void doServe() throws IOException {
 
         try {
+            AppUser loggedUser = (AppUser) req.getAttribute("AppUser");
+
+            // Check if user does not have staff permissions (Role ID < 1)
+            if (loggedUser.getUserRole().getId() < 1) {
+                LOGGER.warn("Access denied for user %s: insufficient permissions for resource %s.", loggedUser.getEmail(), req.getRequestURI());
+                Message m = new Message("Access denied: insufficient permissions.", "E2A1", null);
+                res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                m.toJSON(res.getOutputStream());
+                return;
+            } 
+
             // 1. Extract the search parameter from the query string
             String query = req.getParameter("q");
             final int limit = Integer.parseInt(req.getParameter("limit"));
             final int offset = Integer.parseInt(req.getParameter("offset"));
 
-            LOGGER.info("Searching for movies by title: " + query);
+            LOGGER.info("Searching for movies using a text query: " + query);
 
             // 2. Execute the DAO
-            PaginatedMovieList paginatedMovieList = new SearchMoviesByTitleDAO(con, query, limit, offset).access().getOutputParam();
+            PaginatedMovieList paginatedMovieList = new SearchMoviesByTextDAO(con, query, limit, offset, false).access().getOutputParam();
 
             // 3. Send the response
             if (paginatedMovieList != null) {
