@@ -18,7 +18,7 @@ function getCookie(name) {
 }
 
 let query = '';
-const limit = 20;
+const limit = 10;
 
 // Variables for the typing timer
 let typingTimer;
@@ -33,25 +33,32 @@ function handleTyping(event) {
 
     // Start a new timer. When the timer finishes, it runs searchMovies()
     typingTimer = setTimeout(() => {
-        searchMovies(query, 0);
+        searchMovies(query, 1);
     }, doneTypingInterval);
 }
 
-// Set parameters lo load other movies
-function handlePaginationAreaClick() {
-    const offset = document.querySelectorAll('#movie-list > li').length;
-    searchMovies(query, offset);
+// Set parameters to change page
+function handlePaginationAreaClick(event) {
+    const button = event.target.closest('[data-id="change-page-btn"]');
+    
+    if (button) {
+        const currentPage = parseInt(button.dataset.page, 10);
+        searchMovies(query, currentPage);
+    }
 }
 
 // Make AJAX call to backend
-async function searchMovies(query, offset) {
+async function searchMovies(query, currentPage) {
     console.log("Searching for: " + query);
 
     // Get the elements needed to manage the search operation
     const table = document.getElementById('movie-table');
     const tbody = table.querySelector('tbody');
+    const paginationList = document.querySelector('#pagination-area > ol');
 
-    const url = `${CONTEXT_PATH}/rest/movies?q=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`;
+    const url = `${CONTEXT_PATH}/rest/movies?q=${encodeURIComponent(query)}&limit=${limit}&offset=${
+        (currentPage - 1) * limit
+    }`;
 
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
@@ -85,15 +92,17 @@ async function searchMovies(query, offset) {
         // Check if no movies were found
         if (!movies || movies.length === 0) {
             tbody.replaceChildren();
+            paginationList.replaceChildren();
             return;
         }
 
         console.log("Search successful. Rendering data...");
         renderResults(movies);
-        renderPages(movies, offset, totalCount);
+        renderPages(currentPage, totalCount);
     } catch (error) {
         console.log("Error during search:", error);
         tbody.replaceChildren();
+        paginationList.replaceChildren();
     }
 }
 
@@ -164,35 +173,62 @@ function renderResults(movies) {
 }
 
 function renderPages(currentPage, totalCount) {
-    const currentPage = 
+    const paginationList = document.querySelector('#pagination-area > ol');
     const totalPages = Math.ceil(totalCount / limit);
     
-    if (totalPages <= 1) return;
+    if (totalPages <= 1) {
+        paginationList.replaceChildren();
+        return; 
+    }
     
-    const range = Array.from({ length: limit }, (_, i) => offset - 2 + i);
-    const pages = [...new Set([1, ...range, totalCount].filter(p => p >= 1 && p <= totalPages))];
+    const range = Array.from({ length: 5 }, (_, i) => currentPage - 2 + i);
+    const pages = [...new Set([1, ...range, totalPages].filter(p => p >= 1 && p <= totalPages))];
+
+    // Create a fragment and attach it to the live DOM when ready (just one reflow and render)
+    const fragment = document.createDocumentFragment();
+
+    if (currentPage > 1) {
+        const item = document.createElement('li');
+        item.innerHTML = `
+            <button type="button" data-id="change-page-btn" style="color: #000; background-color: transparent; border: 1px solid #808080; cursor: pointer; padding: 5px 20px; border-radius: 100px;" data-page="${currentPage - 1}">Previous</button>
+        `;
+        // Add the item to the fragment
+        fragment.appendChild(item);
+    }
 
     pages.forEach((page, index) => {
-      const item = document.createElement('li');
-      const isActive = page === currentPage ? 'keywords__pagination__button--active' : '';
-      item.innerHTML = `
-        <button type="button" class="keywords__pagination__button ${isActive}" data-page="${page}" aria-label="Go to page ${page}">${page}</button>
-      `;
-      this._pagination.appendChild(item);
-
-      const nextPage = pages[index + 1] ?? null;
-      if (nextPage && nextPage !== page + 1) {
         const item = document.createElement('li');
-        item.textContent = '...';
-        this._pagination.appendChild(item);
-      }
+        const isActive = page === currentPage;
+        const activeStyle = "color: #fff; background-color: #808080;";
+        const inactiveStyle = "color: #000; background-color: transparent;";
+        item.innerHTML = `
+            <button type="button" data-id="change-page-btn" style="cursor: pointer; padding: 5px 10px; border: 1px solid #808080; border-radius: 6px; ${isActive ? activeStyle : inactiveStyle}" data-page="${page}">${page}</button>
+        `;
+        // Add the item to the fragment
+        fragment.appendChild(item);
+
+        const nextPage = pages[index + 1] ?? null;
+        if (nextPage && nextPage !== page + 1) {
+            const item = document.createElement('li');
+            item.textContent = '...';
+            // Add the item to the fragment
+            fragment.appendChild(item);
+        }
     });
 
-    this._currentPageButton = this._pagination.querySelector('.keywords__pagination__button--active');
-    this._paginationButtons = this._pagination.querySelectorAll('.keywords__pagination__button');
-    this._currentPage = currentPage;
+    if (currentPage < totalPages) {
+        const item = document.createElement('li');
+        item.innerHTML = `
+            <button type="button" data-id="change-page-btn" style="color: #000; background-color: transparent; border: 1px solid #808080; cursor: pointer; padding: 5px 20px; border-radius: 100px;" data-page="${currentPage + 1}">Next</button>
+        `;
+        // Add the item to the fragment
+        fragment.appendChild(item);
+    }
+
+    // Attach the fragment to the live DOM
+    paginationList.replaceChildren(fragment);
 }
 
 // Run an initial search when the page first loads
 console.log("Running initial catalog load...");
-searchMovies(query, 0);
+searchMovies(query, 1);

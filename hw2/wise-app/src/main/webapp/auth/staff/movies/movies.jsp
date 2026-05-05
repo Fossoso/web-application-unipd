@@ -58,7 +58,7 @@
             <tbody></tbody>
         </table>
         <div id="pagination-area" style="margin: 10px;">
-            <ol style="display: flex; justify-content: center;"></ol>
+            <ol style="list-style-type: none; padding-inline-start: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px;"></ol>
         </div>
     </div> 
 </main>
