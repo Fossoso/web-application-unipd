@@ -1,8 +1,21 @@
-// Add event listeners
-document.getElementById('search-input').addEventListener('input', handleTyping);
-console.log("Event listener added to Search Input.");
-document.getElementById('pagination-area').addEventListener('click', handlePaginationAreaClick);
-console.log("Event listener added to Pagination Area.");
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners
+    document.getElementById('search-input').addEventListener('input', handleTyping);
+    console.log("Event listener added to Search Input.");
+    document.getElementById('pagination-area').addEventListener('click', handlePaginationAreaClick);
+    console.log("Event listener added to Pagination Area.");
+
+    // Run an initial search when the page first loads
+    console.log("Running initial catalog load...");
+    searchMovies(query, 1);
+});
+
+let query = '';
+const limit = 10;
+
+// Variables for the typing timer
+let typingTimer;
+const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
 /**
  * Utility function to get a cookie value by name.
@@ -16,13 +29,6 @@ function getCookie(name) {
     if (parts.length === 2) return parts.pop().split(';').shift();
     return null;
 }
-
-let query = '';
-const limit = 10;
-
-// Variables for the typing timer
-let typingTimer;
-const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
 // This function runs every single time a key is pressed
 function handleTyping(event) {
@@ -44,6 +50,8 @@ function handlePaginationAreaClick(event) {
     if (button) {
         const currentPage = parseInt(button.dataset.page, 10);
         searchMovies(query, currentPage);
+        const table = document.getElementById('movie-table');
+        table.scrollIntoView();
     }
 }
 
@@ -134,7 +142,6 @@ function createMovieRow(movie) {
         <td>
             <div style="display: flex; gap: 15px;">
                 <a href="${CONTEXT_PATH}/auth/staff/movies/save-movie?id=${movie.id}">Edit</a>
-
                 <a href="${CONTEXT_PATH}/auth/staff/movies/toggle-movie?id=${movie.id}">
                     ${movie.active 
                         ? 'Disable'
@@ -143,7 +150,6 @@ function createMovieRow(movie) {
                 </a>
             </div>
         </td>
-
     `;
 
     // Safe insert of potentially risky values
@@ -172,54 +178,63 @@ function renderResults(movies) {
     tbody.replaceChildren(fragment);
 }
 
-function renderPages(currentPage, totalCount) {
+// Update the DOM-side pagination list
+function renderPages(currentPage, totalMovies) {
     const paginationList = document.querySelector('#pagination-area > ol');
-    const totalPages = Math.ceil(totalCount / limit);
+    const totalPages = Math.ceil(totalMovies / limit);
     
+    // You don't need to handle pagination logic if there is only one page
     if (totalPages <= 1) {
         paginationList.replaceChildren();
         return; 
     }
     
-    const range = Array.from({ length: 5 }, (_, i) => currentPage - 2 + i);
-    const pages = [...new Set([1, ...range, totalPages].filter(p => p >= 1 && p <= totalPages))];
+    // Determine which page numbers to show in the pagination list
+    const rawPages = Array.from({ length: 5 }, (_, i) => currentPage - 2 + i);
+    const pages = [...new Set([1, ...rawPages, totalPages].filter(p => p >= 1 && p <= totalPages))];
 
     // Create a fragment and attach it to the live DOM when ready (just one reflow and render)
     const fragment = document.createDocumentFragment();
 
+    // Show the 'Previous page' button
     if (currentPage > 1) {
         const item = document.createElement('li');
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" style="color: #000; background-color: transparent; border: 1px solid #808080; cursor: pointer; padding: 5px 20px; border-radius: 100px;" data-page="${currentPage - 1}">Previous</button>
+            <button type="button" data-id="change-page-btn" style="font-size: 12px; color: #393737; background-color: transparent; font-weight: 700; border: 1px solid #393737; cursor: pointer; padding: 5px 20px; text-transform: uppercase; border-radius: 100px;" data-page="${currentPage - 1}">Previous</button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);
     }
 
+    // Show the inner pagination list
     pages.forEach((page, index) => {
         const item = document.createElement('li');
         const isActive = page === currentPage;
-        const activeStyle = "color: #fff; background-color: #808080;";
-        const inactiveStyle = "color: #000; background-color: transparent;";
+        const activeStyle = "color: #fff; background-color: #393737; cursor: default; pointer-events: none;";
+        const inactiveStyle = "color: #393737; background-color: transparent; cursor: pointer;";
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" style="cursor: pointer; padding: 5px 10px; border: 1px solid #808080; border-radius: 6px; ${isActive ? activeStyle : inactiveStyle}" data-page="${page}">${page}</button>
+            <button type="button" data-id="change-page-btn" data-active="${isActive}" style="font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1px solid #393737; border-radius: 6px; ${isActive ? activeStyle : inactiveStyle}" data-page="${page}">${page}</button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);
 
+        // Check if there is a jump from one page number to another (and if so, replace it with '...')
         const nextPage = pages[index + 1] ?? null;
         if (nextPage && nextPage !== page + 1) {
             const item = document.createElement('li');
-            item.textContent = '...';
+            item.innerHTML = `
+                <span style="font-size: 12px; color: #393737; font-weight: 700;">...</span>
+            `;
             // Add the item to the fragment
             fragment.appendChild(item);
         }
     });
 
+    // Show the 'Next page' button
     if (currentPage < totalPages) {
         const item = document.createElement('li');
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" style="color: #000; background-color: transparent; border: 1px solid #808080; cursor: pointer; padding: 5px 20px; border-radius: 100px;" data-page="${currentPage + 1}">Next</button>
+            <button type="button" data-id="change-page-btn" style="font-size: 12px; color: #393737; background-color: transparent; font-weight: 700; border: 1px solid #393737; cursor: pointer; padding: 5px 20px; text-transform: uppercase; border-radius: 100px;" data-page="${currentPage + 1}">Next</button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);
@@ -228,7 +243,3 @@ function renderPages(currentPage, totalCount) {
     // Attach the fragment to the live DOM
     paginationList.replaceChildren(fragment);
 }
-
-// Run an initial search when the page first loads
-console.log("Running initial catalog load...");
-searchMovies(query, 1);
