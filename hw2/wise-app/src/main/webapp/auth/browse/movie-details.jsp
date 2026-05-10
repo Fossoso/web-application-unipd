@@ -8,136 +8,224 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Movie Details</title>
     <meta name="description" content="Wise movie rental app - Movie details page">
-    <style>
-        .prop-item:not(:last-child)::after {
-            content: ", "
-        }
-    </style>
 </head>
 <body>
+
 <c:import url="/jsp/include/header.jsp"/>
 
-<h1>Movie Details</h1>
-<hr/>
-<c:import url="/jsp/include/show-message.jsp"/>
-<c:if test='${not empty movieDetails && !message.error}'>
-    <c:set var="movie" value="${movieDetails.movie}"/>
-    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
-        <img src='<c:url value="/uploads/${movie.posterPic}"/>' width="200" height="300" alt="Poster of ${movie.title}"
-             style="border-radius: 24px;">
-        <ul style="list-style-type: none; padding-inline-start: 0; display: flex; flex-direction: column; gap: 24px; margin: 0;">
-            <li>
-                <h2 style="text-transform: uppercase; margin: 0;"><c:out value="${movie.title}"/></h2>
-            </li>
-            <li>
-                <div>
-                    <span><c:out value="${movie.releaseYear}"/>,</span>
-                    <span><c:out value="${movie.runningTime}"/> minutes</span>
-                </div>
-                <div>
-                    <c:set var="ageRating" value="${movie.ageRating}"/>
-                    <span><c:out value="${ageRating.name}"/>:</span>
-                    <span><c:out value="${ageRating.description}"/></span>
-                </div>
-            </li>
-            <li>
-                <strong>Genres:</strong>
-                <c:forEach var="genre" items="${movieDetails.genres}">
-                    <span class="prop-item"><c:out value="${genre.name}"/></span>
-                </c:forEach>
-            </li>
-            <li>
-                <strong>Direction:</strong>
-                <div style="display: inline-flex; gap: 5px;">
-                    <c:forEach var="credit" items="${movieDetails.credits}">
-                        <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
-                            <c:set var="worker" value="${credit.worker}"/>
-                            <a class="prop-item" href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
-                                <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
-                            </a>
-                        </c:if>
-                    </c:forEach>
-                </div>
-            <li>
-                <strong>Audio: </strong>
-                <c:forEach var="audio" items="${movieDetails.audios}">
-                    <span class="prop-item"><c:out value="${audio.name}"/></span>
-                </c:forEach>
-            </li>
-            <li>
-                <strong>Subtitles: </strong>
-                <c:forEach var="subtitle" items="${movieDetails.subtitles}">
-                    <span class="prop-item"><c:out value="${subtitle.name}"/></span>
-                </c:forEach>
-            </li>
-        </ul>
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; align-self: center;">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                <c:choose>
-                    <c:when test="${not empty activeRentExpiration}">
-                        <a href="<c:url value='/auth/watch/${movie.id}'/>"
-                           style="cursor: pointer; background-color: #000; color: #fff; padding: 10px 40px; border-radius: 24px; text-decoration: none; font-weight: bold; text-align: center;">
-                            Watch Now
-                        </a>
-                        <span style="font-size: 0.85em; color: #555;">
-                            Expires: <strong><c:out value="${activeRentExpiration}"/></strong>
-                        </span>
-                        <a href="<c:url value='/auth/extend/${movie.id}'/>">Would you like to extend your rental?</a>
-                    </c:when>
 
-                    <c:otherwise>
-                        <span>Price per day: <strong><c:out value="${movie.basePriceEur}"/>€</strong></span>
-                        <label for="rent-days">Days:</label>
-                        <input type="number" id="rent-days" min="1" max="30" value="1"
-                               style="width: 60px; text-align: center; padding: 5px; border-radius: 8px; border: 2px solid #000;"/>
-                        <button id="rent-btn" data-movie-id="${movie.id}" data-price="${movie.basePriceEur}"
-                                style="cursor: pointer; background-color: #fff; padding: 10px 20px; border-radius: 24px; border: 2px solid #000;">
-                            Rent for <span id="total-price"><c:out value="${movie.basePriceEur}"/></span>€
-                        </button>
-                    </c:otherwise>
-                </c:choose>
+<c:if test="${not empty movieDetails && !message.error}">
+    <c:set var="movie" value="${movieDetails.movie}"/>
+
+    <section class="wd-hero">
+
+        <div class="wd-hero-poster">
+            <img src="<c:url value='/uploads/${movie.posterPic}'/>"
+                 alt="Poster of ${movie.title}"/>
+        </div>
+
+
+        <div class="wd-hero-info">
+            <div class="wd-eyebrow-row">
+                <span class="wd-mono"><c:out value="${movie.releaseYear}"/></span>
+                <span class="wd-mono">
+                    <c:out value="${movie.runningTime}"/> MIN
+                </span>
+                <span class="wd-rating"><c:out value="${movie.ageRating.name}"/></span>
             </div>
-            <div style="display: flex; gap: 30px;">
+
+            <h1 class="wd-title"><c:out value="${movie.title}"/></h1>
+
+            <p class="wd-director">Directed by
+                <c:forEach var="credit" items="${movieDetails.credits}">
+                    <c:if test='${fn:toLowerCase(credit.role.name) == "director"}'>
+                        <c:set var="dirWorker" value="${credit.worker}"/>
+                        <a href="<c:url value='/auth/person'><c:param name='id' value='${dirWorker.id}'/></c:url>">
+                            <c:out value="${dirWorker.name}"/> <c:out value="${dirWorker.surname}"/>
+                        </a>
+                    </c:if>
+                </c:forEach>
+            </p>
+
+            <div class="wd-tags">
+                <c:forEach var="genre" items="${movieDetails.genres}">
+                    <span class="wd-tag"><c:out value="${genre.name}"/></span>
+                </c:forEach>
+            </div>
+
+
+            <dl class="wd-spec">
+                <div class="wd-spec-row">
+                    <dt>Audio</dt>
+                    <dd>
+                        <c:forEach var="audio" items="${movieDetails.audios}" varStatus="s">
+                            <c:out value="${audio.name}"/><c:if test="${!s.last}">, </c:if>
+                        </c:forEach>
+                    </dd>
+                </div>
+                <div class="wd-spec-row">
+                    <dt>Subtitles</dt>
+                    <dd>
+                        <c:forEach var="subtitle" items="${movieDetails.subtitles}" varStatus="s">
+                            <c:out value="${subtitle.name}"/><c:if test="${!s.last}">, </c:if>
+                        </c:forEach>
+                    </dd>
+                </div>
+                <div class="wd-spec-row">
+                    <dt>Rating</dt>
+                    <dd>
+                        <c:out value="${movie.ageRating.name}"/> —
+                        <c:out value="${movie.ageRating.description}"/>
+                    </dd>
+                </div>
+            </dl>
+
+
+            <div class="wd-actions-row">
                 <button id="like-btn" data-movie-id="${movie.id}"
-                        style="cursor: pointer; display: flex; align-items: center; font-size: 30px; padding: 0; background-color: transparent; border: none;">
-                    <i id="like-icon" class="${isLiked ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}"
+                        class="wd-action-icon  <c:if test='${isLiked}'> is-active</c:if>"
+                        aria-label="Recommend" title="Recommend">
+                    <i id="like-icon"
+                       class="${isLiked ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}"
                        data-type="action-icon" data-value="${isLiked}"></i>
                 </button>
                 <button id="wishlist-btn" data-movie-id="${movie.id}"
-                        style="cursor: pointer; display: flex; align-items: center; font-size: 30px; padding: 0; background-color: transparent; border: none;">
-                    <i id="wishlist-icon" class="${isInWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"
+                        class="wd-action-icon<c:if test='${isInWishlist}'> is-active</c:if>"
+                        aria-label="Add to wishlist" title="Add to wishlist">
+                    <i id="wishlist-icon"
+                       class="${isInWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"
                        data-type="action-icon" data-value="${isInWishlist}"></i>
                 </button>
             </div>
         </div>
-    </div>
-    <div>
-        <h3>Synopsis:</h3>
-        <p><c:out value="${movie.synopsis}"/></p>
-    </div>
-    <div>
-        <h3>Cast:</h3>
-        <div style="display: inline-flex; gap: 5px;">
-            <c:forEach var="credit" items="${movieDetails.credits}">
-                <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
-                    <c:set var="worker" value="${credit.worker}"/>
-                    <a class="prop-item" href='<c:url value="/auth/person"><c:param name="id" value="${worker.id}"/></c:url>'>
-                        <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
-                    </a>
-                </c:if>
-            </c:forEach>
+
+
+        <div class="wd-rental<c:if test='${not empty activeRentExpiration}'> wd-rental--owned</c:if>">
+            <c:choose>
+                <c:when test="${not empty activeRentExpiration}">
+                    <div class="wd-rental-head">
+                        <span class="wd-mono wd-rental-status">
+                            Currently Rented
+                        </span>
+                    </div>
+                    <div class="wd-rental-actions">
+                        <a href="<c:url value='/auth/watch/${movie.id}'/>"
+                           class="wise-btn wise-btn--primary wise-btn--lg wise-btn--block">
+                            <i class="fa-solid fa-play"></i>
+                            Watch Now
+                        </a>
+                    </div>
+                    <div class="wd-rental-expiry">
+                        <span class="wd-mono">Expires</span>
+                        <strong class="wd-rental-time wd-mono">
+                            <c:out value="${activeRentExpiration}"/>
+                        </strong>
+                    </div>
+                    <div class="wd-rental-extend">
+                        <a href="<c:url value='/auth/extend/${movie.id}'/>"
+                           class="wise-btn wise-btn--ghost wise-btn--block">
+                            Extend rental
+                        </a>
+                    </div>
+                </c:when>
+
+
+                <c:otherwise>
+                    <div class="wd-rental-head">
+                        <span class="wd-mono">Rent </span>
+                        <span class="wd-mono wd-rental-price-day">
+                            €<c:out value="${movie.basePriceEur}"/> / day
+                        </span>
+                    </div>
+
+                    <div class="wd-rental-stepper">
+                        <label for="rent-days" class="wd-rental-extend-label wd-mono">
+                            Number of days
+                        </label>
+                        <div class="wd-stepper-wrap">
+                            <input type="number" id="rent-days"
+                                   min="1" max="30" value="1"
+                                   class="wd-stepper-input"/>
+                        </div>
+                    </div>
+
+                    <div class="wd-rental-total">
+                        <span>Total</span>
+                        <span class="wd-rental-total-amount">
+                            €<span id="total-price"><c:out value="${movie.basePriceEur}"/></span>
+                        </span>
+                    </div>
+
+                    <button id="rent-btn"
+                            data-movie-id="${movie.id}"
+                            data-price="${movie.basePriceEur}"
+                            class="wise-btn wise-btn--primary wise-btn--lg wise-btn--block">
+                        Rent
+                    </button>
+                </c:otherwise>
+            </c:choose>
         </div>
+
+    </section>
+
+
+    <div class="wd-content-sections">
+        <section>
+            <section class="wd-section">
+                <header class="wd-section-head">
+                    <h2 class="wd-section-title">Synopsis</h2>
+                </header>
+                <div class="wd-synopsis">
+                    <p class="wd-synopsis-text"><c:out value="${movie.synopsis}"/></p>
+                </div>
+            </section>
+
+
+            <section class="wd-section">
+                <header class="wd-section-head">
+                    <h2 class="wd-section-title">Cast</h2>
+                </header>
+                <div class="wd-cast">
+                    <c:forEach var="credit" items="${movieDetails.credits}">
+                        <c:if test='${fn:toLowerCase(credit.role.name) == "actor"}'>
+                            <c:set var="worker" value="${credit.worker}"/>
+                            <a class="wd-cast-item"
+                               href="<c:url value='/auth/person'><c:param name='id' value='${worker.id}'/></c:url>">
+                                <div class="wd-cast-name">
+                                    <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>
+                                </div>
+                            </a>
+                        </c:if>
+                    </c:forEach>
+                </div>
+            </section>
+        </section>
+
+
+        <c:if test="${not empty movie.trailer}">
+            <section class="wd-section wd-trailer-section w-full">
+                <header class="wd-section-head">
+                    <h2 class="wd-section-title">Trailer</h2>
+                </header>
+                <div class="wd-trailer-wrap">
+                    <iframe class="wd-trailer-iframe"
+                            src="https://www.youtube.com/embed/${movie.trailer}"
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+                               gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+                </div>
+            </section>
+        </c:if>
+
     </div>
-    <c:if test="${not empty movie.trailer}">
-        <h3>Trailer:</h3>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/${movie.trailer}"
-                title="YouTube video player" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </c:if>
+
+
 </c:if>
+
 <c:import url="/jsp/include/toast.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
-<script type="text/javascript" src='<c:url value="/js/movie_details.js"/>'></script>
+<script type="text/javascript" src="<c:url value='/js/movie_details.js'/>"></script>
 </body>
 </html>

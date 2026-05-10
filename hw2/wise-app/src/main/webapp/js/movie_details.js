@@ -147,6 +147,7 @@ async function MovieLikeOrWishlist(event) {
         icon.dataset.value = !isAdded ? 'true' : 'false';
         icon.classList.toggle('fa-regular');
         icon.classList.toggle('fa-solid');
+        button.classList.toggle('is-active');
 
         console.log(`HTTP ${method} request successfully performed and processed.`);
     } catch (error) {
