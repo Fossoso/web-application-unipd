@@ -8,6 +8,7 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Movie Details</title>
     <meta name="description" content="Wise movie rental app - Movie details page">
+    <link rel="stylesheet" href="<c:url value='/css/movie-details.css'/>">
 </head>
 <body>
 
@@ -118,7 +119,7 @@
                     <div class="wd-rental-expiry">
                         <span class="wd-mono">Expires</span>
                         <strong class="wd-rental-time wd-mono">
-                            <c:out value="${activeRentExpiration}"/>
+                            <c:out value="${fn:substring(activeRentExpiration, 0, 16)}"/>
                         </strong>
                     </div>
                     <div class="wd-rental-extend">
