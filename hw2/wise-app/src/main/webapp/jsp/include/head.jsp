@@ -20,6 +20,10 @@
 <link rel="stylesheet" href="<c:url value='/css/globals.css'/>"/>
 <link rel="stylesheet" href="<c:url value='/css/navbar.css'/>"/>
 <link rel="stylesheet" href="<c:url value='/css/details_page.css'/>"/>
+<link rel="stylesheet" href="<c:url value="/css/card.css"/>">
+<link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
+<link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
+<link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
 
 <script src="https://cdn.tailwindcss.com"></script>
 

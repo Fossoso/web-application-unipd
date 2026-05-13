@@ -1,0 +1,37 @@
+.catalog-header {
+    padding: 40px var(--pad) 20px;
+}
+
+.catalog-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+
+.catalog-category-title {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.catalog-category-label {
+    font-size: 9px;
+    opacity: 0.6;
+}
+
+.catalog-more-link {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: filter 0.2s;
+}
+
+.catalog-more-link:hover {
+    filter: brightness(1.2);
+}
+
+.catalog-row-container {
+    padding: 0;
+}
