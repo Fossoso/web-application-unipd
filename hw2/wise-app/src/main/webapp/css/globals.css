@@ -62,6 +62,23 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+.wise-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px var(--pad);
+}
+
+.wise-page-title {
+    font-family: var(--serif), sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+}
+
 button {
     font-family: inherit;
     cursor: pointer; /*Importante per settare il classico cursore del bottone*/

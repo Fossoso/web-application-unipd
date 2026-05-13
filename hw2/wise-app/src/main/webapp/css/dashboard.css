@@ -1,7 +1,6 @@
 .dash-container {
-    padding: 56px var(--pad);
     max-width: 1200px;
-    margin: 0 auto;
+    padding-top: 56px;
 }
 
 .dash-header {

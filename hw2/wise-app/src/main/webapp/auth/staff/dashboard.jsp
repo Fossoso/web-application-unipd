@@ -13,9 +13,9 @@
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<main class="dash-container">
+<main class="wise-container dash-container">
     <header class="dash-header">
-        <h1 class="dash-title">
+        <h1 class="wise-page-title">
             <c:choose>
                 <c:when test="${AppUser.userRole.id == 2}">Admin Dashboard</c:when>
                 <c:otherwise>Staff Dashboard</c:otherwise>

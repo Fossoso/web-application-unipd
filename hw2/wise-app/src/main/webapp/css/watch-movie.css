@@ -1,7 +1,5 @@
 .watch-container {
-    padding: 32px var(--pad) 80px;
-    max-width: 1400px;
-    margin: 0 auto;
+    padding-bottom: 80px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -54,18 +52,14 @@
 }
 
 .watch-title {
-    font-family: var(--serif), sans-serif;
-    font-weight: 400;
-    font-size: clamp(32px, 5vw, 64px);
-    line-height: 1.1;
     text-align: center;
-    margin: 16px 0 0 0;
-    color: var(--ink);
+    margin-top: 16px;
 }
 
 @media (max-width: 720px) {
     .watch-container {
-        padding: 24px var(--pad) 56px;
+        padding-top: 24px;
+        padding-bottom: 56px;
         gap: 16px;
     }
 
@@ -78,9 +72,5 @@
 
     .watch-expiry .wise-mono {
         font-size: 9px;
-    }
-
-    .watch-title {
-        text-align: center;
     }
 }

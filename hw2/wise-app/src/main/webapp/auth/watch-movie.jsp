@@ -15,7 +15,7 @@
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<main class="watch-container">
+<main class="wise-container watch-container">
 
     <div class="watch-top-bar">
         <a href="<c:url value='/auth/movie'><c:param name='id' value='${movie.id}'/></c:url>"
@@ -30,7 +30,7 @@
         </div>
     </div>
 
-    <h1 class="watch-title"><c:out value="${movie.title}"/></h1>
+    <h1 class="wise-page-title watch-title"><c:out value="${movie.title}"/></h1>
 
     <section class="watch-theater">
         <iframe
