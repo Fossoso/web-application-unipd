@@ -8,6 +8,7 @@
     <c:import url="include/head.jsp"/>
     <title>WISE+ — Magic link</title>
     <link rel="stylesheet" href="<c:url value='/css/auth.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 
