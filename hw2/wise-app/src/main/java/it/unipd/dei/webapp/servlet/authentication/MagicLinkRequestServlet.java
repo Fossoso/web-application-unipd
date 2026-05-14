@@ -88,7 +88,7 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
                 LOGGER.info("No user found for email: %s. No magic link sent for security reasons.", email);
             }
 
-            req.setAttribute("message", new Message("If there is an account linked to the email address you entered, you will receive a link to log in without a password.", "E200", ""));
+            req.setAttribute("message", new Message("If there is an account linked to the email address you entered, you will receive a link to log in without a password."));
             req.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(req, res);
         } catch (SQLException e) {
             LOGGER.error("Unable to request magic link.", e);

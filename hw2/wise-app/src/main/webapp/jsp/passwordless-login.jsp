@@ -6,52 +6,121 @@
 <head>
     <meta charset="UTF-8">
     <c:import url="include/head.jsp"/>
-    <title>WISE - Passwordless Login</title>
+    <title>WISE+ — Magic link</title>
+    <link rel="stylesheet" href="<c:url value='/css/auth.css'/>">
 </head>
 <body>
-<header style="display: flex; justify-content: space-around; align-items: center; padding: 8px;">
-    <img src='<c:url value="/assets/logo.svg"/>' width="150" alt="logo Wise app"/>
-</header>
-<main style="display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem;">
-    <h2>Password Recovery</h2>
 
-    <form action="<c:url value="/login-help"/>" method="post" style="display: flex;
-              flex-direction: column;
-              gap: 1rem;
-              width: 100%;
-              max-width: 400px;
-          ">
-        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required autocomplete="email"
-                   style="padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;"/>
+<div class="wise-auth">
+    <aside class="wise-auth-show wise-auth-logo-mobile--hidden">
+        <header class="wise-auth-show-head">
+            <div class="wordmark">
+                <span>WISE</span>
+                <span class="wordmark-plus">+</span>
+            </div>
+        </header>
+
+        <div class="wise-auth-show-body">
+            <h1 class="wise-auth-headline">
+                One tap. <em>You're in.</em>
+            </h1>
         </div>
 
-        <button type="submit" style="
-                padding: 0.75rem;
-                background-color: #B28521;
-                color: white;
-                border: none;
-                border-radius: 6px;
-                font-size: 1rem;
-                cursor: pointer;
-                margin-top: 0.5rem;
-                align-self: center;
-            ">Ask for a Link</button>
+        <footer class="wise-auth-show-foot">
+            <div class="wise-auth-stats">
+                <div>
+                    <div class="wise-auth-stat-num">XXX</div>
+                    <div class="wise-auth-stat-lbl">Titles</div>
+                </div>
+                <div>
+                    <div class="wise-auth-stat-num">YYY</div>
+                    <div class="wise-auth-stat-lbl">Editors</div>
+                </div>
+            </div>
+        </footer>
+    </aside>
 
-        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #555;">
-            <a href="<c:url value='/login'/>">Prefer to log in with a password? Click here.</a>
-        </p>
-    </form>
-    <c:if test="${not empty message}">
-        <p userRole="alert">
-            <c:out value="${message.message}"/><br/>
-            Code: <c:out value="${message.errorCode}"/><br/>
-            Details: <c:out value="${message.errorDetails}"/>
-        </p>
-    </c:if>
-</main>
-<c:import url="include/footer.jsp"/>
+    <div class="wise-auth-form-col">
+        <header class="wise-auth-form-head">
+            <span>Need help? <a href="<c:url value='/support'/>">Contact support</a></span>
+            <div class="wordmark wise-auth-logo-mobile--visible">
+                <span>WISE</span>
+                <span class="wordmark-plus">+</span>
+            </div>
+        </header>
+
+        <div class="wise-auth-form-wrap">
+            <c:choose>
+                <c:when test="${not empty message && !message.error}">
+                    <div class="wise-magic-sent">
+                        <div class="wise-magic-icon">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <h2 class="wise-magic-title">Check your inbox.</h2>
+                        <p class="wise-magic-body">
+                            We sent a link to<br/>
+                            <span class="wise-magic-email"><c:out value="${param.email}"/></span><br/>
+                            <span style="display:block; margin-top:12px; font-size:12px; color:var(--ink-faint);">
+                                Link expires in 15 minutes. You can close this tab.
+                            </span>
+                        </p>
+                        <a href="<c:url value='/login-help'/>" class="wise-auth-alt-btn">
+                            Use a different email
+                        </a>
+                        <div class="wise-auth-foot-help">
+                            Prefer a password?
+                            <a href="<c:url value='/login'/>">Sign in the classic way!</a>
+                        </div>
+                    </div>
+                </c:when>
+
+                <c:otherwise>
+                    <div class="wise-auth-form-eyebrow">
+                        <span class="wise-mono">WISE+</span>
+                        <span class="wise-auth-form-eyebrow-rule"></span>
+                    </div>
+                    <h2 class="wise-auth-form-title">Magic link.</h2>
+                    <p class="wise-auth-form-deck">
+                        No password to remember. We'll email a single-use link
+                        that expires in 15 minutes.
+                    </p>
+
+                    <c:if test="${not empty message && message.error}">
+                        <p class="wise-strength-label wise-auth-error-text" role="alert">
+                            <c:out value="${message.message}"/>
+                            <c:if test="${not empty message.errorCode}">
+                                (Code: <c:out value="${message.errorCode}"/>)
+                            </c:if>
+                        </p>
+                    </c:if>
+
+                    <form class="wise-form" action="<c:url value='/login-help'/>" method="post">
+                        <div class="wise-field">
+                            <label class="wise-field-label" for="email">
+                                <span>Email</span>
+                            </label>
+                            <input class="wise-input" type="email" id="email" name="email"
+                                   placeholder="me@mail.com"
+                                   required autocomplete="email"/>
+                        </div>
+
+                        <button type="submit" class="wise-auth-submit">
+                            Send magic link
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="wise-auth-foot-help">
+                        Prefer a password?
+                        <a href="<c:url value='/login'/>">Sign in the classic way!</a>
+                    </div>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</div>
+
 <c:import url="include/foot.jsp"/>
+
 </body>
 </html>
