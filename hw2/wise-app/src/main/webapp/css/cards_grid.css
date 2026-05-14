@@ -1,0 +1,17 @@
+.wise-card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Fix per la deformazione su schermi piccoli (< 880px) */
+@media (max-width: 880px) {
+    .wise-card-grid {
+        justify-content: center;
+    }
+
+    .wise-card-grid .wise-card {
+        width: 140px;
+        flex: 0 0 140px;
+    }
+}

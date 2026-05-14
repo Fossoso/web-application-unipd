@@ -6,6 +6,7 @@
 <html lang="en">
 <head>
     <c:import url="/jsp/include/head.jsp"/>
+    <c:import url="/jsp/include/back-to-top.jsp" />
     <link rel="stylesheet" href="<c:url value='/css/catalog.css'/>">
     <title>Movie Catalog | Wise</title>
     <meta name="description" content="Explore our movie collections.">
@@ -14,7 +15,7 @@
 <c:import url="/jsp/include/header.jsp"/>
 
 <header class="catalog-header">
-    <h1 class="wd-title">Movie Catalog</h1>
+    <h1 class="wd-title" id="top">Movie Catalog</h1>
 </header>
 
 <c:if test='${!message.error}'>
@@ -64,5 +65,6 @@
 
 <c:import url="/jsp/include/foot.jsp"/>
 <script src="<c:url value='/js/scroll_row_card.js'/>"></script>
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 </body>
 </html>

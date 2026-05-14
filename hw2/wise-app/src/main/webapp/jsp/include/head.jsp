@@ -22,8 +22,10 @@
 <link rel="stylesheet" href="<c:url value='/css/details_page.css'/>"/>
 <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
+<link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
+<link rel="stylesheet" href="<c:url value="/css/back-to-top.css"/> ">
 
 <script src="https://cdn.tailwindcss.com"></script>
 
