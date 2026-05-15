@@ -6,54 +6,77 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Link Audios to Movie</title>
+    <meta name="description" content="Wise movie rental app - Link audios to movie page">
+    <link rel="stylesheet" href="<c:url value='/css/link-entity-to-movie.css'/>">
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
-    <h2>Link Audios to <c:out value="${movie.title}"/> (<c:out value="${movie.releaseYear}"/>)</h2>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <c:if test="${not empty message}">
-        <div role="alert" style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
-            <strong><c:out value="${message.message}"/></strong>
-        </div>
-    </c:if>
+<main class="wise-container">
 
-    <c:choose>
-        <c:when test="${empty audios}">
-            <p>No audio languages found.</p>
-        </c:when>
-        <c:otherwise>
-            <table border="1" id="entity-table" data-movie-id="${movie.id}" data-entity-type="audio">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="audio" items="${audios}">
-                    <c:set var="resource" value="${audio.resource}"/>
-                    <tr class="entity-row" data-entity-id="${resource.id}">
-                        <td><c:out value="${resource.id}"/></td>
-                        <td><strong><c:out value="${resource.name}"/></strong></td>
-                        <td>
-                            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;">
-                                <button type="button" class="action-button" style="color: ${audio.selected ? '#665f5f' : '#000'}; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;">
-                                    <i class="action-icon ${audio.selected ? 'fa-solid fa-circle-minus' : 'fa-solid fa-circle-plus'}" data-type="action-icon" data-value="${audio.selected}"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                </c:forEach>
-                </tbody>
-            </table>
-        </c:otherwise>
-    </c:choose>
+    <a href="<c:url value='/auth/staff/movies'/>"
+       class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Movie Management</span>
+    </a>
+
+    <div class="info-bar">
+        <span class="wise-mono ${movie.active 
+              ? 'movie--public' 
+              : 'movie--private'}">
+            <c:choose>
+                <c:when test="${movie.active}">
+                    Public
+                </c:when>
+                <c:otherwise>
+                    Private
+                </c:otherwise>
+            </c:choose>
+        </span>
+        <span class="year"><c:out value="${movie.releaseYear}"/></span>
+    </div>
+
+    <h2 class="wise-page-title"><c:out value="${movie.title}"/></h2>
+
+    <h3 class="wise-mono section-title">Link Audios:</h3>
+
+    <div class="entities-container">
+        <c:choose>
+            <c:when test="${empty audios}">
+                <p class="no-entity">No audio languages found.</p>
+            </c:when>
+            <c:otherwise>
+                <ul id="entity-list" 
+                    data-movie-id="${movie.id}" 
+                    data-entity-type="audio"
+                    class="entity-list">
+                    <c:forEach var="audio" items="${audios}">
+                        <c:set var="resource" value="${audio.resource}"/>
+                        <li data-entity-id="${resource.id}"
+                            class="entity">
+                            <button type="button"
+                                    data-type="toggle-entity-button" 
+                                    class="wise-btn toggle-entity-button ${audio.selected 
+                                    ? 'wise-btn--primary' 
+                                    : 'wise-btn--ghost'}">
+                                <span><c:out value="${resource.name}"/></span>
+                                <i data-type="toggle-entity-icon" 
+                                   data-value="${audio.selected}"
+                                   class="${audio.selected 
+                                   ? 'fa-solid fa-circle-minus' 
+                                   : 'fa-solid fa-circle-plus'}">
+                                </i>
+                            </button>
+                        </li>
+                    </c:forEach>
+                </ul>
+            </c:otherwise>
+        </c:choose>
+    </div>
 </main>
 <c:import url="/jsp/include/toast.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
+<script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script type="text/javascript" src='<c:url value="/js/link_entity_to_movie.js"/>'></script>
 </body>
 </html>

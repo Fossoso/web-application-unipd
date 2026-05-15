@@ -19,7 +19,8 @@
 
 <link rel="stylesheet" href="<c:url value='/css/globals.css'/>"/>
 <link rel="stylesheet" href="<c:url value='/css/navbar.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/details_page.css'/>"/>
+<link rel="stylesheet" href="<c:url value='/css/toast.css'/>"/>
+<link rel="stylesheet" href="<c:url value='/css/movie-details.css'/>"/>
 <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
@@ -30,6 +31,6 @@
 <script src="https://cdn.tailwindcss.com"></script>
 
 
-<script src="<c:url value='/js/tailwind_conf.js'/>"></script>
+<!-- <script src="<c:url value='/js/tailwind_conf.js'/>"></script> -->
 
 

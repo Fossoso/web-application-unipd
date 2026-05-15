@@ -1,12 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const entityTable = document.getElementById('entity-table');
-    if (entityTable) {
-        entityTable.addEventListener('click', handleEntityTableClick);
-        console.log("Event listener added to Entity Table.");
+    const entityList = document.getElementById('entity-list');
+    if (entityList) {
+        entityList.addEventListener('click', handleEntityListClick);
+        console.log("Event listener added to Entity List.");
     }
 });
-
-let toastTimer;
 
 /**
  * Utility function to get a cookie value by name.
@@ -21,29 +19,11 @@ function getCookie(name) {
     return null;
 }
 
-// Helper function to show the toast
-function showToast(message, isError) {
-    // Get the 'toast' element to display the message
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.style.borderColor = isError ? '#721C24' : '#155724';
-    toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
-    toast.style.display = 'block';
-
-    // Clear the previous timer
-    clearTimeout(toastTimer);
-
-    // Start a new timer.
-    toastTimer = setTimeout(() => {
-        toast.style.display = 'none';
-    }, 3000);
-}
-
-// Handle clicks in the table
-function handleEntityTableClick(event) {
+// Handle clicks in the list
+function handleEntityListClick(event) {
     const target = event.target;
     // Check if the add/delete button has been clicked
-    if (target.closest('.action-button')) {
+    if (target.closest('[data-type="toggle-entity-button"]')) {
         toggleEntity(event);
     }
 }
@@ -78,10 +58,10 @@ function getInitObjForToggleEntity(method) {
 // manages the toggle operation
 async function toggleEntity(event) {
     const target = event.target;
-    const button = target.closest('.action-button');
-    const table = document.getElementById('entity-table');
-    const row = button.closest('.entity-row');
-    const icon = button.querySelector('[data-type="action-icon"]');
+    const button = target.closest('[data-type="toggle-entity-button"]');
+    const list = document.getElementById('entity-list');
+    const item = button.closest('[data-entity-id]');
+    const icon = button.querySelector('[data-type="toggle-entity-icon"]');
 
     // Guard Clause: avoid repeated requests without control
     if (button.disabled) return;
@@ -92,13 +72,13 @@ async function toggleEntity(event) {
     icon.style.opacity = '0.5';
 
     // get movie ID for request
-    const movieId = table.dataset.movieId;
+    const movieId = list.dataset.movieId;
     console.log(`Movie ID: ${movieId}.`);
 
-    const entityType = table.dataset.entityType;
+    const entityType = list.dataset.entityType;
 
     // get entity ID for request
-    const entityId = row.dataset.entityId;
+    const entityId = item.dataset.entityId;
     console.log(`${entityType.charAt(0).toUpperCase() + entityType.slice(1)} ID: ${entityId}.`);
 
     const url = `${CONTEXT_PATH}/rest/movie/${movieId}/${entityType}/${entityId}`;
@@ -128,10 +108,11 @@ async function toggleEntity(event) {
         showToast(result.message, false);
 
         // change data-* and class attributes
-        button.style.color = !isLinked ? '#665f5f' : '#000';
         icon.dataset.value = !isLinked ? 'true' : 'false';
         icon.classList.toggle('fa-circle-minus');
         icon.classList.toggle('fa-circle-plus');
+        button.classList.toggle('wise-btn--primary');
+        button.classList.toggle('wise-btn--ghost');
 
         console.log(`HTTP ${method} request successfully performed and processed.`);
     } catch (error) {
