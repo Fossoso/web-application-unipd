@@ -21,8 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-let toastTimer;
-
 /**
  * Utility function to get a cookie value by name.
  *
@@ -34,24 +32,6 @@ function getCookie(name) {
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop().split(';').shift();
     return null;
-}
-
-// Helper function to show the toast
-function showToast(message, isError) {
-  // Get the 'toast' element to display the message
-  const toast = document.getElementById('toast');
-  toast.textContent = message;
-  toast.style.borderColor = isError ? '#721C24' : '#155724';
-  toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
-  toast.style.display = 'block';
-
-  // Clear the previous timer
-  clearTimeout(toastTimer);
-
-  // Start a new timer.
-  toastTimer = setTimeout(() => {
-    toast.style.display = 'none';
-  }, 3000);
 }
 
 // Function to dynamically update the total price displayed within the button based on the number of days selected

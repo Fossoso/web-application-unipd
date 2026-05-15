@@ -33,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 const limit = 5;
-let toastTimer;
 
 // Variables for the typing timer
 let typingTimer;
@@ -50,24 +49,6 @@ function getCookie(name) {
   const parts = value.split(`; ${name}=`);
   if (parts.length === 2) return parts.pop().split(';').shift();
   return null;
-}
-
-// Helper function to show the toast
-function showToast(message, isError) {
-  // Get the 'toast' element to display the message
-  const toast = document.getElementById('toast');
-  toast.textContent = message;
-  toast.style.borderColor = isError ? '#721C24' : '#155724';
-  toast.style.backgroundColor = isError ? '#F8D7DA' : '#bff3cb';
-  toast.style.display = 'block';
-
-  // Clear the previous timer
-  clearTimeout(toastTimer);
-
-  // Start a new timer.
-  toastTimer = setTimeout(() => {
-    toast.style.display = 'none';
-  }, 3000);
 }
 
 // Get headers common to all fetch operations
