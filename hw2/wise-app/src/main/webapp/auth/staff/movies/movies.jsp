@@ -6,19 +6,41 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Movies</title>
+    <meta name="description" content="Wise movie rental app - Movie management page">
+    <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <div>
-        <h1>Manage Movies</h1>
-        <input type="text" id="search-input" placeholder="Search Movie by title, actor or genre..." autocomplete="off"
-            autofocus>
+<main class="wise-container">
+
+    <a href="<c:url value='/auth/staff/movies'/>"
+       class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
+    </a>
+
+    <h2 class="wise-page-title">Manage Movies</h2>
+
+    <div class="main-actions">
+        <a href="<c:url value='/auth/staff/movies/save-movie'/>"
+           class="wise-btn wise-btn--primary">
+            Add New Movie
+            <i class="fa-solid fa-circle-plus"></i>
+        </a>
+        <div class="search-container">
+            <span class="search-container__icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" 
+                id="search-input" 
+                placeholder="Search movies by title, actor or genre..." 
+                aria-label="Search movie" 
+                autocomplete="off" 
+                autofocus
+                class="search-container__input">
+        </div>
     </div>
-
-    <hr>
 
     <c:if test="${not empty message}">
         <c:choose>
@@ -37,10 +59,6 @@
             </c:otherwise>
         </c:choose>
     </c:if>
-
-    <div style="margin: 10px 0;">
-        <a href="<c:url value='/auth/staff/movies/save-movie'/>">Add New Movie</a>
-    </div>
 
     <div id="result-container">
         <table id="movie-table" border="1">
