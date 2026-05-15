@@ -23,7 +23,7 @@
             Unlimited Cinematic Experiences
         </span>
 
-            <h1 class="wd-title wd-title--hero">
+            <h1 class="wd-title wd-title--hero--welcome">
                 Your Personal <br> Movie Library
             </h1>
 

@@ -51,7 +51,7 @@
                                 <div class="wise-card__overlay">
                                     <h3 class="wise-card__title"><c:out value="${movie.title}"/></h3>
                                     <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
-                                    <span class="wise-card__rent-btn">Rent</span>
+                                    <span class="wise-card__rent-btn">Show</span>
                                 </div>
                             </a>
                         </li>
