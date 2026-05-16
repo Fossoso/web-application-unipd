@@ -13,10 +13,21 @@
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<div>
-    <h1>Search in the catalog</h1>
-    <input type="text" id="search-input" placeholder="Search Movie by title, actor or genre..." autocomplete="off"
-           autofocus>
+
+<h1 class="wise-page-title">Search in the catalog</h1>
+
+
+<div class="search-container">
+    <span class="search-container__icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+    <input type="text" 
+            id="search-input" 
+            placeholder="Search movies by title, actor or genre..." 
+            aria-label="Search movies" 
+            autocomplete="off" 
+            autofocus
+            class="search-container__input">
 </div>
 
 <hr>

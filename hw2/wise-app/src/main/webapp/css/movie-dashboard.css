@@ -1,0 +1,19 @@
+.go-back {
+    margin-bottom: 1rem;
+}
+
+.main-actions {
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.main-actions .wise-btn--primary {
+    border: 1px solid var(--accent);
+}
+
+.main-actions .search-container {
+    margin: 0;
+}

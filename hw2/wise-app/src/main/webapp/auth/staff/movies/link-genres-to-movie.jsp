@@ -36,7 +36,7 @@
         <span class="year"><c:out value="${movie.releaseYear}"/></span>
     </div>
 
-    <h2 class="wise-page-title"><c:out value="${movie.title}"/> (<c:out value="${movie.releaseYear}"/>)</h2>
+    <h2 class="wise-page-title"><c:out value="${movie.title}"/></h2>
     
     <h3 class="wise-mono section-title">Link Genres:</h3>
     
@@ -52,7 +52,8 @@
                     class="entity-list">
                     <c:forEach var="genre" items="${genres}">
                         <c:set var="resource" value="${genre.resource}"/>
-                        <li data-entity-id="${resource.id}">
+                        <li data-entity-id="${resource.id}"
+                            class="entity">
                             <button type="button"
                                     data-type="toggle-entity-button" 
                                     class="wise-btn toggle-entity-button ${genre.selected 
