@@ -38,7 +38,7 @@
         </c:if>
 
         <%-- Form to submit worker data --%>
-        <form id="worker-form" class="wise-form" action="<c:url value='/auth/staff/workers/add-worker'/>" method="POST">
+        <form id="worker-add-form" class="wise-form" action="<c:url value='/auth/staff/workers/add-worker'/>" method="POST">
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
@@ -91,7 +91,7 @@
 <script>
     // Initialize the form-validation of the class by passing the ID of the form
     document.addEventListener("DOMContentLoaded", () => {
-        new WiseValidator('#worker-form');
+        new WiseValidator('#worker-add-form');
     });
 </script>
 
