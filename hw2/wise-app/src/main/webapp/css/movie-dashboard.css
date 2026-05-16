@@ -10,6 +10,10 @@
     flex-wrap: wrap;
 }
 
+.main-actions .wise-btn--primary {
+    border: 1px solid var(--accent);
+}
+
 .main-actions .search-container {
     margin: 0;
 }

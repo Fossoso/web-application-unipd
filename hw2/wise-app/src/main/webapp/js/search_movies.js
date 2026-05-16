@@ -50,8 +50,11 @@ function handlePaginationAreaClick(event) {
     if (button) {
         const currentPage = parseInt(button.dataset.page, 10);
         searchMovies(query, currentPage);
-        const table = document.getElementById('movie-table');
-        table.scrollIntoView();
+        const anchor = document.getElementById('table-anchor');
+        anchor.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
     }
 }
 
@@ -117,43 +120,72 @@ async function searchMovies(query, currentPage) {
 // Create a 'Movie' element ready for rendering
 function createMovieRow(movie) {
     const tr = document.createElement('tr');
+    tr.classList.add('wise-table__row');
 
     // HTML-style
     tr.innerHTML = `
-        <td>${movie.id}</td>
-        <td data-id="movie-title"><strong></strong></td>
+        <td class="wise-table__entity-id">${movie.id}</td>
+        <td class="wise-table__entity-main"></td>
         <td>${movie.releaseYear}</td>
         <td>${movie.basePriceEur}&euro;</td>
         <td>
             ${movie.active 
-                ? '<span style="color: green;">Active</span>' 
-                : '<span style="color: red;">Inactive</span>'
+                ? '<span class="wise-table__entity-status wise-table__entity-status--active">Active</span>' 
+                : '<span class="wise-table__entity-status wise-table__entity-status--inactive">Inactive</span>'
             }
         </td>
         <td>
-            <div style="display: flex; flex-direction: column; gap: 5px;">
-                <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}">Credits</a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/link-genres-to-movie?id=${movie.id}">Genres</a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/link-audios-to-movie?id=${movie.id}">Audios</a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/link-subtitles-to-movie?id=${movie.id}">Subtitles</a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/link-categories-to-movie?id=${movie.id}">Categories</a>
-            </div>
+            <div data-type="dropdown" class="wise-dropdown-container">
+                <button type="button" data-type="dropdown-toggle" class="wise-dropdown-toggle">
+                    <span>Choose Relation</span><i class="fa-solid fa-caret-down"></i>
+                </button>
+                <div data-type="dropdown-menu" data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Credits
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-genres-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Genres
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-audios-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Audios
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-subtitles-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Subtitles
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-categories-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Categories
+                    </a>
+                </div>
+            </div> 
         </td>
         <td>
-            <div style="display: flex; gap: 15px;">
-                <a href="${CONTEXT_PATH}/auth/staff/movies/save-movie?id=${movie.id}">Edit</a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/toggle-movie?id=${movie.id}">
+            <div class="wise-table__action-container">
+                <a href="${CONTEXT_PATH}/auth/staff/movies/save-movie?id=${movie.id}"
+                   class="wise-table__action-btn wise-table__action-btn--normal">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </a>
+                <a href="${CONTEXT_PATH}/auth/staff/movies/toggle-movie?id=${movie.id}"
+                   class="wise-table__action-btn ${movie.active 
+                   ? 'wise-table__action-btn--private'
+                   : 'wise-table__action-btn--public'
+                   }
+                ">
                     ${movie.active 
-                        ? 'Disable'
-                        : 'Enable'
-                    }
+                        ? '<i class="fa-solid fa-lock"></i>'
+                        : '<i class="fa-solid fa-globe"></i>'
+                    }                        
                 </a>
             </div>
         </td>
     `;
 
     // Safe insert of potentially risky values
-    tr.querySelector('[data-id="movie-title"] > strong').textContent = movie.title;
+    tr.querySelector('.wise-table__entity-main').textContent = movie.title;
 
     return tr;
 }
@@ -200,7 +232,12 @@ function renderPages(currentPage, totalMovies) {
     if (currentPage > 1) {
         const item = document.createElement('li');
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" style="font-size: 12px; color: #393737; background-color: transparent; font-weight: 700; border: 1px solid #393737; cursor: pointer; padding: 5px 20px; text-transform: uppercase; border-radius: 100px;" data-page="${currentPage - 1}">Previous</button>
+            <button type="button" 
+                    data-id="change-page-btn" 
+                    data-page="${currentPage - 1}"
+                    class="wise-btn wise-btn--ghost wise-pagination__scroll-btn">
+                Previous
+            </button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);
@@ -210,10 +247,14 @@ function renderPages(currentPage, totalMovies) {
     pages.forEach((page, index) => {
         const item = document.createElement('li');
         const isActive = page === currentPage;
-        const activeStyle = "color: #fff; background-color: #393737; cursor: default; pointer-events: none;";
-        const inactiveStyle = "color: #393737; background-color: transparent; cursor: pointer;";
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" data-active="${isActive}" style="font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1px solid #393737; border-radius: 6px; ${isActive ? activeStyle : inactiveStyle}" data-page="${page}">${page}</button>
+            <button type="button" 
+                    data-id="change-page-btn" 
+                    data-active="${isActive}" 
+                    data-page="${page}"
+                    class="wise-btn ${isActive ? 'wise-btn--primary' : 'wise-btn--ghost'}">
+                ${page}
+            </button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);
@@ -223,7 +264,7 @@ function renderPages(currentPage, totalMovies) {
         if (nextPage && nextPage !== page + 1) {
             const item = document.createElement('li');
             item.innerHTML = `
-                <span style="font-size: 12px; color: #393737; font-weight: 700;">...</span>
+                <span class="wise-pagination__separator">...</span>
             `;
             // Add the item to the fragment
             fragment.appendChild(item);
@@ -234,7 +275,12 @@ function renderPages(currentPage, totalMovies) {
     if (currentPage < totalPages) {
         const item = document.createElement('li');
         item.innerHTML = `
-            <button type="button" data-id="change-page-btn" style="font-size: 12px; color: #393737; background-color: transparent; font-weight: 700; border: 1px solid #393737; cursor: pointer; padding: 5px 20px; text-transform: uppercase; border-radius: 100px;" data-page="${currentPage + 1}">Next</button>
+            <button type="button" 
+                    data-id="change-page-btn"
+                    data-page="${currentPage + 1}"
+                    class="wise-btn wise-btn--ghost wise-pagination__scroll-btn">
+                Next
+            </button>
         `;
         // Add the item to the fragment
         fragment.appendChild(item);

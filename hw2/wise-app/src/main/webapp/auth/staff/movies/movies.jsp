@@ -7,6 +7,9 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Movies</title>
     <meta name="description" content="Wise movie rental app - Movie management page">
+    <link rel="stylesheet" href="<c:url value='/css/dropdown.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/pagination.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
     <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
 </head>
 <body>
@@ -19,6 +22,8 @@
        class="wise-btn wise-btn--ghost go-back">
         <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
     </a>
+
+    <div id="table-anchor" class="wise-table-anchor"></div>
 
     <h2 class="wise-page-title">Manage Movies</h2>
 
@@ -61,26 +66,30 @@
     </c:if>
 
     <div id="result-container">
-        <table id="movie-table" border="1">
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Year</th>
-                <th>Price</th>
-                <th>Status</th>
-                <th>Relations</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-        <div id="pagination-area" style="margin: 10px;">
-            <ol style="list-style-type: none; padding-inline-start: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px;"></ol>
-        </div>
-    </div> 
+        <div class="wise-table-container w-full">
+            <table id="movie-table"
+                class="wise-table min-w-full wise-table--high-lower-spacing">
+                <thead class="wise-table__head">
+                <tr class="wise-table__row">
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Year</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Relations</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody class="wise-table__body"></tbody>
+            </table>
+            <div id="pagination-area" class="wise-pagination">
+                <ol class="wise-pagination__list"></ol>
+            </div>
+        </div> 
+    </div>
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+<script type="text/javascript" src='<c:url value="/js/dropdown.js"/>'></script>
 <script src="${pageContext.request.contextPath}/js/search_movies.js"></script>
 </body>
 </html>
