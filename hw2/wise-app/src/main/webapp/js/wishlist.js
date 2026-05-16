@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    document.getElementById('wishlist-container')
+    document.getElementById('wise-wishlist')
         .addEventListener('click', handleWishlistClick);
     console.log("Event listener added to Wishlist Container.");
 });
@@ -21,8 +21,16 @@ function getCookie(name) {
 // Handle clicks in the wishlist container
 function handleWishlistClick(event) {
     const target = event.target;
-    // Check if the wishlist button has been clicked
-    if (target.closest('.wishlist-btn')) {
+    const heartBtn = target.closest('.wishlist-btn');
+    if (heartBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // animation pop
+        heartBtn.classList.remove('popping');
+        void heartBtn.offsetWidth;
+        heartBtn.classList.add('popping');
+
         const movieCard = target.closest('.movie-card');
         removeFromWishlist(movieCard);
     }

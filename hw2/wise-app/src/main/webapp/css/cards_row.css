@@ -83,9 +83,3 @@
 .wd-section-link:hover {
     opacity: 0.7;
 }
-
-.wise-section-container {
-    position: relative;
-    padding: 0 var(--pad);
-    margin-bottom: 56px;
-}

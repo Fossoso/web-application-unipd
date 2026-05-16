@@ -7,7 +7,6 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <c:import url="/jsp/include/back-to-top.jsp" />
-    <link rel="stylesheet" href="<c:url value='/css/catalog.css'/>">
     <title>Movie Catalog | Wise</title>
     <meta name="description" content="Explore our movie collections.">
 </head>
@@ -38,7 +37,7 @@
                 </a>
             </div>
 
-            <div class="wise-section-container catalog-row-container">
+            <div class="wise-section-container">
                 <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
                 <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
 

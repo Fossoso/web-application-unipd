@@ -1,10 +1,13 @@
-.wise-card-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px;
+    padding: 24px 0;
+    list-style: none;
+    padding-inline-start: 0;
+    margin: 0;
 }
 
-/* Fix per la deformazione su schermi piccoli (< 880px) */
 @media (max-width: 880px) {
     .wise-card-grid {
         justify-content: center;

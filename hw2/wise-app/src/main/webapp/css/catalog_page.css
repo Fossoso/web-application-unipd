@@ -19,6 +19,7 @@
 .catalog-category-label {
     font-size: 9px;
     opacity: 0.6;
+    border: none;
 }
 
 .catalog-more-link {
@@ -51,15 +52,4 @@
     letter-spacing: -0.035em;
     margin: 0;
     color: var(--ink);
-}
-
-.wd-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    color: var(--ink-muted);
 }

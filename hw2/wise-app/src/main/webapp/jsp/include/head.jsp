@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
 <link rel="stylesheet" href="<c:url value="/css/back-to-top.css"/> ">
+<link rel="stylesheet" href="<c:url value="/css/forms.css"/> ">
+<link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
 
 <script src="https://cdn.tailwindcss.com"></script>
 

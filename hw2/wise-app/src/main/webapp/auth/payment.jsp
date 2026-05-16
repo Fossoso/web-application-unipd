@@ -7,60 +7,75 @@
     <meta charset="UTF-8">
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - Payment</title>
-    <style>
-        .payment-form { margin-top: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"] { padding: 8px; width: 100%; max-width: 350px; }
-        .inline-group { display: flex; gap: 10px; max-width: 350px; }
-        .inline-group div { flex: 1; }
-    </style>
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
-    <h1>Payment</h1>
-    <hr/>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <c:if test="${not empty message}">
-        <p role="alert">
-            <c:out value="${message.message}"/><br/>
-            Code: <c:out value="${message.errorCode}"/>
-        </p>
-    </c:if>
+<header class="catalog-header">
+    <h1 class="wd-title">Payment</h1>
+</header>
+<main class="wise-container" >
+    <div class="payment-wrapper">
+        <div class="payment-card">
 
-    <c:if test="${not empty movie}">
-        <p>Movie: <c:out value="${movie.title}"/></p>
-        <p>Total: <c:out value="${total}"/>€</p>
+            <c:if test="${not empty message}">
+                <p role="alert">
+                    <c:out value="${message.message}"/><br/>
+                    Code: <c:out value="${message.errorCode}"/>
+                </p>
+            </c:if>
 
-        <form action="<c:url value="/auth/payment"/>" method="post" class="payment-form">
+            <c:if test="${not empty movie}">
 
-            <input type="hidden" name="movieId" value="${movie.id}"/>
-            <input type="hidden" name="total" value="${total}"/>
-            <input type="hidden" name="days" value="${days}"/>
-
-            <div class="form-group">
-                <label for="cardNumber">Card Number</label>
-                <input type="text" id="cardNumber" name="cardNumber" required>
-            </div>
-
-            <div class="inline-group">
-                <div class="form-group">
-                    <label for="expiryDate">Expiration Date</label>
-                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required>
+                <div class="payment-summary">
+                    <p class="payment-summary__movie"><c:out value="${movie.title}"/></p>
+                    <p class="payment-summary__total"><c:out value="${total}"/>€ total</p>
                 </div>
-                <div class="form-group">
-                    <label for="cvv">CVV</label>
-                    <input type="text" id="cvv" name="cvv" required>
-                </div>
-            </div>
 
-            <br/>
-            <button type="submit">Confirm Payment</button>
-        </form>
-    </c:if>
+                <form action="<c:url value="/auth/payment"/>" method="post" class="wise-form">
+
+                    <input type="hidden" name="movieId" value="${movie.id}"/>
+                    <input type="hidden" name="total" value="${total}"/>
+                    <input type="hidden" name="days" value="${days}"/>
+
+                    <div class="wise-field">
+                        <label class="wise-field-label" for="cardNumber">
+                            <span>Card Number</span>
+                        </label>
+                        <input class="wise-input" type="text" id="cardNumber"
+                               name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                    </div>
+
+                    <div class="wise-field-row">
+                        <div class="wise-field">
+                            <label class="wise-field-label" for="expiryDate">
+                                <span>Expiration Date</span>
+                            </label>
+                            <input class="wise-input" type="text" id="expiryDate"
+                                   name="expiryDate" placeholder="MM/YY" required>
+                        </div>
+                        <div class="wise-field">
+                            <label class="wise-field-label" for="cvv">
+                                <span>CVV</span>
+                            </label>
+                            <input class="wise-input" type="text" id="cvv"
+                                   name="cvv" placeholder="•••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="wise-btn wise-btn--primary wise-btn--block wise-btn--lg">
+                        Confirm Payment
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+            </c:if>
+
+        </div>
+    </div>
 </main>
+
 <c:import url="/jsp/include/foot.jsp"/>
 </body>
 </html>
