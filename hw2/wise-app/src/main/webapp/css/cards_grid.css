@@ -1,35 +1,35 @@
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    place-items: center;
+    /* By setting low minimum values we can avoid setting max-width (relying only on the main container) */
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 24px;
     padding: 56px 0;
 }
 
 .wise-card-item {
     width: 100%;
-    max-width: 180px;
     display: flex;
     flex-direction: column;
 }
 
 @media (max-width: 880px) {
     .cards-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
         gap: 18px;
-    }
-    .wise-card-item {
-        max-width: 160px;
     }
 }
 
 @media (max-width: 576px) {
     .cards-grid {
         /* Since we have poster-cards, maybe on mobile it is better to have 3 columns for each row */
-        grid-template-columns: repeat(3, minmax(auto, 1fr));
-        gap: 12px;
-    }
-    .wise-card-item {
-        max-width: none;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
     }
 }
+
+/* To be activated if we feel that 3 columns are too many on small screens */
+/* @media (max-width: 380px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+} */
