@@ -9,6 +9,9 @@
     <c:import url="/jsp/include/back-to-top.jsp" />
     <title>Movie Catalog | Wise</title>
     <meta name="description" content="Explore our movie collections.">
+    <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
 </head>
 <body>
 <c:import url="/jsp/include/header.jsp"/>
@@ -43,15 +46,17 @@
 
                 <ul class="wise-card-row">
                     <c:forEach var="movie" items="${collection.movies}">
-                        <li>
-                            <a class="wise-card" href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'>
+                        <li class="wise-card-item">
+                            <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'
+                               class="wise-card wise-clean-link">
                                 <img class="wise-card__poster"
                                      src='<c:url value="/uploads/${movie.posterPic}"/>'
                                      alt="Poster of ${movie.title}">
+
                                 <div class="wise-card__overlay">
                                     <h3 class="wise-card__title"><c:out value="${movie.title}"/></h3>
                                     <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
-                                    <span class="wise-card__rent-btn">Show</span>
+                                    <span class="wise-card__show-btn">Show</span>
                                 </div>
                             </a>
                         </li>

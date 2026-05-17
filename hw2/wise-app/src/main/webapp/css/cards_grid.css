@@ -1,20 +1,32 @@
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    place-items: center;
     gap: 24px;
-    padding: 24px 0;
-    list-style: none;
-    padding-inline-start: 0;
-    margin: 0;
+    padding: 56px 0;
+}
+
+.wise-card-item {
+    width: 100%;
+    max-width: 180px;
+    display: flex;
+    flex-direction: column;
 }
 
 @media (max-width: 880px) {
-    .wise-card-grid {
-        justify-content: center;
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 20px;
     }
+}
 
-    .wise-card-grid .wise-card {
-        width: 140px;
-        flex: 0 0 140px;
+@media (max-width: 576px) {
+    .cards-grid {
+        /* Since we have poster-cards, maybe on mobile it is better to have 3 columns for each row */
+        grid-template-columns: repeat(3, minmax(auto, 1fr));
+        gap: 16px;
+    }
+    .wise-card-item {
+        max-width: none;
     }
 }

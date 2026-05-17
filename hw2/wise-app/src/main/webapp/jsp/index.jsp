@@ -7,6 +7,9 @@
     <c:import url="include/head.jsp"/>
     <title>Wise | Movie Rental Platform</title>
     <meta name="description" content="Home page of the Wise movie rental app">
+    <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
 </head>
 <body>
 
@@ -45,14 +48,14 @@
             <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
             <ul class="wise-card-row">
                 <c:forEach var="movie" items="${movies}">
-                    <li>
+                    <li class="wise-card-item">
                         <div class="wise-card">
                             <img class="wise-card__poster"
                                  src='<c:url value="/uploads/${movie.posterPic}"/>'
                                  alt="Poster of ${movie.title}">
                             <div class="wise-card__overlay">
                                 <h3 class="wise-card__title"><c:out value="${movie.title}"/></h3>
-                                <a href='<c:url value="/register"/>' class="wise-card__rent-btn">Join to Rent</a>
+                                <a href='<c:url value="/register"/>' class="wise-card__show-btn">Join to Rent</a>
                             </div>
                         </div>
                     </li>

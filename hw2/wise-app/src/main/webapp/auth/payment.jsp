@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - Payment</title>
+    <link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
 </head>
 <body>
 

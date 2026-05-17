@@ -17,19 +17,12 @@
         rel="stylesheet"
 />
 
-<link rel="stylesheet" href="<c:url value='/css/globals.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/navbar.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/toast.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/movie-details.css'/>"/>
-<link rel="stylesheet" href="<c:url value="/css/card.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/back-to-top.css"/> ">
-<link rel="stylesheet" href="<c:url value="/css/forms.css"/> ">
-<link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
+<link rel="stylesheet" href="<c:url value='/css/globals.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/navbar.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/toast.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/back-to-top.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 
 <script src="https://cdn.tailwindcss.com"></script>
 

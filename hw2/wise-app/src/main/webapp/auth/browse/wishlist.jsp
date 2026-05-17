@@ -8,42 +8,45 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Wishlist</title>
     <meta name="description" content="Wise movie rental app - Wishlist page">
+    <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
 </head>
 
 <body>
+
 <c:import url="/jsp/include/header.jsp"/>
 
-<header class="catalog-header">
-    <h1 class="wd-title" id="top">Your Wishlist</h1>
-</header>
+<main id="wise-wishlist" class="wise-container">
+    <header>
+        <h1 class="wise-page-title" id="top">Your Wishlist</h1>
+    </header>
 
-<div id="wise-wishlist">
-    <section class ="wd-section">
+    <section>
         <ul id="movie-list" class="cards-grid">
             <c:forEach var="movie" items="${movies}">
-                <li data-movie-id="${movie.id}" class="movie-card">
+                <li data-movie-id="${movie.id}" class="wise-card-item">
                     <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'
-                       class="wise-card">
+                        class="wise-card wise-clean-link" >
                         <img class="wise-card__poster"
-                             src='<c:url value="/uploads/${movie.posterPic}"/>'
-                             alt="Poster of ${movie.title}">
+                                src='<c:url value="/uploads/${movie.posterPic}"/>'
+                                alt="Poster of ${movie.title}">
 
                         <button class="wise-card__heart wishlist-btn"
                                 data-movie-id="${movie.id}">
                             <i class="wishlist-icon fa-solid fa-heart"
-                               data-type="action-icon"
-                               data-value="true"></i>
+                                data-type="action-icon"
+                                data-value="true"></i>
                         </button>
 
                         <div class="wise-card__overlay">
                             <p class="wise-card__title"><c:out value="${movie.title}"/></p>
                             <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€</p>
-                            <span class="wise-card__rent-btn">Show</span>
+                            <span class="wise-card__show-btn">Show</span>
                         </div>
                     </a>
                 </li>
             </c:forEach>
-        </ul>
+        </section>
     </section>
 </div>
 <c:import url="/jsp/include/toast.jsp"/>

@@ -56,17 +56,10 @@
 .nav-btn.prev { left: calc(var(--pad) - 22px); }
 .nav-btn.next { right: calc(var(--pad) - 22px); }
 
-/* Mobile */
-@media (max-width: 880px) {
-    .nav-btn { display: none; }
-    .wise-section-container { padding: 0 var(--pad); }
-    .wise-card-row .wise-card {
-        width: 140px;
-        flex: 0 0 140px;
-    }
-    .wise-card__poster {
-        height: 200px;
-    }
+.wise-card-item {
+    flex: 0 0 160px;
+    display: flex;
+    flex-direction: column;
 }
 
 .wd-section-link {
@@ -83,3 +76,13 @@
 .wd-section-link:hover {
     opacity: 0.7;
 }
+
+/* Mobile */
+@media (max-width: 880px) {
+    .nav-btn { display: none; }
+    .wise-section-container { padding: 0 var(--pad); }
+    .wise-card-item {
+        flex: 0 0 140px;
+    }
+}
+
