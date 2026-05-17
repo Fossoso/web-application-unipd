@@ -16,7 +16,10 @@
 @media (max-width: 880px) {
     .cards-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-        gap: 20px;
+        gap: 18px;
+    }
+    .wise-card-item {
+        max-width: 160px;
     }
 }
 
@@ -24,7 +27,7 @@
     .cards-grid {
         /* Since we have poster-cards, maybe on mobile it is better to have 3 columns for each row */
         grid-template-columns: repeat(3, minmax(auto, 1fr));
-        gap: 16px;
+        gap: 12px;
     }
     .wise-card-item {
         max-width: none;
