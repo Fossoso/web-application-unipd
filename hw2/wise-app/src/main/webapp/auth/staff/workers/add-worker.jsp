@@ -4,7 +4,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <c:import url="/jsp/include/head.jsp"/>
     <title>Add New Worker</title>
     <meta name="description" content="Wise movie rental app - Add new worker">
@@ -17,32 +16,31 @@
 
 <main class="wise-container">
 
-    <%--<a href="<c:url value='/auth/staff/workers'/>"
+    <a href="<c:url value='/auth/staff/workers'/>"
        class="wise-btn wise-btn--ghost go-back">
         <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Worker Management</span>
-    </a>--%>
+    </a>
+
     <div class="wise-auth-form-wrap">
-        <h2 class="wise-page-title">Add a New Worker</h2>
+        <h2 class="wise-auth-form-title">Add a Worker</h2>
         <p class="wise-auth-form-deck">Fill out the form below to add a new actor or director to the database.</p>
 
-
         <%-- Display server-side error messages (e.g., from validation or DB unique constraint) --%>
-        <c:if test="${not empty message}">
-
+        <c:if test="${message.error}">
             <div class="wise-strength-label wise-auth-error-text" role="alert">
                 <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    <br/>Details: <c:out value="${message.errorDetails}"/>
-                </c:if>
             </div>
         </c:if>
 
         <%-- Form to submit worker data --%>
-        <form id="worker-add-form" class="wise-form" action="<c:url value='/auth/staff/workers/add-worker'/>" method="POST">
+        <form id="worker-add-form" 
+              class="wise-form" 
+              action="<c:url value='/auth/staff/workers/add-worker'/>" 
+              method="POST">
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
-                First Name
+                    <span>First Name</span>
                 </label>
                 <%--
                   Pattern matches the backend Regex: letters, spaces, hyphens, apostrophes.
@@ -54,12 +52,12 @@
                        maxlength="50"
                        pattern="^[\p{L}\s\-']{1,50}$"
                        title="Only letters, spaces, hyphens, and apostrophes are allowed."
-                       value="<c:out value='${param.name}'/>"/>
+                       value="<c:out value='${param.name}'/>">
             </div>
 
             <div class="wise-field">
                 <label class="wise-field-label" for="surname">
-                    Last Name
+                    <span>Last Name</span>
                 </label>
                 <input class="wise-input"
                        type="text" id="surname" name="surname"
@@ -84,9 +82,7 @@
     </div>
 </main>
 
-<c:import url="/jsp/include/toast.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
-<script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     // Initialize the form-validation of the class by passing the ID of the form
