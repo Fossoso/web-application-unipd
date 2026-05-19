@@ -1,6 +1,11 @@
 document.getElementById('searchInput').addEventListener('input', handleTyping);
 document.getElementById('checkEmail').addEventListener('change', handleTyping);
 document.getElementById('checkTitle').addEventListener('change', handleTyping);
+document.getElementById('pagination-area').addEventListener('click', (e) => PaginationHelper.handlePageClick(e, renderTablePage));
+
+let allRents = [];
+let typingTimer;
+let doneTypingInterval = 300;
 
 /**
  * Utility function to get a cookie value by name.
@@ -14,9 +19,6 @@ function getCookie(name) {
     if (parts.length === 2) return parts.pop().split(';').shift();
     return null;
 }
-
-let typingTimer;
-let doneTypingInterval = 300;
 
 /**
  * Handles the typing event in the search input field.
@@ -39,126 +41,103 @@ function searchRents(query) {
 
     const searchEmail = document.getElementById('checkEmail').checked;
     const searchTitle = document.getElementById('checkTitle').checked;
+    const tbody = document.querySelector('#rentals-table tbody');
+    const paginationList = document.querySelector('#pagination-area > ol');
 
     // check that at least one of the two checkbox should be checked
     if (!searchEmail && !searchTitle) {
-        document.getElementById('resultsContainer').innerHTML = '<p>Check at least one option for searching.</p>';
+        tbody.innerHTML = '<tr><td colspan="8" class="wise-mono rentals-empty-msg">Check at least one option for searching.</td></tr>';
+        paginationList.replaceChildren();
         return;
     }
 
-    const resultsContainer = document.getElementById('resultsContainer');
-    resultsContainer.innerHTML = '<p>Loading...</p>';
-
+    // Construct the API endpoint with URL-encoded parameters
     const url = CONTEXT_PATH + '/rest/rentals?q=' + encodeURIComponent(query) +
         '&searchEmail=' + searchEmail +
         '&searchTitle=' + searchTitle;
 
-    // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
-    const headers = {
-        'Accept': 'application/json'
-    };
+    const headers = { 'Accept': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
 
-    if (token) {
-        headers['Authorization'] = 'Bearer ' + token;
-    }
-
-    fetch(url, {
-        method: 'GET',
-        headers: headers
-    })
+    fetch(url, { method: 'GET', headers: headers })
         .then(response => response.json())
         .then(data => {
-            renderResults(data['resource-list']);
+            allRents = data['resource-list'] || [];
+            const now = new Date().getTime();
+
+            // Sort the fetched rentals:
+            // 1st priority: Active rentals.
+            // 2nd priority: Alphabetical order by movie title.
+            allRents.sort((a, b) => {
+                const timeA = a.expiration ? new Date(a.expiration).getTime() : 0;
+                const timeB = b.expiration ? new Date(b.expiration).getTime() : 0;
+                const isActiveA = timeA > now;
+                const isActiveB = timeB > now;
+
+                if (isActiveA && !isActiveB) return -1;
+                if (!isActiveA && isActiveB) return 1;
+
+                const titleA = (a.movieTitle || "").toLowerCase();
+                const titleB = (b.movieTitle || "").toLowerCase();
+
+                if (titleA < titleB) return -1;
+                if (titleA > titleB) return 1;
+                return 0;
+            });
+
+            // Render the first page after fresh data is sorted
+            renderTablePage(1);
         })
         .catch(error => {
-            resultsContainer.innerHTML = '<p>Error loading rentals.</p>';
+            tbody.innerHTML = '<tr><td colspan="8" class="wise-mono rentals-empty-msg rentals-error-msg">Error loading rentals.</td></tr>';
+            paginationList.replaceChildren();
         });
 }
 
 /**
- * Renders the search results in a table.
- *
- * @param {Array} rents The list of users to render.
+ * Builds and injects the HTML for a specific page of the data table.
+ * @param {number} page The current page number to be rendered.
  */
-function renderResults(rents) {
-    const resultsContainer = document.getElementById('resultsContainer');
-    resultsContainer.innerHTML = '';
-
-    if (!rents || rents.length === 0) {
-        resultsContainer.innerHTML = '<p>No rentals found.</p>';
-        return;
-    }
-
+function renderTablePage(page) {
+    const tbody = document.querySelector('#rentals-table tbody');
+    const paginatedRents = PaginationHelper.getPaginatedData(allRents, page);
+    const fragment = document.createDocumentFragment();
     const now = new Date().getTime();
 
-    // Sorting logic
-    rents.sort((a, b) => {
-        // Fallback to 0 if expiration is missing for some reason
-        const timeA = a.expiration ? new Date(a.expiration).getTime() : 0;
-        const timeB = b.expiration ? new Date(b.expiration).getTime() : 0;
-
-        const isActiveA = timeA > now;
-        const isActiveB = timeB > now;
-
-        // Sort first by Active/Expired rent
-        if (isActiveA && !isActiveB) return -1; // Active comes first
-        if (!isActiveA && isActiveB) return 1;  // Expired goes last
-
-        // Then sort Alphabetically by Movie Title
-        const titleA = (a.movieTitle || "").toLowerCase();
-        const titleB = (b.movieTitle || "").toLowerCase();
-
-        if (titleA < titleB) return -1;
-        if (titleA > titleB) return 1;
-
-        return 0;
-    });
-
-    const table = document.createElement('table');
-    table.setAttribute('border', '1');
-
-    // Header for Rent
-    const headers = ['ID', 'User Email', 'First Name', 'Last Name', 'Movie Title', 'Checkout', 'Expiration','Status'];
-    const thead = document.createElement('thead');
-    const headerRow = document.createElement('tr');
-    headers.forEach(text => {
-        const th = document.createElement('th');
-        th.textContent = text;
-        headerRow.appendChild(th);
-    });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    const tbody = document.createElement('tbody');
-
-    // Loop through the rents array
-    rents.forEach(rent => {
+    paginatedRents.forEach(rent => {
         const tr = document.createElement('tr');
+        tr.className = 'wise-table__row';
 
-        // Determine status text from the expiration date
+        // Determine if the rental is currently active to assign the correct badge styles
         const expirationTime = rent.expiration ? new Date(rent.expiration).getTime() : 0;
-        const statusText = expirationTime > now ? "Active" : "Expired";
+        const isActive = expirationTime > now;
+        const statusText = isActive ? "Active" : "Expired";
+        const statusClass = isActive ? "wise-table__entity-status--active" : "wise-table__entity-status--inactive";
 
-        // Format dates safely
+        // Format timestamps to local strings, handling null/missing dates safely
         const formattedCheckout = rent.checkout ? new Date(rent.checkout).toLocaleString() : '';
         const formattedExpiration = rent.expiration ? new Date(rent.expiration).toLocaleString() : 'N/A';
 
+        // Construct the row data
         tr.innerHTML = `
-            <td>${rent.id}</td>
+            <td class="wise-table__entity-id">${rent.id}</td>
             <td>${rent.email}</td>
             <td>${rent.firstName}</td>
             <td>${rent.lastName}</td>
-            <td>${rent.movieTitle}</td>
+            <td class="wise-table__entity-main">${rent.movieTitle}</td>
             <td>${formattedCheckout}</td>
             <td>${formattedExpiration}</td>
-            <td>${statusText}</td>
+            <td><span class="wise-table__entity-status ${statusClass}">${statusText}</span></td>
         `;
-        tbody.appendChild(tr);
+        fragment.appendChild(tr);
     });
 
-    table.appendChild(tbody);
-    resultsContainer.appendChild(table);
+    // Replace the current table contents with the newly generated fragment
+    tbody.replaceChildren(fragment);
+
+    // Trigger the external helper to rebuild the pagination buttons
+    PaginationHelper.renderPages(page, allRents.length, '#pagination-area > ol');
 }
 
 document.addEventListener('DOMContentLoaded', (event) => {

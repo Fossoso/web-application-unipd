@@ -1,0 +1,56 @@
+.users-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.users-header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.users-search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--bg-1);
+    padding: 16px 24px;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--line);
+}
+
+.users-search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: var(--sans), sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.users-search-input::placeholder {
+    color: var(--ink-faint);
+}
+
+.users-alert {
+    padding: 16px;
+    background: color-mix(in srgb, var(--danger) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+
+.users-empty-msg {
+    text-align: center;
+    padding: 32px 16px;
+}
+
+.users-error-msg {
+    color: var(--danger);
+}
+
+.go-back {
+    margin-bottom: 1rem;
+    align-self: flex-start;
+}
