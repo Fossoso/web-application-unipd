@@ -16,10 +16,12 @@
 
     <aside class="wise-auth-show wise-auth-logo-mobile--hidden">
         <header class="wise-auth-show-head">
-            <div class="wordmark">
-                <span>WISE</span>
-                <span class="wordmark-plus">+</span>
-            </div>
+            <a href="<c:url value='/'/>" class="wise-clean-link">
+                <div class="wordmark">
+                    <span>WISE</span>
+                    <span class="wordmark-plus">+</span>
+                </div>
+            </a>
         </header>
 
         <div class="wise-auth-show-body">
