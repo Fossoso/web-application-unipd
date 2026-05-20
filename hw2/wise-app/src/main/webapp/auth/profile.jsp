@@ -283,6 +283,6 @@
     }
 
 </script>
-
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

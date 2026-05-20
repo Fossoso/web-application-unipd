@@ -27,7 +27,7 @@
                 Your Personal <br> Movie Library
             </h1>
 
-            <p class="wd-synopsis-text wd-no-cap wd-hero-synopsis">
+            <p class="wd-synopsis-text wd-hero-synopsis">
                 Join our community to start your journey.
             </p>
 
@@ -37,8 +37,6 @@
             </div>
         </div>
     </section>
-
-
     <section class="wd-section">
         <div class="wise-section-container">
             <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>

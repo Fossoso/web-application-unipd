@@ -2,7 +2,21 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
-<footer style="flex-shrink: 0; text-align: center;">
-    <jsp:useBean id="now" class="java.util.Date"/>
-    <p>© Copyright WISE <fmt:formatDate value="${now}" pattern="yyyy"/>. All rights reserved</p>
+<footer class="wise-footer">
+    <a href="<c:url value='/auth/catalog'/>" class="wise-clean-link">
+        <div class="wordmark">
+            <span>WISE</span>
+            <span class="wordmark-plus">+</span>
+        </div>
+    </a>
+    <p class="wise-footer__copyright">
+        © <fmt:formatDate value="${now}" pattern="yyyy"/>
+        WISE. All rights reserved.
+    </p>
+
+    <div class="wise-footer__links">
+        <a href="<c:url value='/auth/catalog'/>" class="wise-footer__link">Catalog</a>
+        <a href="#" class="wise-footer__link">Support</a>
+    </div>
+
 </footer>

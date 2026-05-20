@@ -43,5 +43,6 @@
 
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

@@ -10,7 +10,7 @@
     <title>Movie Catalog | Wise</title>
     <meta name="description" content="Explore our movie collections.">
 </head>
-<body>
+<body class="catalog-page">
 <c:import url="/jsp/include/header.jsp"/>
 
 <header class="catalog-header">
@@ -65,5 +65,7 @@
 <c:import url="/jsp/include/foot.jsp"/>
 <script src="<c:url value='/js/scroll_row_card.js'/>"></script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
+
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

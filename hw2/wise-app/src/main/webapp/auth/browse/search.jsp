@@ -49,6 +49,6 @@
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
 <script src="${pageContext.request.contextPath}/js/search.js"></script>
-
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

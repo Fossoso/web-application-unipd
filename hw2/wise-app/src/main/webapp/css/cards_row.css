@@ -14,10 +14,9 @@
     flex-wrap: nowrap;
     gap: 16px;
     overflow-x: auto;
-    padding: 20px 0;
+    padding: 20px 5px;
     list-style: none;
     margin: 0;
-    padding-left: 0;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;

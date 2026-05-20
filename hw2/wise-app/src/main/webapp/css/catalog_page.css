@@ -53,3 +53,7 @@
     margin: 0;
     color: var(--ink);
 }
+
+.catalog-page .wd-section{
+    border-bottom: none;
+}

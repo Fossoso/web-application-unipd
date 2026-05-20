@@ -50,5 +50,6 @@
 <c:import url="/jsp/include/foot.jsp"/>
 <script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script type="text/javascript" src='<c:url value="/js/wishlist.js"/>'></script>
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>
