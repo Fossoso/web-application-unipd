@@ -9,7 +9,7 @@
     <title>WISE - Payment</title>
     <link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
 </head>
-<body>
+<body class="payment-page">
 
 <c:import url="/jsp/include/header.jsp"/>
 
@@ -65,11 +65,20 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="wise-btn wise-btn--primary wise-btn--block wise-btn--lg">
-                        Confirm Payment
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+                    <div class="payment-actions">
+                        <button type="submit"
+                                class="wise-btn wise-btn--primary wise-btn--lg">
+                            Confirm Payment
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
 
+                        <a href="<c:url value='/auth/movie'>
+                                <c:param name='id' value='${movie.id}'/>
+                             </c:url>"
+                           class="wise-btn wise-btn--ghost wise-btn--lg">
+                            Cancel
+                        </a>
+                    </div>
                 </form>
             </c:if>
 
@@ -78,5 +87,6 @@
 </main>
 
 <c:import url="/jsp/include/foot.jsp"/>
+<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

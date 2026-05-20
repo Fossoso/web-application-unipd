@@ -146,5 +146,6 @@
     }
 </script>
 
+<c:import url="include/footer.jsp"/>
 </body>
 </html>

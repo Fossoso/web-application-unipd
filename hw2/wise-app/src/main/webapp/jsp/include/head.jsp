@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/back-to-top.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/footer.css'/>">
 
 <script src="https://cdn.tailwindcss.com"></script>
 

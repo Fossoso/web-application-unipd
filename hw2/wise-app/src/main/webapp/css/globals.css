@@ -41,6 +41,7 @@
 html, body {
     margin: 0;
     padding: 0;
+    height: 100%;
 }
 
 body {
@@ -49,6 +50,10 @@ body {
     font-family: var(--sans), sans-serif;
     font-size: 14px;
     line-height: 1.5;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 
     /*Non standard ma utile a smussare i testi */
     /*Se vi interessa: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-smooth*/
@@ -60,6 +65,10 @@ body {
 
     /*Migliori spacing, ligature e tc, https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-rendering */
     text-rendering: optimizeLegibility;
+}
+
+main {
+    flex: 1;
 }
 
 .wise-container {
