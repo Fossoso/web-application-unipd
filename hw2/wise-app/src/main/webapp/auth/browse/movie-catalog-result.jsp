@@ -54,7 +54,7 @@
                                      alt="Poster of ${movie.title}">
 
                                 <div class="wise-card__overlay">
-                                    <h3 class="wise-card__title"><c:out value="${movie.title}"/></h3>
+                                    <p class="wise-card__title"><c:out value="${movie.title}"/></p>
                                     <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
                                     <span class="wise-card__show-btn">Show</span>
                                 </div>

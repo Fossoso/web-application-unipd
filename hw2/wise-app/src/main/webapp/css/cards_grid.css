@@ -19,17 +19,8 @@
     }
 }
 
-@media (max-width: 576px) {
-    .cards-grid {
-        /* Since we have poster-cards, maybe on mobile it is better to have 3 columns for each row */
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
-}
-
-/* To be activated if we feel that 3 columns are too many on small screens */
-/* @media (max-width: 380px) {
+@media (max-width: 380px) {
     .cards-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-} */
+}

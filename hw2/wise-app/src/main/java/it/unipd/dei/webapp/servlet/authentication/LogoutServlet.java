@@ -43,7 +43,7 @@ public class LogoutServlet extends AbstractDatabaseServlet {
             response.addCookie(jwtCookie);
 
             LOGGER.info("JWT cookie cleared. Redirecting to login.");
-            response.sendRedirect(request.getContextPath() + "/login");
+            response.sendRedirect(request.getContextPath() + "/");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeResource();

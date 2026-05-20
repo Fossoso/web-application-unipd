@@ -46,21 +46,24 @@
         <div class="wise-section-container">
             <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
             <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
-            <ul class="wise-card-row">
-                <c:forEach var="movie" items="${movies}">
+            <ol class="wise-card-row">
+                <c:forEach var="movie" items="${movies}" varStatus="loop">
                     <li class="wise-card-item">
+                        <div class="ranking-position-container" data-positition="${loop.count}">
+                            <span><c:out value="${loop.count}"/></span>
+                        </div>
                         <div class="wise-card">
                             <img class="wise-card__poster"
                                  src='<c:url value="/uploads/${movie.posterPic}"/>'
                                  alt="Poster of ${movie.title}">
                             <div class="wise-card__overlay">
-                                <h3 class="wise-card__title"><c:out value="${movie.title}"/></h3>
+                                <p class="wise-card__title"><c:out value="${movie.title}"/></p>
                                 <a href='<c:url value="/register"/>' class="wise-card__show-btn">Join to Rent</a>
                             </div>
                         </div>
                     </li>
                 </c:forEach>
-            </ul>
+            </ol>
         </div>
     </section>
 </main>

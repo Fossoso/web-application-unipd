@@ -17,9 +17,8 @@
 <c:import url="/jsp/include/header.jsp"/>
 
 <main id="wise-wishlist" class="wise-container">
-    <header>
-        <h1 class="wise-page-title" id="top">Your Wishlist</h1>
-    </header>
+    
+    <h1 class="wise-page-title" id="top">Your Wishlist</h1>
 
     <section>
         <ul id="movie-list" class="cards-grid">
@@ -40,7 +39,7 @@
 
                         <div class="wise-card__overlay">
                             <p class="wise-card__title"><c:out value="${movie.title}"/></p>
-                            <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€</p>
+                            <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
                             <span class="wise-card__show-btn">Show</span>
                         </div>
                     </a>

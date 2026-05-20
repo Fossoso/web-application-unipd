@@ -58,6 +58,7 @@
 
 .wise-card-item {
     flex: 0 0 160px;
+    position: relative;
     display: flex;
     flex-direction: column;
 }
