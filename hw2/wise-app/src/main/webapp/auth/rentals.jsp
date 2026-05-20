@@ -6,41 +6,75 @@
 <head>
     <meta charset="UTF-8">
     <c:import url="/jsp/include/head.jsp"/>
-    <title>Rentals</title> </head>
+    <title>Rentals</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/table.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pagination.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/rentals.css">
+</head>
 <body>
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<header id="search-header">
-    <h1>Rentals</h1>
-    <input type="text" id="searchInput" placeholder="Search Rental by Email or Movie Title" autocomplete="off" autofocus>
-    <label>
-        <input type="checkbox" id="checkEmail" checked> Email
-    </label>
-    <label>
-        <input type="checkbox" id="checkTitle" checked> Film Title
-    </label>
-</header>
+<main class="wise-container rentals-container">
 
-<main>
+    <div id="table-anchor" class="wise-table-anchor"></div>
+
+    <header class="rentals-header">
+        <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+            <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Dashboard</span>
+        </a>
+        <h1 class="wise-page-title">Rentals</h1>
+
+        <div class="rentals-search-bar">
+            <input type="text" id="searchInput" class="rentals-search-input" placeholder="Search Rental by Email or Movie Title" autocomplete="off" autofocus>
+
+            <div class="rentals-search-filters">
+                <label class="rentals-checkbox-label">
+                    <input type="checkbox" id="checkEmail" checked> Email
+                </label>
+                <label class="rentals-checkbox-label">
+                    <input type="checkbox" id="checkTitle" checked> Film Title
+                </label>
+            </div>
+        </div>
+    </header>
 
     <c:if test="${not empty message}">
-        <p role="alert">
+        <div class="rentals-alert" role="alert">
             <c:out value="${message.message}"/><br/>
-            Code: <c:out value="${message.errorCode}"/>
-        </p>
+            <span class="wise-mono">Code: <c:out value="${message.errorCode}"/></span>
+        </div>
     </c:if>
 
     <div id="resultsContainer">
-        <!-- Search results will be loaded here via AJAX -->
+        <div class="wise-table-container w-full">
+            <table id="rentals-table" class="wise-table min-w-full wise-table--high-lower-spacing">
+                <thead class="wise-table__head">
+                <tr class="wise-table__row">
+                    <th>ID</th>
+                    <th>User Email</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Movie Title</th>
+                    <th>Checkout</th>
+                    <th>Expiration</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody class="wise-table__body">
+                </tbody>
+            </table>
+
+            <div id="pagination-area" class="wise-pagination">
+                <ol class="wise-pagination__list"></ol>
+            </div>
+        </div>
     </div>
 
 </main>
 
 <c:import url="/jsp/include/foot.jsp"/>
-<script>
-    const CONTEXT_PATH = '${pageContext.request.contextPath}';
-</script>
 <script src="${pageContext.request.contextPath}/js/search_rentals_ajax.js"></script>
+<script src="${pageContext.request.contextPath}/js/pagination.js"></script>
 </body>
 </html>

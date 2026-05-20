@@ -19,6 +19,26 @@ document.addEventListener('DOMContentLoaded', function () {
         rentDaysInput.addEventListener('input', updateTotalPrice);
         console.log("Event listener added to Rent Days Input.");
     }
+
+    const lessDaysBtn = document.getElementById('less-days-btn');
+    if (lessDaysBtn) {
+        lessDaysBtn.addEventListener('click', function () {
+            const input = document.getElementById('rent-days');
+            input.value = Math.max(1, parseInt(input.value || 1) - 1);
+            input.dispatchEvent(new Event('input', {bubbles: true}));
+        });
+        console.log("Event listener added to Less Days Button.");
+    }
+
+    const moreDaysBtn = document.getElementById('more-days-btn');
+    if (moreDaysBtn) {
+        moreDaysBtn.addEventListener('click', function () {
+            const input = document.getElementById('rent-days');
+            input.value = Math.min(30, parseInt(input.value || 1) + 1);
+            input.dispatchEvent(new Event('input', {bubbles: true}));
+        });
+        console.log("Event listener added to More Days Button.");
+    }
 });
 
 /**

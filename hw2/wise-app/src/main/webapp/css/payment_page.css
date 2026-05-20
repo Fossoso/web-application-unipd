@@ -1,0 +1,41 @@
+/* ----------------------------------------------------------
+   Payment page
+   ---------------------------------------------------------- */
+.payment-wrapper {
+    display: flex;
+    justify-content: center;
+
+}
+
+.payment-card {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.payment-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.payment-summary__movie {
+    font-family: var(--serif);
+    font-size: 30px;
+    color: var(--ink);
+    margin: 0;
+    text-align: center;
+}
+
+.payment-summary__total {
+    font-family: var(--mono), monospace;
+    font-size: 18px;
+    color: var(--accent);
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+}

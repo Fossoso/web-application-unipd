@@ -1,0 +1,48 @@
+.wise-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--pad);
+}
+
+.wise-modal.is-active {
+    display: flex;
+}
+
+.wise-modal-content {
+    background: var(--bg-1);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--card-radius);
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.wise-modal-title {
+    margin: 0 0 12px 0;
+    font-family: var(--serif), sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.wise-modal-text {
+    margin: 0 0 24px 0;
+    color: var(--ink-muted);
+}
+
+.wise-modal-text strong {
+    color: var(--ink);
+}
+
+.wise-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
