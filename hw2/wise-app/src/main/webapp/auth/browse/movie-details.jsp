@@ -135,8 +135,8 @@
                     <div class="wd-rental-head">
                         <span class="wd-mono">Rent </span>
                         <span class="wd-mono wd-rental-price-day">
-                            €<c:out value="${movie.basePriceEur}"/> / day
-                        </span>
+                                            €<c:out value="${movie.basePriceEur}"/> / day
+                                        </span>
                     </div>
 
                     <div class="wd-rental-stepper">
@@ -144,17 +144,32 @@
                             Number of days
                         </label>
                         <div class="wd-stepper-wrap">
+                            <button type="button"
+                                    id="less-days-btn"
+                                    class="wd-stepper-btn"
+                                    aria-label="Less">
+                                −
+                            </button>
+
                             <input type="number" id="rent-days"
                                    min="1" max="30" value="1"
                                    class="wd-stepper-input"/>
+
+                            <button type="button"
+                                    id="more-days-btn"
+                                    class="wd-stepper-btn"
+                                    aria-label="More">
+                                +
+                            </button>
                         </div>
                     </div>
+                    
 
                     <div class="wd-rental-total">
                         <span>Total</span>
                         <span class="wd-rental-total-amount">
-                            €<span id="total-price"><c:out value="${movie.basePriceEur}"/></span>
-                        </span>
+                                            €<span id="total-price"><c:out value="${movie.basePriceEur}"/></span>
+                                        </span>
                     </div>
 
                     <button id="rent-btn"
@@ -164,6 +179,7 @@
                         Rent
                     </button>
                 </c:otherwise>
+
             </c:choose>
         </div>
 

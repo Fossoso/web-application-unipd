@@ -77,6 +77,11 @@
     border-bottom-color: var(--accent);
 }
 
+.wd-director a + a::before {
+    content: " - ";
+    color: var(--ink-muted);
+}
+
 .wd-tags {
     display: flex;
     gap: 6px;
@@ -231,15 +236,39 @@
     font-family: var(--serif), sans-serif;
     font-size: 28px;
     text-align: center;
-    padding: 12px 0;
+    padding: 14px 0;
     /*letter-spacing: -0.02em;*/
     outline: none;
     appearance: textfield;
+    -moz-appearance: textfield;
 }
 
-.wd-stepper-input::-webkit-inner-spin-button,
-.wd-stepper-input::-webkit-outer-spin-button {
-    opacity: 0.3;
+.wd-stepper-input::-webkit-outer-spin-button,
+.wd-stepper-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.wd-stepper-btn {
+    background: transparent;
+    border: 0;
+    color: var(--ink-muted);
+    font-size: 18px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color .15s, background .15s;
+
+    padding: 14px;
+}
+
+.wd-stepper-btn:hover {
+    color: var(--accent);
+    background: var(--bg-1);
+}
+
+.wd-stepper-btn:active {
+    background: var(--bg-2);
 }
 
 .wd-rental-total {
@@ -429,5 +458,9 @@
 
     .wd-cast {
         grid-template-columns: 1fr;
+    }
+
+    .wd-hero-poster {
+        aspect-ratio: 3/2;
     }
 }
