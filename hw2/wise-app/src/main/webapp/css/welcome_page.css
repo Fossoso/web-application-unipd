@@ -1,4 +1,4 @@
-.wd-hero.wd-hero--welcome {
+.wise-hero-welcome {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -8,21 +8,13 @@
     grid-template-columns: none;
 }
 
-.wd-hero-eyebrow {
+.wise-hero-welcome__eyebrow {
     color: var(--accent);
     margin-bottom: 16px;
     display: block;
 }
 
-.wd-hero--welcome .wd-synopsis-text::first-letter {
-    font-size: inherit;
-    float: none;
-    padding: 0;
-    color: inherit;
-    font-style: inherit;
-}
-
-.wd-hero--welcome .wd-hero-info {
+.wise-hero-welcome__info {
     max-width: 800px;
     display: flex;
     flex-direction: column;
@@ -30,7 +22,7 @@
     margin: 0 auto;
 }
 
-.wd-title--hero--welcome {
+.wise-hero-welcome__title {
     font-family: var(--serif);
     font-size: clamp(40px, 5vw, 80px);
     font-weight: 400;
@@ -41,7 +33,11 @@
     text-align: center;
 }
 
-.wd-hero-synopsis {
+.wise-hero-welcome__title__break {
+    display: block;
+}
+
+.wise-hero-welcome-message {
     font-family: var(--serif);
     font-size: 22px;
     font-style: italic;
@@ -52,9 +48,9 @@
     text-align: center;
 }
 
-.wd-hero--welcome .wd-hero-cta {
-    display: flex !important;
-    justify-content: center !important;
+.wise-hero-welcome__cta {
+    display: flex;
+    justify-content: center;
     gap: 16px;
     margin-top: 40px;
 }
@@ -64,13 +60,40 @@
     justify-content: center;
 }
 
+.carousel-section {
+    padding: 56px 0;
+}
+
+.carousel-title-container {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 0 var(--pad);
+}
+
+.carousel-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1;
+    padding-left: 10px;
+    margin: 0;
+    color: var(--ink);
+    border-left: 4px solid var(--accent);
+}
+
+.carousel-icon {
+    font-size: clamp(24px, 2.8vw, 40px);
+}
+
 .ranking-position-container {
     position: absolute;
     top: -12px;
-    left: -25px;
+    left: -18px;
     color: #000;
     font-family: "Poppins", sans-serif;
-    font-size: 75px;
+    font-size: 70px;
     font-weight: 900;
     line-height: 1;
     -webkit-text-stroke: 4px #fff;
@@ -83,7 +106,7 @@
 /* Mobile */
 @media (max-width: 880px) {
     .ranking-position-container {
-        font-size: 65px;
-        left: -22px;
+        font-size: 60px;
+        left: -15px;
     }
 }

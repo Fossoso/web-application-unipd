@@ -162,3 +162,23 @@ button {
 .min-w-full {
     min-width: 100%;
 }
+
+.wise-tag {
+    font-family: var(--mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink-muted);
+}
+
+.wise-section {
+    padding: 56px var(--pad);
+}
+
+.wise-section--underlined {
+    padding: 56px var(--pad);
+    border-bottom: 1px solid var(--line-soft);
+}

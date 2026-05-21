@@ -14,34 +14,38 @@
 <body>
 
 <main>
-    <section class="wd-hero wd-hero--welcome">
-        <div class="wd-hero-info">
+    <section class="wise-hero-welcome">
+        <div class="wise-hero-welcome__info">
             <a href="<c:url value='/auth/catalog'/>" class="wise-clean-link">
                 <div class="wordmark">
                     <span>WISE</span>
                     <span class="wordmark-plus">+</span>
                 </div>
             </a>
-            <span class="wise-mono wd-hero-eyebrow">
-            Unlimited Cinematic Experiences
-        </span>
+            <span class="wise-mono wise-hero-welcome__eyebrow">
+                Unlimited Cinematic Experiences
+            </span>
 
-            <h1 class="wd-title wd-title--hero--welcome">
-                Your Personal <br> Movie Library
+            <h1 class="wise-hero-welcome__title">
+                Your Personal <span class="wise-hero-welcome__title__break">Movie Library</span>
             </h1>
 
-            <p class="wd-synopsis-text wd-hero-synopsis">
+            <p class="wise-hero-welcome-message">
                 Join our community to start your journey.
             </p>
 
-            <div class="wd-hero-cta">
+            <div class="wise-hero-welcome__cta">
                 <a href='<c:url value="/register"/>' class="wise-btn wise-btn--primary wise-btn--lg wise-btn--fixed">Get Started</a>
                 <a href='<c:url value="/login"/>' class="wise-btn wise-btn--ghost wise-btn--lg wise-btn--fixed">Sign In</a>
             </div>
         </div>
     </section>
-    <section class="wd-section">
-        <div class="wise-section-container">
+    <section class="carousel-section">
+        <div class="carousel-title-container">
+            <h2 class="carousel-title">Trending Movies</h2>
+            <i class="carousel-icon fa-solid fa-arrow-trend-up"></i>
+        </div>
+        <div class="wise-card-row-container">
             <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
             <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
             <ol class="wise-card-row">
