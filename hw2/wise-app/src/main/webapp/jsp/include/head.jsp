@@ -13,24 +13,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link
-        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@900&display=swap"
         rel="stylesheet"
 />
 
-<link rel="stylesheet" href="<c:url value='/css/globals.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/navbar.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/toast.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>"/>
-<link rel="stylesheet" href="<c:url value='/css/movie-details.css'/>"/>
-<link rel="stylesheet" href="<c:url value="/css/card.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/cards_row.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/welcome_page.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/catalog_page.css"/>">
-<link rel="stylesheet" href="<c:url value="/css/back-to-top.css"/> ">
-<link rel="stylesheet" href="<c:url value="/css/forms.css"/> ">
-<link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
-<link rel="stylesheet" href="<c:url value="/css/footer.css"/> ">
+<link rel="stylesheet" href="<c:url value='/css/globals.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/navbar.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/toast.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/back-to-top.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/footer.css'/>">
 
 <script src="https://cdn.tailwindcss.com"></script>
 

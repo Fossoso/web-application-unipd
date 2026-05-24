@@ -1,6 +1,6 @@
 //Function to scroll all the cards in the rows
 function scrollRow(button, direction) {
-    const container = button.closest('.wise-section-container');
+    const container = button.closest('.wise-card-row-container');
     const row = container.querySelector('.wise-card-row');
     const scrollAmount = row.clientWidth * 0.8;
 
@@ -19,12 +19,12 @@ function updateNavButtons(container) {
     });
 }
 
-document.querySelectorAll('.wise-section-container').forEach(container => {
+document.querySelectorAll('.wise-card-row-container').forEach(container => {
     updateNavButtons(container);
 });
 
 window.addEventListener('resize', () => {
-    document.querySelectorAll('.wise-section-container').forEach(container => {
+    document.querySelectorAll('.wise-card-row-container').forEach(container => {
         updateNavButtons(container);
     });
 });

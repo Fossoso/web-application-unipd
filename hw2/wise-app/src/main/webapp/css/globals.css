@@ -85,7 +85,24 @@ main {
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--ink);
+    text-wrap: balance;
     margin: 0;
+}
+
+.wise-page-description {
+    font-family: var(--serif), sans-serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+    /* Alternatives: 
+        clamp(350px, 45vw, 800px)
+        clamp(350px, 65vw, 800px) 
+    */
+    max-width: clamp(350px, 55vw, 800px);
+    margin-top: 12px;
 }
 
 button {
@@ -160,4 +177,64 @@ button {
 
 .min-w-full {
     min-width: 100%;
+}
+
+.wise-tag {
+    font-family: var(--mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink-muted);
+}
+
+.wise-section {
+    padding: 56px var(--pad);
+}
+
+.wise-section--underlined {
+    padding: 56px var(--pad);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.wise-icon-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: all .15s;
+}
+
+.wise-icon-btn--ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+}
+
+.wise-icon-btn--ghost:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    background: var(--bg-1);
+}
+
+.wise-icon-btn--primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.wise-icon-btn--primary:hover {
+    filter: brightness(1.08);
+}
+
+.wise-no-entity {
+    font-style: italic;
+    text-align: center;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
 }

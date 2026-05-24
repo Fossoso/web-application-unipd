@@ -18,7 +18,7 @@
 
 <main class="wise-container">
 
-    <a href="<c:url value='/auth/staff/movies'/>"
+    <a href="<c:url value='/auth/staff/dashboard'/>"
        class="wise-btn wise-btn--ghost go-back">
         <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
     </a>
@@ -42,7 +42,6 @@
                 placeholder="Search movies by title, actor or genre..." 
                 aria-label="Search movie" 
                 autocomplete="off" 
-                autofocus
                 class="search-container__input">
         </div>
     </div>

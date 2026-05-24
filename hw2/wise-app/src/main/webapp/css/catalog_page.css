@@ -1,32 +1,56 @@
-.catalog-header {
+.catalog-page-title-container {
     padding: 40px var(--pad) 20px;
+}
+
+.catalog-section {
+    padding: 56px 0;
 }
 
 .catalog-section-head {
     display: flex;
-    justify-content: space-between;
+    /* Since carousels can expand (there's no max-width), it might be a good idea
+       to place the 'Show more' link near the category title; otherwise, the user would 
+       have to look far to the right to find it */
+    /* justify-content: space-between; */
+    justify-content: flex-start;
     align-items: baseline;
+    gap: 16px;
     margin-bottom: 24px;
     padding: 0 var(--pad);
 }
 
-.catalog-category-title {
+/* .catalog-category-title-container {
     display: flex;
     align-items: baseline;
     gap: 16px;
+} */
+
+.catalog-category-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1;
+    padding-left: 10px;
+    color: var(--ink);
+    border-left: 4px solid var(--accent);
 }
 
-.catalog-category-label {
+/* .catalog-category-label {
+    color: var(--ink-muted);
+    font-family: var(--mono), monospace;
     font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
     opacity: 0.6;
-    border: none;
-}
+} */
 
 .catalog-more-link {
     color: var(--accent);
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
     transition: filter 0.2s;
 }
 
@@ -34,17 +58,7 @@
     filter: brightness(1.2);
 }
 
-
-.wd-section-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 1;
-    margin: 0;
-    color: var(--ink);
-}
-
-.catalog-header .wd-title {
+/* .catalog-header .wd-title {
     font-family: var(--serif);
     font-weight: 400;
     font-size: clamp(40px, 5vw, 80px);
@@ -52,8 +66,4 @@
     letter-spacing: -0.035em;
     margin: 0;
     color: var(--ink);
-}
-
-.catalog-page .wd-section{
-    border-bottom: none;
-}
+} */

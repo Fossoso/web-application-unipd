@@ -31,7 +31,7 @@ function handleWishlistClick(event) {
         void heartBtn.offsetWidth;
         heartBtn.classList.add('popping');
 
-        const movieCard = target.closest('.movie-card');
+        const movieCard = target.closest('.wise-card-item');
         removeFromWishlist(movieCard);
     }
 }

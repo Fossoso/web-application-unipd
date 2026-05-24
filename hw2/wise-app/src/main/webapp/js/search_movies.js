@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Run an initial search when the page first loads
     console.log("Running initial catalog load...");
-    searchMovies(query, 1);
+    searchMovies(query, 1, false);
 });
 
 let query = '';
@@ -39,7 +39,7 @@ function handleTyping(event) {
 
     // Start a new timer. When the timer finishes, it runs searchMovies()
     typingTimer = setTimeout(() => {
-        searchMovies(query, 1);
+        searchMovies(query, 1, false);
     }, doneTypingInterval);
 }
 
@@ -49,17 +49,12 @@ function handlePaginationAreaClick(event) {
     
     if (button) {
         const currentPage = parseInt(button.dataset.page, 10);
-        searchMovies(query, currentPage);
-        const anchor = document.getElementById('table-anchor');
-        anchor.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
+        searchMovies(query, currentPage, true);
     }
 }
 
 // Make AJAX call to backend
-async function searchMovies(query, currentPage) {
+async function searchMovies(query, currentPage, scrollingNeeded) {
     console.log("Searching for: " + query);
 
     // Get the elements needed to manage the search operation
@@ -110,6 +105,15 @@ async function searchMovies(query, currentPage) {
         console.log("Search successful. Rendering data...");
         renderResults(movies);
         renderPages(currentPage, totalCount);
+
+        if (scrollingNeeded) {
+            const anchor = document.getElementById('table-anchor');
+            /* To enable smooth behavior, we need to add a delay */
+            anchor.scrollIntoView({
+                /* behavior: 'smooth', */
+                block: 'start'
+            });
+        }
     } catch (error) {
         console.log("Error during search:", error);
         tbody.replaceChildren();

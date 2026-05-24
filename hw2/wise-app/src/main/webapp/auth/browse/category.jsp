@@ -1,53 +1,57 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Category Movies</title>
-    <style>
-        /* This is the magic bit for horizontal layout */
-        .movie-card {
-            display: inline-block;
-            vertical-align: top;
-            width: 200px;
-            margin: 10px;
-            padding: 10px;
-            border: 1px solid #ccc; /* Just to see the boundary */
-        }
-
-        .movie-card img {
-            display: block;
-            margin-bottom: 5px;
-        }
-    </style>
+    <meta name="description" content="Wise movie rental app - Category page">
+    <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
+    <link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
 </head>
 <body>
+
 <c:import url="/jsp/include/header.jsp"/>
-<h1><c:out value="${category.name}"/></h1>
-<h3><c:out value="${category.description}"/></h3>
-<hr/>
 
-<c:choose>
-    <c:when test="${empty movies}">
-        <p>No movies found.</p>
-    </c:when>
-    <c:otherwise>
-        <c:forEach items="${movies}" var="movie">
-            <div class="movie-card">
-                <img src="<c:url value='/uploads/${movie.posterPic}'/>" width="180" alt="Poster">
+<main class="wise-container">
+    <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>
+    <p class="wise-page-description"><c:out value="${category.description}"/></p>
 
-                <strong><c:out value="${movie.title}"/></strong><br/>
-                Year: <c:out value="${movie.releaseYear}"/><br/>
-                Duration: <c:out value="${movie.runningTime}"/> min<br/>
-                Price: €<c:out value="${movie.basePriceEur}"/><br/>
-                <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'>View Details</a>
+    <c:choose>
+        <c:when test="${empty movies}">
+            <p class="wise-no-entity">No movies found.</p>
+        </c:when>
+        <c:otherwise>
+            <div id="wise-category">
+                <ul id="movie-list" class="cards-grid">
+                    <c:forEach var="movie" items="${movies}">
+                        <li class="wise-card-item">
+                            <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'
+                                class="wise-card wise-clean-link">
+                                <img class="wise-card__poster"
+                                        src='<c:url value="/uploads/${movie.posterPic}"/>'
+                                        alt="Poster of ${movie.title}">
+
+                                <div class="wise-card__overlay">
+                                    <p class="wise-card__title"><c:out value="${movie.title}"/></p>
+                                    <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
+                                    <span class="wise-card__show-btn">Show</span>
+                                </div>
+                            </a>
+                        </li>
+                    </c:forEach>
+                </ul>
             </div>
-        </c:forEach>
-    </c:otherwise>
-</c:choose>
-<c:import url="/jsp/include/foot.jsp"/>
+        </c:otherwise>
+    </c:choose>
+</main>
+
+<c:import url="/jsp/include/back-to-top.jsp" />
 <jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 </body>
 </html>

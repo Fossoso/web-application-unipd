@@ -1,4 +1,4 @@
-const backToTopBtn = document.getElementById("backToTop");
+const backToTopBtn = document.getElementById("back-to-top");
 
 window.addEventListener("scroll", () => {
    if (window.scrollY > 50) {
@@ -10,7 +10,7 @@ window.addEventListener("scroll", () => {
 
 backToTopBtn.addEventListener("click", () => {
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: "smooth"
     });
 });

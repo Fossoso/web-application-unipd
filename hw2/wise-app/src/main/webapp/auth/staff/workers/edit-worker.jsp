@@ -6,8 +6,7 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Edit Worker</title>
-    <meta />
-    <link rel="stylesheet" href="<c:url value="/css/auth.css"/>">
+    <meta name="description" content="Wise movie rental app - Edit worker">
     <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
@@ -16,31 +15,33 @@
 
 <main class="wise-container">
 
-    <div class="wise-auth-form-wrap">
+    <div class="wise-form-wrap">
+        <h2 class="wise-form-title">Edit Worker</h2>
+        <p class="wise-form-deck">
+            Fill out the form below to edit <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>.
+        </p>
 
-        <h2 class="wise-page-title"><c:out value="${worker.name}"/> <c:out value="${worker.surname}"/></h2>
-        <p class="wise-auth-form-deck">Modify the details of the worker below.</p>
-
-        <c:if test="${not empty message}">
-            <div class="wise-strength-label wise-auth-error-text" role="alert">
+        <c:if test="${message.error}">
+            <div class="wise-strength-label wise-error-text" role="alert">
                 <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    <br/>Details: <c:out value="${message.errorDetails}"/>
-                </c:if>
             </div>
         </c:if>
 
         <%-- The form points back to the servlet to execute the POST update --%>
-        <form id="worker-edit-form" class="wise-form" action="<c:url value='/auth/staff/workers/edit-worker'/>" method="POST">
+        <form id="worker-edit-form" 
+              class="wise-form" 
+              action="<c:url value='/auth/staff/workers/edit-worker'/>" 
+              method="POST">
 
             <%-- Hidden input to maintain the worker ID across requests --%>
-            <input type="hidden" name="id" value="<c:out value='${worker.id}'/>"/>
+            <input class="wise-input" type="hidden" name="id" value="<c:out value='${worker.id}'/>"/>
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
-                    First Name
+                    <span>First Name</span>
                 </label>
                 <input class="wise-input" type="text" id="name" name="name"
+                       placeholder="Jane"
                        required
                        maxlength="50"
                        pattern="^[\p{L}\s\-']{1,50}$"
@@ -50,9 +51,10 @@
 
             <div class="wise-field">
                 <label class="wise-field-label" for="surname">
-                    Last Name
+                    <span>Last Name</span>
                 </label>
                 <input class="wise-input" type="text" id="surname" name="surname"
+                       placeholder="Doe"
                        required
                        maxlength="50"
                        pattern="^[\p{L}\s\-']{1,50}$"
@@ -73,9 +75,7 @@
     </div>
 </main>
 
-<c:import url="/jsp/include/toast.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
-<script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     // Initialize the form-validation of the class by passing the ID of the form
