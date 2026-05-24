@@ -26,7 +26,6 @@
             placeholder="Search movies by title, actor or genre..." 
             aria-label="Search movies" 
             autocomplete="off" 
-            autofocus
             class="search-container__input">
 </div>
 

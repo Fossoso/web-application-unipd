@@ -35,13 +35,13 @@
             </p>
 
             <div class="wise-hero-welcome__cta">
-                <a href='<c:url value="/register"/>' class="wise-btn wise-btn--primary wise-btn--lg wise-btn--fixed">Get Started</a>
-                <a href='<c:url value="/login"/>' class="wise-btn wise-btn--ghost wise-btn--lg wise-btn--fixed">Sign In</a>
+                <a href='<c:url value="/register"/>' class="wise-btn wise-btn--primary wise-btn--lg wise-btn--block">Get Started</a>
+                <a href='<c:url value="/login"/>' class="wise-btn wise-btn--ghost wise-btn--lg wise-btn--block">Sign In</a>
             </div>
         </div>
     </section>
     <section class="carousel-section">
-        <div class="carousel-title-container">
+        <div class="carousel-section-head">
             <h2 class="carousel-title">Trending Movies</h2>
             <i class="carousel-icon fa-solid fa-arrow-trend-up"></i>
         </div>
@@ -51,7 +51,7 @@
             <ol class="wise-card-row">
                 <c:forEach var="movie" items="${movies}" varStatus="loop">
                     <li class="wise-card-item">
-                        <div class="ranking-position-container" data-positition="${loop.count}">
+                        <div class="ranking-position-container">
                             <span><c:out value="${loop.count}"/></span>
                         </div>
                         <div class="wise-card">
@@ -60,7 +60,7 @@
                                  alt="Poster of ${movie.title}">
                             <div class="wise-card__overlay">
                                 <p class="wise-card__title"><c:out value="${movie.title}"/></p>
-                                <a href='<c:url value="/register"/>' class="wise-card__show-btn">Join to Rent</a>
+                                <a href='<c:url value="/register"/>' class="wise-card__show-btn wise-clean-link">Join to Rent</a>
                             </div>
                         </div>
                     </li>
@@ -71,7 +71,10 @@
 </main>
 
 <c:import url="include/footer.jsp"/>
+<c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src="<c:url value='/js/scroll_row_card.js'/>"></script>
 </body>
 </html>

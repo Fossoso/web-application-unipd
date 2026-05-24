@@ -90,14 +90,13 @@ a.wise-card {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    text-decoration: none;
 }
 
 .wise-card__heart {
     position: absolute;
     top: 8px;
     right: 8px;
-    z-index: 2;
+    z-index: 5;
     background: rgba(0, 0, 0, 0.55);
     border: none;
     border-radius: 50%;

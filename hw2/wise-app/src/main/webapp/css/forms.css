@@ -1,3 +1,37 @@
+.wise-form-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+.wise-form-title {
+    font-family: var(--serif), sans-serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.95;
+    margin: 0 0 12px;
+    text-wrap: balance;
+}
+
+.wise-form-deck {
+    font-family: var(--serif), sans-serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin: 0 0 36px;
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.wise-error-text {
+    color: var(--danger);
+    margin-bottom: 12px;
+}
+
 .wise-form {
     display: flex;
     flex-direction: column;

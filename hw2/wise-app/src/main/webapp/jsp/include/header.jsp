@@ -32,7 +32,7 @@
 
                 <c:if test="${AppUser.userRole.id >= 1}">
                     <a href="<c:url value='/auth/staff/dashboard'/>"
-                       class="wise-icon-btn wise-nav-links-mobile-visible ${currentPage == '/auth/staff/dashboard' ? 'wise-nav-link--active' : ''}">
+                       class="wise-icon-btn wise-icon-btn--ghost wise-nav-links-mobile-visible ${currentPage == '/auth/staff/dashboard' ? 'wise-nav-link--active' : ''}">
                             <%--                        <i class="<i class="fa-light fa-gear"></i>"></i>--%>
                         <i class="fa-solid fa-gear wise-icon-btn-icon-size"></i>
                     </a>
@@ -43,14 +43,14 @@
         <%-- Lato DX--%>
         <div class="wise-nav-actions">
             <a href="<c:url value='/auth/search'/>"
-               class="wise-icon-btn"
+               class="wise-icon-btn wise-icon-btn--ghost"
                aria-label="Search">
 
                 <i class="fa-brands fa-sistrix wise-icon-btn-icon-size"></i>
             </a>
 
             <a href="<c:url value='/auth/wishlist'/>"
-               class="wise-icon-btn"
+               class="wise-icon-btn wise-icon-btn--ghost"
                aria-label="Wishlist">
                 <i class="fa-regular fa-heart wise-icon-btn-icon-size"></i>
             </a>

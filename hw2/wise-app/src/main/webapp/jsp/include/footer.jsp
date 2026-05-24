@@ -10,13 +10,14 @@
         </div>
     </a>
     <p class="wise-footer__copyright">
+        <jsp:useBean id="now" class="java.util.Date"/>
         © <fmt:formatDate value="${now}" pattern="yyyy"/>
         WISE. All rights reserved.
     </p>
 
     <div class="wise-footer__links">
-        <a href="<c:url value='/auth/catalog'/>" class="wise-footer__link">Catalog</a>
-        <a href="#" class="wise-footer__link">Support</a>
+        <a href="<c:url value='/auth/catalog'/>" class="wise-footer__link wise-clean-link">Catalog</a>
+        <a href="#" class="wise-footer__link wise-clean-link">Support</a>
     </div>
 
 </footer>

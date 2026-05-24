@@ -19,10 +19,6 @@
     background: var(--bg-2);
 }
 
-.search-container__input:focus {
-    background: var(--bg-2);
-}
-
 .search-container__icon {
     color: var(--ink-muted);
 }
@@ -41,4 +37,9 @@
 
 .search-container__input::placeholder {
     color: var(--ink-faint);
+}
+
+.search-container__input:focus {
+    background: var(--bg-2);
+    outline: none;
 }

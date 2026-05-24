@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>${empty movie ? 'Add New Movie' : 'Edit Movie'}</title>
     <meta name="description" content="Wise movie rental app - ${empty movie ? 'Add new movie' : 'Edit movie'}">
-    <link rel="stylesheet" href="<c:url value="/css/auth.css"/>">
     <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
@@ -16,14 +15,9 @@
 
 <main class="wise-container">
 
-    <a href="<c:url value='/auth/staff/movies'/>"
-       class="wise-btn wise-btn--ghost go-back">
-        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Movie Management</span>
-    </a>
-
-    <div class="wise-auth-form-wrap">
-        <h2 class="wise-auth-form-title">${empty movie ? 'Add a Movie' : 'Edit Movie'}</h2>
-        <p class="wise-auth-form-deck">
+    <div class="wise-form-wrap">
+        <h2 class="wise-form-title">${empty movie ? 'Add a Movie' : 'Edit Movie'}</h2>
+        <p class="wise-form-deck">
             <c:choose>
                 <c:when test="${empty movie}">
                     Fill out the form below to add a new movie to the database. 
@@ -35,12 +29,12 @@
         </p>
 
         <c:if test="${message.error}">
-            <div class="wise-strength-label wise-auth-error-text" role="alert">
+            <div class="wise-strength-label wise-error-text" role="alert">
                 <c:out value="${message.message}"/>
             </div>
         </c:if>
 
-        <form id="worker-add-form" 
+        <form id="movie-save-form" 
               class="wise-form" 
               action="<c:url value='/auth/staff/movies/save-movie'/>" 
               method="post" 
@@ -169,5 +163,12 @@
     </form>
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+<script src='<c:url value="/js/form-validation.js"/>'></script>
+<script>
+    // Initialize the form-validation of the class by passing the ID of the form
+    document.addEventListener("DOMContentLoaded", () => {
+        new WiseValidator('#movie-save-form');
+    });
+</script>
 </body>
 </html>

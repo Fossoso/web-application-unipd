@@ -16,16 +16,16 @@
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<main id="wise-wishlist" class="wise-container">
+<main class="wise-container">
     
-    <h1 class="wise-page-title" id="top">Your Wishlist</h1>
+    <h1 class="wise-page-title">Your Wishlist</h1>
 
-    <section>
+    <div id="wise-wishlist">
         <ul id="movie-list" class="cards-grid">
             <c:forEach var="movie" items="${movies}">
                 <li data-movie-id="${movie.id}" class="wise-card-item">
                     <a href='<c:url value="/auth/movie"><c:param name="id" value="${movie.id}"/></c:url>'
-                        class="wise-card wise-clean-link" >
+                        class="wise-card wise-clean-link">
                         <img class="wise-card__poster"
                                 src='<c:url value="/uploads/${movie.posterPic}"/>'
                                 alt="Poster of ${movie.title}">
@@ -45,13 +45,17 @@
                     </a>
                 </li>
             </c:forEach>
-        </section>
-    </section>
-</div>
+        </ul>
+    </div>
+</main>
+
+<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/toast.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script type="text/javascript" src='<c:url value="/js/wishlist.js"/>'></script>
-<jsp:include page="/jsp/include/footer.jsp" />
 </body>
 </html>

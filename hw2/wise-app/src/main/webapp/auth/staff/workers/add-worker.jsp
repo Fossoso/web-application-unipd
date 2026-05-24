@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Add New Worker</title>
     <meta name="description" content="Wise movie rental app - Add new worker">
-    <link rel="stylesheet" href="<c:url value="/css/auth.css"/>">
     <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
@@ -16,18 +15,13 @@
 
 <main class="wise-container">
 
-    <a href="<c:url value='/auth/staff/workers'/>"
-       class="wise-btn wise-btn--ghost go-back">
-        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Worker Management</span>
-    </a>
-
-    <div class="wise-auth-form-wrap">
-        <h2 class="wise-auth-form-title">Add a Worker</h2>
-        <p class="wise-auth-form-deck">Fill out the form below to add a new actor or director to the database.</p>
+    <div class="wise-form-wrap">
+        <h2 class="wise-form-title">Add a Worker</h2>
+        <p class="wise-form-deck">Fill out the form below to add a new actor or director to the database.</p>
 
         <%-- Display server-side error messages (e.g., from validation or DB unique constraint) --%>
         <c:if test="${message.error}">
-            <div class="wise-strength-label wise-auth-error-text" role="alert">
+            <div class="wise-strength-label wise-error-text" role="alert">
                 <c:out value="${message.message}"/>
             </div>
         </c:if>
@@ -59,8 +53,7 @@
                 <label class="wise-field-label" for="surname">
                     <span>Last Name</span>
                 </label>
-                <input class="wise-input"
-                       type="text" id="surname" name="surname"
+                <input class="wise-input" type="text" id="surname" name="surname"
                        placeholder="Doe"
                        required
                        maxlength="50"
