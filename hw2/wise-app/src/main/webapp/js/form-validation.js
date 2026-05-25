@@ -6,39 +6,36 @@ class WiseValidator {
         this.form = document.querySelector(formSelector);
         if (!this.form) return;
 
-        // Find all inputs that require validazione (quelli con 'pattern' o 'required')
-        this.inputs = this.form.querySelectorAll('input[pattern], input[required]');
+        // Find all fields that require validation ('pattern' or 'required')
+        // To-Do: handle <select> tag
+        this.fields = this.form.querySelectorAll(
+            'input[pattern], input[required], textarea[required]'
+        );
         this.init();
     }
 
     init() {
-        this.inputs.forEach(input => {
-            // Create error label
-            const errorLabel = document.createElement('span');
-            errorLabel.className = 'wise-strength-label';
-            errorLabel.style.display = 'none'; // Default hidden
-            errorLabel.style.marginTop = '4px';
-
-            // Place label under input form
-            if (input.parentNode.classList.contains('wise-input-wrap')) {
-                input.parentNode.after(errorLabel);
-            } else {
-                input.after(errorLabel);
-            }
+        this.fields.forEach(field => {
+            // Get error label
+            const errorLabel = document.querySelector(`[data-error-for="${field.id}"]`);
+            
+            if (!errorLabel) return;
 
             // Listen to input
-            input.addEventListener('input', () => this.validateInput(input, errorLabel));
+            // 'Change' event for <select> tag?
+            field.addEventListener('input', () => this.validateField(field, errorLabel));
         });
 
         // Prevents submit if there are errors
         this.form.addEventListener('submit', (e) => {
             let isValid = true;
-            this.inputs.forEach(input => {
-                const errorLabel = input.parentNode.classList.contains('wise-input-wrap')
-                    ? input.parentNode.nextElementSibling
-                    : input.nextElementSibling;
 
-                if (!this.validateInput(input, errorLabel)) {
+            this.fields.forEach(field => {
+                const errorLabel = this.form.querySelector(`[data-error-for="${field.id}"]`);
+                
+                if (!errorLabel) return;
+
+                if (!this.validateField(field, errorLabel)) {
                     isValid = false;
                 }
             });
@@ -52,46 +49,43 @@ class WiseValidator {
         });
     }
 
-    validateInput(input, errorLabel) {
-        const value = input.value;
+    validateField(field, errorLabel) {
+        const value = field.value.trim();
 
         // Checks missing required fields
-        if (input.required && !value) {
-            this.showError(input, errorLabel, 'This field is required.');
+        if (field.required && !value) {
+            this.showError(field, errorLabel, 'This field is required.');
             return false;
         }
 
-        // Check if regex pattern of the input was respected
-        const pattern = input.getAttribute('pattern');
+        // Check if regex pattern of the field was respected
+        const pattern = field.getAttribute('pattern');
         if (pattern && value) {
             // Flag 'u' (unicode) because regex uses \p{L}
             const regex = new RegExp(pattern, 'u');
             if (!regex.test(value)) {
                 // Title contains the message to show to the user
-                const msg = input.getAttribute('title') || 'Invalid format.';
-                this.showError(input, errorLabel, msg);
+                const msg = field.getAttribute('title') || 'Invalid format.';
+                this.showError(field, errorLabel, msg);
                 return false;
             }
         }
 
         // If all checks are met, clean up errors
-        this.clearError(input, errorLabel);
+        this.clearError(field, errorLabel);
         return true;
     }
 
-    showError(input, errorLabel, message) {
+    showError(field, errorLabel, message) {
         // Same style of login
         errorLabel.textContent = message;
-        errorLabel.style.display = 'block';
-        errorLabel.style.color = 'var(--danger)';
-        input.style.borderColor = 'var(--danger)';
-        input.classList.add('is-invalid');
+        errorLabel.classList.remove('hidden');
+        field.classList.add('is-invalid');
     }
 
-    clearError(input, errorLabel) {
-        errorLabel.style.display = 'none';
+    clearError(field, errorLabel) {
+        errorLabel.classList.add('hidden');
         errorLabel.textContent = '';
-        input.style.borderColor = ''; // Changes back border color
-        input.classList.remove('is-invalid');
+        field.classList.remove('is-invalid');
     }
 }

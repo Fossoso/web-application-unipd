@@ -36,6 +36,7 @@
 
         <form id="movie-save-form" 
               class="wise-form" 
+              data-custom-inputs
               action="<c:url value='/auth/staff/movies/save-movie'/>" 
               method="post" 
               enctype="multipart/form-data">
@@ -53,6 +54,7 @@
                        required
                        maxlength="200"
                        value="<c:out value='${not empty param.title ? param.title : movie.title}'/>">
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="title"></span>
             </div>
 
             <div class="wise-field">
@@ -62,6 +64,7 @@
                 <textarea class="wise-input" id="synopsis" name="synopsis" 
                           placeholder="Brief description of the movie..."
                           required><c:out value='${not empty param.synopsis ? param.synopsis : movie.synopsis}'/></textarea>
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="synopsis"></span>
             </div>
 
             <div class="wise-field-row">
@@ -69,20 +72,60 @@
                     <label class="wise-field-label" for="releaseYear">
                         <span>Release Year</span>
                     </label>
-                    <input class="wise-input" type="number" id="releaseYear" name="releaseYear"
-                           min="1888" 
-                           max="2100"
-                           required
-                           value="${not empty param.releaseYear ? param.releaseYear : movie.releaseYear}">
+                    <div class="wise-form__field-wrap" data-stepper-container>
+                        <button type="button"
+                                data-stepper-action="less"
+                                class="wise-form__stepper-btn"
+                                aria-label="Less">
+                            −
+                        </button>
+
+                        <input class="wise-form__stepper-input" type="number" id="releaseYear" name="releaseYear" 
+                               min="1888" 
+                               max="2100"
+                               step="1"
+                               required
+                               value="${not empty param.releaseYear 
+                               ? param.releaseYear 
+                               : (not empty movie.releaseYear ? movie.releaseYear : 2000)}">
+
+                        <button type="button"
+                                data-stepper-action="more"
+                                class="wise-form__stepper-btn"
+                                aria-label="More">
+                            +
+                        </button>
+                    </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="releaseYear"></span>
                 </div>
                 <div class="wise-field">
                     <label class="wise-field-label" for="runningTime">
                         <span>Running Time (minutes)</span>
                     </label>
-                    <input class="wise-input" type="number" id="runningTime" name="runningTime" 
-                           min="1"
-                           required
-                           value="${not empty param.runningTime ? param.runningTime : movie.runningTime}">
+                    <div class="wise-form__field-wrap" data-stepper-container>
+                        <button type="button"
+                                data-stepper-action="less"
+                                class="wise-form__stepper-btn"
+                                aria-label="Less">
+                            −
+                        </button>
+
+                        <input class="wise-form__stepper-input" type="number" id="runningTime" name="runningTime" 
+                               min="1"
+                               step="1"
+                               required
+                               value="${not empty param.runningTime 
+                               ? param.runningTime 
+                               : (not empty movie.runningTime ? movie.runningTime : 90)}">
+
+                        <button type="button"
+                                data-stepper-action="more"
+                                class="wise-form__stepper-btn"
+                                aria-label="More">
+                            +
+                        </button>
+                    </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="runningTime"></span>
                 </div>
             </div>
 
@@ -91,11 +134,30 @@
                     <label class="wise-field-label" for="basePriceEur">
                         <span>Base Price (&euro;)</span>
                     </label>
-                    <input class="wise-input" type="number" id="basePriceEur" name="basePriceEur"
-                           step="0.01" 
-                           min="0"
-                           required
-                           value="${not empty param.basePriceEur ? param.basePriceEur : movie.basePriceEur}">
+                    <div class="wise-form__field-wrap" data-stepper-container>
+                        <button type="button"
+                                data-stepper-action="less"
+                                class="wise-form__stepper-btn"
+                                aria-label="Less">
+                            −
+                        </button>
+
+                        <input class="wise-form__stepper-input" type="number" id="basePriceEur" name="basePriceEur" 
+                               min="0"
+                               step="0.01" 
+                               required
+                               value="${not empty param.basePriceEur 
+                               ? param.basePriceEur 
+                               : (not empty movie.basePriceEur ? movie.basePriceEur : 3.99)}">
+
+                        <button type="button"
+                                data-stepper-action="more"
+                                class="wise-form__stepper-btn"
+                                aria-label="More">
+                            +
+                        </button>
+                    </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="basePriceEur"></span>
                 </div>
                 <div class="wise-field">
                     <label class="wise-field-label" for="rating">
@@ -109,6 +171,7 @@
                             </option>
                         </c:forEach>
                     </select>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="rating"></span>
                 </div>
             </div>
 
@@ -122,20 +185,29 @@
                        pattern="[a-zA-Z0-9_\-]{11}" 
                        title="Please enter exactly the 11-character YouTube ID."
                        value="${not empty param.trailer ? param.trailer : movie.trailer}">
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="trailer"></span>
             </div>
 
-            <c:if test="${not empty movie.posterPic}">
-                <div class="wise-field">
-                    <label class="wise-field-label">
-                        <span>Current Poster (preview)</span>
-                    </label>
+            <div class="wise-field-row wise-form__preview-container">
+                <c:if test="${not empty movie.posterPic}">
+                    <div class="wise-field">
+                        <span class="wise-field-label">Current Poster</span>
+                        <div class="wise-form__poster-container">
+                            <img src="<c:url value='/uploads/${movie.posterPic}'/>" 
+                                 class="wise-form__poster"
+                                 alt="Current Poster of ${movie.title}">
+                        </div>
+                    </div>
+                </c:if>
+                <div class="wise-field hidden" data-preview-for="posterPic">
+                    <span class="wise-field-label">New Poster (preview)</span>
                     <div class="wise-form__poster-container">
-                        <img src="<c:url value='/uploads/${movie.posterPic}'/>" 
+                        <img src="" 
                              class="wise-form__poster"
-                             alt="Current Poster of ${movie.title}">
+                             alt="New Poster">
                     </div>
                 </div>
-            </c:if>
+            </div>
 
             <div class="wise-field">
                 <label class="wise-field-label" for="posterPic">
@@ -144,9 +216,15 @@
                         <span class="wise-field-optional">Optional</span>
                     </c:if>
                 </label>
-                <input class="wise-input" type="file" id="posterPic" name="posterPic" 
+                <div class="wise-form__field-wrap" data-file-container>
+                    <input class="wise-form__file-input" type="file" id="posterPic" name="posterPic" 
                        accept=".png, .jpg, .jpeg, image/png, image/jpeg" 
                        ${empty movie ? 'required' : ''}>
+                    <button type="button" class="wise-form__clear-btn hidden" data-file-action="clear">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="posterPic"></span>
             </div>
 
             <div class="wise-field-row">
@@ -159,10 +237,11 @@
                     <button type="button" class="wise-btn wise-btn--ghost wise-btn--lg wise-btn--block">Cancel</button>
                 </a>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+<script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     // Initialize the form-validation of the class by passing the ID of the form
