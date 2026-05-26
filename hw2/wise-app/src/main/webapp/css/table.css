@@ -169,3 +169,34 @@
     left: 0;
     width: 100%;
 }
+
+.wise-status-msg {
+    margin-top:var(--gap)
+}
+
+.wise-status-msg--success,
+.wise-status-msg--success * {
+    color: var(--success);
+}
+
+.wise-status-msg--error,
+.wise-status-msg--error * {
+    color: var(--danger);
+}
+
+.wise-table-container--auto {
+    width: fit-content; /* Shrink-wraps the container to the content */
+    max-width: 100%;    /* Allows the container to shrink on smaller screens */
+}
+
+.wise-table-container--auto {
+    width: 100%;
+    max-width: 650px; /* A comfortable, stable footprint for small tables */
+    /* REMOVE width: fit-content; */
+    /* REMOVE min-width: 800px; */
+}
+
+.wise-table-container--auto .wise-table {
+    width: 100%;
+    /* No table-layout: fixed! Let the browser size columns automatically. */
+}

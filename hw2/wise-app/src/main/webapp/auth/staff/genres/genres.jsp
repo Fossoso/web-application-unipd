@@ -6,55 +6,79 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Genres</title>
+    <meta name="description" content="Wise movie rental app - Genre management page">
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
-    <h2>Manage Genres</h2>
+<c:import url="/jsp/include/header.jsp"/>
+
+<main class="wise-container">
+    <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
+    </a>
+
+    <h2 class="wise-page-title">Manage Genres</h2>
 
     <c:if test="${not empty message}">
-        <div role="alert"
-             style="color: ${message.error ? 'red' : 'green'}; border: 1px solid ${message.error ? 'red' : 'green'}; padding: 10px; margin-bottom: 10px;">
-            <strong><c:out value="${message.message}"/></strong>
+        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
+            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
+            <span>
+                <c:out value="${message.message}"/>
+                <c:if test="${not empty message.errorDetails}">
+                    — <c:out value="${message.errorDetails}"/>
+                </c:if>
+            </span>
         </div>
     </c:if>
 
-    <div style="margin: 10px 0;">
-        <a href="<c:url value='/auth/staff/genres/add-genre'/>">Add New Genre</a>
+    <div class="main-actions">
+        <a href="<c:url value='/auth/staff/genres/add-genre'/>" class="wise-btn wise-btn--primary">
+            Add New Genre <i class="fa-solid fa-circle-plus"></i>
+        </a>
     </div>
 
     <c:choose>
         <c:when test="${empty genres}">
-            <p>No genres found.</p>
+            <div class="wise-no-entity">No genres found.</div>
         </c:when>
         <c:otherwise>
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Genre Name</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="genre" items="${genres}">
-                    <tr>
-                        <td><c:out value="${genre.id}"/></td>
-                        <td><strong><c:out value="${genre.name}"/></strong></td>
-                        <td>
-                            <div style="display: flex; gap: 15px;">
-                                <a href="<c:url value='/auth/staff/genres/edit-genre'><c:param name='id' value='${genre.id}'/></c:url>">Edit</a>
-                                <a href="<c:url value='/auth/staff/genres/delete-genre'><c:param name='id' value='${genre.id}'/></c:url>">Delete</a>
-                            </div>
-                        </td>
+            <div class="wise-table-container wise-table-container--auto">
+                <table class="wise-table wise-table--mini-lower-spacing">
+                    <thead class="wise-table__head">
+                    <tr class="wise-table__row">
+                        <th class="wise-col-shrink">ID</th>
+                        <th>Genre Name</th>
+                        <th class="wise-col-shrink">Actions</th>
                     </tr>
-                </c:forEach>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="wise-table__body">
+                    <c:forEach var="genre" items="${genres}">
+                        <tr class="wise-table__row">
+                            <td class="wise-table__entity-id"><c:out value="${genre.id}"/></td>
+                            <td class="wise-table__entity-main"><c:out value="${genre.name}"/></td>
+                            <td>
+                                <div class="wise-table__action-container">
+                                    <a href="<c:url value='/auth/staff/genres/edit-genre'><c:param name='id' value='${genre.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+                                    <a href="<c:url value='/auth/staff/genres/delete-genre'><c:param name='id' value='${genre.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </c:otherwise>
     </c:choose>
 </main>
+
 <c:import url="/jsp/include/foot.jsp"/>
 </body>
 </html>

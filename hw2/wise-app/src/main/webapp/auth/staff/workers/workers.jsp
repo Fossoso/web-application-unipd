@@ -6,82 +6,95 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Workers</title>
+    <meta name="description" content="Wise movie rental app - Workers management page">
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/pagination.css'/>"/>
 </head>
 <body>
 
-<main>
-    <%-- Import the standard header for the application --%>
-    <c:import url="/jsp/include/header.jsp"/>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <h2>Manage Workers</h2>
+<main class="wise-container">
+    <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
+    </a>
+
+    <div id="table-anchor" class="wise-table-anchor"></div>
+
+    <h2 class="wise-page-title">Manage Workers</h2>
 
     <c:if test="${not empty message}">
-        <c:choose>
-            <c:when test="${message.error}">
-                <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong><br/>
-                    <c:if test="${not empty message.errorDetails}">
-                        <small>Details: <c:out value="${message.errorDetails}"/></small>
-                    </c:if>
-                </p>
-            </c:when>
-            <c:otherwise>
-                <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong>
-                </p>
-            </c:otherwise>
-        </c:choose>
+        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
+            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
+            <span>
+                <c:out value="${message.message}"/>
+                <c:if test="${not empty message.errorDetails}">
+                    — <c:out value="${message.errorDetails}"/>
+                </c:if>
+            </span>
+        </div>
     </c:if>
 
-    <%-- Navigation to create a new worker entry --%>
-    <div style="margin: 10px 0;">
-        <a href="<c:url value='/auth/staff/workers/add-worker'/>">
-            Add New Worker
+    <div class="main-actions">
+        <a href="<c:url value='/auth/staff/workers/add-worker'/>" class="wise-btn wise-btn--primary">
+            Add New Worker <i class="fa-solid fa-circle-plus"></i>
         </a>
     </div>
 
     <c:choose>
-        <%-- Check if the workers list retrieved by the servlet is empty --%>
         <c:when test="${empty workers}">
-            <p>No workers found.</p>
+            <div class="wise-no-entity">No workers found.</div>
         </c:when>
         <c:otherwise>
-            <%-- Table displaying worker details based on the database schema --%>
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="worker" items="${workers}">
-                    <tr>
-                        <td><c:out value="${worker.id}"/></td>
-                        <td><c:out value="${worker.name}"/></td>
-                        <td><strong><c:out value="${worker.surname}"/></strong></td>
-                        <td>
-                            <div style="display: flex; gap: 15px;">
-                                    <%-- Action: Edit --%>
-                                <a href="<c:url value='/auth/staff/workers/edit-worker'><c:param name='id' value='${worker.id}'/></c:url>">
-                                    Edit
-                                </a>
+            <div id="result-container">
+                <div class="wise-table-container wise-table-container--auto">
+                    <table class="wise-table wise-table--mini-lower-spacing">
 
-                                    <%-- Action: Delete --%>
-                                <a href="<c:url value='/auth/staff/workers/delete-worker'><c:param name='id' value='${worker.id}'/></c:url>">
-                                    Delete
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                </c:forEach>
-                </tbody>
-            </table>
+                        <thead class="wise-table__head">
+                        <tr class="wise-table__row">
+                            <th class="wise-col-shrink">ID</th>
+                            <th class="wise-col-max-50">First Name</th>
+                            <th class="wise-col-max-50">Last Name</th>
+                            <th class="wise-col-shrink">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody class="wise-table__body">
+                        <c:forEach var="worker" items="${workers}">
+                            <tr class="wise-table__row">
+                                <td class="wise-table__entity-id"><c:out value="${worker.id}"/></td>
+                                <td><c:out value="${worker.name}"/></td>
+                                <td class="wise-table__entity-main"><c:out value="${worker.surname}"/></td>
+                                <td>
+                                    <div class="wise-table__action-container">
+                                        <a href="<c:url value='/auth/staff/workers/edit-worker'><c:param name='id' value='${worker.id}'/></c:url>"
+                                           class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <a href="<c:url value='/auth/staff/workers/delete-worker'><c:param name='id' value='${worker.id}'/></c:url>"
+                                           class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                        </tbody>
+                    </table>
+
+                    <div id="pagination-area" class="wise-pagination">
+                        <ol class="wise-pagination__list"></ol>
+                    </div>
+
+                </div>
+            </div>
         </c:otherwise>
     </c:choose>
 </main>
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script type="text/javascript" src="<c:url value='/js/pagination.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/workers_pagination.js'/>"></script>
+
 </body>
 </html>

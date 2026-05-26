@@ -27,6 +27,18 @@
 
     <h2 class="wise-page-title">Manage Movies</h2>
 
+    <c:if test="${not empty message}">
+        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
+            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
+            <span>
+                <c:out value="${message.message}"/>
+                <c:if test="${not empty message.errorDetails}">
+                    — <c:out value="${message.errorDetails}"/>
+                </c:if>
+            </span>
+        </div>
+    </c:if>
+
     <div class="main-actions">
         <a href="<c:url value='/auth/staff/movies/save-movie'/>"
            class="wise-btn wise-btn--primary">
@@ -37,32 +49,14 @@
             <span class="search-container__icon">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </span>
-            <input type="text" 
-                id="search-input" 
-                placeholder="Search movies by title, actor or genre..." 
-                aria-label="Search movie" 
-                autocomplete="off" 
-                class="search-container__input">
+            <input type="text"
+                   id="search-input"
+                   placeholder="Search movies by title, actor or genre..."
+                   aria-label="Search movie"
+                   autocomplete="off"
+                   class="search-container__input">
         </div>
     </div>
-
-    <c:if test="${not empty message}">
-        <c:choose>
-            <c:when test="${message.error}">
-                <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong><br/>
-                    <c:if test="${not empty message.errorDetails}">
-                        <small>Details: <c:out value="${message.errorDetails}"/></small>
-                    </c:if>
-                </p>
-            </c:when>
-            <c:otherwise>
-                <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong>
-                </p>
-            </c:otherwise>
-        </c:choose>
-    </c:if>
 
     <div id="result-container">
         <div class="wise-table-container w-full">
@@ -84,7 +78,7 @@
             <div id="pagination-area" class="wise-pagination">
                 <ol class="wise-pagination__list"></ol>
             </div>
-        </div> 
+        </div>
     </div>
 </main>
 <c:import url="/jsp/include/foot.jsp"/>

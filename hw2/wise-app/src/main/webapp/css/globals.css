@@ -230,6 +230,15 @@ button {
     filter: brightness(1.08);
 }
 
+.wise-btn--danger {
+    background: var(--danger);
+    color: var(--ink);
+}
+
+.wise-btn--danger:hover {
+    filter: brightness(1.08);
+}
+
 .wise-no-entity {
     font-style: italic;
     text-align: center;

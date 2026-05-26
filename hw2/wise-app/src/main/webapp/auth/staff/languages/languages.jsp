@@ -6,77 +6,83 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Languages</title>
+    <meta name="description" content="Wise movie rental app - Language management page">
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
 </head>
 <body>
 
-<main>
-    <%-- Import the standard header for the application --%>
-    <c:import url="/jsp/include/header.jsp"/>
+<%-- Import the standard header for the application --%>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <h2>Manage Languages</h2>
+<main class="wise-container">
+    <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
+    </a>
+
+    <h2 class="wise-page-title">Manage Languages</h2>
 
     <c:if test="${not empty message}">
-        <c:choose>
-            <c:when test="${message.error}">
-                <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong><br/>
-                    <c:if test="${not empty message.errorDetails}">
-                        <small>Details: <c:out value="${message.errorDetails}"/></small>
-                    </c:if>
-                </p>
-            </c:when>
-            <c:otherwise>
-                <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong>
-                </p>
-            </c:otherwise>
-        </c:choose>
+        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
+            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
+            <span>
+                <c:out value="${message.message}"/>
+                <c:if test="${not empty message.errorDetails}">
+                    — <c:out value="${message.errorDetails}"/>
+                </c:if>
+            </span>
+        </div>
     </c:if>
 
-    <div style="margin: 10px 0;">
-        <a href="<c:url value='/auth/staff/languages/add-language'/>">
-            Add New Language
+    <div class="main-actions">
+        <a href="<c:url value='/auth/staff/languages/add-language'/>" class="wise-btn wise-btn--primary">
+            Add New Language <i class="fa-solid fa-circle-plus"></i>
         </a>
     </div>
 
     <c:choose>
         <c:when test="${empty languages}">
-            <p>No languages found.</p>
+            <div class="wise-no-entity">No languages found.</div>
         </c:when>
         <c:otherwise>
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="language" items="${languages}">
-                    <tr>
-                        <td><c:out value="${language.id}"/></td>
-                        <td><strong><c:out value="${language.name}"/></strong></td>
-                        <td>
-                            <div style="display: flex; gap: 15px;">
-                                    <%-- Action: Edit --%>
-                                <a href="<c:url value='/auth/staff/languages/edit-language'><c:param name='id' value='${language.id}'/></c:url>">
-                                    Edit
-                                </a>
-
-                                    <%-- Action: Delete --%>
-                                <a href="<c:url value='/auth/staff/languages/delete-language'><c:param name='id' value='${language.id}'/></c:url>">
-                                    Delete
-                                </a>
-                            </div>
-                        </td>
+            <div class="wise-table-container wise-table-container--auto">
+                <table class="wise-table wise-table--mini-lower-spacing">
+                    <thead class="wise-table__head">
+                    <tr class="wise-table__row">
+                        <th class="wise-col-shrink">ID</th>
+                        <th>Name</th>
+                        <th class="wise-col-shrink">Actions</th>
                     </tr>
-                </c:forEach>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="wise-table__body">
+                    <c:forEach var="language" items="${languages}">
+                        <tr class="wise-table__row">
+                            <td class="wise-table__entity-id"><c:out value="${language.id}"/></td>
+                            <td class="wise-table__entity-main"><c:out value="${language.name}"/></td>
+                            <td>
+                                <div class="wise-table__action-container">
+                                        <%-- Action: Edit --%>
+                                    <a href="<c:url value='/auth/staff/languages/edit-language'><c:param name='id' value='${language.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+
+                                        <%-- Action: Delete --%>
+                                    <a href="<c:url value='/auth/staff/languages/delete-language'><c:param name='id' value='${language.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </c:otherwise>
     </c:choose>
 </main>
+
 <c:import url="/jsp/include/foot.jsp"/>
 </body>
 </html>

@@ -47,6 +47,7 @@
                        pattern="^[\p{L}\s\-']{1,50}$"
                        title="Only letters, spaces, hyphens, and apostrophes are allowed."
                        value="<c:out value='${param.name}'/>">
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="name"></span>
             </div>
 
             <div class="wise-field">
@@ -60,6 +61,7 @@
                        pattern="^[\p{L}\s\-']{1,50}$"
                        title="Only letters, spaces, hyphens, and apostrophes are allowed."
                        value="<c:out value='${param.surname}'/>"/>
+                <span class="wise-strength-label wise-error-text hidden" data-error-for="surname"></span>
             </div>
 
             <div class="wise-field-row">

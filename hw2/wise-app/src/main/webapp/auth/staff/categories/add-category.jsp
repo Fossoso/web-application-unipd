@@ -5,41 +5,68 @@
 <html lang="en">
 <head>
     <c:import url="/jsp/include/head.jsp"/>
-    <title>WISE - Create Category</title>
+    <title>Add New Category</title>
+    <meta name="description" content="Wise movie rental app - Add new category">
+    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
-    <h2>Add a New Category</h2>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <c:if test="${message.error}">
-        <div role="alert" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
-            <strong>Error: <c:out value="${message.message}"/></strong>
-            <c:if test="${not empty message.errorDetails}">
-                <br/>Details: <c:out value="${message.errorDetails}"/>
-            </c:if>
-        </div>
-    </c:if>
+<main class="wise-container">
 
-    <form action='<c:url value="/auth/staff/categories/add-category"/>' method="post">
-        <div style="margin-bottom: 10px;">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required maxlength="100" value="<c:out value='${param.name}'/>"/>
-        </div>
-        <div style="margin-bottom: 10px;">
-            <label for="description">Description:</label>
-            <textarea id="description" name="description" required rows="4" cols="50"><c:out
-                    value='${param.description}'/></textarea>
-        </div>
-        <div style="display: flex; gap: 10px;">
-            <button type="submit">Save</button>
-            <a href="<c:url value='/auth/staff/categories'/>">
-                Cancel
-            </a>
-        </div>
-    </form>
+    <div class="wise-form-wrap">
+        <h2 class="wise-form-title">Add a Category</h2>
+        <p class="wise-form-deck">Fill out the form below to add a new category to the database.</p>
+
+        <c:if test="${message.error}">
+            <div class="wise-strength-label wise-error-text" role="alert">
+                <c:out value="${message.message}"/>
+                <c:if test="${not empty message.errorDetails}">
+                    <br/>Details: <c:out value="${message.errorDetails}"/>
+                </c:if>
+            </div>
+        </c:if>
+
+        <form id="category-add-form" class="wise-form" action='<c:url value="/auth/staff/categories/add-category"/>' method="POST">
+
+            <div class="wise-field">
+                <label class="wise-field-label" for="name">
+                    <span>Name</span>
+                </label>
+                <input class="wise-input" type="text" id="name" name="name"
+                       placeholder="Sci-Fi Collection"
+                       required
+                       maxlength="100"
+                       value="<c:out value='${param.name}'/>"/>
+            </div>
+
+            <div class="wise-field">
+                <label class="wise-field-label" for="description">
+                    <span>Description</span>
+                </label>
+                <textarea class="wise-input" id="description" name="description"
+                          placeholder="Provide a detailed description of this grouping..."
+                          required><c:out value='${param.description}'/></textarea>
+            </div>
+
+            <div class="wise-field-row">
+                <button type="submit" class="wise-btn wise-btn--primary wise-btn--lg wise-btn--block">Save Category</button>
+                <a href="<c:url value='/auth/staff/categories'/>">
+                    <button type="button" class="wise-btn wise-btn--ghost wise-btn--lg wise-btn--block">Cancel</button>
+                </a>
+            </div>
+
+        </form>
+    </div>
 </main>
+
 <c:import url="/jsp/include/foot.jsp"/>
+<script src='<c:url value="/js/form-validation.js"/>'></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new WiseValidator('#category-add-form');
+    });
+</script>
 </body>
 </html>
