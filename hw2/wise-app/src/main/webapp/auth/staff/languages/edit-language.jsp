@@ -21,21 +21,14 @@
             Fill out the form below to edit <c:out value="${language.name}"/>.
         </p>
 
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    <br/>Details: <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
         <form id="language-edit-form"
               class="wise-form"
               action="<c:url value='/auth/staff/languages/edit-language'/>"
               method="post">
 
-            <input type="hidden" name="id" value="<c:out value='${language.id}'/>"/>
+            <input class="wise-input" type="hidden" name="id" value="<c:out value='${language.id}'/>"/>
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
@@ -61,7 +54,11 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {

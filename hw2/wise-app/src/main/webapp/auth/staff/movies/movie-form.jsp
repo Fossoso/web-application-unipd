@@ -28,11 +28,7 @@
             </c:choose>
         </p>
 
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
         <form id="movie-save-form" 
               class="wise-form" 
@@ -240,7 +236,12 @@
         </form>
     </div>
 </main>
+
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>

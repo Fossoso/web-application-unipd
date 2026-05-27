@@ -19,14 +19,8 @@
         <h2 class="wise-form-title">Add a Worker</h2>
         <p class="wise-form-deck">Fill out the form below to add a new actor or director to the database.</p>
 
-        <%-- Display server-side error messages (e.g., from validation or DB unique constraint) --%>
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
-        <%-- Form to submit worker data --%>
         <form id="worker-add-form" 
               class="wise-form" 
               action="<c:url value='/auth/staff/workers/add-worker'/>" 
@@ -36,10 +30,6 @@
                 <label class="wise-field-label" for="name">
                     <span>First Name</span>
                 </label>
-                <%--
-                  Pattern matches the backend Regex: letters, spaces, hyphens, apostrophes.
-                  Maxlength is set to 50 to match the DB schema.
-                --%>
                 <input class="wise-input" type="text" id="name" name="name"
                        placeholder="Jane"
                        required
@@ -77,7 +67,11 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     // Initialize the form-validation of the class by passing the ID of the form

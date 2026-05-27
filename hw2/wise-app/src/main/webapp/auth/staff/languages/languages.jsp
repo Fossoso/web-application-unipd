@@ -12,7 +12,6 @@
 </head>
 <body>
 
-<%-- Import the standard header for the application --%>
 <c:import url="/jsp/include/header.jsp"/>
 
 <main class="wise-container">
@@ -22,17 +21,7 @@
 
     <h2 class="wise-page-title">Manage Languages</h2>
 
-    <c:if test="${not empty message}">
-        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
-            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
-            <span>
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    — <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </span>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 
     <div class="main-actions">
         <a href="<c:url value='/auth/staff/languages/add-language'/>" class="wise-btn wise-btn--primary">
@@ -61,13 +50,10 @@
                             <td class="wise-table__entity-main"><c:out value="${language.name}"/></td>
                             <td>
                                 <div class="wise-table__action-container">
-                                        <%-- Action: Edit --%>
                                     <a href="<c:url value='/auth/staff/languages/edit-language'><c:param name='id' value='${language.id}'/></c:url>"
                                        class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
-
-                                        <%-- Action: Delete --%>
                                     <a href="<c:url value='/auth/staff/languages/delete-language'><c:param name='id' value='${language.id}'/></c:url>"
                                        class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
                                         <i class="fa-solid fa-trash"></i>
@@ -83,6 +69,11 @@
     </c:choose>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

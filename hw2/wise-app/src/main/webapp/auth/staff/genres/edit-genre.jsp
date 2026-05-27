@@ -19,16 +19,12 @@
         <h2 class="wise-form-title">Edit Genre</h2>
         <p class="wise-form-deck">Fill out the form below to edit <c:out value="${genre.name}"/>.</p>
 
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    <br/>Details: <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
-        <form id="genre-edit-form" class="wise-form" action="<c:url value='/auth/staff/genres/edit-genre'/>" method="POST">
+        <form id="genre-edit-form" 
+              class="wise-form" 
+              action="<c:url value='/auth/staff/genres/edit-genre'/>" 
+              method="POST">
 
             <input class="wise-input" type="hidden" name="id" value="<c:out value='${genre.id}'/>"/>
 
@@ -56,7 +52,11 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {

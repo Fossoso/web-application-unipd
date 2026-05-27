@@ -21,19 +21,13 @@
             Fill out the form below to edit <c:out value="${worker.name}"/> <c:out value="${worker.surname}"/>.
         </p>
 
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
-        <%-- The form points back to the servlet to execute the POST update --%>
         <form id="worker-edit-form" 
               class="wise-form" 
               action="<c:url value='/auth/staff/workers/edit-worker'/>" 
               method="POST">
 
-            <%-- Hidden input to maintain the worker ID across requests --%>
             <input class="wise-input" type="hidden" name="id" value="<c:out value='${worker.id}'/>"/>
 
             <div class="wise-field">
@@ -77,7 +71,11 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     // Initialize the form-validation of the class by passing the ID of the form

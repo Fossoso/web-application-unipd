@@ -19,16 +19,12 @@
         <h2 class="wise-form-title">Add a Category</h2>
         <p class="wise-form-deck">Fill out the form below to add a new category to the database.</p>
 
-        <c:if test="${message.error}">
-            <div class="wise-strength-label wise-error-text" role="alert">
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    <br/>Details: <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </div>
-        </c:if>
+        <c:import url="/jsp/include/message.jsp"/>
 
-        <form id="category-add-form" class="wise-form" action='<c:url value="/auth/staff/categories/add-category"/>' method="POST">
+        <form id="category-add-form" 
+              class="wise-form" 
+              action='<c:url value="/auth/staff/categories/add-category"/>' 
+              method="POST">
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
@@ -61,7 +57,11 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {

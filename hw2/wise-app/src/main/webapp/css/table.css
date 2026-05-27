@@ -170,20 +170,6 @@
     width: 100%;
 }
 
-.wise-status-msg {
-    margin-top:var(--gap)
-}
-
-.wise-status-msg--success,
-.wise-status-msg--success * {
-    color: var(--success);
-}
-
-.wise-status-msg--error,
-.wise-status-msg--error * {
-    color: var(--danger);
-}
-
 .wise-table-container--auto {
     width: fit-content; /* Shrink-wraps the container to the content */
     max-width: 100%;    /* Allows the container to shrink on smaller screens */

@@ -21,17 +21,7 @@
 
     <h2 class="wise-page-title">Manage Categories</h2>
 
-    <c:if test="${not empty message}">
-        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
-            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
-            <span>
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    — <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </span>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 
     <div class="main-actions">
         <a href="<c:url value='/auth/staff/categories/add-category'/>" class="wise-btn wise-btn--primary">
@@ -58,17 +48,17 @@
                     <tbody class="wise-table__body">
                     <c:forEach var="category" items="${categories}">
                         <tr class="wise-table__row">
-                            <td class="wise-table__entity-id wise-table__entity-main"><c:out value="${category.id}"/></td>
-                            <td><c:out value="${category.name}"/></td>
+                            <td class="wise-table__entity-id"><c:out value="${category.id}"/></td>
+                            <td class="wise-table__entity-main"><c:out value="${category.name}"/></td>
                             <td>
-                                    <span class="wise-table__entity-desc">
-                                        <c:out value="${category.description}"/>
-                                    </span>
+                                <p class="wise-table__entity-desc">
+                                    <c:out value="${category.description}"/>
+                                </p>
                             </td>
                             <td>
-                                    <span class="wise-table__entity-status ${category.active ? 'wise-table__entity-status--active' : 'wise-table__entity-status--inactive'}">
-                                        <c:out value="${category.active ? 'Active' : 'Inactive'}"/>
-                                    </span>
+                                <span class="wise-table__entity-status ${category.active ? 'wise-table__entity-status--active' : 'wise-table__entity-status--inactive'}">
+                                    <c:out value="${category.active ? 'Active' : 'Inactive'}"/>
+                                </span>
                             </td>
                             <td>
                                 <div class="wise-table__action-container">
@@ -92,6 +82,11 @@
     </c:choose>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

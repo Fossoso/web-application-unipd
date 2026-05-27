@@ -27,17 +27,7 @@
 
     <h2 class="wise-page-title">Manage Movies</h2>
 
-    <c:if test="${not empty message}">
-        <div class="wise-status-msg ${message.error ? 'wise-status-msg--error' : 'wise-status-msg--success'}">
-            <i class="fa-solid ${message.error ? 'fa-circle-exclamation' : 'fa-check'}"></i>
-            <span>
-                <c:out value="${message.message}"/>
-                <c:if test="${not empty message.errorDetails}">
-                    — <c:out value="${message.errorDetails}"/>
-                </c:if>
-            </span>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 
     <div class="main-actions">
         <a href="<c:url value='/auth/staff/movies/save-movie'/>"
@@ -81,8 +71,14 @@
         </div>
     </div>
 </main>
+
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script type="text/javascript" src='<c:url value="/js/dropdown.js"/>'></script>
 <script src="${pageContext.request.contextPath}/js/search_movies.js"></script>
+<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>
