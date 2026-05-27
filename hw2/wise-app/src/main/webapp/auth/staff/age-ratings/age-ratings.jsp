@@ -6,77 +6,82 @@
 <head>
     <c:import url="/jsp/include/head.jsp"/>
     <title>Manage Age Ratings</title>
+    <meta name="description" content="Wise movie rental app - Age Rating management page">
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
 </head>
 <body>
 
-<main>
-    <c:import url="/jsp/include/header.jsp"/>
-    <h2>Manage Age Ratings</h2>
+<c:import url="/jsp/include/header.jsp"/>
 
-    <c:if test="${not empty message}">
-        <c:choose>
-            <c:when test="${message.error}">
-                <p role="alert" style="color: red; border: 1px solid red; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong><br/>
-                    <c:if test="${not empty message.errorDetails}">
-                        <small>Details: <c:out value="${message.errorDetails}"/></small>
-                    </c:if>
-                </p>
-            </c:when>
-            <c:otherwise>
-                <p role="alert" style="color: green; border: 1px solid green; padding: 10px;">
-                    <strong><c:out value="${message.message}"/></strong>
-                </p>
-            </c:otherwise>
-        </c:choose>
-    </c:if>
+<main class="wise-container">
+    <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+        <i class="fa-solid fa-circle-arrow-left"></i><span>Back to the Dashboard</span>
+    </a>
 
-    <div style="margin: 10px 0;">
-        <a href="<c:url value='/auth/staff/age-ratings/add-age-rating'/>">
-            Add New Age Rating
+    <h2 class="wise-page-title">Manage Age Ratings</h2>
+
+   <c:import url="/jsp/include/message.jsp"/>
+
+   <div class="main-actions">
+        <a href="<c:url value='/auth/staff/age-ratings/add-age-rating'/>" class="wise-btn wise-btn--primary">
+            Add New Age Rating <i class="fa-solid fa-circle-plus"></i>
         </a>
     </div>
 
     <c:choose>
         <c:when test="${empty ratings}">
-            <p>No age ratings found.</p>
+            <div class="wise-no-entity">No age ratings found.</div>
         </c:when>
         <c:otherwise>
-            <table border="1">
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <c:forEach var="rating" items="${ratings}">
-                    <tr>
-                        <td><c:out value="${rating.id}"/></td>
-                        <td><strong><c:out value="${rating.name}"/></strong></td>
-                        <td><c:out value="${rating.description}"/></td>
-                        <td>
-                            <div style="display: flex; gap: 15px;">
-                                    <%-- Action: Edit --%>
-                                <a href="<c:url value='/auth/staff/age-ratings/edit-age-rating'><c:param name='id' value='${rating.id}'/></c:url>">
-                                    Edit
-                                </a>
-
-                                    <%-- Action: Delete --%>
-                                <a href="<c:url value='/auth/staff/age-ratings/delete-age-rating'><c:param name='id' value='${rating.id}'/></c:url>">
-                                    Delete
-                                </a>
-                            </div>
-                        </td>
+            <div class="wise-table-container w-full">
+                <table class="wise-table min-w-full wise-table--mini-lower-spacing">
+                    <thead class="wise-table__head">
+                    <tr class="wise-table__row">
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Age</th>
+                        <th>Actions</th>
                     </tr>
-                </c:forEach>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="wise-table__body">
+                        <c:forEach var="rating" items="${ratings}">
+                            <tr class="wise-table__row">
+                                <td class="wise-table__entity-id"><c:out value="${rating.id}"/></td>
+                                <td class="wise-table__entity-main"><c:out value="${rating.name}"/></td>
+                                <td>
+                                    <p class="wise-table__entity-desc">
+                                        <c:out value="${rating.description}"/>
+                                    </p>
+                                </td>
+                                <td><c:out value="${rating.age}"/></td>
+                                <td>
+                                    <div class="wise-table__action-container">
+                                        <a href="<c:url value='/auth/staff/age-ratings/edit-age-rating'><c:param name='id' value='${rating.id}'/></c:url>"
+                                           class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <a href="<c:url value='/auth/staff/age-ratings/delete-age-rating'><c:param name='id' value='${rating.id}'/></c:url>"
+                                           class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </c:otherwise>
     </c:choose>
 </main>
+
+<c:import url="/jsp/include/back-to-top.jsp" />
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

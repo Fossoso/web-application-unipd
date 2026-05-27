@@ -26,7 +26,7 @@
               action="<c:url value='/auth/staff/categories/edit-category'/>" 
               method="POST">
 
-            <input class="wise-input" type="hidden" name="id" value="<c:out value='${category.id}'/>"/>
+            <input class="wise-input" type="hidden" name="id" value="<c:out value='${category.id}'/>">
 
             <div class="wise-field">
                 <label class="wise-field-label" for="name">
@@ -35,7 +35,7 @@
                 <input class="wise-input" type="text" id="name" name="name"
                        required
                        maxlength="100"
-                       value="<c:out value='${not empty param.name ? param.name : category.name}'/>"/>
+                       value="<c:out value='${not empty param.name ? param.name : category.name}'/>">
                 <span class="wise-strength-label wise-error-text hidden" data-error-for="name"></span>
             </div>
 
