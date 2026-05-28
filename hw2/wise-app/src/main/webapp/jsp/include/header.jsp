@@ -23,7 +23,7 @@
                     Catalog
                 </a>
 
-                <c:if test="${AppUser.userRole.id >= 1}">
+                <c:if test="${AccessingUser.userRole.id >= 1 || AppUser.userRole.id >= 1}">
                     <a href="<c:url value='/auth/staff/dashboard'/>"
                        class="wise-nav-link wise-nav-links-mobile-hidden ${currentPage == '/auth/staff/dashboard' ? 'wise-nav-link--active' : ''}">
                         Dashboard
