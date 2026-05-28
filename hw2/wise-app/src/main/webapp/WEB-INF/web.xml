@@ -589,6 +589,37 @@
         <url-pattern>/auth/staff/movies/link-subtitles-to-movie</url-pattern>
     </servlet-mapping>
 
+    <!-- ====================== Error Redirections ======================== -->
+    <error-page>
+        <error-code>400</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>405</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
     <!-- ======================== Resources ============================== -->
     <resource-ref>
         <description>Database Connection Pool (via Tomcat)</description>
