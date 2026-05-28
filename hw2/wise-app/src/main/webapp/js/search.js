@@ -1,8 +1,14 @@
-// Add event listeners
-document.getElementById('search-input').addEventListener('input', handleTyping);
-console.log("Event listener added to Search Input.");
-document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
-console.log("Event listener added to Load More Button.");
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners
+    document.getElementById('search-input').addEventListener('input', handleTyping);
+    console.log("Event listener added to Search Input.");
+    document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
+    console.log("Event listener added to Load More Button.");
+
+    // Run an initial search when the page first loads
+    console.log("Running initial catalog load...");
+    searchMovies(query, 0);
+});
 
 /**
  * Utility function to get a cookie value by name.
@@ -58,9 +64,9 @@ async function searchMovies(query, offset) {
 
     // Display loading status
     statusMessage.textContent = 'Loading...';
-    statusContainer.style.display = 'block';
+    statusContainer.classList.remove('hidden');
     // Always remove the button (safety)
-    loadMoreBtn.style.display = 'none';
+    loadMoreBtn.classList.add('hidden');
 
     const url = `${CONTEXT_PATH}/rest/search?q=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`;
 
@@ -101,11 +107,11 @@ async function searchMovies(query, offset) {
 
         console.log("Search successful. Rendering data...");
         statusContainer.style.display = 'none';
-        renderResults(movies);
+        renderResults(movies, offset);
 
         // Show button if the are more movies
         if (offset + movies.length < totalCount) {
-            loadMoreBtn.style.display = 'block';
+            loadMoreBtn.classList.remove('hidden');
         }
     } catch (error) {
         console.log("Error during search:", error);
@@ -117,27 +123,35 @@ async function searchMovies(query, offset) {
 function createMovieCard(movie) {
     // Create the <li> tag
     const item = document.createElement('li');
+    item.classList.add('wise-card-item');
     item.dataset.movieId = movie.id;
-    item.style.flex = '0 1 200px';
 
     // HTML-style
     item.innerHTML = `
-        <a href="${CONTEXT_PATH}/auth/movie?id=${movie.id}" style="display: block; text-decoration: none; color: black;">
-            <img src="${CONTEXT_PATH}/uploads/${movie.posterPic}" width="150" height="225" alt="">
-            <h3></h3>
-            <span>Price: ${movie.basePriceEur} &euro;</span>
+        <a href="${CONTEXT_PATH}/auth/movie?id=${movie.id}"
+           class="wise-card wise-clean-link">
+            <img class="wise-card__poster"
+                 src="${CONTEXT_PATH}/uploads/${movie.posterPic}"
+                 data-movie-poster
+                 alt="">
+
+            <div class="wise-card__overlay">
+                <p class="wise-card__title" data-movie-title></p>
+                <p class="wise-card__price">${movie.basePriceEur}€/day</p>
+                <span class="wise-card__show-btn">Show</span>
+            </div>
         </a>
     `;
 
     // Safe insert of potentially risky values
-    item.querySelector('h3').textContent = movie.title;
-    item.querySelector('img').alt = `Poster of ${movie.title}`;
+    item.querySelector('[data-movie-title]').textContent = movie.title;
+    item.querySelector('[data-movie-poster]').alt = `Poster of ${movie.title}`;
 
     return item;
 }
 
 // Update the DOM-side movie list
-function renderResults(movies) {
+function renderResults(movies, offset) {
     // The real container of the movie list
     const movieList = document.getElementById('movie-list');
 
@@ -156,9 +170,9 @@ function renderResults(movies) {
     });
 
     // Attach the fragment to the live DOM
-    movieList.appendChild(fragment);
+    if (offset === 0) {
+        movieList.replaceChildren(fragment);
+    } else {
+        movieList.appendChild(fragment);
+    }
 }
-
-// Run an initial search when the page first loads
-console.log("Running initial catalog load...");
-searchMovies(query, 0);

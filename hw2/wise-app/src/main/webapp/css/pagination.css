@@ -2,6 +2,10 @@
     padding: 0.75rem;
 }
 
+.wise-pagination--centered {
+    text-align: center;
+}
+
 .wise-pagination__list {
     display: flex;
     align-items: center;
