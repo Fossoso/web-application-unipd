@@ -1,14 +1,13 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Add event listeners
-    document.getElementById('search-input').addEventListener('input', handleTyping);
-    console.log("Event listener added to Search Input.");
-    document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
-    console.log("Event listener added to Load More Button.");
+let query = '';
+const limit = 20;
 
-    // Run an initial search when the page first loads
-    console.log("Running initial catalog load...");
-    searchMovies(query, 0);
-});
+// Variables for the typing timer
+let typingTimer;
+const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
+
+// Variables for the loading timer
+let loadingTimer;
+const doneLoadingInterval = 300; // Time to wait before the loading message appears (in milliseconds)
 
 /**
  * Utility function to get a cookie value by name.
@@ -22,13 +21,6 @@ function getCookie(name) {
     if (parts.length === 2) return parts.pop().split(';').shift();
     return null;
 }
-
-let query = '';
-const limit = 20;
-
-// Variables for the typing timer
-let typingTimer;
-const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
 // This function runs every single time a key is pressed
 function handleTyping(event) {
@@ -49,6 +41,31 @@ function handleLoadMore() {
     searchMovies(query, offset);
 }
 
+// Start waiting for the loading message to be displayed
+function startLoadingTimer() {
+    // Clear the previous timer
+    clearTimeout(loadingTimer);
+
+    loadingTimer = setTimeout(() => {
+        const statusContainer = document.getElementById('status-container');
+        const statusMessage = document.getElementById('status-message');
+        statusMessage.textContent = 'Loading...';
+        statusContainer.classList.remove('hidden');
+
+        if (offset === 0) {
+            const movieList = document.getElementById('movie-list');
+            movieList.replaceChildren();
+            movieList.classList.add('hidden');
+        }
+    }, doneLoadingInterval);
+}
+
+// Stop waiting for the loading message to be displayed
+function stopLoadingTimer() {
+    // Clear the timer
+    clearTimeout(loadingTimer);
+}
+
 // Make AJAX call to backend
 async function searchMovies(query, offset) {
     console.log("Searching for: " + query);
@@ -59,12 +76,8 @@ async function searchMovies(query, offset) {
     const statusMessage = document.getElementById('status-message');
     const loadMoreBtn = document.getElementById('load-more-btn');
 
-    // Clear previous results
-    if (offset == 0) movieList.innerHTML = '';
-
-    // Display loading status
-    statusMessage.textContent = 'Loading...';
-    statusContainer.classList.remove('hidden');
+    // Start "smart loading"
+    startLoadingTimer(offset);
     // Always remove the button (safety)
     loadMoreBtn.classList.add('hidden');
 
@@ -95,6 +108,9 @@ async function searchMovies(query, offset) {
             throw new Error(data);
         }
 
+        // Stop "smart loading"
+        stopLoadingTimer();
+
         // Extract information
         const movies = data.movies;
         const totalCount = data.totalCount;
@@ -102,11 +118,18 @@ async function searchMovies(query, offset) {
         // Check if no movies were found
         if (!movies || movies.length === 0) {
             statusMessage.textContent = (offset === 0) ? 'No movies found.' : 'No more movies to load.';
+            statusContainer.classList.remove('hidden');
+            
+            if (offset === 0) {
+                movieList.replaceChildren();
+                movieList.classList.add('hidden');
+            }
             return;
         }
 
         console.log("Search successful. Rendering data...");
-        statusContainer.style.display = 'none';
+        statusContainer.classList.add('hidden');
+        movieList.classList.remove('hidden');
         renderResults(movies, offset);
 
         // Show button if the are more movies
@@ -114,8 +137,13 @@ async function searchMovies(query, offset) {
             loadMoreBtn.classList.remove('hidden');
         }
     } catch (error) {
+        // Stop "smart loading"
+        stopLoadingTimer();
         console.log("Error during search:", error);
         statusMessage.textContent = 'Network error occurred or no movies found.';
+        statusContainer.classList.remove('hidden');
+        movieList.replaceChildren();
+        movieList.classList.add('hidden');
     }
 }
 
@@ -161,7 +189,7 @@ function renderResults(movies, offset) {
     // Loop through the movie array
     movies.forEach(movie => {
         // Avoid duplicates (safety)
-        if (!movieList.querySelector(`[data-movie-id="${movie.id}"]`)) {
+        if (offset === 0 || !movieList.querySelector(`[data-movie-id="${movie.id}"]`)) {
             const item = createMovieCard(movie);
 
             // Add the item to the fragment
@@ -176,3 +204,15 @@ function renderResults(movies, offset) {
         movieList.appendChild(fragment);
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners
+    document.getElementById('search-input').addEventListener('input', handleTyping);
+    console.log("Event listener added to Search Input.");
+    document.getElementById('load-more-btn').addEventListener('click', handleLoadMore);
+    console.log("Event listener added to Load More Button.");
+
+    // Run an initial search when the page first loads
+    console.log("Running initial catalog load...");
+    searchMovies(query, 0);
+});

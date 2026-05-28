@@ -34,8 +34,8 @@
     <div id="result-container">
         <ul id="movie-list"
             class="cards-grid"></ul>
-        <div id="status-container">
-            <p id="status-message" class="wise-no-entity">Loading...</p>
+        <div id="status-container" class="hidden">
+            <p id="status-message" class="wise-no-entity"></p>
         </div>
         <div id="pagination-area" class="wise-pagination--centered">
             <button id="load-more-btn"
