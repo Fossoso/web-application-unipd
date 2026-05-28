@@ -75,8 +75,12 @@
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/toast.jsp"/>
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script type="text/javascript" src='<c:url value="/js/link_entity_to_movie.js"/>'></script>
 </body>

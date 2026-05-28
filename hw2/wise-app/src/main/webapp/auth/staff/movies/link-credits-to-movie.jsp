@@ -40,61 +40,84 @@
 
     <h3 class="wise-mono section-title">Link Credits:</h3>
 
-    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 50px;">
-        <input type="hidden" name="selected-worker-id" id="selected-worker-id" value=""> 
-        <div id="search-container" style="position: relative;">
-            <input type="text" id="search-input" placeholder="Search Worker..." autocomplete="off">
-            <div id="suggestions" style="display: none; background-color: #fff; position: absolute; top: 100%; left: 0; width: 100%; border: 1px solid #000; z-index: 999;"></div>
+    <div class="link-entity-container">
+        <input class="wise-input" type="hidden" id="selected-worker-id" name="selected-worker-id" value=""> 
+        <div class="wise-field">
+            <label class="wise-field-label" for="search-input">
+                <span>Search and select a worker</span>
+            </label>
+            <div class="search-container" id="search-container">
+                <span class="search-container__icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text"
+                       id="search-input"
+                       placeholder="Search worker..."
+                       aria-label="Search worker"
+                       autocomplete="off"
+                       class="search-container__input">
+                <div id="suggestions" class="suggestions hidden"></div>
+            </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 5px;">
-            <c:if test="${not empty movieRoles}">
-                <label for="movie-roles">Select a movie role:</label>
-                <select name="movie-roles" id="movie-roles">
+        <c:if test="${not empty movieRoles}">
+            <div class="wise-field">
+                <label class="wise-field-label" for="movie-roles">
+                    <span>Select a movie role</span>
+                </label>
+                <select class="wise-input" id="movie-roles" name="movie-roles">
                     <c:forEach var="role" items="${movieRoles}">
                         <option value="${role.id}">
                             <c:out value="${role.name}"/>
                         </option>
                     </c:forEach>
                 </select>
-            </c:if>
-        </div>
-        <button type="button" id="add-credit-btn" disabled>Add</button>
+            </div>
+        </c:if>
+        <button type="button" 
+                id="add-credit-btn" 
+                class="wise-btn wise-btn--primary wise-btn--block" 
+                disabled>
+            <span>Add</span>
+            <i class="fa-solid fa-plus"></i>
+        </button>
     </div>
 
-    <hr/>
-
-    <h3>Credits already associated:</h3> 
-    <table border="1" id="credits-table" data-movie-id="${movie.id}">
-        <thead>
-        <tr>
-            <th>Name</th>
-            <th>Surname</th>
-            <th>Role</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <c:forEach var="credit" items="${credits}">
-            <c:set var="worker" value="${credit.worker}"/>
-            <c:set var="role" value="${credit.role}"/>
-            <tr class="credit-row" data-worker-id="${worker.id}" data-role-id="${role.id}">
-                <td><c:out value="${worker.name}"/></td>
-                <td><strong><c:out value="${worker.surname}"/></strong></td>
-                <td><c:out value="${role.name}"/></td>
-                <td>
-                    <div style="display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;">
-                        <button type="button" class="delete-button" style="color: #770e0e; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;">
-                            <i class="delete-icon fa-solid fa-trash-can" data-type="action-icon"></i>
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        </c:forEach>
-        </tbody>
-    </table>
+    <h3 class="wise-mono section-title">Credits already associated:</h3>
+    <div class="credit-container">
+        <ul id="credit-list" 
+            data-movie-id="${movie.id}"
+            class="entity-list">
+            <c:forEach var="credit" items="${credits}">
+                <c:set var="worker" value="${credit.worker}"/>
+                <c:set var="role" value="${credit.role}"/>
+                <li data-worker-id="${worker.id}"
+                    data-role-id="${role.id}"
+                    class="entity credit-item">
+                    <div class="credit-item__content">
+                        <span class="wise-mono" data-credit-role># <c:out value="${role.name}"/></span>
+                        <p class="credit-item__content__full-name">
+                            <span data-credit-name><c:out value="${worker.name}"/></span>
+                            <strong data-credit-surname><c:out value="${worker.surname}"/></strong>
+                        </p>
+                    </div>  
+                    <button type="button" 
+                            data-unlink-btn
+                            class="wise-icon-btn credit-item__unlink-btn" 
+                            aria-label="Unlink movie credit">
+                        <i class="fa-solid fa-link-slash"></i>
+                    </button>
+                </li>
+            </c:forEach>
+        </ul>
+    </div>
 </main>
+
+<c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/toast.jsp"/>
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
 <script type="text/javascript" src='<c:url value="/js/link_credits_to_movie.js"/>'></script>
 </body>

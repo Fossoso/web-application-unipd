@@ -150,6 +150,10 @@ button {
     filter: brightness(1.08);
 }
 
+.wise-btn--primary:disabled {
+    filter: brightness(0.5);
+}
+
 .wise-btn--ghost {
     background: transparent;
     color: var(--ink-muted);
@@ -206,6 +210,7 @@ button {
     border-radius: 50%;
     display: grid;
     place-items: center;
+    cursor: pointer;
     transition: all .15s;
 }
 

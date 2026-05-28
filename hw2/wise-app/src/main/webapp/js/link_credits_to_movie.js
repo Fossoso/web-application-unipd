@@ -25,10 +25,10 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log("Event listener added to Add Credit Button.");
   }
 
-  const creditsTable = document.getElementById('credits-table');
-  if (creditsTable) {
-    creditsTable.addEventListener('click', handleCreditsTableClick);
-    console.log("Event listener added to Credits Table.");
+  const creditList = document.getElementById('credit-list');
+  if (creditList) {
+    creditList.addEventListener('click', handleCreditListClick);
+    console.log("Event listener added to Credit List.");
   }
 });
 
@@ -76,7 +76,7 @@ function handleKeydown(event) {
     // Clear the previous timer
     clearTimeout(typingTimer);
 
-    suggestions.style.display = 'none';
+    suggestions.classList.add('hidden');
 
     // Remove the focus
     searchInput.blur();
@@ -99,11 +99,11 @@ function handleFocusOut(event) {
   const suggestions = document.getElementById('suggestions');
 
   // If search container does not contain the element obtaining the focus
-  if (!searchContainer.contains(event.relatedTarget)) {
+  if (!event.relatedTarget || !searchContainer.contains(event.relatedTarget)) {
     // Clear the previous timer
     clearTimeout(typingTimer);
     
-    suggestions.style.display = 'none';
+    suggestions.classList.add('hidden');
   }
 }
 
@@ -129,7 +129,7 @@ function handleTyping(event) {
 // Make AJAX call to backend
 async function searchWorkers(query) {
   const suggestions = document.getElementById('suggestions');
-  suggestions.style.display = 'none';
+  suggestions.classList.add('hidden');
   suggestions.innerHTML = '';
 
   console.log("Searching for: " + query);
@@ -169,16 +169,15 @@ function renderResults(workers) {
   }
 
   const list = document.createElement('ul');
-  list.style.cssText = "list-style-type: none; margin: 0; padding-inline-start: 0;";
 
   workers.forEach(worker => {
     const item = document.createElement('li');
-    item.style.borderBottom = '1px solid #000';
+    item.classList.add('suggestions__item');
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.classList.add('suggestion-btn');
-    button.style.cssText = "background-color: #fff; width: 100%; text-align: left; padding: 5px; cursor: pointer; border: none;";
+    button.classList.add('suggestions__item-btn');
+    button.setAttribute('data-suggestion-btn', '');
     button.dataset.workerId = worker.id;
     button.textContent = `${worker.name} ${worker.surname}`;
 
@@ -186,17 +185,15 @@ function renderResults(workers) {
     list.appendChild(item);
   }); 
 
-  const last = list.lastElementChild;
-  if (last) last.style.borderBottom = '0';
   suggestions.appendChild(list);
-  suggestions.style.display = 'block';
+  suggestions.classList.remove('hidden');
 }
 
 // Handle clicks in the suggestion container
 function handleSuggestionsClick(event) {
   const target = event.target;
 
-  const button = target.closest('.suggestion-btn');
+  const button = target.closest('[data-suggestion-btn]');
   if (button) {
     const workerId = button.dataset.workerId;
     const searchInput = document.getElementById('search-input');
@@ -206,7 +203,7 @@ function handleSuggestionsClick(event) {
 
     searchInput.value = button.textContent.trim();
     workerInput.value = workerId;
-    suggestions.style.display = 'none';
+    suggestions.classList.add('hidden');
     addCreditBtn.disabled = false;
   }
 }
@@ -214,7 +211,7 @@ function handleSuggestionsClick(event) {
 // Make AJAX call to backend
 async function addCredit(event) {
   const button = event.currentTarget;
-  const table = document.getElementById('credits-table');
+  const creditList = document.getElementById('credit-list');
   const searchInput = document.getElementById('search-input');
   const workerInput = document.getElementById('selected-worker-id');
   const roleInput = document.getElementById('movie-roles');
@@ -226,7 +223,7 @@ async function addCredit(event) {
   button.disabled = true;
 
   // Get movie ID for request
-  const movieId = table.dataset.movieId;
+  const movieId = creditList.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
   // Get worker ID for request
@@ -267,8 +264,7 @@ async function addCredit(event) {
     showToast("Credit added to movie.", false);
 
     // Prepend credit and clean search
-    const tbody = table.querySelector('tbody');
-    tbody.prepend(createCreditRow(result));
+    creditList.prepend(createCreditItem(result));
     workerInput.value = '';
     searchInput.value = '';
 
@@ -280,55 +276,42 @@ async function addCredit(event) {
 }
 
 // Create a 'Credit' element ready for rendering
-function createCreditRow(credit) {
-  const tr = document.createElement('tr');
+function createCreditItem(credit) {
+  const item = document.createElement('li');
   const worker = credit.worker;
   const role = credit.role;
-  tr.classList.add('credit-row');
-  tr.dataset.workerId = worker.id;
-  tr.dataset.roleId = role.id;
-  tr.style.backgroundColor = '#d3f5c1';
+  item.classList.add('entity', 'credit-item');
+  item.dataset.workerId = worker.id;
+  item.dataset.roleId = role.id;
 
-  const tdWorkerName = document.createElement('td');
-  tdWorkerName.textContent = worker.name;
-  tr.appendChild(tdWorkerName);
+  item.innerHTML = `
+    <div class="credit-item__content">
+      <span class="wise-mono" data-credit-role></span>
+      <p class="credit-item__content__full-name">
+        <span data-credit-name></span>
+        <strong data-credit-surname></strong>
+      </p>
+    </div>  
+    <button type="button" 
+            data-unlink-btn
+            class="wise-icon-btn credit-item__unlink-btn" 
+            aria-label="Unlink movie credit">
+      <i class="fa-solid fa-link-slash"></i>
+    </button>
+  `;
 
-  const tdWorkerSurname = document.createElement('td');
-  const strongSurname = document.createElement('strong');
-  strongSurname.textContent = worker.surname;
-  tdWorkerSurname.appendChild(strongSurname);
-  tr.appendChild(tdWorkerSurname);
-  
-  const tdRole = document.createElement('td');
-  tdRole.textContent = role.name;
-  tr.appendChild(tdRole);
+  item.querySelector('[data-credit-role]').textContent = `# ${role.name}`;
+  item.querySelector('[data-credit-name]').textContent = worker.name;
+  item.querySelector('[data-credit-surname]').textContent = worker.surname;
 
-  const tdActions = document.createElement('td');
-  const actionsContainer = document.createElement('div');
-  actionsContainer.style.cssText = "display: flex; gap: 15px; align-items: center; justify-content: center; padding: 5px;";
-
-  const removeButton = document.createElement('button');
-  removeButton.type = 'button';
-  removeButton.classList.add('delete-button');
-  removeButton.style.cssText = "color: #770e0e; cursor: pointer; display: flex; align-items: center; font-size: 22px; padding: 0; background-color: transparent; border: none;";
-
-  const removeIcon = document.createElement('i');
-  removeIcon.classList.add('delete-icon', 'fa-solid', 'fa-trash-can');
-  removeIcon.dataset.type = 'action-icon';
-
-  removeButton.appendChild(removeIcon);
-  actionsContainer.appendChild(removeButton);
-  tdActions.appendChild(actionsContainer);
-  tr.appendChild(tdActions);
-
-  return tr;
+  return item;
 }
 
-// Handle clicks in the credits table
-function handleCreditsTableClick(event) {
+// Handle clicks in the credit list
+function handleCreditListClick(event) {
   const target = event.target;
 
-  const button = target.closest('.delete-button');
+  const button = target.closest('[data-unlink-btn]');
   if (button) {
     removeCredit(event);
   }
@@ -336,19 +319,19 @@ function handleCreditsTableClick(event) {
 
 // Make AJAX call to backend
 async function removeCredit(event) {
-  const table = event.currentTarget;
-  const row = event.target.closest('.credit-row');
+  const creditList = event.currentTarget;
+  const item = event.target.closest('[data-worker-id][data-role-id]');
 
   // Get movie ID for request
-  const movieId = table.dataset.movieId;
+  const movieId = creditList.dataset.movieId;
   console.log(`Movie ID: ${movieId}.`);
 
   // Get worker ID for request
-  const workerId = row.dataset.workerId;
+  const workerId = item.dataset.workerId;
   console.log(`Worker ID: ${workerId}.`);
 
   // Get role ID for request
-  const roleId = row.dataset.roleId;
+  const roleId = item.dataset.roleId;
   console.log(`Role ID: ${roleId}.`);
 
   const url = `${CONTEXT_PATH}/rest/movie/${movieId}/worker/${workerId}/role/${roleId}`;
@@ -378,7 +361,7 @@ async function removeCredit(event) {
     showToast(result.message, false);
 
     // Remove the credit
-    row.remove();
+    item.remove();
 
     console.log(`HTTP DELETE request successfully performed and processed.`);
   } catch(error) {
