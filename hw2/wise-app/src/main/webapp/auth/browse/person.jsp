@@ -19,7 +19,14 @@
     <c:set var="workerCompleteName" value="${worker.name} ${worker.surname}"/>
 
     <c:choose>
+        <c:when test="${empty worker.name}">
+            <p class="wise-no-entity">No worker found.</p>
+        </c:when>
         <c:when test="${empty movies}">
+            <h1 class="wise-page-title"><c:out value="${workerCompleteName}"/></h1>
+            <p class="wise-page-description">
+                Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.
+            </p>
             <p class="wise-no-entity">No movies found.</p>
         </c:when>
         <c:otherwise>

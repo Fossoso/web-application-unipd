@@ -243,7 +243,7 @@
 
     <c:otherwise>
         <main class="wise-container">
-            <p class="wise-no-entity">No movies found.</p>
+            <p class="wise-no-entity">No movie found.</p>
         </main>
     </c:otherwise>
 </c:choose>
