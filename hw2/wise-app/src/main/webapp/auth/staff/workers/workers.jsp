@@ -37,44 +37,41 @@
             <div class="wise-no-entity">No workers found.</div>
         </c:when>
         <c:otherwise>
-            <div id="result-container">
-                <div class="wise-table-container wise-table-container--auto">
-                    <table class="wise-table wise-table--mini-lower-spacing">
-                        <thead class="wise-table__head">
+            <div class="wise-table-container wise-table-container--auto">
+                <table class="wise-table wise-table--mini-lower-spacing">
+                    <thead class="wise-table__head">
+                    <tr class="wise-table__row">
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody class="wise-table__body">
+                    <c:forEach var="worker" items="${workers}">
                         <tr class="wise-table__row">
-                            <th class="wise-col-shrink">ID</th>
-                            <th class="wise-col-max-50">First Name</th>
-                            <th class="wise-col-max-50">Last Name</th>
-                            <th class="wise-col-shrink">Actions</th>
+                            <td class="wise-table__entity-id"><c:out value="${worker.id}"/></td>
+                            <td><c:out value="${worker.name}"/></td>
+                            <td class="wise-table__entity-main"><c:out value="${worker.surname}"/></td>
+                            <td>
+                                <div class="wise-table__action-container">
+                                    <a href="<c:url value='/auth/staff/workers/edit-worker'><c:param name='id' value='${worker.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+                                    <a href="<c:url value='/auth/staff/workers/delete-worker'><c:param name='id' value='${worker.id}'/></c:url>"
+                                       class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
                         </tr>
-                        </thead>
-                        <tbody class="wise-table__body">
-                        <c:forEach var="worker" items="${workers}">
-                            <tr class="wise-table__row">
-                                <td class="wise-table__entity-id"><c:out value="${worker.id}"/></td>
-                                <td><c:out value="${worker.name}"/></td>
-                                <td class="wise-table__entity-main"><c:out value="${worker.surname}"/></td>
-                                <td>
-                                    <div class="wise-table__action-container">
-                                        <a href="<c:url value='/auth/staff/workers/edit-worker'><c:param name='id' value='${worker.id}'/></c:url>"
-                                           class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
-                                            <i class="fa-solid fa-pen"></i>
-                                        </a>
-                                        <a href="<c:url value='/auth/staff/workers/delete-worker'><c:param name='id' value='${worker.id}'/></c:url>"
-                                           class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </c:forEach>
-                        </tbody>
-                    </table>
+                    </c:forEach>
+                    </tbody>
+                </table>
 
-                    <div id="pagination-area" class="wise-pagination">
-                        <ol class="wise-pagination__list"></ol>
-                    </div>
-
+                <div id="pagination-area" class="wise-pagination">
+                    <ol class="wise-pagination__list"></ol>
                 </div>
             </div>
         </c:otherwise>
@@ -87,7 +84,8 @@
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script type="text/javascript" src="<c:url value='/js/pagination.js'/>"></script>
-<script type="text/javascript" src="<c:url value='/js/workers_pagination.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/movie_entity_pagination.js'/>"></script>
+<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 
 </body>
 </html>

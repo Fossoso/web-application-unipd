@@ -9,6 +9,8 @@
     <meta name="description" content="Wise movie rental app - Language management page">
     <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
     <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
+    <link rel="stylesheet" href="<c:url value='/css/pagination.css'/>"/>
+
 </head>
 <body>
 
@@ -38,9 +40,9 @@
                 <table class="wise-table wise-table--mini-lower-spacing">
                     <thead class="wise-table__head">
                     <tr class="wise-table__row">
-                        <th class="wise-col-shrink">ID</th>
+                        <th>ID</th>
                         <th>Name</th>
-                        <th class="wise-col-shrink">Actions</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody class="wise-table__body">
@@ -64,6 +66,11 @@
                     </c:forEach>
                     </tbody>
                 </table>
+
+                <div id="pagination-area" class="wise-pagination">
+                    <ol class="wise-pagination__list"></ol>
+                </div>
+
             </div>
         </c:otherwise>
     </c:choose>
@@ -74,6 +81,9 @@
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/pagination.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/movie_entity_pagination.js'/>"></script>
 <script src="<c:url value='/js/movie-dashboard.js'/>"></script>
+
 </body>
 </html>

@@ -21,7 +21,7 @@ const PaginationHelper = {
             return;
         }
 
-        const rawPages = Array.from({ length: 3 }, (_, i) => currentPage - 2 + i);
+        const rawPages = Array.from({ length: 5 }, (_, i) => currentPage - 2 + i);
         const pages = [...new Set([1, ...rawPages, totalPages].filter(p => p >= 1 && p <= totalPages))];
         const fragment = document.createDocumentFragment();
 
