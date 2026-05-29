@@ -17,16 +17,25 @@
 
 <main class="wise-container">
     <c:set var="workerCompleteName" value="${worker.name} ${worker.surname}"/>
-    <h1 class="wise-page-title"><c:out value="${workerCompleteName}"/></h1>
-    <p class="wise-page-description">
-        Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.
-    </p>
 
     <c:choose>
+        <c:when test="${empty worker.name}">
+            <p class="wise-no-entity">No worker found.</p>
+        </c:when>
         <c:when test="${empty movies}">
+            <h1 class="wise-page-title"><c:out value="${workerCompleteName}"/></h1>
+            <p class="wise-page-description">
+                Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.
+            </p>
             <p class="wise-no-entity">No movies found.</p>
         </c:when>
         <c:otherwise>
+
+            <h1 class="wise-page-title"><c:out value="${workerCompleteName}"/></h1>
+            <p class="wise-page-description">
+                Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.
+            </p>
+
             <div id="wise-filmography">
                 <ul id="movie-list" class="cards-grid">
                     <c:forEach var="movie" items="${movies}">

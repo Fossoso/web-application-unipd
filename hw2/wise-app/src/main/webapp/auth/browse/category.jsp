@@ -16,14 +16,21 @@
 <c:import url="/jsp/include/header.jsp"/>
 
 <main class="wise-container">
-    <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>
-    <p class="wise-page-description"><c:out value="${category.description}"/></p>
 
     <c:choose>
+        <c:when test="${empty category}">
+            <p class="wise-no-entity">No category found.</p>
+        </c:when>
         <c:when test="${empty movies}">
+            <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>
+            <p class="wise-page-description"><c:out value="${category.description}"/></p>
+
             <p class="wise-no-entity">No movies found.</p>
         </c:when>
         <c:otherwise>
+            <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>
+            <p class="wise-page-description"><c:out value="${category.description}"/></p>
+
             <div id="wise-category">
                 <ul id="movie-list" class="cards-grid">
                     <c:forEach var="movie" items="${movies}">
