@@ -26,48 +26,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffDeleteLanguageServlet extends AbstractDatabaseServlet {
 
     /**
-     * Retrieves the language and displays the deletion confirmation prompt.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for deleting a language.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading language for deletion. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Missing+Language+ID");
-                return;
-            }
-
-            int langId = Integer.parseInt(idParam);
-            Language language = new SearchLanguageByIdDAO(getConnection(), langId).access().getOutputParam();
-
-            if (language == null) {
-                LOGGER.error("Language with ID %d not found for deletion.", langId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Language+not+found");
-                return;
-            }
-
-            req.setAttribute("language", language);
-            req.getRequestDispatcher("/auth/staff/languages/delete-language.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading language for deletion. Wrong format for the ID.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Invalid+Language+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading language for deletion.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Processes the deletion request.
      */
     @Override

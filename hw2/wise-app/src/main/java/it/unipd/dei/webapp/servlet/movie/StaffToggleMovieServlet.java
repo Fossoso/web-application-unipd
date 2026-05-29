@@ -22,48 +22,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffToggleMovieServlet extends AbstractDatabaseServlet {
 
     /**
-     * Retrieves the movie and displays the toggle confirmation prompt.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for activating/deactivating a movie.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading movie for activation/deactivation. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Missing+Movie+ID");
-                return;
-            }
-
-            int movieId = Integer.parseInt(idParam);
-            Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
-
-            if (movie == null) {
-                LOGGER.error("Movie with ID %d not found for activation/deactivation.", movieId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Movie+not+found");
-                return;
-            }
-
-            req.setAttribute("movie", movie);
-            req.getRequestDispatcher("/auth/staff/movies/toggle-movie.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading movie for activation/deactivation. Invalid ID.");
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Invalid+Movie+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading movie for activation/deactivation.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/movies?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Processes the activation/deactivation request.
      */
     @Override

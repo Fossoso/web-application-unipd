@@ -24,49 +24,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffDeleteAgeRatingServlet extends AbstractDatabaseServlet {
 
     /**
-     * Retrieves the age rating and displays the deletion confirmation prompt.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for deleting an age rating.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading age rating for deletion. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Missing+Age+Rating+ID");
-                return;
-            }
-
-            int ageRatingId = Integer.parseInt(idParam);
-
-            AgeRating ageRating = new SearchAgeRatingByIdDAO(getConnection(), ageRatingId).access().getOutputParam();
-
-            if (ageRating == null) {
-                LOGGER.error("Age Rating with ID %d not found for deletion.", ageRatingId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Age+Rating+not+found");
-                return;
-            }
-
-            req.setAttribute("ageRating", ageRating);
-            req.getRequestDispatcher("/auth/staff/age-ratings/delete-age-rating.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading age rating for deletion. Wrong format for the ID.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/age-ratings?error=Invalid+Age+Rating+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading age rating for deletion.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/age-ratings?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Processes the deletion request.
      */
     @Override

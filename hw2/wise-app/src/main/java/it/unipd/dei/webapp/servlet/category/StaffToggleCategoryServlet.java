@@ -22,49 +22,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffToggleCategoryServlet extends AbstractDatabaseServlet {
 
     /**
-     * Retrieves the category and displays the toggle confirmation prompt.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for activating/deactivating a category.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading category for activation/deactivation. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Missing+Category+ID");
-                return;
-            }
-            
-            int categoryId = Integer.parseInt(idParam);
-
-            Category category = new SearchCategoryByIdDAO(getConnection(), categoryId, false).access().getOutputParam();
-
-            if (category == null) {
-                LOGGER.error("Category with ID %d not found for activation/deactivation.", categoryId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Category+not+found");
-                return;
-            }
-
-            req.setAttribute("category", category);
-            req.getRequestDispatcher("/auth/staff/categories/toggle-category.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading category for activation/deactivation. Invalid ID.");
-            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Invalid+Category+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading category for activation/deactivation.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Processes the activation/deactivation request.
      */
     @Override
@@ -107,7 +64,7 @@ public final class StaffToggleCategoryServlet extends AbstractDatabaseServlet {
             res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Unexpected+database+error");
         } catch (Exception e) {
             LOGGER.error("Cannot activate/deactivate the category: unexpected fatal error.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/languages?error=Unexpected+error");
+            res.sendRedirect(req.getContextPath() + "/auth/staff/categories?error=Unexpected+error");
         } finally {
             LogContext.removeIPAddress();
             LogContext.removeAction();

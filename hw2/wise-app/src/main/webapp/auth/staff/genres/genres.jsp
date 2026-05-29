@@ -35,7 +35,8 @@
         </c:when>
         <c:otherwise>
             <div class="wise-table-container wise-table-container--auto">
-                <table class="wise-table wise-table--mini-lower-spacing">
+                <table class="wise-table wise-table--mini-lower-spacing"
+                       data-entity-table>
                     <thead class="wise-table__head">
                     <tr class="wise-table__row">
                         <th class="wise-col-shrink">ID</th>
@@ -54,10 +55,14 @@
                                        class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
-                                    <a href="<c:url value='/auth/staff/genres/delete-genre'><c:param name='id' value='${genre.id}'/></c:url>"
-                                       class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                    <button type="button"
+                                            data-delete-btn
+                                            data-entity-id="${genre.id}"
+                                            data-entity-name="<c:out value='${genre.name}'/>"
+                                            class="wise-table__action-btn wise-table__action-btn--private"
+                                            title="Delete">
                                         <i class="fa-solid fa-trash"></i>
-                                    </a>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -69,11 +74,16 @@
     </c:choose>
 </main>
 
+<c:import url="/jsp/include/delete-modal.jsp">
+    <c:param name="entityLabel" value="genre" />
+    <c:param name="formAction" value="/auth/staff/genres/delete-genre" />
+</c:import> 
 <c:import url="/jsp/include/back-to-top.jsp" />
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/delete_modal.js'/>"></script>
 <script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

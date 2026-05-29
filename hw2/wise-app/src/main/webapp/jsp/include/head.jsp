@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="<c:url value='/css/navbar.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/message.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/toast.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/modal.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/search-bar.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/back-to-top.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">

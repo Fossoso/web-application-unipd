@@ -35,7 +35,8 @@
         </c:when>
         <c:otherwise>
             <div class="wise-table-container w-full">
-                <table class="wise-table min-w-full wise-table--mini-lower-spacing">
+                <table class="wise-table min-w-full wise-table--mini-lower-spacing"
+                       data-entity-table>
                     <thead class="wise-table__head">
                     <tr class="wise-table__row">
                         <th>ID</th>
@@ -66,11 +67,15 @@
                                        class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
-                                    <a href="<c:url value='/auth/staff/categories/toggle-category'><c:param name='id' value='${category.id}'/></c:url>"
-                                       class="wise-table__action-btn ${category.active ? 'wise-table__action-btn--private' : 'wise-table__action-btn--public'}"
-                                       title="${category.active ? 'Disable' : 'Enable'}">
+                                    <button type="button"
+                                            data-toggle-btn
+                                            data-entity-id="${category.id}"
+                                            data-entity-name="<c:out value='${category.name}'/>"
+                                            data-entity-active="${category.active}"
+                                            class="wise-table__action-btn ${category.active ? 'wise-table__action-btn--private' : 'wise-table__action-btn--public'}"
+                                            title="${category.active ? 'Disable' : 'Enable'}">
                                         <i class="fa-solid ${category.active ? 'fa-eye-slash' : 'fa-eye'}"></i>
-                                    </a>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -82,11 +87,16 @@
     </c:choose>
 </main>
 
+<c:import url="/jsp/include/toggle-modal.jsp">
+    <c:param name="entityLabel" value="category" />
+    <c:param name="formAction" value="/auth/staff/categories/toggle-category" />
+</c:import> 
 <c:import url="/jsp/include/back-to-top.jsp" />
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/toggle_modal.js'/>"></script>
 <script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

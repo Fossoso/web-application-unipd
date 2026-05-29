@@ -35,7 +35,8 @@
         </c:when>
         <c:otherwise>
             <div class="wise-table-container w-full">
-                <table class="wise-table min-w-full wise-table--mini-lower-spacing">
+                <table class="wise-table min-w-full wise-table--mini-lower-spacing"
+                       data-entity-table>
                     <thead class="wise-table__head">
                     <tr class="wise-table__row">
                         <th>ID</th>
@@ -62,10 +63,14 @@
                                            class="wise-table__action-btn wise-table__action-btn--normal" title="Edit">
                                             <i class="fa-solid fa-pen"></i>
                                         </a>
-                                        <a href="<c:url value='/auth/staff/age-ratings/delete-age-rating'><c:param name='id' value='${rating.id}'/></c:url>"
-                                           class="wise-table__action-btn wise-table__action-btn--private" title="Delete">
+                                        <button type="button"
+                                                data-delete-btn
+                                                data-entity-id="${rating.id}"
+                                                data-entity-name="<c:out value='${rating.name}'/>"
+                                                class="wise-table__action-btn wise-table__action-btn--private"
+                                                title="Delete">
                                             <i class="fa-solid fa-trash"></i>
-                                        </a>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -77,11 +82,16 @@
     </c:choose>
 </main>
 
+<c:import url="/jsp/include/delete-modal.jsp">
+    <c:param name="entityLabel" value="age rating" />
+    <c:param name="formAction" value="/auth/staff/age-ratings/delete-age-rating" />
+</c:import> 
 <c:import url="/jsp/include/back-to-top.jsp" />
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
+<script src="<c:url value='/js/delete_modal.js'/>"></script>
 <script src="<c:url value='/js/movie-dashboard.js'/>"></script>
 </body>
 </html>

@@ -27,50 +27,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffDeleteWorkerServlet extends AbstractDatabaseServlet {
 
     /**
-     * Retrieves the worker and displays the deletion confirmation prompt.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for deleting a worker.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading worker for deletion. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Missing+Worker+ID");
-                return;
-            }
-
-            int workerId = Integer.parseInt(idParam);
-
-            // Fetch the worker details to display on the confirmation page
-            Worker worker = new SearchWorkerByIdDAO(getConnection(), workerId).access().getOutputParam();
-
-            if (worker == null) {
-                LOGGER.error("Worker with ID %d not found for deletion.", workerId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Worker+not+found");
-                return;
-            }
-
-            req.setAttribute("worker", worker);
-            req.getRequestDispatcher("/auth/staff/workers/delete-worker.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading worker for deletion. Wrong format for the ID.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Invalid+Worker+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading worker for deletion.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/workers?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Processes the deletion request.
      */
     @Override
