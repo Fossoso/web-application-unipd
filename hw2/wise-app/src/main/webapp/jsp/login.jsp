@@ -131,7 +131,6 @@
     </div>
 </div>
 
-
 <c:import url="include/foot.jsp"/>
 
 <script>
@@ -146,6 +145,5 @@
     }
 </script>
 
-<c:import url="include/footer.jsp"/>
 </body>
 </html>

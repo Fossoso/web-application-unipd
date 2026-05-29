@@ -4,18 +4,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - Payment</title>
+    <meta name="description" content="Wise movie rental app - Payment page">
     <link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
 </head>
 <body class="payment-page">
 
 <c:import url="/jsp/include/header.jsp"/>
 
-<header class="catalog-header">
-    <h1 class="wd-title">Payment</h1>
-</header>
+
 <main class="wise-container" >
     <div class="payment-wrapper">
         <div class="payment-card">
@@ -30,7 +28,7 @@
             <c:if test="${not empty movie}">
 
                 <div class="payment-summary">
-                    <p class="payment-summary__movie"><c:out value="${movie.title}"/></p>
+                    <h1 class="payment-summary__movie"><c:out value="${movie.title}"/></h1>
                     <p class="payment-summary__total"><c:out value="${total}"/>€ total</p>
                 </div>
 
@@ -86,7 +84,10 @@
     </div>
 </main>
 
-<c:import url="/jsp/include/foot.jsp"/>
 <jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/back-to-top.jsp" />
+<c:import url="/jsp/include/foot.jsp"/>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 </body>
 </html>

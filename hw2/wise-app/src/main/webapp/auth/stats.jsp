@@ -14,8 +14,6 @@
 <main style="flex: 1 0 auto; padding: 20px;">
     <h1>Application Statistics</h1>
 
-    <c:import url="/jsp/include/show-message.jsp"/>
-
     <c:if test="${not empty kpi}">
         <section>
             <h2>Key Performance Indicators</h2>
@@ -93,7 +91,11 @@
     </div>
 </main>
 
+<%--<c:import url="/jsp/include/back-to-top.jsp"/>--%>
 <%--<c:import url="/jsp/include/footer.jsp"/>--%>
 <%--<c:import url="/jsp/include/foot.jsp"/>--%>
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
+
 </body>
 </html>

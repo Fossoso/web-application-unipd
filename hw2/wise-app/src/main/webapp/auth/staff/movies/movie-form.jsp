@@ -178,7 +178,7 @@
                 <input class="wise-input" type="text" id="trailer" name="trailer" 
                        placeholder="dQw4w9WgXcQ"
                        required
-                       pattern="[a-zA-Z0-9_\-]{11}" 
+                       pattern="^[a-zA-Z0-9_\-]{11}$"
                        title="Please enter exactly the 11-character YouTube ID."
                        value="${not empty param.trailer ? param.trailer : movie.trailer}">
                 <span class="wise-strength-label wise-error-text hidden" data-error-for="trailer"></span>

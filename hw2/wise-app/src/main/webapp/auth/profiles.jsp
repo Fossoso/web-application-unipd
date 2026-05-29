@@ -77,7 +77,13 @@
 
 </main>
 
+<c:import url="/jsp/include/footer.jsp"/>
+<c:import url="/jsp/include/back-to-top.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
+
+
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
+
 <script>
     const LOGGED_USER_ROLE_ID = ${not empty AppUser ? AppUser.userRole.id : 'undefined'};
     const LOGGED_USER_ID = ${not empty AppUser ? AppUser.id : 'undefined'};
