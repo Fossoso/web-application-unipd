@@ -1,15 +1,16 @@
 class WiseValidator {
     /**
-     * @param {string} formSelector - id or class of the form (e.g. '#add-worker-form')
+     * @param {string} formSelector - id or class of the form
+     * @param {Object} [options] - Optional custom validation rules
      */
-    constructor(formSelector) {
+    constructor(formSelector, options = {}) {
         this.form = document.querySelector(formSelector);
         if (!this.form) return;
 
-        // Find all fields that require validation ('pattern' or 'required')
-        // To-Do: handle <select> tag
+        this.customRules = options.customRules || {};
+
         this.fields = this.form.querySelectorAll(
-            'input[pattern], input[required], textarea[required]'
+            'input[pattern], input[required], textarea[required], input[type="file"], select[required]'
         );
         this.init();
     }
@@ -21,35 +22,39 @@ class WiseValidator {
             
             if (!errorLabel) return;
 
-            // Listen to input
-            // 'Change' event for <select> tag?
-            field.addEventListener('input', () => this.validateField(field, errorLabel));
+            const eventType = (field.type === 'file' || field.tagName === 'SELECT') ? 'change' : 'input';
+            field.addEventListener(eventType, async () => await this.validateField(field, errorLabel));
         });
 
-        // Prevents submit if there are errors
-        this.form.addEventListener('submit', (e) => {
+        // Async to block form submissions during promise checks
+        this.form.addEventListener('submit', async (e) => {
             let isValid = true;
 
-            this.fields.forEach(field => {
+            // Loop sequentially with for...of to correctly await each field
+            for (const field of this.fields) {
                 const errorLabel = this.form.querySelector(`[data-error-for="${field.id}"]`);
-                
-                if (!errorLabel) return;
+                if (!errorLabel) continue;
 
-                if (!this.validateField(field, errorLabel)) {
+                const fieldValid = await this.validateField(field, errorLabel);
+                if (!fieldValid) {
                     isValid = false;
                 }
-            });
+            }
 
             if (!isValid) {
                 e.preventDefault();
-                // Porta il focus sul primo campo invalido
                 const firstInvalid = this.form.querySelector('.is-invalid');
                 if (firstInvalid) firstInvalid.focus();
             }
         });
     }
 
-    validateField(field, errorLabel) {
+    async validateField(field, errorLabel) {
+        if (field.validity && field.validity.badInput) {
+            this.showError(field, errorLabel, 'Please enter a valid number.');
+            return false;
+        }
+
         const value = field.value.trim();
 
         // Checks missing required fields
@@ -58,7 +63,19 @@ class WiseValidator {
             return false;
         }
 
-        // Check if regex pattern of the field was respected
+        if (field.validity) {
+            if (field.validity.rangeUnderflow) {
+                const minVal = field.getAttribute('min');
+                this.showError(field, errorLabel, `Value must be greater than or equal to ${minVal}.`);
+                return false;
+            }
+            if (field.validity.rangeOverflow) {
+                const maxVal = field.getAttribute('max');
+                this.showError(field, errorLabel, `Value must be less than or equal to ${maxVal}.`);
+                return false;
+            }
+        }
+
         const pattern = field.getAttribute('pattern');
         if (pattern && value) {
             // Flag 'u' (unicode) because regex uses \p{L}
@@ -71,9 +88,26 @@ class WiseValidator {
             }
         }
 
-        // If all checks are met, clean up errors
+        // Await custom validation rules (sync or async)
+        if (this.customRules[field.id] && value) {
+            const customErrorMessage = await this.customRules[field.id](value, field);
+            if (customErrorMessage) {
+                if (field.type === 'file') this.rejectFile(field);
+                this.showError(field, errorLabel, customErrorMessage);
+                return false;
+            }
+        }
+
         this.clearError(field, errorLabel);
         return true;
+    }
+
+    rejectFile(field) {
+        field.value = '';
+        if (field.files) {
+            field.files = new DataTransfer().files;
+        }
+        field.dispatchEvent(new CustomEvent('fileRejected', { bubbles: true }));
     }
 
     showError(field, errorLabel, message) {

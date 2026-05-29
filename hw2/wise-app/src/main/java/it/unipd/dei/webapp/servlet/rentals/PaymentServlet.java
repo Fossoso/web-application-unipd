@@ -12,6 +12,7 @@ import it.unipd.dei.webapp.resource.movie.Movie;
 import it.unipd.dei.webapp.resource.rentals.Rental;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.EmailSender;
+import it.unipd.dei.webapp.utils.PaymentValidator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,7 +22,7 @@ import java.sql.SQLException;
 
 /**
  * Servlet for handling movie rental payments.
- * 
+ *
  * @author Wise Team
  * @version 1.0
  * @since 1.0
@@ -109,6 +110,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
     /**
      * Processes the movie rental payment and updates the database.
+     * Applies strict validation on the credit card inputs via {@link PaymentValidator}.
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
@@ -130,6 +132,26 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final int userId = loggedUser.getId();
             final int movieId = Integer.parseInt(req.getParameter("movieId"));
             final int days = Integer.parseInt(req.getParameter("days"));
+
+            // Capture payment variables
+            final String cardNumber = req.getParameter("cardNumber");
+            final String expiryDate = req.getParameter("expiryDate");
+            final String cvv = req.getParameter("cvv");
+
+            // Execute Server-side Validation
+            Message validationMessage = PaymentValidator.validatePayment(cardNumber, expiryDate, cvv);
+            if (validationMessage != null) {
+                LOGGER.error("Payment validation failed for user %d: %s", userId, validationMessage.getMessage());
+
+                final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                req.setAttribute("movie", movie);
+                req.setAttribute("total", movie.getBasePriceEur() * days);
+                req.setAttribute("days", days);
+
+                req.setAttribute("message", validationMessage);
+                req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+                return;
+            }
 
             final Rental previous_rental = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), userId, movieId).access().getOutputParam();
             LOGGER.info("Previous rental for user {} and movie {}: {}", userId, movieId, previous_rental);
@@ -165,5 +187,4 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             LogContext.removeResource();
         }
     }
-
 }
