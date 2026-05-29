@@ -37,7 +37,7 @@
     justify-content: center;
     font-size: 16px;
     opacity: 0;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
@@ -53,6 +53,12 @@
 
 .nav-btn.prev { left: calc(var(--pad) - 22px); }
 .nav-btn.next { right: calc(var(--pad) - 22px); }
+
+.nav-btn.hide-nav-btn {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+}
 
 .wise-card-item {
     flex: 0 0 160px;
