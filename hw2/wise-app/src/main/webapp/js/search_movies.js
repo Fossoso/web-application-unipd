@@ -173,23 +173,22 @@ function createMovieRow(movie) {
                    class="wise-table__action-btn wise-table__action-btn--normal">
                     <i class="fa-solid fa-pen-to-square"></i>
                 </a>
-                <a href="${CONTEXT_PATH}/auth/staff/movies/toggle-movie?id=${movie.id}"
-                   class="wise-table__action-btn ${movie.active 
-                   ? 'wise-table__action-btn--private'
-                   : 'wise-table__action-btn--public'
-                   }
-                ">
-                    ${movie.active 
-                        ? '<i class="fa-solid fa-lock"></i>'
-                        : '<i class="fa-solid fa-globe"></i>'
-                    }                        
-                </a>
+                <button type="button"
+                        data-toggle-btn
+                        data-entity-id="${movie.id}"
+                        data-entity-name=""
+                        data-entity-active="${movie.active}"
+                        class="wise-table__action-btn ${movie.active ? 'wise-table__action-btn--private' : 'wise-table__action-btn--public'}"
+                        title="${movie.active ? 'Disable' : 'Enable'}">
+                    <i class="fa-solid ${movie.active ? 'fa-lock' : 'fa-globe'}"></i>
+                </button>
             </div>
         </td>
     `;
 
     // Safe insert of potentially risky values
     tr.querySelector('.wise-table__entity-main').textContent = movie.title;
+    tr.querySelector('[data-toggle-btn]').dataset.entityName = `${movie.title} (${movie.releaseYear})`;
 
     return tr;
 }

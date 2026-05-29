@@ -27,48 +27,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public final class StaffDeleteGenreServlet extends AbstractDatabaseServlet {
 
     /**
-     * Handles the HTTP GET request to display the deletion confirmation page.
-     */
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        LogContext.setIPAddress(req.getRemoteAddr());
-        LogContext.setResource(req.getRequestURI());
-
-        LOGGER.info("Showing the confirmation window for deleting a genre.");
-
-        try {
-            String idParam = req.getParameter("id");
-            if (idParam == null || idParam.trim().isEmpty()) {
-                LOGGER.error("Error while loading genre for deletion. ID is missing.");
-                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Missing+Genre+ID");
-                return;
-            }
-
-            int genreId = Integer.parseInt(idParam);
-            Genre genre = new SearchGenreByIdDAO(getConnection(), genreId).access().getOutputParam();
-
-            if (genre == null) {
-                LOGGER.error("Genre with ID %d not found for deletion.", genreId);
-                res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Genre+not+found");
-                return;
-            }
-
-            req.setAttribute("genre", genre);
-            req.getRequestDispatcher("/auth/staff/genres/delete-genre.jsp").forward(req, res);
-
-        } catch (NumberFormatException e) {
-            LOGGER.error("Error while loading genre for deletion. Wrong format for the ID.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Invalid+Genre+ID");
-        } catch (SQLException e) {
-            LOGGER.error("Database error while loading genre for deletion.", e);
-            res.sendRedirect(req.getContextPath() + "/auth/staff/genres?error=Database+error");
-        } finally {
-            LogContext.removeIPAddress();
-            LogContext.removeResource();
-        }
-    }
-
-    /**
      * Handles the HTTP POST request to execute the deletion.
      */
     @Override
