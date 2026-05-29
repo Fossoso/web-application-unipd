@@ -252,3 +252,15 @@ button {
     border-radius: var(--radius);
     border: 1px solid var(--line);
 }
+
+.wise-result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
+}
+
+.wise-status-container {
+    width: 100%;
+}
