@@ -6,6 +6,10 @@
     padding: 56px 0;
 }
 
+.cards-grid--no-padding {
+    padding: 0;
+}
+
 .wise-card-item {
     width: 100%;
     display: flex;

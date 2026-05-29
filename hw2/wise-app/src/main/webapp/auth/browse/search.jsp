@@ -10,7 +10,6 @@
     <meta name="description" content="Wise movie rental app - Movie search page">
     <link rel="stylesheet" href="<c:url value="/css/card.css"/>">
     <link rel="stylesheet" href="<c:url value="/css/cards_grid.css"/>">
-    <link rel="stylesheet" href="<c:url value='/css/pagination.css'/>"/>
 </head>
 <body>
 
@@ -31,24 +30,24 @@
                class="search-container__input">
     </div>
 
-    <div id="result-container">
+    <div id="result-container" class="wise-result-container">
         <ul id="movie-list"
-            class="cards-grid"></ul>
-        <div id="status-container" class="hidden">
+            class="cards-grid cards-grid--no-padding"></ul>
+        <div id="status-container" class="wise-status-container hidden">
             <p id="status-message" class="wise-no-entity"></p>
         </div>
-        <div id="pagination-area" class="wise-pagination--centered">
-            <button id="load-more-btn"
-                    class="wise-btn wise-btn--primary wise-btn--lg hidden">
-                Load More
-            </button>
-        </div>
+        <button id="load-more-btn"
+                class="wise-btn wise-btn--primary wise-btn--lg hidden">
+            Load More
+        </button>
     </div>
 </main>
 
+<c:import url="/jsp/include/back-to-top.jsp" />
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
+<script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src="${pageContext.request.contextPath}/js/search.js"></script>
 </body>
 </html>
