@@ -3,97 +3,111 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
-<html lang="en" style="margin: 0; padding: 0; height: 100%;">
+<html lang="en">
 <head>
     <c:import url="/jsp/include/head.jsp"/>
-    <title>Application Statistics</title>
+    <title>WISE - Application Statistics</title>
+    <link rel="stylesheet" href="<c:url value='/css/dashboard.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/table.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/users.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/stats.css'/>">
 </head>
-<body style="margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; height: 100%;">
+<body>
 <c:import url="/jsp/include/header.jsp"/>
 
-<main style="flex: 1 0 auto; padding: 20px;">
-    <h1>Application Statistics</h1>
+<main class="wise-container dash-container">
+    <header class="dash-header">
+        <a href="<c:url value='/auth/staff/dashboard'/>" class="wise-btn wise-btn--ghost go-back">
+            <i class="fa-solid fa-circle-arrow-left"></i><span>Back to Dashboard</span>
+        </a>
+        <h1 class="wise-page-title">Application Statistics</h1>
+        <p class="wise-page-description">Overview of the application's performance and usage metrics.</p>
+    </header>
 
     <c:if test="${not empty kpi}">
-        <section>
-            <h2>Key Performance Indicators</h2>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; min-width: 150px;">
-                    <strong>Total Movies:</strong><br/>
-                    <span style="font-size: 24px;"><c:out value="${kpi.total_movies}"/></span>
+        <section class="stats-section-container">
+            <h2 class="dash-section-title">Key Performance Indicators</h2>
+            <div class="stats-kpi-grid">
+                <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Total Movies</span>
+                    <span class="stats-kpi-value"><c:out value="${kpi.total_movies}"/></span>
                 </div>
-                <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; min-width: 150px;">
-                    <strong>Active Users:</strong><br/>
-                    <span style="font-size: 24px;"><c:out value="${kpi.active_users}"/></span>
+                <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Active Users</span>
+                    <span class="stats-kpi-value"><c:out value="${kpi.active_users}"/></span>
                 </div>
-                <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; min-width: 150px;">
-                    <strong>Active Rents:</strong><br/>
-                    <span style="font-size: 24px;"><c:out value="${kpi.active_rents}"/></span>
+                <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Active Rents</span>
+                    <span class="stats-kpi-value"><c:out value="${kpi.active_rents}"/></span>
                 </div>
-                <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; min-width: 150px;">
-                    <strong>Total Rents:</strong><br/>
-                    <span style="font-size: 24px;"><c:out value="${kpi.total_rents}"/></span>
+                <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Total Rents</span>
+                    <span class="stats-kpi-value"><c:out value="${kpi.total_rents}"/></span>
                 </div>
-                <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; min-width: 150px;">
-                    <strong>Total Revenue:</strong><br/>
-                    <span style="font-size: 24px;">€ <fmt:formatNumber value="${kpi.total_revenue}" minFractionDigits="2" maxFractionDigits="2"/></span>
+                <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Total Revenue</span>
+                    <span class="stats-kpi-value">€ <fmt:formatNumber value="${kpi.total_revenue}" minFractionDigits="2" maxFractionDigits="2"/></span>
                 </div>
             </div>
         </section>
     </c:if>
 
-    <div style="display: flex; gap: 40px; margin-top: 30px; flex-wrap: wrap;">
+    <div class="stats-tables-grid">
         <c:if test="${not empty rentalTrends}">
-            <section style="flex: 1; min-width: 300px;">
-                <h2>Rental Trends (per Month)</h2>
-                <table style="width: 100%; border-collapse: collapse;">
-                    <thead>
-                        <tr style="background-color: #f2f2f2;">
-                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Month</th>
-                            <th style=" border: 1px solid #ddd; padding: 8px; text-align: left;">Rents</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <c:forEach var="trend" items="${rentalTrends}">
-                            <tr>
-                                <td style="border: 1px solid #ddd; padding: 8px;">
-                                    <fmt:formatDate value="${trend.month}" pattern="MMMM yyyy"/>
-                                </td>
-                                <td style="border: 1px solid #ddd; padding: 8px;"><c:out value="${trend.rents}"/></td>
+            <section>
+                <h2 class="dash-section-title">Rental Trends (per Month)</h2>
+                <div class="wise-table-container">
+                    <table class="wise-table">
+                        <thead class="wise-table__head">
+                            <tr class="wise-table__row">
+                                <th>Month</th>
+                                <th class="wise-table__number">Rents</th>
                             </tr>
-                        </c:forEach>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="wise-table__body">
+                            <c:forEach var="trend" items="${rentalTrends}">
+                                <tr class="wise-table__row">
+                                    <td>
+                                        <fmt:formatDate value="${trend.month}" pattern="MMMM yyyy"/>
+                                    </td>
+                                    <td class="wise-table__number"><c:out value="${trend.rents}"/></td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </c:if>
 
         <c:if test="${not empty mostRentedFilms}">
-            <section style="flex: 1; min-width: 300px;">
-                <h2>Top 10 Most Rented Films (Last 30 Days)</h2>
-                <table style="width: 100%; border-collapse: collapse;">
-                    <thead>
-                        <tr style="background-color: #f2f2f2;">
-                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Movie</th>
-                            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Rent Count</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <c:forEach var="pair" items="${mostRentedFilms}">
-                            <tr>
-                                <td style="border: 1px solid #ddd; padding: 8px;"><c:out value="${pair.value0.title}"/></td>
-                                <td style="border: 1px solid #ddd; padding: 8px;"><c:out value="${pair.value1}"/></td>
+            <section>
+                <h2 class="dash-section-title">Top 10 Most Rented Films (Last 30 Days)</h2>
+                <div class="wise-table-container">
+                    <table class="wise-table">
+                        <thead class="wise-table__head">
+                            <tr class="wise-table__row">
+                                <th>Movie</th>
+                                <th class="wise-table__number">Rent Count</th>
                             </tr>
-                        </c:forEach>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="wise-table__body">
+                            <c:forEach var="pair" items="${mostRentedFilms}">
+                                <tr class="wise-table__row">
+                                    <td class="wise-table__entity-main"><c:out value="${pair.value0.title}"/></td>
+                                    <td class="wise-table__number"><c:out value="${pair.value1}"/></td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </c:if>
     </div>
 </main>
 
-<%--<c:import url="/jsp/include/back-to-top.jsp"/>--%>
-<%--<c:import url="/jsp/include/footer.jsp"/>--%>
-<%--<c:import url="/jsp/include/foot.jsp"/>--%>
+<c:import url="/jsp/include/footer.jsp"/>
+<c:import url="/jsp/include/back-to-top.jsp"/>
+<c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 
