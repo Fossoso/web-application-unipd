@@ -242,13 +242,13 @@ async function addCredit(event) {
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
       console.log("Error:", result);
-      showToast(result.message, true);
+      Toast.open(result.message, true);
       button.disabled = false;
       return;
     }
     
     console.log("Success:", result);
-    showToast("Credit added to movie.", false);
+    Toast.open("Credit added to movie.", false);
 
     // Prepend credit and clean search
     creditList.prepend(createCreditItem(result));
@@ -258,6 +258,7 @@ async function addCredit(event) {
     console.log(`HTTP POST request successfully performed and processed.`);
   } catch(error) {
     console.error("Network error:", error);
+    Toast.open("Network error occurred. Please try again.", true);
     button.disabled = false;
   }
 }
@@ -340,12 +341,12 @@ async function removeCredit(event) {
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
       console.log("Error:", result);
-      showToast(result.message, true);
+      Toast.open(result.message, true);
       return;
     }
     
     console.log("Success:", result);
-    showToast(result.message, false);
+    Toast.open(result.message, false);
 
     // Remove the credit
     item.remove();
@@ -353,5 +354,6 @@ async function removeCredit(event) {
     console.log(`HTTP DELETE request successfully performed and processed.`);
   } catch(error) {
     console.error("Network error:", error);
+    Toast.open("Network error occurred. Please try again.", true);
   }
 }
