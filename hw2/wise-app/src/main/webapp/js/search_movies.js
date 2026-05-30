@@ -17,19 +17,6 @@ const limit = 10;
 let typingTimer;
 const doneTypingInterval = 300; // Time to wait after the user stops typing (in milliseconds)
 
-/**
- * Utility function to get a cookie value by name.
- *
- * @param {string} name The name of the cookie.
- * @returns {string|null} The cookie value or null if not found.
- */
-function getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-    return null;
-}
-
 // This function runs every single time a key is pressed
 function handleTyping(event) {
     query = event.currentTarget.value.trim();
@@ -139,11 +126,11 @@ function createMovieRow(movie) {
             }
         </td>
         <td>
-            <div data-type="dropdown" class="wise-dropdown-container">
-                <button type="button" data-type="dropdown-toggle" class="wise-dropdown-toggle">
+            <div data-dropdown class="wise-dropdown-container">
+                <button type="button" data-dropdown-toggle-btn class="wise-dropdown-toggle">
                     <span>Choose Relation</span><i class="fa-solid fa-caret-down"></i>
                 </button>
-                <div data-type="dropdown-menu" data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
+                <div data-dropdown-menu data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}"
                        class="wise-dropdown-link">
                        Credits

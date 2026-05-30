@@ -8,13 +8,6 @@ let doneTypingInterval = 300;
 let pendingToggleUser = null;
 let pendingToggleStatus = null;
 
-function getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-    return null;
-}
-
 function handleTyping() {
     const query = document.getElementById('searchInput').value;
     clearTimeout(typingTimer);

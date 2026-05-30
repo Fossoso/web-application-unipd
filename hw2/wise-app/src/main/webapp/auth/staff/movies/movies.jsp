@@ -84,7 +84,7 @@
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/dropdown.js"/>'></script>
 <script src="${pageContext.request.contextPath}/js/search_movies.js"></script>
-<script src="<c:url value='/js/toggle_modal.js'/>"></script>
-<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
+<script src="<c:url value='/js/utilities/toggle_modal.js'/>"></script>
+<script src="<c:url value='/js/movie-entity-dashboard.js'/>"></script>
 </body>
 </html>

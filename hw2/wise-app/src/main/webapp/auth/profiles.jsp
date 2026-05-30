@@ -89,6 +89,6 @@
     const LOGGED_USER_ID = ${not empty AppUser ? AppUser.id : 'undefined'};
 </script>
 <script src="${pageContext.request.contextPath}/js/search_users_ajax.js"></script>
-<script src="${pageContext.request.contextPath}/js/pagination.js"></script>
+<script src="${pageContext.request.contextPath}/js/utilities/pagination.js"></script>
 </body>
 </html>

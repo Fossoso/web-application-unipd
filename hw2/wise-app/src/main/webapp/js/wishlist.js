@@ -1,27 +1,7 @@
-document.addEventListener('DOMContentLoaded', function () {
-
-    document.getElementById('wise-wishlist')
-        .addEventListener('click', handleWishlistClick);
-    console.log("Event listener added to Wishlist Container.");
-});
-
-/**
- * Utility function to get a cookie value by name.
- *
- * @param {string} name The name of the cookie.
- * @returns {string|null} The cookie value or null if not found.
- */
-function getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-    return null;
-}
-
 // Handle clicks in the wishlist container
 function handleWishlistClick(event) {
     const target = event.target;
-    const heartBtn = target.closest('.wishlist-btn');
+    const heartBtn = target.closest('[data-wishlist-btn]');
     if (heartBtn) {
         event.preventDefault();
         event.stopPropagation();
@@ -31,7 +11,7 @@ function handleWishlistClick(event) {
         void heartBtn.offsetWidth;
         heartBtn.classList.add('popping');
 
-        const movieCard = target.closest('.wise-card-item');
+        const movieCard = target.closest('[data-movie-id]');
         removeFromWishlist(movieCard);
     }
 }
@@ -47,13 +27,8 @@ async function removeFromWishlist(movieCard) {
 
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
-    const headers = {
-        'Accept': 'application/json'
-    };
-
-    if (token) {
-        headers['Authorization'] = 'Bearer ' + token;
-    }
+    const headers = { 'Accept': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
 
     try {
         console.log(`Performing the HTTP DELETE request.`);
@@ -69,12 +44,12 @@ async function removeFromWishlist(movieCard) {
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
             console.log("Error:", result);
-            showToast(result.message, true);
+            Toast.open(result.message, true);
             return;
         }
 
         console.log("Success:", result);
-        showToast(result.message, false);
+        Toast.open(result.message, false);
 
         // Remove the 'Movie' element from the DOM
         movieCard.remove();
@@ -82,5 +57,14 @@ async function removeFromWishlist(movieCard) {
         console.log(`HTTP DELETE request successfully performed and processed.`);
     } catch (error) {
         console.error("Network error:", error);
+        Toast.open("Network error occurred. Please try again.", true);
     }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const wishlist = document.getElementById('wise-wishlist');
+    if (wishlist) {
+        wishlist.addEventListener('click', handleWishlistClick);
+        console.log("Event listener added to Wishlist Container.");
+    }
+});

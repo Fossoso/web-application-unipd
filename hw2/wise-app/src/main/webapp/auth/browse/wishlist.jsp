@@ -31,10 +31,8 @@
                                 alt="Poster of ${movie.title}">
 
                         <button class="wise-card__heart wishlist-btn"
-                                data-movie-id="${movie.id}">
-                            <i class="wishlist-icon fa-solid fa-heart"
-                                data-type="action-icon"
-                                data-value="true"></i>
+                                data-wishlist-btn>
+                            <i class="wishlist-icon fa-solid fa-heart"></i>
                         </button>
 
                         <div class="wise-card__overlay">
@@ -52,10 +50,10 @@
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/toast.jsp"/>
-<c:import url="/jsp/include/foot.jsp"/>
 
+<c:import url="/jsp/include/foot.jsp"/>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
-<script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
-<script type="text/javascript" src='<c:url value="/js/wishlist.js"/>'></script>
+<script src='<c:url value="/js/utilities/toast.js"/>'></script>
+<script src='<c:url value="/js/wishlist.js"/>'></script>
 </body>
 </html>

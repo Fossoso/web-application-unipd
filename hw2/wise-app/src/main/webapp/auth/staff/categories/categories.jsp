@@ -102,9 +102,9 @@
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
-<script type="text/javascript" src="<c:url value='/js/pagination.js'/>"></script>
+<script type="text/javascript" src="<c:url value='/js/utilities/pagination.js'/>"></script>
 <script type="text/javascript" src="<c:url value='/js/movie_entity_pagination.js'/>"></script>
-<script src="<c:url value='/js/toggle_modal.js'/>"></script>
-<script src="<c:url value='/js/movie-dashboard.js'/>"></script>
+<script src="<c:url value='/js/utilities/toggle_modal.js'/>"></script>
+<script src="<c:url value='/js/movie-entity-dashboard.js'/>"></script>
 </body>
 </html>

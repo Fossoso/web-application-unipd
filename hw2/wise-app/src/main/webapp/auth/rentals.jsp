@@ -81,6 +81,6 @@
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 
 <script src="${pageContext.request.contextPath}/js/search_rentals_ajax.js"></script>
-<script src="${pageContext.request.contextPath}/js/pagination.js"></script>
+<script src="${pageContext.request.contextPath}/js/utilities/pagination.js"></script>
 </body>
 </html>

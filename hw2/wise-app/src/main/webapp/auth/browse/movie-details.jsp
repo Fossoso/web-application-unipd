@@ -254,7 +254,7 @@
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
-<script type="text/javascript" src='<c:url value="/js/toast.js"/>'></script>
+<script type="text/javascript" src='<c:url value="/js/utilities/toast.js"/>'></script>
 <script type="text/javascript" src="<c:url value='/js/movie_details.js'/>"></script>
 </body>
 </html>
