@@ -157,9 +157,32 @@
 }
 
 /* Table overrides for profile */
-.wise-table-container {
+#section-rents .wise-table-container {
     width: 100%;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) var(--bg-1);
+    -ms-overflow-style: auto;
+}
+
+#section-rents .wise-table-container::-webkit-scrollbar {
+    display: block;
+    height: 8px;
+}
+
+#section-rents .wise-table-container::-webkit-scrollbar-track {
+    background: var(--bg-1);
+    border-radius: 4px;
+}
+
+#section-rents .wise-table-container::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 4px;
+    border: 2px solid var(--bg-1);
+}
+
+#section-rents .wise-table-container::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-dim);
 }
 
 .wise-table {
