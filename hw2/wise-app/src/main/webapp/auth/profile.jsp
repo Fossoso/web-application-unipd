@@ -16,7 +16,7 @@
 <c:import url="/jsp/include/header.jsp"/>
 
 <main class="wise-container">
-    <header class="mb-10 pb-6 border-b border-[var(--line-soft)]">
+    <header class="profile-header">
         <h1 class="wise-page-title">
             <c:choose>
                 <c:when test="${AccessingUser.id == AppUser.id}">My Profile</c:when>
@@ -26,26 +26,26 @@
         <p class="wise-page-description">Manage profile information, rental history, and security settings.</p>
     </header>
 
-    <div class="flex flex-col md:flex-row gap-12">
+    <div class="profile-layout">
         <!-- Sidebar -->
-        <aside class="w-full md:w-64 flex-shrink-0">
-            <nav class="flex flex-col gap-2">
+        <aside class="profile-sidebar">
+            <nav class="wise-profile-nav">
                 <button onclick="showSection('profile-info')" id="btn-profile-info" class="wise-profile-sidebar-btn active">
-                    <i class="fa-solid fa-user-gear w-5 mr-3"></i> Profile Info
+                    <i class="fa-solid fa-user-gear sidebar-icon"></i> Profile Info
                 </button>
                 <button onclick="showSection('rents')" id="btn-rents" class="wise-profile-sidebar-btn">
-                    <i class="fa-solid fa-clock-history w-5 mr-3"></i> Rentals History
+                    <i class="fa-solid fa-clock-history sidebar-icon"></i> Rentals History
                 </button>
                 <c:if test="${AccessingUser.id == AppUser.id}">
                     <button onclick="showSection('password-update')" id="btn-password-update" class="wise-profile-sidebar-btn">
-                        <i class="fa-solid fa-shield-halved w-5 mr-3"></i> Password Update
+                        <i class="fa-solid fa-shield-halved sidebar-icon"></i> Password Update
                     </button>
                 </c:if>
             </nav>
         </aside>
 
         <!-- Content Area -->
-        <div class="flex-1">
+        <div class="profile-content">
             <!-- Section: Profile Info -->
             <div id="section-profile-info" class="wise-profile-section-content">
                 <div class="wise-profile-card">
@@ -55,10 +55,10 @@
 
                         <div class="wise-field">
                             <label class="wise-field-label" for="email">Email</label>
-                            <input type="email" id="email" name="email" value="<c:out value='${AppUser.email}'/>" readonly class="wise-input opacity-60"/>
+                            <input type="email" id="email" name="email" value="<c:out value='${AppUser.email}'/>" readonly class="wise-input wise-input--readonly"/>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="profile-grid-2">
                             <div class="wise-field">
                                 <label class="wise-field-label" for="name">First Name</label>
                                 <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
@@ -74,18 +74,18 @@
 
                         <div class="wise-field">
                             <label class="wise-field-label" for="role">Role</label>
-                            <input type="text" id="role" name="role" value="<c:out value='${AppUser.userRole.description}'/>" readonly class="wise-input opacity-60"/>
+                            <input type="text" id="role" name="role" value="<c:out value='${AppUser.userRole.description}'/>" readonly class="wise-input wise-input--readonly"/>
                         </div>
 
                         <c:if test="${AccessingUser.id == AppUser.id}">
-                            <div class="mt-4">
+                            <div class="profile-form-actions">
                                 <div id="view-profile-button">
                                     <button type="button" class="wise-btn wise-btn--primary" onclick="enableProfileEditMode()">
                                         <i class="fa-solid fa-pen-to-square"></i> Edit Profile
                                     </button>
                                 </div>
 
-                                <div id="edit-profile-buttons" style="display: none;" class="flex gap-4">
+                                <div id="edit-profile-buttons" style="display: none;" class="profile-form-actions">
                                     <button type="submit" class="wise-btn wise-btn--primary">Save Changes</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelProfileEditMode()">Cancel</button>
                                 </div>
@@ -101,11 +101,11 @@
                     <h2 class="wise-profile-section-title">Rentals History</h2>
                     <c:choose>
                         <c:when test="${empty rentals}">
-                            <p class="text-[var(--ink-muted)] italic">No rentals yet.</p>
+                            <p class="wise-profile-empty-state">No rentals yet.</p>
                         </c:when>
                         <c:otherwise>
                             <div class="wise-table-container">
-                                <table class="wise-table w-full">
+                                <table class="wise-table">
                                     <thead class="wise-table__head">
                                     <tr class="wise-table__row">
                                         <th>ID</th>
@@ -134,7 +134,7 @@
                                             <td class="wise-table__entity-id"><c:out value="${rent.id}"/></td>
                                             <td class="wise-table__entity-main"><c:out value="${rent.movieTitle}"/></td>
                                             <td><c:out value="${rent.checkout}"/></td>
-                                            <td class="wise-mono text-right"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
+                                            <td class="wise-mono wise-table__amount"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
                                             <td><c:out value="${rent.expiration}"/></td>
                                             <td>
                                                 <c:choose>
@@ -175,10 +175,10 @@
                         </c:otherwise>
                     </c:choose>
 
-                    <div class="mt-12 p-6 border border-[var(--line)] rounded-[var(--radius)] bg-[var(--bg-0)]">
-                        <h3 class="font-serif text-xl mb-2 text-[var(--accent)]">Need a refund?</h3>
-                        <p class="text-[var(--ink-muted)]">
-                            Write an email to <a href="mailto:admin@wise.com" class="text-[var(--ink)] underline hover:text-[var(--accent)] transition-colors">admin@wise.com</a> 
+                    <div class="refund-info-box">
+                        <h3 class="refund-info-title">Need a refund?</h3>
+                        <p class="refund-info-text">
+                            Write an email to <a href="mailto:admin@wise.com" class="refund-info-link">admin@wise.com</a> 
                             specifying the rental ID and your motivations for the request.
                         </p>
                     </div>
@@ -203,14 +203,14 @@
                                 <input type="password" id="confirmPassword" name="confirmPassword" readonly class="wise-input wise-profile-editable-password" required/>
                             </div>
 
-                            <div class="mt-4">
+                            <div class="profile-form-actions">
                                 <div id="view-password-button">
                                     <button type="button" class="wise-btn wise-btn--primary" onclick="enablePasswordEditMode()">
                                         <i class="fa-solid fa-key"></i> Change Password
                                     </button>
                                 </div>
 
-                                <div id="edit-password-buttons" style="display: none;" class="flex gap-4">
+                                <div id="edit-password-buttons" style="display: none;" class="profile-form-actions">
                                     <button type="submit" class="wise-btn wise-btn--primary">Update Password</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelPasswordEditMode()">Cancel</button>
                                 </div>
@@ -222,9 +222,9 @@
         </div>
     </div>
 
-    <div id="refundOverlay" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
-        <div class="bg-[var(--bg-1)] border border-[var(--line)] rounded-[var(--card-radius)] p-8 max-w-md w-full">
-            <h3 class="font-serif text-2xl mb-6">Issue Refund</h3>
+    <div id="refundOverlay" class="wise-overlay hidden">
+        <div class="wise-modal">
+            <h3 class="wise-modal-title">Issue Refund</h3>
 
             <form action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
                 <input type="hidden" name="targetUserId" id="modalTargetUserId" value=""/>
@@ -232,15 +232,15 @@
 
                 <div class="wise-field">
                     <label class="wise-field-label">Amount to Refund</label>
-                    <div class="relative">
-                        <input type="number" step="0.01" name="amount" id="refundAmount" min="0.01" required class="wise-input pr-12"/>
-                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]">&euro;</span>
+                    <div class="wise-input-with-symbol">
+                        <input type="number" step="0.01" name="amount" id="refundAmount" min="0.01" required class="wise-input"/>
+                        <span class="wise-input-symbol">&euro;</span>
                     </div>
                 </div>
 
-                <div class="flex gap-4 mt-4">
-                    <button type="submit" class="wise-btn wise-btn--primary flex-1 justify-center">Confirm Refund</button>
-                    <button type="button" class="wise-btn wise-btn--ghost flex-1 justify-center" 
+                <div class="modal-actions">
+                    <button type="submit" class="wise-btn wise-btn--primary">Confirm Refund</button>
+                    <button type="button" class="wise-btn wise-btn--ghost" 
                             onclick="document.getElementById('refundOverlay').classList.add('hidden')">Cancel</button>
                 </div>
             </form>
@@ -248,9 +248,9 @@
     </div>
 
     <c:if test="${not empty message}">
-        <div class="mt-8 p-4 bg-red-900/20 border border-red-500/50 rounded text-red-200" role="alert">
-            <p class="font-bold"><c:out value="${message.message}"/></p>
-            <p class="text-sm opacity-80">Code: <c:out value="${message.errorCode}"/> | <c:out value="${message.errorDetails}"/></p>
+        <div class="error-banner" role="alert">
+            <p class="error-banner__title"><c:out value="${message.message}"/></p>
+            <p class="error-banner__details">Code: <c:out value="${message.errorCode}"/> | <c:out value="${message.errorDetails}"/></p>
         </div>
     </c:if>
 </main>
@@ -286,7 +286,6 @@
     function enableProfileEditMode() {
         document.querySelectorAll('.wise-profile-editable-field').forEach(input => {
             input.removeAttribute('readonly');
-            input.classList.add('focus:border-[var(--accent)]');
         });
         document.getElementById('view-profile-button').style.display = 'none';
         document.getElementById('edit-profile-buttons').style.display = 'flex';
@@ -299,7 +298,6 @@
     function cancelProfileEditMode() {
         document.querySelectorAll('.wise-profile-editable-field').forEach(input => {
             input.setAttribute('readonly', 'true');
-            input.classList.remove('focus:border-[var(--accent)]');
         });
         document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
         document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
@@ -314,7 +312,6 @@
     function enablePasswordEditMode() {
         document.querySelectorAll('.wise-profile-editable-password').forEach(input => {
             input.removeAttribute('readonly');
-            input.classList.add('focus:border-[var(--accent)]');
         });
         document.getElementById('view-password-button').style.display = 'none';
         document.getElementById('edit-password-buttons').style.display = 'flex';
@@ -326,7 +323,6 @@
     function cancelPasswordEditMode() {
         document.querySelectorAll('.wise-profile-editable-password').forEach(input => {
             input.setAttribute('readonly', 'true');
-            input.classList.remove('focus:border-[var(--accent)]');
             input.value = ""; // Clear out any typed text for security
         });
 
