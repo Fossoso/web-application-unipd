@@ -123,12 +123,12 @@ async function MovieLikeOrWishlist(event) {
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
             console.log(result);
-            showToast(result.message, true);
+            Toast.open(result.message, true);
             return;
         }
 
         console.log("Success:", result);
-        showToast(result.message, false);
+        Toast.open(result.message, false);
 
         // change data-* and class attributes
         icon.dataset.value = !isAdded ? 'true' : 'false';
@@ -139,6 +139,7 @@ async function MovieLikeOrWishlist(event) {
         console.log(`HTTP ${method} request successfully performed and processed.`);
     } catch (error) {
         console.error("Network error:", error);
+        Toast.open("Network error occurred. Please try again", true);
     } finally {
         // restore user interface
         button.disabled = false;

@@ -102,7 +102,7 @@ public class ChangeUserRoleServlet extends AbstractDatabaseServlet {
             LOGGER.info("Role for user ID %d successfully updated to %d by admin %s.", targetUserId, newRoleId, loggedUser.getEmail());
 
             // redirect back to the profiles list on success
-            res.sendRedirect(req.getContextPath() + "/auth/profiles");
+            res.sendRedirect(req.getContextPath() + "/auth/staff/profiles");
 
         } catch (SQLException | NumberFormatException e) {
             LOGGER.error("Unable to change user role.", e);

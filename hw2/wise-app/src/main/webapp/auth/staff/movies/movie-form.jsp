@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>${empty movie ? 'Add New Movie' : 'Edit Movie'}</title>
     <meta name="description" content="Wise movie rental app - ${empty movie ? 'Add new movie' : 'Edit movie'}">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 

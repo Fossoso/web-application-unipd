@@ -2,9 +2,11 @@ package it.unipd.dei.webapp.servlet.authentication;
 
 import it.unipd.dei.webapp.database.authentication.CreateMagiclinkDao;
 import it.unipd.dei.webapp.database.authentication.SearchUserByEmailDAO;
+import it.unipd.dei.webapp.database.stats.GetKPIDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.stats.KPI;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.EmailSender;
 import it.unipd.dei.webapp.utils.JWTUtils;
@@ -51,6 +53,14 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // Fetch KPIs for the passwordless login page
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                request.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for passwordless login page.", e);
+            }
+
             request.getRequestDispatcher("/jsp/passwordless-login.jsp").forward(request, response);
         } finally {
             LogContext.removeIPAddress();
@@ -75,6 +85,14 @@ public class MagicLinkRequestServlet extends AbstractDatabaseServlet {
 
         try {
             String email = req.getParameter("email");
+
+            // Fetch KPIs for the passwordless login page in case of error/message
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                req.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for passwordless login page.", e);
+            }
 
             AppUser retrievedUser = new SearchUserByEmailDAO(getConnection(), email).access().getOutputParam();
 

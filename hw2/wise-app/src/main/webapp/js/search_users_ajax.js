@@ -4,10 +4,13 @@ document.getElementById('pagination-area').addEventListener('click', (e) => Pagi
 let allUsers = [];
 let typingTimer;
 let doneTypingInterval = 300;
-
 let pendingToggleUser = null;
 let pendingToggleStatus = null;
 
+/**
+ * Handles the typing event in the search input field.
+ * Implements a debounce mechanism to avoid excessive API calls.
+ */
 function handleTyping() {
     const query = document.getElementById('searchInput').value;
     clearTimeout(typingTimer);
@@ -16,6 +19,10 @@ function handleTyping() {
     }, doneTypingInterval);
 }
 
+/**
+ * Searches for users by sending an AJAX request to the REST API.
+ * @param {string} query The search query.
+ */
 function searchUsers(query) {
     const tbody = document.querySelector('#users-table tbody');
     const paginationList = document.querySelector('#pagination-area > ol');
@@ -33,6 +40,10 @@ function searchUsers(query) {
         .then(data => {
             allUsers = data['resource-list'] || [];
 
+            // Sort the fetched users:
+            // 1st priority: Active users.
+            // 2nd priority: Descending order by Role ID.
+            // 3rd priority: Alphabetical order by email address.
             allUsers.sort((a, b) => {
                 const aActive = (a.active === true || String(a.active).toLowerCase() === 'true');
                 const bActive = (b.active === true || String(b.active).toLowerCase() === 'true');
@@ -47,6 +58,7 @@ function searchUsers(query) {
                 return aEmail.localeCompare(bEmail);
             });
 
+            // Render the first page after fresh data is sorted
             renderTablePage(1);
         })
         .catch(error => {
@@ -55,6 +67,10 @@ function searchUsers(query) {
         });
 }
 
+/**
+ * Builds and injects the HTML for a specific page of the data table.
+ * * @param {number} page The current page number to be rendered.
+ */
 function renderTablePage(page) {
     const tbody = document.querySelector('#users-table tbody');
 
@@ -66,10 +82,12 @@ function renderTablePage(page) {
         const tr = document.createElement('tr');
         tr.className = 'wise-table__row';
 
+        // Determine if the user account is active
         const isActive = (user.active === true || String(user.active).toLowerCase() === 'true');
         const statusText = isActive ? "Active" : "Inactive";
         const statusClass = isActive ? "wise-table__entity-status--active" : "wise-table__entity-status--inactive";
 
+        // Format timestamps to local strings
         const createdDate = user.created ? new Date(user.created).toLocaleString() : '';
         const updateDate = user.lastUpdate ? new Date(user.lastUpdate).toLocaleString() : '';
         const roleDesc = user.userRole ? user.userRole.description : '';
@@ -88,14 +106,15 @@ function renderTablePage(page) {
 
         fragment.appendChild(tr);
 
+        // Append the "View Profile" action button
         const actionsTd = tr.querySelector(`#actions-${user.id}`);
-
         actionsTd.innerHTML += `
             <a href="${CONTEXT_PATH}/auth/profile/${user.id}" class="wise-table__action-btn wise-table__action-btn--normal" title="View Profile">
                 <i class="fa-solid fa-eye"></i>
             </a>
         `;
 
+        // Generate action buttons only for Admin users
         if (typeof LOGGED_USER_ROLE_ID !== 'undefined' && LOGGED_USER_ROLE_ID === 2) {
             if (typeof LOGGED_USER_ID !== 'undefined' && String(user.id) !== String(LOGGED_USER_ID)) {
 
@@ -119,6 +138,11 @@ function renderTablePage(page) {
     PaginationHelper.renderPages(page, allUsers.length, '#pagination-area > ol');
 }
 
+/**
+ * Opens the confirmation modal for activating or deactivating a user account.
+ * @param {Object} user The user object targeted for the status toggle.
+ * @param {boolean} isActive The current active status of the user.
+ */
 function openConfirmModal(user, isActive) {
     pendingToggleUser = user;
     pendingToggleStatus = isActive;
@@ -127,12 +151,18 @@ function openConfirmModal(user, isActive) {
     document.getElementById('toggleUserModal').classList.add('is-active');
 }
 
+/**
+ * Closes the confirmation modal and clears the pending toggle states.
+ */
 function closeConfirmModal() {
     pendingToggleUser = null;
     pendingToggleStatus = null;
     document.getElementById('toggleUserModal').classList.remove('is-active');
 }
 
+/**
+ * Executes the request to toggle a user's active status after modal confirmation.
+ */
 function executeUserToggle() {
     if (!pendingToggleUser) return;
 
