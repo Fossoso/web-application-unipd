@@ -4,9 +4,11 @@ package it.unipd.dei.webapp.servlet.authentication;
 
 import org.mindrot.jbcrypt.BCrypt;
 import it.unipd.dei.webapp.database.authentication.RegisterDAO;
+import it.unipd.dei.webapp.database.stats.GetKPIDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.stats.KPI;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.EmailSender;
 import it.unipd.dei.webapp.utils.JWTUtils;
@@ -54,6 +56,14 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // Fetch KPIs for the registration page
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                request.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for registration page.", e);
+            }
+
             request.getRequestDispatcher("/jsp/register.jsp").forward(request, response);
         }  finally {
             LogContext.removeIPAddress();
@@ -82,6 +92,14 @@ public class RegisterServlet extends AbstractDatabaseServlet {
             String confirmPassword = req.getParameter("confirmPassword"); // Fetch confirm password
             String firstName = req.getParameter("firstName");
             String lastName = req.getParameter("lastName");
+
+            // Fetch KPIs for the registration page in case of error
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                req.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for registration page.", e);
+            }
 
             // Check if passwords match
             if (password == null || !password.equals(confirmPassword)) {
