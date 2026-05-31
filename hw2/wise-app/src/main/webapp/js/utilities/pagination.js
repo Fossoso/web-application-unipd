@@ -57,11 +57,11 @@ const PaginationHelper = {
     /**
      * Handles the click event, extracts the target page, triggers the specific render callback, and scrolls up.
      */
-    handlePageClick: function(event, renderCallback) {
+    handlePageClick: async function(event, renderCallback) {
         const button = event.target.closest('[data-id="change-page-btn"]');
         if (button) {
             const currentPage = parseInt(button.dataset.page, 10);
-            renderCallback(currentPage);
+            await renderCallback(currentPage);
 
             const anchor = document.getElementById('table-anchor');
             if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
