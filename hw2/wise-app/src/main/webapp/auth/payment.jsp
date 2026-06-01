@@ -26,10 +26,12 @@
 
                 <c:import url="/jsp/include/message.jsp"/>
 
-                <form id="payment-form" action="<c:url value="/auth/payment"/>" method="post" class="wise-form" data-custom-inputs>
+                <form id="payment-form" 
+                      action="<c:url value='/auth/payment'/>" 
+                      method="post" 
+                      class="wise-form">
 
                     <input type="hidden" name="movieId" value="${movie.id}"/>
-                    <input type="hidden" name="total" value="${total}"/>
                     <input type="hidden" name="days" value="${days}"/>
 
                     <div class="wise-field">

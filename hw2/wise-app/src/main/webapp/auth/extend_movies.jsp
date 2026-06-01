@@ -21,12 +21,18 @@
 
                 <div class="payment-summary">
                     <h1 class="payment-summary__movie">Extend: <c:out value="${movie.title}"/></h1>
-                    <p class="payment-summary__total"><c:out value="${basePrice}"/>€ / day</p>
+                    <p class="payment-summary__total">
+                        <span><c:out value="${basePrice}"/></span>€ / day
+                    </p>
                 </div>
 
                 <c:import url="/jsp/include/message.jsp"/>
 
-                <form id="extend-payment-form" action="<c:url value='/auth/extend/${movie.id}'/>" method="post" class="wise-form" data-custom-inputs>
+                <form id="extend-payment-form" 
+                      action="<c:url value='/auth/extend/${movie.id}'/>" 
+                      method="post" 
+                      class="wise-form" 
+                      data-custom-inputs>
 
                     <input type="hidden" name="movieId" value="${movie.id}"/>
 
@@ -48,6 +54,18 @@
                             </button>
                         </div>
                         <span class="wise-strength-label wise-error-text hidden" data-error-for="days"></span>
+                    </div>
+
+                    <div class="payment-info-box">
+                        <div class="payment-info-row">
+                            <span>Total Price</span>
+                            <strong id="tot_price"><c:out value="${basePrice}"/>€</strong>
+                        </div>
+
+                        <div class="payment-info-row">
+                            <span>Total Days</span>
+                            <strong id="tot_days">1</strong>
+                        </div>
                     </div>
 
                     <div class="wise-field">
@@ -112,6 +130,25 @@
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const daysInput = document.getElementById('days');
+        const totDaysElement = document.getElementById('tot_days');
+        const totPriceElement = document.getElementById('tot_price');
+        const basePrice = parseFloat("${basePrice}");
+
+        const days = parseInt(daysInput.value) || 0;
+        totDaysElement.textContent = days;
+        totPriceElement.textContent = (basePrice * days).toFixed(2);
+
+
+        daysInput.addEventListener('input', () => {
+            const days = parseInt(daysInput.value) || 0;
+            totDaysElement.textContent = days;
+            totPriceElement.textContent = (basePrice * days).toFixed(2);
+        });
+    });
+</script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>

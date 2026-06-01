@@ -92,7 +92,9 @@ class WiseValidator {
         if (this.customRules[field.id] && value) {
             const customErrorMessage = await this.customRules[field.id](value, field);
             if (customErrorMessage) {
-                if (field.type === 'file') this.rejectFile(field);
+                if (field.type === 'file') {
+                    field.dispatchEvent(new CustomEvent('fileRejected', { bubbles: true }));
+                }
                 this.showError(field, errorLabel, customErrorMessage);
                 return false;
             }
@@ -100,14 +102,6 @@ class WiseValidator {
 
         this.clearError(field, errorLabel);
         return true;
-    }
-
-    rejectFile(field) {
-        field.value = '';
-        if (field.files) {
-            field.files = new DataTransfer().files;
-        }
-        field.dispatchEvent(new CustomEvent('fileRejected', { bubbles: true }));
     }
 
     showError(field, errorLabel, message) {

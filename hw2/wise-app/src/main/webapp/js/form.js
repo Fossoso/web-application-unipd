@@ -10,12 +10,27 @@ document.addEventListener('DOMContentLoaded', function () {
     fileInputs.forEach(fileInput => {
         fileInput.addEventListener('change', handleFileChange);
         // NEW: Listen for validation failures from WiseValidator
-        fileInput.addEventListener('fileRejected', (e) => handleFileRejection(e.target));
+        fileInput.addEventListener('fileRejected', (e) => {
+            const target = e.target;
+
+            clearFileInputData(target);
+            resetFileUIState(target);
+        });
     });
 });
 
-// Dedicated function to clean up the UI when a file is rejected
-function handleFileRejection(fileInput) {
+// Clean file data
+function clearFileInputData(fileInput) {
+    fileInput.value = '';
+
+    // Avoid silent background bugs on some browsers
+    if (fileInput.files) {
+        fileInput.files = new DataTransfer().files;
+    }
+}
+
+// Restore UI file state
+function clearFileUIState(fileInput) {
     const clearBtn = fileInput.closest('[data-file-container]')?.querySelector('[data-file-action="clear"]');
     if (clearBtn) clearBtn.classList.add('hidden');
     resetPreviewState(fileInput.id);
@@ -80,12 +95,7 @@ function fileCleaning(button) {
     const fileInput = button.closest('[data-file-container]')?.querySelector('input');
     if (!fileInput) return;
 
-    fileInput.value = '';
-
-    // Avoid silent background bugs on some browsers
-    if (fileInput.files) {
-        fileInput.files = new DataTransfer().files;
-    }
+    clearFileInputData(fileInput);
 
     // Essential for form validation and preview reset
     fileInput.dispatchEvent(new Event('change', { bubbles: true }));
@@ -101,6 +111,8 @@ function handleFileChange(event) {
 
     // If there is an active file, render a preview
     if (fileInput.files && fileInput.files.length > 0) {
+        clearBtn.classList.remove('hidden');
+
         const uploadedFile = fileInput.files[0];
         const preview = document.querySelector(`[data-preview-for="${fileInput.id}"]`);
         const img = preview?.querySelector('img');
@@ -109,9 +121,8 @@ function handleFileChange(event) {
             const objectUrl = URL.createObjectURL(uploadedFile);
             img.src = objectUrl;
             preview.classList.remove('hidden');
-            clearBtn.classList.remove('hidden');
         }
     } else {
-        handleFileRejection(fileInput);
+        clearFileUIState(fileInput);
     }
 }
