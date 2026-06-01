@@ -70,7 +70,7 @@ async function searchMovies(query, currentPage) {
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-            renderMovieSearchUI('ERROR', { message: data.message || 'Server error.' });
+            renderMovieSearchUI('ERROR');
             return;
         }
 
@@ -87,7 +87,7 @@ async function searchMovies(query, currentPage) {
         renderMovieSearchUI('SUCCESS', { movies, totalCount: data.totalCount, currentPage})
     } catch (error) {
         console.log("Error during search:", error);
-        renderMovieSearchUI('ERROR', { message: 'Network error occurred. Please try again.' });
+        renderMovieSearchUI('ERROR');
     }
 }
 
