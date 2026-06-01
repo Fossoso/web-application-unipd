@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const searchContainer = document.getElementById('search-container');
   if (searchContainer) {
     searchContainer.addEventListener('focusout', handleFocusOut);
-    console.log("Event listeners added to Search Container.");
+    console.log("Event listener added to Search Container.");
   }
 
   const searchInput = document.getElementById('search-input');
@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', function() {
     creditList.addEventListener('click', handleCreditListClick);
     console.log("Event listener added to Credit List.");
   }
+
+  document.addEventListener('click', handleOutsideClick);
+  console.log("Event listener added to Window Click.");
 });
 
 const limit = 5;
@@ -94,6 +97,20 @@ function handleFocusOut(event) {
   }
 }
 
+// Handle clicks outside the search container
+function handleOutsideClick(event) {
+  const searchContainer = document.getElementById('search-container');
+  const suggestions = document.getElementById('suggestions');
+
+  // If the click occurred outside the search container
+  if (!searchContainer.contains(event.target)) {
+    // Clear the previous timer
+    clearTimeout(typingTimer);
+
+    suggestions.classList.add('hidden');
+  }
+}
+
 // This function runs every single time the input element changes
 function handleTyping(event) {
   const query = event.currentTarget.value.trim();
@@ -115,11 +132,9 @@ function handleTyping(event) {
 
 // Make AJAX call to backend
 async function searchWorkers(query) {
-  const suggestions = document.getElementById('suggestions');
-  suggestions.classList.add('hidden');
-  suggestions.innerHTML = '';
-
   console.log("Searching for: " + query);
+
+  let workers = [];
 
   const url = `${CONTEXT_PATH}/rest/workers?q=${encodeURIComponent(query)}&limit=${limit}`;
 
@@ -137,25 +152,32 @@ async function searchWorkers(query) {
 
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-      throw new Error(data);
+      throw new Error(data.message || 'Server error.');
     }
 
     console.log("Search successful. Rendering suggestions...");
-    renderResults(data['resource-list']);
+    workers = data['resource-list'] || [];
   } catch (error) {
     console.log("Error during search:", error);
+  } finally {
+    // Single call point
+    renderResults(workers);
   }
 }
 
 // Update the suggestions
 function renderResults(workers) {
   const suggestions = document.getElementById('suggestions');
+  const list = suggestions.querySelector('ul');
 
-  if (workers == null || workers.length === 0) {
+  if (!workers || workers.length === 0) {
+    suggestions.classList.add('hidden');
+    list.replaceChildren();
     return;
   }
 
-  const list = document.createElement('ul');
+  // Create a fragment and attach it to the live DOM when ready (just one reflow and render)
+  const fragment = document.createDocumentFragment();
 
   workers.forEach(worker => {
     const item = document.createElement('li');
@@ -169,10 +191,13 @@ function renderResults(workers) {
     button.textContent = `${worker.name} ${worker.surname}`;
 
     item.appendChild(button);
-    list.appendChild(item);
+
+    // Add the item to the fragment
+    fragment.appendChild(item);
   }); 
 
-  suggestions.appendChild(list);
+  // Attach the fragment to the live DOM
+  list.replaceChildren(fragment);
   suggestions.classList.remove('hidden');
 }
 
@@ -242,7 +267,7 @@ async function addCredit(event) {
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
       console.log("Error:", result);
-      Toast.open(result.message, true);
+      Toast.open(result.message || 'Server error.', true);
       button.disabled = false;
       return;
     }
@@ -341,7 +366,7 @@ async function removeCredit(event) {
     if (!response.ok) {
       console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
       console.log("Error:", result);
-      Toast.open(result.message, true);
+      Toast.open(result.message || 'Server error.', true);
       return;
     }
     

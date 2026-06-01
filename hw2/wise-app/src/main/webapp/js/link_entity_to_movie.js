@@ -10,12 +10,12 @@ document.addEventListener('DOMContentLoaded', function () {
 function handleEntityListClick(event) {
     const target = event.target;
     // Check if the add/delete button has been clicked
-    if (target.closest('[data-type="toggle-entity-button"]')) {
+    if (target.closest('[data-toggle-entity-button]')) {
         toggleEntity(event);
     }
 }
 
-// returns the initialization object for the fetch operation
+// Return the initialization object for the fetch operation
 function getInitObjForToggleEntity(method) {
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
@@ -27,7 +27,7 @@ function getInitObjForToggleEntity(method) {
         headers['Authorization'] = 'Bearer ' + token;
     }
 
-    // if the entity is associated or not with the movie
+    // Whether the entity is associated or not with the movie
     if (method === 'POST') {
         // POST with body
         headers['Content-Type'] = 'application/json';
@@ -42,29 +42,28 @@ function getInitObjForToggleEntity(method) {
     }
 }
 
-// manages the toggle operation
+// Manage the toggle operation
 async function toggleEntity(event) {
     const target = event.target;
-    const button = target.closest('[data-type="toggle-entity-button"]');
+    const button = target.closest('[data-toggle-entity-button]');
     const list = document.getElementById('entity-list');
     const item = button.closest('[data-entity-id]');
-    const icon = button.querySelector('[data-type="toggle-entity-icon"]');
+    const icon = button.querySelector('[data-toggle-entity-icon]');
 
     // Guard Clause: avoid repeated requests without control
     if (button.disabled) return;
 
-    // block further clicks while the request is being processed (with visual feedback)
+    // Block further clicks while the request is being processed (with visual feedback)
     button.disabled = true;
-    button.style.cursor = 'wait';
-    icon.style.opacity = '0.5';
+    button.classList.add('is-loading');
 
-    // get movie ID for request
+    // Get movie ID for request
     const movieId = list.dataset.movieId;
     console.log(`Movie ID: ${movieId}.`);
 
     const entityType = list.dataset.entityType;
 
-    // get entity ID for request
+    // Get entity ID for request
     const entityId = item.dataset.entityId;
     console.log(`${entityType.charAt(0).toUpperCase() + entityType.slice(1)} ID: ${entityId}.`);
 
@@ -79,22 +78,22 @@ async function toggleEntity(event) {
     try {
         console.log(`Performing the HTTP ${method} request.`);
 
-        // send an HTTP request
+        // Send an HTTP request
         const response = await fetch(url, getInitObjForToggleEntity(method));
-        // read the contents of the server response
+        // Read the contents of the server response
         const result = await response.json();
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
             console.log("Error:", result);
-            Toast.open(result.message, true);
+            Toast.open(result.message || 'Server error.', true);
             return;
         }
 
         console.log("Success:", result);
         Toast.open(result.message, false);
 
-        // change data-* and class attributes
+        // Change data-* and class attributes
         icon.dataset.value = !isLinked ? 'true' : 'false';
         icon.classList.toggle('fa-circle-minus');
         icon.classList.toggle('fa-circle-plus');
@@ -104,11 +103,10 @@ async function toggleEntity(event) {
         console.log(`HTTP ${method} request successfully performed and processed.`);
     } catch (error) {
         console.error("Network error:", error);
-        Toast.open("Network error occurred. Please try again", true);
+        Toast.open("Network error occurred. Please try again.", true);
     } finally {
-        // restore user interface
+        // Restore user interface
         button.disabled = false;
-        button.style.cursor = 'pointer';
-        icon.style.opacity = '1';
+        button.classList.remove('is-loading');
     }
 }

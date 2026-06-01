@@ -56,7 +56,9 @@
                        aria-label="Search worker"
                        autocomplete="off"
                        class="search-container__input">
-                <div id="suggestions" class="suggestions hidden"></div>
+                <div id="suggestions" class="suggestions hidden">
+                    <ul></ul>
+                </div>
             </div>
         </div>
         <c:if test="${not empty movieRoles}">

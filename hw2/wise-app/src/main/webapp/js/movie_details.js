@@ -58,8 +58,7 @@ async function rentMovie() {
     window.location.href = `http://localhost:8080/auth/payment?movieId=${movieId}&days=${days}`;
 }
 
-
-// returns the initialization object for the fetch operation
+// Return the initialization object for the fetch operation
 function getInitObjForLikeOrWishlist(method) {
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
@@ -71,7 +70,7 @@ function getInitObjForLikeOrWishlist(method) {
         headers['Authorization'] = 'Bearer ' + token;
     }
 
-    // if the movie is not liked or not in the wishlist
+    // If the movie is not liked or not in the wishlist
     if (method === 'POST') {
         // POST with body
         headers['Content-Type'] = 'application/json';
@@ -86,24 +85,23 @@ function getInitObjForLikeOrWishlist(method) {
     }
 }
 
-// dynamically manages "like" or "wishlist" toggle operations
+// Dynamically manages "like" or "wishlist" toggle operations
 async function MovieLikeOrWishlist(event) {
     const button = event.currentTarget;
-    const icon = button.querySelector('[data-type="action-icon"]');
+    const icon = button.querySelector('[data-role="icon"]');
 
     // Guard Clause: avoid repeated requests without control
     if (button.disabled) return;
 
-    // block further clicks while the request is being processed (with visual feedback)
+    // Block further clicks while the request is being processed (with visual feedback)
     button.disabled = true;
-    button.style.cursor = 'wait';
-    icon.style.opacity = '0.5';
+    button.classList.add('is-loading');
 
-    // get movie ID for request
+    // Get movie ID for request
     const movieId = button.dataset.movieId;
     console.log(`Movie ID: ${movieId}.`);
 
-    // dynamically choose the URL to make the request to
+    // Dynamically choose the URL to make the request to
     const url = (button.id === 'like-btn') ? `${CONTEXT_PATH}/rest/movie/${movieId}/like` : `${CONTEXT_PATH}/rest/wishlist/movie/${movieId}`;
     console.log(`Request URL: ${url}.`);
 
@@ -115,22 +113,22 @@ async function MovieLikeOrWishlist(event) {
     try {
         console.log(`Performing the HTTP ${method} request.`);
 
-        // send an HTTP request
+        // Send an HTTP request
         const response = await fetch(url, getInitObjForLikeOrWishlist(method));
-        // read the contents of the server response
+        // Read the contents of the server response
         const result = await response.json();
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-            console.log(result);
-            Toast.open(result.message, true);
+            console.log("Error:", result);
+            Toast.open(result.message || 'Server error.', true);
             return;
         }
 
         console.log("Success:", result);
         Toast.open(result.message, false);
 
-        // change data-* and class attributes
+        // Change data-* and class attributes
         icon.dataset.value = !isAdded ? 'true' : 'false';
         icon.classList.toggle('fa-regular');
         icon.classList.toggle('fa-solid');
@@ -141,9 +139,8 @@ async function MovieLikeOrWishlist(event) {
         console.error("Network error:", error);
         Toast.open("Network error occurred. Please try again", true);
     } finally {
-        // restore user interface
+        // Restore user interface
         button.disabled = false;
-        button.style.cursor = 'pointer';
-        icon.style.opacity = '1';
+        button.classList.remove('is-loading');
     }
 } 

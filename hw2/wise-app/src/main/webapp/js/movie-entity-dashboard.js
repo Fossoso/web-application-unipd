@@ -1,3 +1,13 @@
+document.addEventListener('DOMContentLoaded', function () {
+    cleanURL();
+
+    const table = document.querySelector('[data-entity-table]');
+    if (table) {
+        table.addEventListener('click', handleEntityTableClick);
+        console.log("Event listener added to Entity Table.");
+    }
+});
+
 // Clean current URL (remove status messages)
 function cleanURL() {
     // Get the current URL
@@ -34,13 +44,3 @@ function handleEntityTableClick(event) {
         return;
     }
 }
-
-document.addEventListener('DOMContentLoaded', function () {
-    cleanURL();
-
-    const table = document.querySelector('[data-entity-table]');
-    if (table) {
-        table.addEventListener('click', handleEntityTableClick);
-        console.log("Event listener added to Entity Table.");
-    }
-});

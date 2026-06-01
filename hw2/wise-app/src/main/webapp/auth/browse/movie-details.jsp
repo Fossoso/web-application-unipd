@@ -88,14 +88,14 @@
                             aria-label="Recommend" title="Recommend">
                         <i id="like-icon"
                            class="${isLiked ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}"
-                           data-type="action-icon" data-value="${isLiked}"></i>
+                           data-role="icon" data-value="${isLiked}"></i>
                     </button>
                     <button id="wishlist-btn" data-movie-id="${movie.id}"
-                            class="wd-action-icon<c:if test='${isInWishlist}'> is-active</c:if>"
+                            class="wd-action-icon <c:if test='${isInWishlist}'> is-active</c:if>"
                             aria-label="Add to wishlist" title="Add to wishlist">
                         <i id="wishlist-icon"
                            class="${isInWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"
-                           data-type="action-icon" data-value="${isInWishlist}"></i>
+                           data-role="icon" data-value="${isInWishlist}"></i>
                     </button>
                 </div>
             </div>

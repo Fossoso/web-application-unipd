@@ -178,3 +178,12 @@
 .wise-table-container--auto .wise-table {
     width: 100%;
 }
+
+.wise-table__body .wise-table__empty-msg {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.wise-table__body .wise-table__error-msg {
+    color: var(--danger);
+}

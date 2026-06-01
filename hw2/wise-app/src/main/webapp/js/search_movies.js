@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Run an initial search when the page first loads
     console.log("Running initial catalog load...");
-    searchMovies(query, 1, false);
+    searchMovies(query, 1);
 });
 
 let query = '';
@@ -26,28 +26,28 @@ function handleTyping(event) {
 
     // Start a new timer. When the timer finishes, it runs searchMovies()
     typingTimer = setTimeout(() => {
-        searchMovies(query, 1, false);
+        searchMovies(query, 1);
     }, doneTypingInterval);
 }
 
 // Set parameters to change page
-function handlePaginationAreaClick(event) {
+async function handlePaginationAreaClick(event) {
     const button = event.target.closest('[data-id="change-page-btn"]');
     
     if (button) {
         const currentPage = parseInt(button.dataset.page, 10);
-        searchMovies(query, currentPage, true);
+        await searchMovies(query, currentPage);
+        const anchor = document.getElementById('table-anchor');
+        anchor.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
     }
 }
 
 // Make AJAX call to backend
-async function searchMovies(query, currentPage, scrollingNeeded) {
+async function searchMovies(query, currentPage) {
     console.log("Searching for: " + query);
-
-    // Get the elements needed to manage the search operation
-    const table = document.getElementById('movie-table');
-    const tbody = table.querySelector('tbody');
-    const paginationList = document.querySelector('#pagination-area > ol');
 
     const url = `${CONTEXT_PATH}/rest/movies?q=${encodeURIComponent(query)}&limit=${limit}&offset=${
         (currentPage - 1) * limit
@@ -55,13 +55,8 @@ async function searchMovies(query, currentPage, scrollingNeeded) {
 
     // Get the JWT token from the non-HttpOnly cookie
     const token = getCookie('JWT_TOKEN');
-    const headers = {
-        'Accept': 'application/json'
-    };
-
-    if (token) {
-        headers['Authorization'] = 'Bearer ' + token;
-    }
+    const headers = { 'Accept': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
 
     try {
         // Send an HTTP request
@@ -75,113 +70,62 @@ async function searchMovies(query, currentPage, scrollingNeeded) {
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-            throw new Error(data);
+            renderMovieSearchUI('ERROR', { message: data.message || 'Server error.' });
+            return;
         }
 
         // Extract information
         const movies = data.movies;
-        const totalCount = data.totalCount;
 
         // Check if no movies were found
         if (!movies || movies.length === 0) {
-            tbody.replaceChildren();
-            paginationList.replaceChildren();
+            renderMovieSearchUI('EMPTY');
             return;
         }
 
         console.log("Search successful. Rendering data...");
-        renderResults(movies);
-        renderPages(currentPage, totalCount);
-
-        if (scrollingNeeded) {
-            const anchor = document.getElementById('table-anchor');
-            /* To enable smooth behavior, we need to add a delay */
-            anchor.scrollIntoView({
-                /* behavior: 'smooth', */
-                block: 'start'
-            });
-        }
+        renderMovieSearchUI('SUCCESS', { movies, totalCount: data.totalCount, currentPage})
     } catch (error) {
         console.log("Error during search:", error);
-        tbody.replaceChildren();
-        paginationList.replaceChildren();
+        renderMovieSearchUI('ERROR', { message: 'Network error occurred. Please try again.' });
     }
 }
 
-// Create a 'Movie' element ready for rendering
-function createMovieRow(movie) {
-    const tr = document.createElement('tr');
-    tr.classList.add('wise-table__row');
+// Handle movie search UI rendering
+function renderMovieSearchUI(state, payload = {}) {
+    const table = document.getElementById('movie-table');
+    const tbody = table.querySelector('tbody');
+    const paginationList = document.querySelector('#pagination-area > ol');
 
-    // HTML-style
-    tr.innerHTML = `
-        <td class="wise-table__entity-id">${movie.id}</td>
-        <td class="wise-table__entity-main"></td>
-        <td>${movie.releaseYear}</td>
-        <td>${movie.basePriceEur}&euro;</td>
-        <td>
-            ${movie.active 
-                ? '<span class="wise-table__entity-status wise-table__entity-status--active">Active</span>' 
-                : '<span class="wise-table__entity-status wise-table__entity-status--inactive">Inactive</span>'
-            }
-        </td>
-        <td>
-            <div data-dropdown class="wise-dropdown-container">
-                <button type="button" data-dropdown-toggle-btn class="wise-dropdown-toggle">
-                    <span>Choose Relation</span><i class="fa-solid fa-caret-down"></i>
-                </button>
-                <div data-dropdown-menu data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
-                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
-                       Credits
-                    </a>
-                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-genres-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
-                       Genres
-                    </a>
-                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-audios-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
-                       Audios
-                    </a>
-                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-subtitles-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
-                       Subtitles
-                    </a>
-                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-categories-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
-                       Categories
-                    </a>
-                </div>
-            </div> 
-        </td>
-        <td>
-            <div class="wise-table__action-container">
-                <a href="${CONTEXT_PATH}/auth/staff/movies/save-movie?id=${movie.id}"
-                   class="wise-table__action-btn wise-table__action-btn--normal">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </a>
-                <button type="button"
-                        data-toggle-btn
-                        data-entity-id="${movie.id}"
-                        data-entity-name=""
-                        data-entity-active="${movie.active}"
-                        class="wise-table__action-btn ${movie.active ? 'wise-table__action-btn--private' : 'wise-table__action-btn--public'}"
-                        title="${movie.active ? 'Disable' : 'Enable'}">
-                    <i class="fa-solid ${movie.active ? 'fa-lock' : 'fa-globe'}"></i>
-                </button>
-            </div>
-        </td>
-    `;
+    switch (state) {
+        case 'SUCCESS':
+            renderMovies(payload.movies);
+            renderPages(payload.currentPage, payload.totalCount);
+            break
+        
+        case 'EMPTY':
+            tbody.replaceChildren();
+            paginationList.replaceChildren();
+            break;
+        
+        case 'ERROR':
+            const tr = document.createElement('tr');
+            const columnCount = table.querySelectorAll('thead th').length || 7;
 
-    // Safe insert of potentially risky values
-    tr.querySelector('.wise-table__entity-main').textContent = movie.title;
-    tr.querySelector('[data-toggle-btn]').dataset.entityName = `${movie.title} (${movie.releaseYear})`;
+            tr.innerHTML = `
+                <td colspan="${columnCount}" class="wise-mono wise-table__empty-msg wise-table__error-msg">
+                    Error loading movies.
+                </td>
+            `;
 
-    return tr;
+            tbody.replaceChildren(tr);
+            paginationList.replaceChildren();
+            break;
+    }
 }
 
 // Update the DOM-side movie table
-function renderResults(movies) {
+function renderMovies(movies) {
     const table = document.getElementById('movie-table');
     const tbody = table.querySelector('tbody');
 
@@ -278,4 +222,76 @@ function renderPages(currentPage, totalMovies) {
 
     // Attach the fragment to the live DOM
     paginationList.replaceChildren(fragment);
+}
+
+// Create a 'Movie' element ready for rendering
+function createMovieRow(movie) {
+    const tr = document.createElement('tr');
+    tr.classList.add('wise-table__row');
+
+    // HTML-style
+    tr.innerHTML = `
+        <td class="wise-table__entity-id">${movie.id}</td>
+        <td class="wise-table__entity-main"></td>
+        <td>${movie.releaseYear}</td>
+        <td>${movie.basePriceEur}&euro;</td>
+        <td>
+            ${movie.active 
+                ? '<span class="wise-table__entity-status wise-table__entity-status--active">Active</span>' 
+                : '<span class="wise-table__entity-status wise-table__entity-status--inactive">Inactive</span>'
+            }
+        </td>
+        <td>
+            <div data-dropdown class="wise-dropdown-container">
+                <button type="button" data-dropdown-toggle-btn class="wise-dropdown-toggle">
+                    <span>Choose Relation</span><i class="fa-solid fa-caret-down"></i>
+                </button>
+                <div data-dropdown-menu data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Credits
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-genres-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Genres
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-audios-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Audios
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-subtitles-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Subtitles
+                    </a>
+                    <a href="${CONTEXT_PATH}/auth/staff/movies/link-categories-to-movie?id=${movie.id}"
+                       class="wise-dropdown-link">
+                       Categories
+                    </a>
+                </div>
+            </div> 
+        </td>
+        <td>
+            <div class="wise-table__action-container">
+                <a href="${CONTEXT_PATH}/auth/staff/movies/save-movie?id=${movie.id}"
+                   class="wise-table__action-btn wise-table__action-btn--normal">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </a>
+                <button type="button"
+                        data-toggle-btn
+                        data-entity-id="${movie.id}"
+                        data-entity-name=""
+                        data-entity-active="${movie.active}"
+                        class="wise-table__action-btn ${movie.active ? 'wise-table__action-btn--private' : 'wise-table__action-btn--public'}"
+                        title="${movie.active ? 'Disable' : 'Enable'}">
+                    <i class="fa-solid ${movie.active ? 'fa-lock' : 'fa-globe'}"></i>
+                </button>
+            </div>
+        </td>
+    `;
+
+    // Safe insert of potentially risky values
+    tr.querySelector('.wise-table__entity-main').textContent = movie.title;
+    tr.querySelector('[data-toggle-btn]').dataset.entityName = `${movie.title} (${movie.releaseYear})`;
+
+    return tr;
 }

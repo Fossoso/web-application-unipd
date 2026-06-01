@@ -150,10 +150,6 @@ button {
     filter: brightness(1.08);
 }
 
-.wise-btn--primary:disabled {
-    filter: brightness(0.5);
-}
-
 .wise-btn--ghost {
     background: transparent;
     color: var(--ink-muted);

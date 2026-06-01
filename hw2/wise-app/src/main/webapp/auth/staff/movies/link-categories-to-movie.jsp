@@ -55,12 +55,12 @@
                         <li data-entity-id="${resource.id}"
                             class="entity">
                             <button type="button"
-                                    data-type="toggle-entity-button" 
+                                    data-toggle-entity-button
                                     class="wise-btn toggle-entity-button ${category.selected 
                                     ? 'wise-btn--primary' 
                                     : 'wise-btn--ghost'}">
                                 <span><c:out value="${resource.name}"/></span>
-                                <i data-type="toggle-entity-icon" 
+                                <i data-toggle-entity-icon  
                                    data-value="${category.selected}"
                                    class="${category.selected 
                                    ? 'fa-solid fa-circle-minus' 

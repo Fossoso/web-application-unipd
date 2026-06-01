@@ -44,7 +44,7 @@ async function removeFromWishlist(movieCard) {
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
             console.log("Error:", result);
-            Toast.open(result.message, true);
+            Toast.open(result.message || 'Server error.', true);
             return;
         }
 

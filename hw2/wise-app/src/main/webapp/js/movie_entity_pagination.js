@@ -6,13 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // We convert the NodeList to an Array so PaginationHelper can slice it
     let allRows = Array.from(tableBody.querySelectorAll('.wise-table__row'));
 
-    // If there are no workers, exit early
+    // If there are no entities, exit early
     if (allRows.length === 0) return;
 
     /**
-     * Renders a specific page of workers
+     * Renders a specific page of entities
      */
-    function renderWorkersPage(pageNumber) {
+    function renderEntitiesPage(pageNumber) {
         // Clear the current table body
         tableBody.innerHTML = '';
 
@@ -30,10 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Click listener to the pagination area
     document.querySelector(paginationContainer).addEventListener('click', (event) => {
-        // Your helper will extract the page number and call renderWorkersPage
-        PaginationHelper.handlePageClick(event, renderWorkersPage);
+        // Your helper will extract the page number and call renderEntitiesPage
+        PaginationHelper.handlePageClick(event, renderEntitiesPage);
     });
 
     // Initialize the first page on load
-    renderWorkersPage(1);
+    renderEntitiesPage(1);
 });

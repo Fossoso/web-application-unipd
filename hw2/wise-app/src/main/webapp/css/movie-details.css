@@ -161,6 +161,15 @@
     border-color: var(--accent);
 }
 
+.wd-action-icon.is-loading {
+    cursor: wait;
+}
+
+.wd-action-icon.is-loading i {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
 .wd-rental {
     position: sticky;
     top: 100px;

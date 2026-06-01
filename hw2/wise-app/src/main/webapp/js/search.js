@@ -45,7 +45,7 @@ async function searchMovies(query, offset) {
 
         if (!response.ok) {
             console.log(`Request unsuccessfull: HTTP status = ${response.status}.`);
-            throw new Error(data);
+            throw new Error(data.message || 'Server error.');
         }
 
         // Stop "smart loading"

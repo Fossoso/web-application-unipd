@@ -23,7 +23,7 @@
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
-    z-index: 2;
+    z-index: 100;
 }
 
 .wise-dropdown-menu--narrow  {
