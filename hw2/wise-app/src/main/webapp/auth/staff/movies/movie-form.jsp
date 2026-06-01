@@ -108,6 +108,7 @@
                         <input class="wise-form__stepper-input" type="number" id="runningTime" name="runningTime" 
                                min="1"
                                step="1"
+                               max="999"
                                required
                                value="${not empty param.runningTime 
                                ? param.runningTime 
@@ -243,11 +244,16 @@
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
+<script src='<c:url value="/js/movie-media.js"/>'></script>
+
 <script>
-    // Initialize the form-validation of the class by passing the ID of the form
     document.addEventListener("DOMContentLoaded", () => {
-        new WiseValidator('#movie-save-form');
+        // Initialize validator with custom rule map
+        new WiseValidator('#movie-save-form', {
+            customRules: {
+                // Key corresponds directly with the HTML input element ID
+                posterPic: validateMoviePoster
+            }
+        });
     });
 </script>
-</body>
-</html>
