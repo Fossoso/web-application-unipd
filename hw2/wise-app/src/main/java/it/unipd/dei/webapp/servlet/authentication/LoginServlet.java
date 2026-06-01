@@ -1,9 +1,11 @@
 package it.unipd.dei.webapp.servlet.authentication;
 
 import it.unipd.dei.webapp.database.authentication.LoginDAO;
+import it.unipd.dei.webapp.database.stats.GetKPIDAO;
 import it.unipd.dei.webapp.resource.authentication.AppUser;
 import it.unipd.dei.webapp.resource.LogContext;
 import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.stats.KPI;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.utils.JWTUtils;
 import jakarta.servlet.ServletException;
@@ -51,6 +53,14 @@ public class LoginServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // Fetch KPIs for the login page
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                request.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for login page.", e);
+            }
+
             request.getRequestDispatcher("/jsp/login.jsp").forward(request, response);
         } finally {
             LogContext.removeIPAddress();
@@ -76,6 +86,14 @@ public class LoginServlet extends AbstractDatabaseServlet {
         try {
             String email = req.getParameter("email");
             String password = req.getParameter("password");
+
+            // Fetch KPIs for the login page in case of error
+            try {
+                KPI kpi = new GetKPIDAO(getConnection()).access().getOutputParam();
+                req.setAttribute("kpi", kpi);
+            } catch (SQLException e) {
+                LOGGER.error("Unable to fetch KPIs for login page.", e);
+            }
 
             AppUser loggedUser = new LoginDAO(getConnection(), new AppUser(email, password)).access().getOutputParam();
             LOGGER.info("Authentication result for email %s: %s", email, loggedUser != null ? "Success" : "Failure");

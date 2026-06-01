@@ -25,6 +25,11 @@ public class KPI extends AbstractResource {
     private final Integer active_users;
 
     /**
+     * The total number of active editors (staff + admins).
+     */
+    private final Integer total_editors;
+
+    /**
      * The total number of active rentals.
      */
     private final Integer active_rents;
@@ -44,13 +49,15 @@ public class KPI extends AbstractResource {
      *
      * @param total_movies  the total number of active movies.
      * @param active_users  the total number of active users.
+     * @param total_editors the total number of active editors.
      * @param active_rents  the total number of active rentals.
      * @param total_rents   the total number of rentals.
      * @param total_revenue the total revenue from transactions.
      */
-    public KPI(Integer total_movies, Integer active_users, Integer active_rents, Integer total_rents, Double total_revenue) {
+    public KPI(Integer total_movies, Integer active_users, Integer total_editors, Integer active_rents, Integer total_rents, Double total_revenue) {
         this.total_movies = total_movies;
         this.active_users = active_users;
+        this.total_editors = total_editors;
         this.active_rents = active_rents;
         this.total_rents = total_rents;
         this.total_revenue = total_revenue;
@@ -72,6 +79,15 @@ public class KPI extends AbstractResource {
      */
     public Integer getActive_users() {
         return active_users;
+    }
+
+    /**
+     * Returns the total number of active editors.
+     *
+     * @return the total number of active editors.
+     */
+    public Integer getTotal_editors() {
+        return total_editors;
     }
 
     /**
@@ -103,7 +119,7 @@ public class KPI extends AbstractResource {
 
     @Override
     public String toString() {
-        return "KPI{" + "total_movies=" + total_movies + ", active_users=" + active_users + ", active_rents=" + active_rents + ", total_rents=" + total_rents + ", total_revenue=" + total_revenue + '}';
+        return "KPI{" + "total_movies=" + total_movies + ", active_users=" + active_users + ", total_editors=" + total_editors + ", active_rents=" + active_rents + ", total_rents=" + total_rents + ", total_revenue=" + total_revenue + '}';
     }
 
 
@@ -115,6 +131,6 @@ public class KPI extends AbstractResource {
      * @throws SQLException if any error occurs while accessing the result set.
      */
     public static KPI fromDBRow(ResultSet rs) throws SQLException {
-        return new KPI(rs.getInt("total_movies"), rs.getInt("active_users"), rs.getInt("active_rents"), rs.getInt("total_rents"), rs.getDouble("total_revenue"));
+        return new KPI(rs.getInt("total_movies"), rs.getInt("active_users"), rs.getInt("total_editors"), rs.getInt("active_rents"), rs.getInt("total_rents"), rs.getDouble("total_revenue"));
     }
 }

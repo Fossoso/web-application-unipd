@@ -37,6 +37,10 @@
                     <span class="stats-kpi-value"><c:out value="${kpi.active_users}"/></span>
                 </div>
                 <div class="dash-section stats-kpi-card">
+                    <span class="wise-mono stats-kpi-label">Total Editors</span>
+                    <span class="stats-kpi-value"><c:out value="${kpi.total_editors}"/></span>
+                </div>
+                <div class="dash-section stats-kpi-card">
                     <span class="wise-mono stats-kpi-label">Active Rents</span>
                     <span class="stats-kpi-value"><c:out value="${kpi.active_rents}"/></span>
                 </div>

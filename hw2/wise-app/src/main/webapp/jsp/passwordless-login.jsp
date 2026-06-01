@@ -32,11 +32,11 @@
         <footer class="wise-auth-show-foot">
             <div class="wise-auth-stats">
                 <div>
-                    <div class="wise-auth-stat-num">XXX</div>
+                    <div class="wise-auth-stat-num"><c:out value="${kpi.total_movies}"/></div>
                     <div class="wise-auth-stat-lbl">Titles</div>
                 </div>
                 <div>
-                    <div class="wise-auth-stat-num">YYY</div>
+                    <div class="wise-auth-stat-num"><c:out value="${kpi.total_editors}"/></div>
                     <div class="wise-auth-stat-lbl">Editors</div>
                 </div>
             </div>
@@ -45,7 +45,7 @@
 
     <div class="wise-auth-form-col">
         <header class="wise-auth-form-head">
-            <span>Need help? <a href="<c:url value='/support'/>">Contact support</a></span>
+            <span>Need help? <a href="mailto:support@wise.com?subject=Contact%20Support">Contact support</a></span>
             <div class="wordmark wise-auth-logo-mobile--visible">
                 <span>WISE</span>
                 <span class="wordmark-plus">+</span>

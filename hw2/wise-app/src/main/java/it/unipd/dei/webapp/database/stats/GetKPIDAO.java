@@ -20,7 +20,13 @@ public class GetKPIDAO extends AbstractDAO<KPI> {
     /**
      * The SQL statement to be executed.
      */
-    private static final String STATEMENT = "SELECT" + "  (SELECT COUNT(*) FROM movie WHERE is_active = true) AS total_movies,\n" + "  (SELECT COUNT(*) FROM appuser WHERE is_active = true) AS active_users,\n" + "  (SELECT COUNT(*) FROM rent WHERE is_active = true) AS active_rents,\n" + "  (SELECT COUNT(*) FROM rent) AS total_rents,\n" + "  (SELECT COALESCE(SUM(amount),0) FROM transactions) AS total_revenue;";
+    private static final String STATEMENT = "SELECT" +
+            "  (SELECT COUNT(*) FROM movie WHERE is_active = true) AS total_movies,\n" +
+            "  (SELECT COUNT(*) FROM appuser WHERE role = 0 AND is_active = true) AS active_users,\n" +
+            "  (SELECT COUNT(*) FROM appuser WHERE role IN (1, 2) AND is_active = true) AS total_editors,\n" +
+            "  (SELECT COUNT(*) FROM rent WHERE is_active = true) AS active_rents,\n" +
+            "  (SELECT COUNT(*) FROM rent) AS total_rents,\n" +
+            "  (SELECT COALESCE(SUM(amount),0) FROM transactions) AS total_revenue;";
 
 
     /**
