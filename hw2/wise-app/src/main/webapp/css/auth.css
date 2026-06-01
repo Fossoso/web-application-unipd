@@ -358,6 +358,10 @@
         visibility: visible;
     }
 
+    .wise-auth-form-head a.wise-clean-link:hover {
+        text-decoration: none;
+    }
+
     .wise-auth-logo-mobile--hidden {
         display: none;
     }
