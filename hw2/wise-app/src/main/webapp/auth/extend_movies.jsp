@@ -63,8 +63,8 @@
                         </div>
 
                         <div class="payment-info-row">
-                            <span>Total Days</span>
-                            <strong id="tot_days">1</strong>
+                            <span>New Expiration Date</span>
+                            <strong id="new_expiration"></strong>
                         </div>
                     </div>
 
@@ -133,20 +133,35 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const daysInput = document.getElementById('days');
-        const totDaysElement = document.getElementById('tot_days');
+        const expirationElement = document.getElementById('new_expiration');
         const totPriceElement = document.getElementById('tot_price');
+
         const basePrice = parseFloat("${basePrice}");
+        // Fetch the timestamp passed from the Servlet
+        const currentExpirationMs = parseInt("${currentExpirationMs}", 10);
 
-        const days = parseInt(daysInput.value) || 0;
-        totDaysElement.textContent = days;
-        totPriceElement.textContent = (basePrice * days).toFixed(2);
-
-
-        daysInput.addEventListener('input', () => {
+        function updateTotals() {
             const days = parseInt(daysInput.value) || 0;
-            totDaysElement.textContent = days;
-            totPriceElement.textContent = (basePrice * days).toFixed(2);
-        });
+
+            // Update Price
+            totPriceElement.textContent = (basePrice * days).toFixed(2) + "€";
+
+            // Update Expiration Date
+            if (!isNaN(currentExpirationMs)) {
+                // days * 24 hours * 60 minutes * 60 seconds * 1000 milliseconds
+                const addedMs = days * 24 * 60 * 60 * 1000;
+                const newExpDate = new Date(currentExpirationMs + addedMs);
+
+                // toLocaleDateString() formats it to only show the date (e.g. 15/10/2023) without the time
+                expirationElement.textContent = newExpDate.toLocaleDateString();
+            }
+        }
+
+        // Run once on load to set the initial values
+        updateTotals();
+
+        // Run every time the input changes
+        daysInput.addEventListener('input', updateTotals);
     });
 </script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>

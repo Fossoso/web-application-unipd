@@ -66,8 +66,21 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
                 return;
             }
 
+            // Check if the user actually has an active rental to extend
+            final Rental rent = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), loggedUser.getId(), movieId).access().getOutputParam();
+
+            if (rent == null) {
+                LOGGER.error("No active rent found for user %d and movie %d.", loggedUser.getId(), movieId);
+                req.setAttribute("message", new Message("No active rental found to extend.", "E4A1", null));
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
+
             req.setAttribute("movie", movie);
             req.setAttribute("basePrice", movie.getBasePriceEur());
+
+            // Pass the current expiration time in milliseconds so JS can calculate the new date
+            req.setAttribute("currentExpirationMs", rent.getExpiration().getTime());
 
             LOGGER.info("Extension page prepared for movie %d.", movieId);
 
@@ -142,7 +155,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
                 if (rent == null) {
                     LOGGER.error("No active rent found for user %d and movie %d.", userId, movieId);
                     req.setAttribute("message", new Message("No active rental found to extend.", "E4A1", null));
-                    req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+                    res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
                     return;
                 }
 
