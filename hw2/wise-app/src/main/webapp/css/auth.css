@@ -305,6 +305,13 @@
     color: var(--ink);
 }
 
+.wise-magic-text {
+    display:block;
+    margin-top:12px;
+    font-size:12px;
+    color:var(--ink-faint);
+}
+
 @media (max-width: 880px) {
     .wise-auth {
         grid-template-columns: 1fr;

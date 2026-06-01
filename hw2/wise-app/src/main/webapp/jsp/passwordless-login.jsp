@@ -65,7 +65,7 @@
                         <p class="wise-magic-body">
                             We sent a link to<br/>
                             <span class="wise-magic-email"><c:out value="${param.email}"/></span><br/>
-                            <span style="display:block; margin-top:12px; font-size:12px; color:var(--ink-faint);">
+                            <span class="wise-magic-text">
                                 Link expires in 15 minutes. You can close this tab.
                             </span>
                         </p>

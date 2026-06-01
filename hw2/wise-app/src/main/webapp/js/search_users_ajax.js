@@ -62,7 +62,7 @@ function searchUsers(query) {
             renderTablePage(1);
         })
         .catch(error => {
-            tbody.innerHTML = '<tr><td colspan="9" class="wise-mono users-empty-msg users-error-msg">Error loading users.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="9" class="wise-mono wise-table__empty-msg wise-table__error-msg">Error loading users.</td></tr>';
             paginationList.replaceChildren();
         });
 }

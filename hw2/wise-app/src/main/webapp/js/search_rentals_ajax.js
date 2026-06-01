@@ -77,7 +77,7 @@ function searchRents(query) {
             renderTablePage(1);
         })
         .catch(error => {
-            tbody.innerHTML = '<tr><td colspan="8" class="wise-mono rentals-empty-msg rentals-error-msg">Error loading rentals.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8" class="wise-mono wise-table__empty-msg wise-table__error-msg">Error loading rentals.</td></tr>';
             paginationList.replaceChildren();
         });
 }
