@@ -50,7 +50,7 @@
                 </div>
                 <div class="dash-section stats-kpi-card">
                     <span class="wise-mono stats-kpi-label">Total Revenue</span>
-                    <span class="stats-kpi-value">€ <fmt:formatNumber value="${kpi.total_revenue}" minFractionDigits="2" maxFractionDigits="2"/></span>
+                    <span class="stats-kpi-value"><fmt:formatNumber value="${kpi.total_revenue}" minFractionDigits="2" maxFractionDigits="2"/>€</span>
                 </div>
             </div>
         </section>

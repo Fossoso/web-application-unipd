@@ -22,7 +22,7 @@
                 <div class="payment-summary">
                     <h1 class="payment-summary__movie">Extend: <c:out value="${movie.title}"/></h1>
                     <p class="payment-summary__total">
-                        <span><c:out value="${basePrice}"/></span>€ / day
+                        <span><c:out value="${basePrice}"/></span>€/day
                     </p>
                 </div>
 

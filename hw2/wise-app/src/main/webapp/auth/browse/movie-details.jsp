@@ -135,7 +135,7 @@
                         <div class="wd-rental-head">
                             <span class="wd-mono">Rent </span>
                             <span class="wd-mono wd-rental-price-day">
-                                                €<c:out value="${movie.basePriceEur}"/> / day
+                                                <c:out value="${movie.basePriceEur}"/>€/day
                                             </span>
                         </div>
 
@@ -168,7 +168,7 @@
                         <div class="wd-rental-total">
                             <span>Total</span>
                             <span class="wd-rental-total-amount">
-                                                €<span id="total-price"><c:out value="${movie.basePriceEur}"/></span>
+                                                <span id="total-price"><c:out value="${movie.basePriceEur}"/></span>€
                                             </span>
                         </div>
 
