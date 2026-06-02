@@ -72,14 +72,7 @@
                     Wrong email or password. Please try again.
                 </p>
             </c:if>
-            <c:if test="${not empty message}">
-                <p class="wise-strength-label wise-auth-error-text" role="alert">
-                    <c:out value="${message.message}"/>
-                    <c:if test="${not empty message.errorCode}">
-                        (Code: <c:out value="${message.errorCode}"/>)
-                    </c:if>
-                </p>
-            </c:if>
+            <c:import url="/jsp/include/message.jsp"/>
 
 
             <form class="wise-form" action="<c:url value='/login'/>" method="post">

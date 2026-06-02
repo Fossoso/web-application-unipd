@@ -39,12 +39,7 @@
         </div>
     </header>
 
-    <c:if test="${not empty message}">
-        <div class="rentals-alert" role="alert">
-            <c:out value="${message.message}"/><br/>
-            <span class="wise-mono">Code: <c:out value="${message.errorCode}"/></span>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 
     <div id="resultsContainer">
         <div class="wise-table-container w-full">
@@ -73,7 +68,7 @@
 
 </main>
 
-<c:import url="/jsp/include/footer.jsp"/>
+<jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/back-to-top.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
 
