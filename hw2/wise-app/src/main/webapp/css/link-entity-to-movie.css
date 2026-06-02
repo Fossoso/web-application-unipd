@@ -199,7 +199,9 @@
     border: 1px solid var(--danger);
 }
 
-.credit-item__unlink-btn:hover {
-    filter: brightness(1.25);
-    transform: scale(1.1);
+@media (hover: hover) {
+    .credit-item__unlink-btn:hover {
+        filter: brightness(1.25);
+        transform: scale(1.1);
+    }
 }

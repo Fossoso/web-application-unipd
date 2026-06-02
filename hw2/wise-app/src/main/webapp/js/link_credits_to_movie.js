@@ -1,13 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
   const searchContainer = document.getElementById('search-container');
   if (searchContainer) {
-    searchContainer.addEventListener('focusout', handleFocusOut);
+    searchContainer.addEventListener('keydown', handleKeydown);
     console.log("Event listener added to Search Container.");
   }
 
   const searchInput = document.getElementById('search-input');
   if (searchInput) {
-    searchInput.addEventListener('keydown', handleKeydown);
     searchInput.addEventListener('focus', handleFocus);
     searchInput.addEventListener('input', handleTyping);
     console.log("Event listeners added to Search Input.");
@@ -81,20 +80,6 @@ function handleFocus(event) {
   clearTimeout(typingTimer);
 
   searchWorkers(query);
-}
-
-// Handle loss of focus on the search container or any element inside it
-function handleFocusOut(event) {
-  const searchContainer = document.getElementById('search-container');
-  const suggestions = document.getElementById('suggestions');
-
-  // If search container does not contain the element obtaining the focus
-  if (!event.relatedTarget || !searchContainer.contains(event.relatedTarget)) {
-    // Clear the previous timer
-    clearTimeout(typingTimer);
-    
-    suggestions.classList.add('hidden');
-  }
 }
 
 // Handle clicks outside the search container
@@ -217,6 +202,9 @@ function handleSuggestionsClick(event) {
     workerInput.value = workerId;
     suggestions.classList.add('hidden');
     addCreditBtn.disabled = false;
+
+    // Remove the focus
+    searchInput.blur();
   }
 }
 

@@ -108,10 +108,6 @@ textarea.wise-input::-webkit-scrollbar-thumb {
     border-radius: 9999px;
 }
 
-textarea.wise-input::-webkit-scrollbar-thumb:hover {
-    background-color: var(--ink-faint); 
-}
-
 select.wise-input {
     padding-right: 40px;
     --dropdown-icon-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='rgb(174, 170, 162)' class='size-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
@@ -119,11 +115,6 @@ select.wise-input {
     background-repeat: no-repeat;
     background-position: right 16px center;
     background-size: 16px;
-}
-
-select.wise-input option {
-    /* The CSS variable isn't working. Should we keep this property for safety? */
-    background-color: rgb(11, 9, 7); /* var(--bg-1) */
 }
 
 .wise-input::placeholder {
@@ -156,10 +147,6 @@ select.wise-input option {
     display: grid;
     place-items: center;
     border-radius: 4px;
-}
-
-.wise-input-icon:hover {
-    color: var(--ink);
 }
 
 .wise-form__preview-container:not(:has(.wise-field:not(.hidden))) {
@@ -201,10 +188,6 @@ select.wise-input option {
     border-color: var(--danger) !important;
 }
 
-.wise-form__field-wrap:has(.wise-form__file-input:hover) {
-    border-color: var(--line-strong);
-}
-
 .wise-form__stepper-btn {
     background-color: transparent;
     color: var(--ink-muted);
@@ -214,11 +197,6 @@ select.wise-input option {
     border: 0;
     cursor: pointer;
     transition: color .15s, background .15s;
-}
-
-.wise-form__stepper-btn:hover {
-    color: var(--accent);
-    background-color: var(--bg-2);
 }
 
 .wise-form__stepper-btn:active {
@@ -275,11 +253,6 @@ select.wise-input option {
     transition: all .15s;
 }
 
-.wise-form__file-input:hover::file-selector-button {
-    background-color: var(--line);
-    border-right-color: var(--line-strong);
-}
-
 .wise-form__clear-btn {
     background-color: transparent;
     color: var(--ink-muted);
@@ -291,7 +264,31 @@ select.wise-input option {
     transition: color .15s, background .15s;
 }
 
-.wise-form__clear-btn:hover {
-    color: var(--accent);
-    background-color: var(--bg-2);
+@media (hover: hover) {
+    textarea.wise-input::-webkit-scrollbar-thumb:hover {
+        background-color: var(--ink-faint); 
+    }
+
+    .wise-input-icon:hover {
+        color: var(--ink);
+    }
+
+    .wise-form__field-wrap:has(.wise-form__file-input:hover) {
+        border-color: var(--line-strong);
+    }
+
+    .wise-form__stepper-btn:hover {
+        color: var(--accent);
+        background-color: var(--bg-2);
+    }
+
+    .wise-form__file-input:hover::file-selector-button {
+        background-color: var(--line);
+        border-right-color: var(--line-strong);
+    }
+
+    .wise-form__clear-btn:hover {
+        color: var(--accent);
+        background-color: var(--bg-2);
+    }
 }

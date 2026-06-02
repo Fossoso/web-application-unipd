@@ -248,23 +248,23 @@ function createMovieRow(movie) {
                 </button>
                 <div data-dropdown-menu data-open="false" class="wise-dropdown-menu wise-dropdown-menu--narrow">
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-credits-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
+                       class="wise-dropdown-link wise-clean-link">
                        Credits
                     </a>
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-genres-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
+                       class="wise-dropdown-link wise-clean-link">
                        Genres
                     </a>
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-audios-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
+                       class="wise-dropdown-link wise-clean-link">
                        Audios
                     </a>
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-subtitles-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
+                       class="wise-dropdown-link wise-clean-link">
                        Subtitles
                     </a>
                     <a href="${CONTEXT_PATH}/auth/staff/movies/link-categories-to-movie?id=${movie.id}"
-                       class="wise-dropdown-link">
+                       class="wise-dropdown-link wise-clean-link">
                        Categories
                     </a>
                 </div>

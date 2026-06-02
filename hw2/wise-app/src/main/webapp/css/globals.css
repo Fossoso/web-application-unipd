@@ -146,19 +146,10 @@ button {
     color: var(--accent-ink);
 }
 
-.wise-btn--primary:hover {
-    filter: brightness(1.08);
-}
-
 .wise-btn--ghost {
     background: transparent;
     color: var(--ink-muted);
     border: 1px solid var(--line);
-}
-
-.wise-btn--ghost:hover {
-    color: var(--ink);
-    border-color: var(--ink-muted);
 }
 
 .wise-btn--lg {
@@ -216,28 +207,14 @@ button {
     border: 1px solid var(--line);
 }
 
-.wise-icon-btn--ghost:hover {
-    color: var(--ink);
-    border-color: var(--line-strong);
-    background: var(--bg-1);
-}
-
 .wise-icon-btn--primary {
     background: var(--accent);
     color: var(--accent-ink);
 }
 
-.wise-icon-btn--primary:hover {
-    filter: brightness(1.08);
-}
-
 .wise-btn--danger {
     background: var(--danger);
     color: var(--ink);
-}
-
-.wise-btn--danger:hover {
-    filter: brightness(1.08);
 }
 
 .wise-no-entity {
@@ -259,4 +236,29 @@ button {
 
 .wise-status-container {
     width: 100%;
+}
+
+@media (hover: hover) {
+    .wise-btn--primary:hover {
+        filter: brightness(1.08);
+    }
+
+    .wise-btn--ghost:hover {
+        color: var(--ink);
+        border-color: var(--ink-muted);
+    }
+
+    .wise-icon-btn--ghost:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+        background: var(--bg-1);
+    }
+
+    .wise-icon-btn--primary:hover {
+        filter: brightness(1.08);
+    }
+
+    .wise-btn--danger:hover {
+        filter: brightness(1.08);
+    }
 }

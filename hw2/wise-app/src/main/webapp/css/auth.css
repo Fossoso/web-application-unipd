@@ -109,11 +109,6 @@
     font-weight: 500;
 }
 
-.wise-auth-form-head a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .wise-auth-form-wrap {
     flex: 1;
     display: flex;
@@ -209,17 +204,11 @@
     margin-top: 8px;
 }
 
-.wise-auth-submit:hover {
-    background: oklch(from var(--accent) calc(l + 0.04) c h);
-    transform: translateY(-1px);
-}
-
 .wise-auth-submit:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
 }
-
 
 .wise-auth-alt-btn {
     display: flex;
@@ -237,11 +226,6 @@
     transition: all .15s;
 }
 
-.wise-auth-alt-btn:hover {
-    background: var(--bg-1);
-    border-color: var(--ink-muted);
-}
-
 .wise-auth-foot-help {
     margin-top: 28px;
     padding-top: 24px;
@@ -256,12 +240,6 @@
     text-decoration: none;
     font-weight: 500;
 }
-
-.wise-auth-foot-help a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 
 .wise-magic-sent {
     text-align: center;
@@ -365,11 +343,29 @@
         visibility: visible;
     }
 
-    .wise-auth-form-head a.wise-clean-link:hover {
-        text-decoration: none;
-    }
-
     .wise-auth-logo-mobile--hidden {
         display: none;
+    }
+}
+
+@media (hover: hover) {
+    .wise-auth-form-head a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .wise-auth-submit:hover {
+        background: oklch(from var(--accent) calc(l + 0.04) c h);
+        transform: translateY(-1px);
+    }
+
+    .wise-auth-alt-btn:hover {
+        background: var(--bg-1);
+        border-color: var(--ink-muted);
+    }
+
+    .wise-auth-foot-help a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }

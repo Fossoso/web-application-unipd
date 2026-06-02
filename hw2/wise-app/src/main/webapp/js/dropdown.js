@@ -19,18 +19,6 @@ document.addEventListener('click', event => {
     }
 }); 
 
-document.addEventListener('focusout', event => {
-    // The element obtaining the focus
-    const nextFocusedElement = event.relatedTarget;
-
-    // The element that should've lost the focus
-    const dropdown = event.target.closest('[data-dropdown]');
-
-    if (dropdown && (!nextFocusedElement || !dropdown.contains(nextFocusedElement))) {
-        closeAllDropdowns();
-    }
-});
-
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         closeAllDropdowns();

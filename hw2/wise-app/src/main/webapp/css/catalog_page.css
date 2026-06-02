@@ -35,16 +35,6 @@
     border-left: 4px solid var(--accent);
 }
 
-/* .catalog-category-label {
-    color: var(--ink-muted);
-    font-family: var(--mono), monospace;
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    opacity: 0.6;
-} */
-
 .catalog-more-link {
     color: var(--accent);
     display: flex;
@@ -54,16 +44,8 @@
     transition: filter 0.2s;
 }
 
-.catalog-more-link:hover {
-    filter: brightness(1.2);
+@media (hover: hover) {
+    .catalog-more-link:hover {
+        filter: brightness(1.2);
+    }
 }
-
-/* .catalog-header .wd-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(40px, 5vw, 80px);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    margin: 0;
-    color: var(--ink);
-} */

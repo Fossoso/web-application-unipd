@@ -73,10 +73,6 @@
     transition: border-color .15s;
 }
 
-.wd-director a:hover {
-    border-bottom-color: var(--accent);
-}
-
 .wd-director a + a::before {
     content: " - ";
     color: var(--ink-muted);
@@ -151,11 +147,6 @@
     transition: all .15s;
 }
 
-.wd-action-icon:hover {
-    color: var(--ink) !important;
-    border-color: var(--ink-muted) !important;
-}
-
 .wd-action-icon.is-active {
     color: var(--accent);
     border-color: var(--accent);
@@ -203,7 +194,6 @@
     color: var(--success) !important;
 }
 
-
 .wd-rental-time {
     color: var(--accent) !important;
 }
@@ -216,7 +206,6 @@
     color: var(--ink-muted);
     margin-bottom: 20px;
 }
-
 
 .wd-rental-stepper {
     margin-bottom: 16px;
@@ -269,11 +258,6 @@
     transition: color .15s, background .15s;
 
     padding: 14px;
-}
-
-.wd-stepper-btn:hover {
-    color: var(--accent);
-    background: var(--bg-1);
 }
 
 .wd-stepper-btn:active {
@@ -329,7 +313,6 @@
     border-bottom: 1px solid var(--line-soft);
 }
 
-
 .wd-section-title {
     font-family: var(--serif), sans-serif;
     font-weight: 400;
@@ -338,7 +321,6 @@
     margin: 0;
     color: var(--ink);
 }
-
 
 .wd-synopsis {
     max-width: 780px;
@@ -363,7 +345,6 @@
     font-style: normal;
 }
 
-
 .wd-cast {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -384,18 +365,10 @@
     cursor: pointer;
 }
 
-.wd-cast-item:hover {
-    border-color: var(--ink-muted);
-    transform: translateY(-2px);
-    background: var(--bg-2);
-}
-
-
 .wd-cast-name {
     font-size: 13px;
     font-weight: 500;
 }
-
 
 .wd-trailer-wrap {
     position: relative;
@@ -425,7 +398,6 @@
 .wd-trailer-section {
     max-width: 860px;
 }
-
 
 @media (max-width: 1400px) {
     .wd-content-sections {
@@ -471,5 +443,27 @@
 
     .wd-hero-poster {
         aspect-ratio: 3/2;
+    }
+}
+
+@media (hover: hover) {
+    .wd-director a:hover {
+        border-bottom-color: var(--accent);
+    }
+
+    .wd-action-icon:hover {
+        color: var(--ink) !important;
+        border-color: var(--ink-muted) !important;
+    }
+
+    .wd-stepper-btn:hover {
+        color: var(--accent);
+        background: var(--bg-1);
+    }
+
+    .wd-cast-item:hover {
+        border-color: var(--ink-muted);
+        transform: translateY(-2px);
+        background: var(--bg-2);
     }
 }

@@ -21,43 +21,19 @@
     -webkit-overflow-scrolling: touch;
 }
 
-.nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    width: 44px;
-    height: 44px;
+.wise-card-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* For keyboard navigation */
+.wise-card-row:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
     border-radius: var(--radius);
-    background: var(--bg-1);
-    color: var(--ink-muted);
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    opacity: 0;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
-.wise-card-row-container:hover .nav-btn {
-    opacity: 1;
-}
-
-.nav-btn:hover {
-    background: var(--bg-2);
-    color: var(--accent) !important;
-    border-color: var(--accent) !important;
-}
-
-.nav-btn.prev { left: calc(var(--pad) - 22px); }
-.nav-btn.next { right: calc(var(--pad) - 22px); }
-
-.nav-btn.hide-nav-btn {
-    opacity: 0 !important;
-    visibility: hidden;
-    pointer-events: none;
+.nav-btn {
+    display: none;
 }
 
 .wise-card-item {
@@ -67,27 +43,50 @@
     flex-direction: column;
 }
 
-/* What are these classes for?
-
-.wd-section-link {
-    font-family: var(--mono), monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    margin-left: auto;
-    transition: opacity .15s;
-}
-
-.wd-section-link:hover {
-    opacity: 0.7;
-} */
-
 /* Mobile */
 @media (max-width: 880px) {
-    .nav-btn { display: none; }
     .wise-card-item {
         flex: 0 0 140px;
+    }
+}
+
+@media (hover: hover) {
+    .wise-card-row-container:hover .nav-btn {
+        opacity: 1;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius);
+        background: var(--bg-1);
+        color: var(--ink-muted);
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        opacity: 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .nav-btn.prev { left: calc(var(--pad) - 22px); }
+    .nav-btn.next { right: calc(var(--pad) - 22px); }
+
+    .nav-btn.hide-nav-btn {
+        opacity: 0 !important;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .nav-btn:hover {
+        background: var(--bg-2);
+        color: var(--accent) !important;
+        border-color: var(--accent) !important;
     }
 }

@@ -35,10 +35,6 @@
     transition: color .15s, border-color .15s;
 }
 
-.wise-nav-link:hover {
-    color: var(--ink);
-}
-
 .wise-nav-link--active {
     color: var(--ink);
     border-bottom-color: var(--accent);
@@ -68,11 +64,6 @@
     border-radius: var(--radius);
 }
 
-.wise-profile:hover {
-    color: var(--ink);
-    background: var(--bg-1);
-}
-
 .wise-avatar {
     width: 26px;
     height: 26px;
@@ -94,11 +85,6 @@
     font-size: 12px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-}
-
-.wise-logout:hover {
-    color: var(--ink);
-    border-color: var(--line-strong);
 }
 
 .wordmark {
@@ -168,5 +154,21 @@
 
     .wise-nav-actions {
         gap: 6px;
+    }
+}
+
+@media (hover: hover) {
+    .wise-nav-link:hover {
+        color: var(--ink);
+    }
+
+    .wise-profile:hover {
+        color: var(--ink);
+        background: var(--bg-1);
+    }
+
+    .wise-logout:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
     }
 }

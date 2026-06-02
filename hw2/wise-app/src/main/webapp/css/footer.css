@@ -37,10 +37,6 @@
     transition: color 0.2s ease;
 }
 
-.wise-footer__link:hover {
-    color: var(--accent);
-}
-
 /* Mobile */
 @media (max-width: 768px) {
     .wise-footer {
@@ -50,5 +46,11 @@
 
     .wise-footer__links {
         display: none;
+    }
+}
+
+@media (hover: hover) {
+    .wise-footer__link:hover {
+        color: var(--accent);
     }
 }

@@ -29,7 +29,7 @@
 }
 
 .wise-table--high-lower-spacing {
-    /* If the table has elements */
+    /* If the table has dropdowns */
     margin-bottom: 120px;
 }
 
@@ -134,34 +134,16 @@
     border-color: var(--line);
 }
 
-.wise-table__action-btn--normal:hover {
-    background: var(--bg-1);
-    color: var(--ink);
-    border-color: var(--line-strong);
-}
-
 .wise-table__action-btn--public {
     color: color-mix(in srgb, var(--success), white 20%);
     background: color-mix(in srgb, var(--success) 15%, transparent);
     border-color: color-mix(in srgb, var(--success) 15%, transparent);
 }
 
-.wise-table__action-btn--public:hover {
-    color: color-mix(in srgb, var(--success), white 0%);
-    background: color-mix(in srgb, var(--success) 20%, transparent);
-    border-color: color-mix(in srgb, var(--success) 35%, transparent);
-}
-
 .wise-table__action-btn--private {
     color: color-mix(in srgb, var(--danger), white 20%);
     background: color-mix(in srgb, var(--danger) 15%, transparent);
     border-color: color-mix(in srgb, var(--danger) 15%, transparent);
-}
-
-.wise-table__action-btn--private:hover {
-    color: color-mix(in srgb, var(--danger), white 0%);
-    background: color-mix(in srgb, var(--danger) 20%, transparent);
-    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .wise-table-container .wise-pagination {
@@ -187,3 +169,23 @@
 .wise-table__body .wise-table__error-msg {
     color: var(--danger);
 }
+
+@media (hover: hover) {
+    .wise-table__action-btn--normal:hover {
+        background: var(--bg-1);
+        color: var(--ink);
+        border-color: var(--line-strong);
+    }
+
+    .wise-table__action-btn--public:hover {
+        color: color-mix(in srgb, var(--success), white 0%);
+        background: color-mix(in srgb, var(--success) 20%, transparent);
+        border-color: color-mix(in srgb, var(--success) 35%, transparent);
+    }
+
+    .wise-table__action-btn--private:hover {
+        color: color-mix(in srgb, var(--danger), white 0%);
+        background: color-mix(in srgb, var(--danger) 20%, transparent);
+        border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+    }
+}   
