@@ -18,20 +18,33 @@
     padding: 16px 24px;
     border-radius: var(--card-radius);
     border: 1px solid var(--line);
+    transition: all .15s;
+}
+
+.rentals-search-bar:focus-within {
+    border-color: var(--accent);
+    background: var(--bg-2);
 }
 
 .rentals-search-input {
+    appearance: none;
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     color: var(--ink);
     font-family: var(--sans), sans-serif;
     font-size: 16px;
     outline: none;
+    transition: all .15s;
 }
 
 .rentals-search-input::placeholder {
     color: var(--ink-faint);
+}
+
+.rentals-search-input:focus {
+    outline: none;
 }
 
 .rentals-search-filters {
