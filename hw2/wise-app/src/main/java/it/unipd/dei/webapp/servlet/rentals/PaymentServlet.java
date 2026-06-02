@@ -53,16 +53,31 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final String movieIdStr = req.getParameter("movieId");
             final String daysStr = req.getParameter("days");
 
-
-            if (movieIdStr == null || daysStr == null || movieIdStr.isBlank() || daysStr.isBlank()) {
-                LOGGER.error("Invalid payment request: missing movieId or days.");
+            if (movieIdStr == null || movieIdStr.isBlank()) {
+                LOGGER.error("Invalid payment request: missing movieId");
                 req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E4A0", null));
-                req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+                res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
 
             final int movieId = Integer.parseInt(movieIdStr);
+
+            if (daysStr == null || daysStr.isBlank()) {
+                LOGGER.error("Invalid payment request: missing days.");
+                req.setAttribute("message", new Message("Invalid payment request. Missing movie or days.", "E4A0", null));
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
+
             final int days = Integer.parseInt(daysStr);
+
+            if (days <= 0 || days > 30) {
+                LOGGER.error("Invalid payment request: days must be positive.");
+                req.setAttribute("message", new Message("Number of days must be greater than zero.", "E4A0", null));
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
+
             final Rental previous_rental = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), loggedUser.getId(), movieId).access().getOutputParam();
             LOGGER.info("Previous rental for user {} and movie {}: {}", loggedUser.getId(), movieId, previous_rental);
 
@@ -77,7 +92,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             if (movie == null) {
                 LOGGER.error("Movie with ID %d not found.", movieId);
                 req.setAttribute("message", new Message("Movie not found.", "E1A4", null));
-                req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+                res.sendRedirect(req.getContextPath() + "/auth/catalog");
                 return;
             }
 
@@ -95,7 +110,7 @@ public class PaymentServlet extends AbstractDatabaseServlet {
         } catch (NumberFormatException e) {
             LOGGER.error("Invalid format for movieId or days.", e);
             req.setAttribute("message", new Message("Invalid number format provided.", "E1A0", e.getMessage()));
-            req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+            res.sendRedirect(req.getContextPath() + "/auth/catalog");
 
         } catch (SQLException e) {
             LOGGER.error("Unable to access the database to retrieve movie details.", e);
@@ -132,6 +147,12 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final int userId = loggedUser.getId();
             final int movieId = Integer.parseInt(req.getParameter("movieId"));
             final int days = Integer.parseInt(req.getParameter("days"));
+
+            if (days <= 0 || days > 30) {
+                LOGGER.error("Payment validation failed for user %d: Days must be positive.", userId);
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
 
             // Capture payment variables
             final String cardNumber = req.getParameter("cardNumber");
