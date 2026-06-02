@@ -29,7 +29,7 @@
                 <c:import url="/jsp/include/message.jsp"/>
 
                 <form id="extend-payment-form" 
-                      action="<c:url value='/auth/extend/${movie.id}'/>" 
+                      action="<c:url value='/auth/extend/'/>"
                       method="post" 
                       class="wise-form" 
                       data-custom-inputs>
@@ -47,7 +47,7 @@
 
                             <input class="wise-form__stepper-input" type="number" id="days" name="days"
                                    min="1" max="30" step="1" required
-                                   value="${not empty param.days ? param.days : 1}">
+                                   value="1">
 
                             <button type="button" data-stepper-action="more" class="wise-form__stepper-btn" aria-label="More">
                                 +
@@ -152,8 +152,12 @@
                 const addedMs = days * 24 * 60 * 60 * 1000;
                 const newExpDate = new Date(currentExpirationMs + addedMs);
 
-                // toLocaleDateString() formats it to only show the date (e.g. 15/10/2023) without the time
-                expirationElement.textContent = newExpDate.toLocaleDateString();
+                // toLocaleDateString() formats it to only show the date (e.g. 2026/05/10) without the time
+                const day = String(newExpDate.getDate()).padStart(2, '0');
+                const month = String(newExpDate.getMonth() + 1).padStart(2, '0');
+                const year = newExpDate.getFullYear();
+
+                expirationElement.textContent = year + "-" + month + "-" + day;
             }
         }
 

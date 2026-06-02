@@ -71,6 +71,13 @@ public class PaymentServlet extends AbstractDatabaseServlet {
 
             final int days = Integer.parseInt(daysStr);
 
+            if (days <= 0 || days > 30) {
+                LOGGER.error("Invalid payment request: days must be positive.");
+                req.setAttribute("message", new Message("Number of days must be greater than zero.", "E4A0", null));
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
+
             final Rental previous_rental = new GetActiveRentalsByUserAndMovieIdDAO(getConnection(), loggedUser.getId(), movieId).access().getOutputParam();
             LOGGER.info("Previous rental for user {} and movie {}: {}", loggedUser.getId(), movieId, previous_rental);
 
@@ -140,6 +147,12 @@ public class PaymentServlet extends AbstractDatabaseServlet {
             final int userId = loggedUser.getId();
             final int movieId = Integer.parseInt(req.getParameter("movieId"));
             final int days = Integer.parseInt(req.getParameter("days"));
+
+            if (days <= 0 || days > 30) {
+                LOGGER.error("Payment validation failed for user %d: Days must be positive.", userId);
+                res.sendRedirect(req.getContextPath() + "/auth/movie?id=" + movieId);
+                return;
+            }
 
             // Capture payment variables
             final String cardNumber = req.getParameter("cardNumber");

@@ -57,6 +57,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             }
 
             final int movieId = Integer.parseInt(movieIdStr);
+
             final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
             if (movie == null) {
@@ -89,7 +90,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
         } catch (NumberFormatException e) {
             LOGGER.error("Invalid movie ID format.", e);
             req.setAttribute("message", new Message("Invalid number format provided.", "E1A0", e.getMessage()));
-            req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+            res.sendRedirect(req.getContextPath() + "/auth/catalog");
 
         } catch (SQLException e) {
             LOGGER.error("Unable to access the database to retrieve movie details.", e);
@@ -125,6 +126,16 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
                 final int userId = loggedUser.getId();
                 final int movieId = Integer.parseInt(req.getParameter("movieId"));
                 final int days = Integer.parseInt(req.getParameter("days"));
+
+                if (days <= 0 || days > 30) {
+                    LOGGER.error("Extension validation failed for user %d: Days must be positive.", userId);
+                    final Movie movie = new SearchMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+                    req.setAttribute("movie", movie);
+                    req.setAttribute("basePrice", movie.getBasePriceEur());
+                    req.setAttribute("message", new Message("Number of days must be greater than zero.", "E4A0", null));
+                    req.getRequestDispatcher("/auth/extend_movies.jsp").forward(req, res);
+                    return;
+                }
 
                 // Capture payment variables
                 final String cardNumber = req.getParameter("cardNumber");
@@ -170,7 +181,7 @@ public class ExtendRentServlet extends AbstractDatabaseServlet {
             } catch (Exception e) {
                 LOGGER.error("Unable to process rent extension.", e);
                 req.setAttribute("message", new Message("An error occurred while processing the rent extension.", "E0A2", e.getMessage()));
-                req.getRequestDispatcher("/auth/payment.jsp").forward(req, res);
+                res.sendRedirect(req.getContextPath() + "/auth/catalog");
 
             } finally {
                 LogContext.removeIPAddress();
