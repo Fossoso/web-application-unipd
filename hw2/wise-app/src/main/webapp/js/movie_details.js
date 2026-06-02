@@ -55,7 +55,7 @@ async function rentMovie() {
     const movieId = btn.dataset.movieId;
     const days = parseInt(document.getElementById('rent-days').value) || 1; //days to rent
 
-    window.location.href = `http://localhost:8080/auth/payment?movieId=${movieId}&days=${days}`;
+    window.location.href = `${CONTEXT_PATH}/auth/payment?movieId=${movieId}&days=${days}`;
 }
 
 // Return the initialization object for the fetch operation

@@ -12,12 +12,24 @@
     border: 1px solid var(--ink-faint);
     overflow: hidden;
     overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) var(--bg-1);
 }
 
 .wise-table-container::-webkit-scrollbar {
-    display: none;
+    display: block;
+    height: 8px;
+}
+
+.wise-table-container::-webkit-scrollbar-track {
+    background: var(--bg-1);
+    border-radius: 4px;
+}
+
+.wise-table-container::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 4px;
+    border: 2px solid var(--bg-1);
 }
 
 .wise-table {
@@ -171,6 +183,10 @@
 }
 
 @media (hover: hover) {
+    .wise-table-container::-webkit-scrollbar-thumb:hover {
+        background: var(--ink-dim);
+    }
+    
     .wise-table__action-btn--normal:hover {
         background: var(--bg-1);
         color: var(--ink);
