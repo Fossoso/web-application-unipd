@@ -66,11 +66,7 @@
                 Two thousand titles, hand-curated and waiting for you.
             </p>
 
-            <c:if test="${not empty message}">
-                <p class="wise-strength-label wise-auth-error-text" role="alert">
-                    <c:out value="${message.message}"/>
-                </p>
-            </c:if>
+            <c:import url="/jsp/include/message.jsp"/>
 
             <form class="wise-form" action="<c:url value='/register'/>" method="post"
                   id="register-form">

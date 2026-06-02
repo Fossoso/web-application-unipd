@@ -247,12 +247,7 @@
         </div>
     </div>
 
-    <c:if test="${not empty message}">
-        <div class="error-banner" role="alert">
-            <p class="error-banner__title"><c:out value="${message.message}"/></p>
-            <p class="error-banner__details">Code: <c:out value="${message.errorCode}"/> | <c:out value="${message.errorDetails}"/></p>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 </main>
 
 <jsp:include page="/jsp/include/footer.jsp" />

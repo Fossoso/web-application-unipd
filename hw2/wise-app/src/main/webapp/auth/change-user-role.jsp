@@ -23,14 +23,7 @@
 
     <h2 class="wise-page-title">Change Role for User ID: <c:out value="${targetUserId}"/></h2>
 
-    <c:if test="${not empty message}">
-        <div class="error-banner" role="alert">
-            <p class="error-banner__title"><strong><c:out value="${message.message}"/></strong></p>
-            <p class="error-banner__details">
-                Code: <c:out value="${message.errorCode}"/> | <c:out value="${message.errorDetails}"/>
-            </p>
-        </div>
-    </c:if>
+    <c:import url="/jsp/include/message.jsp"/>
 
     <form action="" method="post" class="change-role-form">
 
