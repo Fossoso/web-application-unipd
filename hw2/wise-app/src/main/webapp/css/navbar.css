@@ -40,6 +40,13 @@
     border-bottom-color: var(--accent);
 }
 
+
+.wise-nav-link--active-icon {
+    color: var(--ink);
+    border-color: var(--accent);
+}
+
+
 .wise-nav-actions {
     display: flex;
     align-items: center;
@@ -155,6 +162,7 @@
     .wise-nav-actions {
         gap: 6px;
     }
+
 }
 
 @media (hover: hover) {
