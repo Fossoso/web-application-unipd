@@ -92,14 +92,16 @@
 
                     <c:import url="/jsp/include/message.jsp"/>
 
-                    <form class="wise-form" action="<c:url value='/login-help'/>" method="post">
+                    <form id="passwordless-form" class="wise-form" action="<c:url value='/login-help'/>" method="post">
                         <div class="wise-field">
                             <label class="wise-field-label" for="email">
                                 <span>Email</span>
                             </label>
                             <input class="wise-input" type="email" id="email" name="email"
                                    placeholder="me@mail.com"
-                                   required autocomplete="email"/>
+                                   required autocomplete="email"
+                                   title="Please enter a valid email address."/>
+                            <span class="wise-strength-label wise-error-text hidden" data-error-for="email"></span>
                         </div>
 
                         <button type="submit" class="wise-auth-submit">
@@ -117,6 +119,14 @@
         </div>
     </div>
 </div>
+
+<script src="<c:url value='/js/form-validation.js'/>"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new WiseValidator('#passwordless-form');
+    });
+</script>
 
 <c:import url="include/foot.jsp"/>
 </body>
