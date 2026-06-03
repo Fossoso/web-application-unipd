@@ -68,8 +68,7 @@
 
             <c:import url="/jsp/include/message.jsp"/>
 
-            <form class="wise-form" action="<c:url value='/register'/>" method="post"
-                  id="register-form">
+            <form class="wise-form" action="<c:url value='/register'/>" method="post" id="register-form">
 
                 <div class="wise-field-row">
                     <div class="wise-field">
@@ -78,7 +77,10 @@
                             <span class="wise-field-optional">Optional</span>
                         </label>
                         <input class="wise-input" type="text" id="firstName" name="firstName"
-                               placeholder="Jane" autocomplete="given-name"/>
+                               placeholder="Jane" autocomplete="given-name"
+                               pattern="^[\p{L}\s\-]{1,50}$"
+                               title="Only letters, spaces, and hyphens are allowed."/>
+                        <span class="wise-strength-label wise-error-text hidden" data-error-for="firstName"></span>
                     </div>
                     <div class="wise-field">
                         <label class="wise-field-label" for="lastName">
@@ -86,7 +88,10 @@
                             <span class="wise-field-optional">Optional</span>
                         </label>
                         <input class="wise-input" type="text" id="lastName" name="lastName"
-                               placeholder="Doe" autocomplete="family-name"/>
+                               placeholder="Doe" autocomplete="family-name"
+                               pattern="^[\p{L}\s\-]{1,50}$"
+                               title="Only letters, spaces, and hyphens are allowed."/>
+                        <span class="wise-strength-label wise-error-text hidden" data-error-for="lastName"></span>
                     </div>
                 </div>
 
@@ -96,7 +101,9 @@
                     </label>
                     <input class="wise-input" type="email" id="email" name="email"
                            placeholder="me@mail.com"
-                           required autocomplete="email"/>
+                           required autocomplete="email"
+                           title="Please enter a valid email address."/>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="email"></span>
                 </div>
 
                 <div class="wise-field">
@@ -108,6 +115,8 @@
                                type="password" id="password" name="password"
                                placeholder="••••••••"
                                required autocomplete="new-password"
+                               minlength="8"
+                               title="Password must be at least 8 characters long."
                                oninput="updateStrength(this.value)"/>
                         <button type="button" class="wise-input-icon"
                                 onclick="togglePassword('password', 'pw-icon')"
@@ -119,6 +128,8 @@
                             </svg>
                         </button>
                     </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="password"></span>
+
                     <div class="wise-strength" aria-hidden="true">
                         <div class="wise-strength-bar" id="bar-1"></div>
                         <div class="wise-strength-bar" id="bar-2"></div>
@@ -136,19 +147,17 @@
                         <input class="wise-input wise-input--has-icon"
                                type="password" id="confirmPassword" name="confirmPassword"
                                placeholder="••••••••"
-                               required autocomplete="new-password"
-                               oninput="checkMatch()"/>
-                        <button type="button" class="wise-input-icon"
-                                onclick="togglePassword('confirmPassword', 'pw-icon-2')"
-                                aria-label="Toggle password visibility">
-                            <svg id="pw-icon-2" width="14" height="14" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor" stroke-width="1.6">
-                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </button>
+                               required autocomplete="new-password" /> <button type="button" class="wise-input-icon"
+                                                                               onclick="togglePassword('confirmPassword', 'pw-icon-2')"
+                                                                               aria-label="Toggle password visibility">
+                        <svg id="pw-icon-2" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
                     </div>
-                    <span class="wise-strength-label" id="match-label" style="display:none;"></span>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="confirmPassword"></span>
                 </div>
 
                 <button type="submit" class="wise-auth-submit" id="submit-btn">
@@ -167,6 +176,7 @@
     </div>
 </div>
 
+<script src="<c:url value='/js/form-validation.js'/>"></script>
 <script src="<c:url value='/js/register.js'/>"></script>
 
 <c:import url="include/foot.jsp"/>

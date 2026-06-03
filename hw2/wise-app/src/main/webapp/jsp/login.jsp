@@ -75,14 +75,16 @@
             <c:import url="/jsp/include/message.jsp"/>
 
 
-            <form class="wise-form" action="<c:url value='/login'/>" method="post">
+            <form id="login-form" class="wise-form" action="<c:url value='/login'/>" method="post">
                 <div class="wise-field">
                     <label class="wise-field-label" for="email">
                         <span>Email</span>
                     </label>
                     <input class="wise-input" type="email" id="email" name="email"
                            placeholder="me@mail.com"
-                           required autocomplete="email"/>
+                           required autocomplete="email"
+                           title="Please enter a valid email address."/>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="email"></span>
                 </div>
 
                 <div class="wise-field">
@@ -97,7 +99,8 @@
                         <input class="wise-input wise-input--has-icon"
                                type="password" id="password" name="password"
                                placeholder="••••••••"
-                               required autocomplete="current-password"/>
+                               required autocomplete="current-password"
+                               title="Please enter your password."/>
                         <button type="button" class="wise-input-icon"
                                 onclick="togglePassword()" aria-label="Toggle password visibility">
                             <svg id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
@@ -107,6 +110,7 @@
                             </svg>
                         </button>
                     </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="password"></span>
                 </div>
 
 
@@ -127,7 +131,13 @@
 
 <c:import url="include/foot.jsp"/>
 
+<script src="<c:url value='/js/form-validation.js'/>"></script>
+
 <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new WiseValidator('#login-form');
+    });
+
     function togglePassword() {
         const input = document.getElementById('password');
         const icon = document.getElementById('pw-icon');

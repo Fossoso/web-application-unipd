@@ -26,26 +26,33 @@ class WiseValidator {
             field.addEventListener(eventType, async () => await this.validateField(field, errorLabel));
         });
 
-        // Async to block form submissions during promise checks
-        this.form.addEventListener('submit', async (e) => {
-            let isValid = true;
+        // Block submission synchronously first
+        this.form.addEventListener('submit', (e) => {
+            e.preventDefault();
 
-            // Loop sequentially with for...of to correctly await each field
-            for (const field of this.fields) {
-                const errorLabel = this.form.querySelector(`[data-error-for="${field.id}"]`);
-                if (!errorLabel) continue;
+            // Then run the async checks
+            (async () => {
+                let isValid = true;
 
-                const fieldValid = await this.validateField(field, errorLabel);
-                if (!fieldValid) {
-                    isValid = false;
+                // Loop sequentially with for...of to correctly await each field
+                for (const field of this.fields) {
+                    const errorLabel = this.form.querySelector(`[data-error-for="${field.id}"]`);
+                    if (!errorLabel) continue;
+
+                    const fieldValid = await this.validateField(field, errorLabel);
+                    if (!fieldValid) {
+                        isValid = false;
+                    }
                 }
-            }
 
-            if (!isValid) {
-                e.preventDefault();
-                const firstInvalid = this.form.querySelector('.is-invalid');
-                if (firstInvalid) firstInvalid.focus();
-            }
+                if (isValid) {
+                    // If everything is good, bypass the listener and submit
+                    this.form.submit();
+                } else {
+                    const firstInvalid = this.form.querySelector('.is-invalid');
+                    if (firstInvalid) firstInvalid.focus();
+                }
+            })();
         });
     }
 

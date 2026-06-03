@@ -258,6 +258,15 @@
     opacity: 0.8;
 }
 
+.success-message {
+    color: var(--success);
+    border: 1px solid var(--success);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    background: rgba(0, 255, 0, 0.05);
+}
+
 @media (hover: hover) {
     .wise-profile-sidebar-btn:hover {
         background: var(--bg-1);

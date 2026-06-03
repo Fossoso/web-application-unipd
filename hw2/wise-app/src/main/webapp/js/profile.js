@@ -1,3 +1,28 @@
+document.addEventListener("DOMContentLoaded", () => {
+    // On page load, read the storage and open the correct tab
+    const activeSection = sessionStorage.getItem('activeProfileSection') || 'profile-info';
+    showSection(activeSection);
+
+    // Validate Profile Update Form
+    new WiseValidator('#profile-form');
+
+    // Validate Refund Modal Form
+    new WiseValidator('#refund-form');
+
+    // Validate Password Form
+    new WiseValidator('#password-form', {
+        customRules: {
+            'confirmPassword': (value, field) => {
+                const passwordValue = document.getElementById('password').value;
+                if (value !== passwordValue) {
+                    return 'Passwords do not match.';
+                }
+                return null;
+            }
+        }
+    });
+});
+
 /**
  * Handles section switching in the sidebar.
  * @param sectionId The ID of the section to show.
@@ -16,6 +41,9 @@ function showSection(sectionId) {
         btn.classList.remove('active');
     });
     document.getElementById('btn-' + sectionId).classList.add('active');
+
+    // Save the active section to session storage
+    sessionStorage.setItem('activeProfileSection', sectionId);
 }
 
 /**

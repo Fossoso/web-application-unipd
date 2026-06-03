@@ -101,14 +101,14 @@ public class ChangePasswordServlet extends AbstractDatabaseServlet {
                         }
                     }
 
-                    // Redirect back with success message
-                    req.setAttribute("message", new Message("Password successfully updated.", "I200", "Password changed."));
-
-                    String redirectUrl = "/auth/profile";
+                    // Redirect back with success parameter
+                    String redirectUrl = req.getContextPath() + "/auth/profile";
                     if (currentUser.getId() != id) {
                         redirectUrl += "/" + id;
                     }
-                    req.getRequestDispatcher(redirectUrl).forward(req, res);
+                    redirectUrl += "?success=password";
+
+                    res.sendRedirect(redirectUrl);
                 } else {
                     LOGGER.warn("Failed to change password for user ID %d.", id);
                     req.setAttribute("message", new Message("Password change failed.", "E0A2", "User not found or database error."));
