@@ -44,17 +44,15 @@ public final class MovieCatalogServlet extends AbstractDatabaseServlet {
             m = new Message("Movie catalog successfully retrieved.");
 
             LOGGER.info("Movie catalog successfully retrieved.");
-        } catch (SQLException e) {
-            m = new Message("Cannot retrieve a movie catalog: system error.", "E0A1", null);
 
-            LOGGER.error("Cannot retrieve a movie catalog: unexpected error while accessing the database.", e);
-        }
-
-        try {
             req.setAttribute("collections", collections);
             req.setAttribute("message", m);
 
             req.getRequestDispatcher("/auth/browse/movie-catalog-result.jsp").forward(req, res);
+        } catch (SQLException e) {
+            LOGGER.error("Cannot retrieve a movie catalog: unexpected error while accessing the database.", e);
+
+            res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Cannot retrieve a movie catalog: system error.");
         } finally {
             // final cleaning
             LogContext.removeIPAddress();

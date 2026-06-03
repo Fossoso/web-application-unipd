@@ -27,10 +27,12 @@
             <p class="wise-page-description">
                 Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.
             </p>
-            <p class="wise-no-entity">No movies found.</p>
+            
+            <div class="wise-empty-container">
+                <p class="wise-no-entity">No movies found.</p>
+            </div>
         </c:when>
         <c:otherwise>
-
             <h1 class="wise-page-title"><c:out value="${workerCompleteName}"/></h1>
             <p class="wise-page-description">
                 Discover movies in which <c:out value="${workerCompleteName}"/> appears as an actor or director.

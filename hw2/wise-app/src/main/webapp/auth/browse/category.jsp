@@ -25,7 +25,9 @@
             <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>
             <p class="wise-page-description"><c:out value="${category.description}"/></p>
 
-            <p class="wise-no-entity">No movies found.</p>
+            <div class="wise-empty-container">
+                <p class="wise-no-entity">No movies found.</p>
+            </div>
         </c:when>
         <c:otherwise>
             <h1 class="wise-page-title"><c:out value="${category.name}"/></h1>

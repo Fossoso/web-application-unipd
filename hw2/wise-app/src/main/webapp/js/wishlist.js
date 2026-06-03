@@ -54,6 +54,9 @@ async function removeFromWishlist(movieCard) {
         // Remove the 'Movie' element from the DOM
         movieCard.remove();
 
+        // Check if the wishlist is empty
+        checkEmptyWishlist();
+
         console.log(`HTTP DELETE request successfully performed and processed.`);
     } catch (error) {
         console.error("Network error:", error);
@@ -61,10 +64,30 @@ async function removeFromWishlist(movieCard) {
     }
 }
 
+// Check if the wishlist is empty (and update the UI accordingly)
+function checkEmptyWishlist() {
+    const wishlist = document.getElementById('movie-list');
+
+    if (wishlist && wishlist.querySelectorAll('[data-movie-id]').length === 0) {
+        const wishlistContainer = document.getElementById('wise-wishlist');
+
+        if (wishlistContainer) {
+            wishlistContainer.innerHTML = `
+                <div class="wise-empty-container">
+                    <p class="wise-no-entity">No movies found in your wishlist. Try adding something you like.</p>
+                    <a href='${CONTEXT_PATH}/auth/catalog' class="wise-btn wise-btn--primary wise-btn--lg wise-clean-link">
+                        Go to Catalog
+                    </a>
+                </div>
+            `;
+        }
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
-    const wishlist = document.getElementById('wise-wishlist');
-    if (wishlist) {
-        wishlist.addEventListener('click', handleWishlistClick);
+    const wishlistContainer = document.getElementById('wise-wishlist');
+    if (wishlistContainer) {
+        wishlistContainer.addEventListener('click', handleWishlistClick);
         console.log("Event listener added to Wishlist Container.");
     }
 });
