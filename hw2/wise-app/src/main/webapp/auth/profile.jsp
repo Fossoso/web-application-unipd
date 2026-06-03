@@ -235,7 +235,7 @@
     </div>
 
     <div id="refundOverlay" class="wise-overlay hidden">
-        <div class="wise-modal">
+        <div class="wise-refund-dialog">
             <h3 class="wise-modal-title">Issue Refund</h3>
 
             <form id="refund-form" action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
@@ -253,13 +253,15 @@
 
                 <div class="modal-actions">
                     <button type="submit" class="wise-btn wise-btn--primary">Confirm Refund</button>
-                    <button type="button" class="wise-btn wise-btn--ghost" 
+                    <button type="button" class="wise-btn wise-btn--ghost"
                             onclick="document.getElementById('refundOverlay').classList.add('hidden')">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
+
 </main>
+
 
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/back-to-top.jsp" />

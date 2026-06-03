@@ -196,7 +196,7 @@
     display: none;
 }
 
-.wise-modal {
+.wise-refund-dialog {
     background: var(--bg-1);
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
