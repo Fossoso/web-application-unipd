@@ -21,11 +21,15 @@ const PaginationHelper = {
      * @param {string} containerSelector The CSS selector for the DOM element where buttons will be injected.
      */
     renderPages: function(currentPage, totalItems, containerSelector) {
-        const paginationList = document.querySelector(containerSelector);
+        const paginationContainer = document.querySelector(containerSelector);
+        if (!paginationContainer) return;
+
+        const paginationList = paginationContainer.querySelector('ol, ul');
         const totalPages = Math.ceil(totalItems / this.limit);
 
         if (totalPages <= 1) {
-            paginationList.replaceChildren();
+            if (paginationList) paginationList.replaceChildren();
+            paginationContainer.classList.add('hidden');
             return;
         }
 
@@ -61,7 +65,8 @@ const PaginationHelper = {
             fragment.appendChild(item);
         }
 
-        paginationList.replaceChildren(fragment);
+        if (paginationList) paginationList.replaceChildren(fragment);
+        paginationContainer.classList.remove('hidden');
     },
 
     /**

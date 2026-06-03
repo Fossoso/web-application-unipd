@@ -43,7 +43,7 @@
 
     <div id="resultsContainer">
         <div class="wise-table-container w-full">
-            <table id="rentals-table" class="wise-table min-w-full wise-table--high-lower-spacing">
+            <table id="rentals-table" class="wise-table min-w-full">
                 <thead class="wise-table__head">
                 <tr class="wise-table__row">
                     <th>ID</th>
@@ -60,7 +60,7 @@
                 </tbody>
             </table>
 
-            <div id="pagination-area" class="wise-pagination">
+            <div id="pagination-area" class="wise-pagination hidden">
                 <ol class="wise-pagination__list"></ol>
             </div>
         </div>

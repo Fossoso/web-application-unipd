@@ -36,10 +36,6 @@
     border-collapse: collapse;
 }
 
-.wise-table--mini-lower-spacing {
-    margin-bottom: 1.5rem;
-}
-
 .wise-table--high-lower-spacing {
     /* If the table has dropdowns */
     margin-bottom: 120px;

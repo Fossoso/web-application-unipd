@@ -36,7 +36,7 @@
         </c:when>
         <c:otherwise>
             <div class="wise-table-container w-full">
-                <table class="wise-table min-w-full wise-table--mini-lower-spacing"
+                <table class="wise-table min-w-full"
                        data-entity-table>
                     <thead class="wise-table__head">
                     <tr class="wise-table__row">
@@ -84,7 +84,7 @@
                     </tbody>
                 </table>
 
-                <div id="pagination-area" class="wise-pagination">
+                <div id="pagination-area" class="wise-pagination hidden">
                     <ol class="wise-pagination__list"></ol>
                 </div>
 
