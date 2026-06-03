@@ -40,34 +40,36 @@
             </div>
         </div>
     </section>
-    <section class="carousel-section">
-        <div class="carousel-section-head">
-            <h2 class="carousel-title">Trending Movies</h2>
-            <i class="carousel-icon fa-solid fa-arrow-trend-up"></i>
-        </div>
-        <div class="wise-card-row-container">
-            <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
-            <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
-            <ol class="wise-card-row" tabindex="0" aria-label="Trending Movies Carousel">
-                <c:forEach var="movie" items="${movies}" varStatus="loop">
-                    <li class="wise-card-item">
-                        <div class="ranking-position-container">
-                            <span><c:out value="${loop.count}"/></span>
-                        </div>
-                        <div class="wise-card">
-                            <img class="wise-card__poster"
-                                 src='<c:url value="/uploads/${movie.posterPic}"/>'
-                                 alt="Poster of ${movie.title}">
-                            <div class="wise-card__overlay">
-                                <p class="wise-card__title"><c:out value="${movie.title}"/></p>
-                                <a href='<c:url value="/register"/>' class="wise-card__show-btn wise-clean-link">Join to Rent</a>
+    <c:if test="${not empty movies}">
+        <section class="carousel-section">
+            <div class="carousel-section-head">
+                <h2 class="carousel-title">Trending Movies</h2>
+                <i class="carousel-icon fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <div class="wise-card-row-container">
+                <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
+                <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
+                <ol class="wise-card-row" tabindex="0" aria-label="Trending Movies Carousel">
+                    <c:forEach var="movie" items="${movies}" varStatus="loop">
+                        <li class="wise-card-item">
+                            <div class="ranking-position-container">
+                                <span><c:out value="${loop.count}"/></span>
                             </div>
-                        </div>
-                    </li>
-                </c:forEach>
-            </ol>
-        </div>
-    </section>
+                            <div class="wise-card">
+                                <img class="wise-card__poster"
+                                    src='<c:url value="/uploads/${movie.posterPic}"/>'
+                                    alt="Poster of ${movie.title}">
+                                <div class="wise-card__overlay">
+                                    <p class="wise-card__title"><c:out value="${movie.title}"/></p>
+                                    <a href='<c:url value="/register"/>' class="wise-card__show-btn wise-clean-link">Join to Rent</a>
+                                </div>
+                            </div>
+                        </li>
+                    </c:forEach>
+                </ol>
+            </div>
+        </section>
+    </c:if>
 </main>
 
 <c:import url="include/footer.jsp"/>
