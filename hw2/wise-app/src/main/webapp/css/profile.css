@@ -196,7 +196,7 @@
     display: none;
 }
 
-.wise-modal {
+.wise-refund-dialog {
     background: var(--bg-1);
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
@@ -256,6 +256,15 @@
 .error-banner__details {
     font-size: 0.875rem;
     opacity: 0.8;
+}
+
+.success-message {
+    color: var(--success);
+    border: 1px solid var(--success);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    background: rgba(0, 255, 0, 0.05);
 }
 
 @media (hover: hover) {

@@ -17,14 +17,21 @@
 
 <main class="wise-container">
     <header class="profile-header">
-        <h1 class="wise-page-title">
-            <c:choose>
-                <c:when test="${AccessingUser.id == AppUser.id}">My Profile</c:when>
-                <c:otherwise>User Profile: <c:out value="${AppUser.firstName}"/> <c:out value="${AppUser.lastName}"/></c:otherwise>
-            </c:choose>
-        </h1>
-        <p class="wise-page-description">Manage profile information, rental history, and security settings.</p>
     </header>
+
+    <c:if test="${param.success == 'profile'}">
+        <p class="wise-strength-label success-message" role="alert">
+            <i class="fa-solid fa-circle-check"></i> Profile successfully updated.
+        </p>
+    </c:if>
+
+    <c:if test="${param.success == 'password'}">
+        <p class="wise-strength-label success-message" role="alert">
+            <i class="fa-solid fa-circle-check"></i> Password successfully updated.
+        </p>
+    </c:if>
+
+    <c:import url="/jsp/include/message.jsp"/>
 
     <div class="profile-layout">
         <!-- Sidebar -->
@@ -62,13 +69,17 @@
                             <div class="wise-field">
                                 <label class="wise-field-label" for="name">First Name</label>
                                 <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
-                                       class="wise-input wise-profile-editable-field" />
+                                       class="wise-input wise-profile-editable-field"
+                                       required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
+                                <span class="wise-strength-label wise-error-text hidden" data-error-for="name"></span>
                             </div>
 
                             <div class="wise-field">
                                 <label class="wise-field-label" for="surname">Last Name</label>
                                 <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
-                                       class="wise-input wise-profile-editable-field" />
+                                       class="wise-input wise-profile-editable-field"
+                                       required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
+                                <span class="wise-strength-label wise-error-text hidden" data-error-for="surname"></span>
                             </div>
                         </div>
 
@@ -108,7 +119,6 @@
                                 <table class="wise-table">
                                     <thead class="wise-table__head">
                                     <tr class="wise-table__row">
-                                        <th>ID</th>
                                         <th>Movie</th>
                                         <th>Checkout</th>
                                         <th>Amount</th>
@@ -131,11 +141,10 @@
                                         <c:set var="totalRefunded" value="${not empty financialData ? financialData[1] : 0.0}"/>
 
                                         <tr class="wise-table__row">
-                                            <td class="wise-table__entity-id"><c:out value="${rent.id}"/></td>
                                             <td class="wise-table__entity-main"><c:out value="${rent.movieTitle}"/></td>
-                                            <td><c:out value="${rent.checkout}"/></td>
+                                            <td><fmt:formatDate value="${rent.checkout}" pattern="yyyy-MM-dd HH:mm" /></td>
                                             <td class="wise-mono wise-table__amount"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
-                                            <td><c:out value="${rent.expiration}"/></td>
+                                            <td><fmt:formatDate value="${rent.expiration}" pattern="yyyy-MM-dd HH:mm" /></td>
                                             <td>
                                                 <c:choose>
                                                     <c:when test="${totalRefunded > 0.0}">
@@ -195,12 +204,15 @@
 
                             <div class="wise-field">
                                 <label class="wise-field-label" for="password">New Password</label>
-                                <input type="password" id="password" name="password" readonly class="wise-input wise-profile-editable-password" required/>
+                                <input type="password" id="password" name="password" readonly class="wise-input wise-profile-editable-password"
+                                       required minlength="8" title="Password must be at least 8 characters long."/>
+                                <span class="wise-strength-label wise-error-text hidden" data-error-for="password"></span>
                             </div>
 
                             <div class="wise-field">
                                 <label class="wise-field-label" for="confirmPassword">Confirm New Password</label>
                                 <input type="password" id="confirmPassword" name="confirmPassword" readonly class="wise-input wise-profile-editable-password" required/>
+                                <span class="wise-strength-label wise-error-text hidden" data-error-for="confirmPassword"></span>
                             </div>
 
                             <div class="profile-form-actions">
@@ -223,10 +235,10 @@
     </div>
 
     <div id="refundOverlay" class="wise-overlay hidden">
-        <div class="wise-modal">
+        <div class="wise-refund-dialog">
             <h3 class="wise-modal-title">Issue Refund</h3>
 
-            <form action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
+            <form id="refund-form" action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
                 <input type="hidden" name="targetUserId" id="modalTargetUserId" value=""/>
                 <input type="hidden" name="rentId" id="modalRentId" value=""/>
 
@@ -236,24 +248,26 @@
                         <input type="number" step="0.01" name="amount" id="refundAmount" min="0.01" required class="wise-input"/>
                         <span class="wise-input-symbol">&euro;</span>
                     </div>
+                    <span class="wise-strength-label wise-error-text hidden" data-error-for="refundAmount"></span>
                 </div>
 
                 <div class="modal-actions">
                     <button type="submit" class="wise-btn wise-btn--primary">Confirm Refund</button>
-                    <button type="button" class="wise-btn wise-btn--ghost" 
+                    <button type="button" class="wise-btn wise-btn--ghost"
                             onclick="document.getElementById('refundOverlay').classList.add('hidden')">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <c:import url="/jsp/include/message.jsp"/>
 </main>
+
 
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
+<script src="<c:url value='/js/form-validation.js'/>"></script>
 <script src="<c:url value='/js/profile.js'/>"></script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 

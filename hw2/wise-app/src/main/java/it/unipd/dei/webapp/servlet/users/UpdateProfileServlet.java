@@ -102,6 +102,7 @@ public class UpdateProfileServlet extends AbstractDatabaseServlet {
                     if (currentUser.getId() != id) {
                         redirectUrl += "/" + id;
                     }
+                    redirectUrl += "?success=profile";
 
                     // If the user updated themselves, we issue a new JWT and redirect
                     if (currentUser.getId() == id) {
