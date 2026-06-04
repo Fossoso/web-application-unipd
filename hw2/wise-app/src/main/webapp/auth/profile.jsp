@@ -10,6 +10,7 @@
     <title>WISE - My Profile</title>
     <link rel="stylesheet" href="<c:url value='/css/table.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/modal.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/profile.css'/>">
 </head>
 <body>
@@ -185,13 +186,15 @@
                         </c:otherwise>
                     </c:choose>
 
-                    <div class="refund-info-box">
-                        <h3 class="refund-info-title">Need a refund?</h3>
-                        <p class="refund-info-text">
-                            Write an email to <a href="mailto:admin@wise.com" class="refund-info-link">admin@wise.com</a> 
-                            specifying the rental ID and your motivations for the request.
-                        </p>
-                    </div>
+                    <c:if test="${AccessingUser.id == AppUser.id}">
+                        <div class="refund-info-box">
+                            <h3 class="refund-info-title">Need a refund?</h3>
+                            <p class="refund-info-text">
+                                Write an email to <a href="mailto:admin@wise.com" class="refund-info-link">admin@wise.com</a>
+                                specifying the rental ID and your motivations for the request.
+                            </p>
+                        </div>
+                    </c:if>
                 </div>
             </div>
 
@@ -239,15 +242,22 @@
         <div class="wise-modal-content">
             <h3 class="wise-modal-title">Issue Refund</h3>
 
-            <form id="refund-form" action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
+            <form id="refund-form" data-custom-inputs action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
                 <input type="hidden" name="targetUserId" id="modalTargetUserId" value=""/>
                 <input type="hidden" name="rentId" id="modalRentId" value=""/>
 
                 <div class="wise-field">
-                    <label class="wise-field-label">Amount to Refund</label>
-                    <div class="wise-input-with-symbol">
-                        <input type="number" step="0.01" name="amount" id="refundAmount" min="0.01" required class="wise-input"/>
-                        <span class="wise-input-symbol">&euro;</span>
+                    <label class="wise-field-label" for="refundAmount">Amount to Refund</label>
+
+                    <div class="wise-form__field-wrap" data-stepper-container>
+                        <button type="button" data-stepper-action="less" class="wise-form__stepper-btn" aria-label="Less">−</button>
+
+                        <div class="wise-input-with-symbol">
+                            <input class="wise-form__stepper-input" type="number" id="refundAmount" name="amount" min="0.01" step="0.01" required>
+                            <span class="wise-input-symbol">&euro;</span>
+                        </div>
+
+                        <button type="button" data-stepper-action="more" class="wise-form__stepper-btn" aria-label="More">+</button>
                     </div>
                     <span class="wise-strength-label wise-error-text hidden" data-error-for="refundAmount"></span>
                 </div>
@@ -267,6 +277,7 @@
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
+<script src="<c:url value='/js/form.js'/>"></script>
 <script src="<c:url value='/js/form-validation.js'/>"></script>
 <script src="<c:url value='/js/profile.js'/>"></script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>

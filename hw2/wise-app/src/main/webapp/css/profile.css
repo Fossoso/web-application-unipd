@@ -197,6 +197,11 @@
     color: var(--ink-muted);
 }
 
+.wise-form__field-wrap[data-stepper-container] .wise-input-with-symbol {
+    display: flex;
+    flex: 1;
+}
+
 /* Error Message */
 .error-banner {
     margin-top: 32px;
