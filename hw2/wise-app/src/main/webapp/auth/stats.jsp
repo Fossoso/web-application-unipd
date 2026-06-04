@@ -69,6 +69,7 @@
                             </tr>
                         </thead>
                         <tbody class="wise-table__body">
+                            <fmt:setLocale value="en_US" scope="page"/>
                             <c:forEach var="trend" items="${rentalTrends}">
                                 <tr class="wise-table__row">
                                     <td>
