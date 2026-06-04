@@ -32,7 +32,9 @@
                       action="<c:url value='/auth/extend/'/>"
                       method="post" 
                       class="wise-form" 
-                      data-custom-inputs>
+                      data-custom-inputs
+                      data-base-price="${basePrice}"
+                      data-current-expiration="${currentExpirationMs}">
 
                     <input type="hidden" name="movieId" value="${movie.id}"/>
 
@@ -130,11 +132,11 @@
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
-<script src="<c:url value='js/extend-rental.js'/>"></script>
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 <script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script src='<c:url value="/js/payment.js"/>'></script>
+<script src="<c:url value='/js/extend-rental.js'/>"></script>
 
 </body>
 </html>

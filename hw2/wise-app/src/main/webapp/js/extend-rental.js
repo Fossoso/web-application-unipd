@@ -7,13 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    const form = document.getElementById('extend-payment-form');
     const daysInput = document.getElementById('days');
     const expirationElement = document.getElementById('new_expiration');
     const totPriceElement = document.getElementById('tot_price');
 
-    const basePrice = parseFloat("${basePrice}");
+    const basePrice = parseFloat(form.dataset.basePrice) || 0;
     // Fetch the timestamp passed from the Servlet
-    const currentExpirationMs = parseInt("${currentExpirationMs}", 10);
+    const currentExpirationMs = parseInt(form.dataset.currentExpiration, 10);
 
     function updateTotals() {
         const days = parseInt(daysInput.value) || 0;
