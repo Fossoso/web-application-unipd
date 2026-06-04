@@ -22,7 +22,7 @@
 
             <div class="wd-hero-poster">
                 <img src="<c:url value='/uploads/${movie.posterPic}'/>"
-                     alt="Poster of ${movie.title}"/>
+                     alt='Poster of <c:out value="${movie.title}"/>'/>
             </div>
 
 

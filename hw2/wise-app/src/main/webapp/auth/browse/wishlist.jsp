@@ -38,7 +38,7 @@
                                 class="wise-card wise-clean-link">
                                 <img class="wise-card__poster"
                                         src='<c:url value="/uploads/${movie.posterPic}"/>'
-                                        alt="Poster of ${movie.title}">
+                                        alt='Poster of <c:out value="${movie.title}"/>'>
 
                                 <button class="wise-card__heart wishlist-btn"
                                         data-wishlist-btn>

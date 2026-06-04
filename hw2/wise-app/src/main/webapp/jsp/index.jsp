@@ -58,7 +58,7 @@
                             <div class="wise-card">
                                 <img class="wise-card__poster"
                                     src='<c:url value="/uploads/${movie.posterPic}"/>'
-                                    alt="Poster of ${movie.title}">
+                                    alt='Poster of <c:out value="${movie.title}"/>'>
                                 <div class="wise-card__overlay">
                                     <p class="wise-card__title"><c:out value="${movie.title}"/></p>
                                     <a href='<c:url value="/register"/>' class="wise-card__show-btn wise-clean-link">Join to Rent</a>
