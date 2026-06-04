@@ -180,37 +180,6 @@
     text-align: right;
 }
 
-/* Overlay */
-.wise-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-
-.wise-overlay.hidden {
-    display: none;
-}
-
-.wise-refund-dialog {
-    background: var(--bg-1);
-    border: 1px solid var(--line);
-    border-radius: var(--card-radius);
-    padding: 32px;
-    max-width: 448px;
-    width: 100%;
-}
-
-.wise-modal-title {
-    font-family: var(--serif), serif;
-    font-size: 1.5rem;
-    margin-bottom: 24px;
-}
-
 /* Form Helpers */
 .wise-input-with-symbol {
     position: relative;
@@ -226,17 +195,6 @@
     transform: translateY(-50%);
     right: 16px;
     color: var(--ink-muted);
-}
-
-.modal-actions {
-    margin-top: 16px;
-    display: flex;
-    gap: 16px;
-}
-
-.modal-actions .wise-btn {
-    flex: 1;
-    justify-content: center;
 }
 
 /* Error Message */

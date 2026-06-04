@@ -9,6 +9,7 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - My Profile</title>
     <link rel="stylesheet" href="<c:url value='/css/table.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/modal.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/profile.css'/>">
 </head>
 <body>
@@ -234,8 +235,8 @@
         </div>
     </div>
 
-    <div id="refundOverlay" class="wise-overlay hidden">
-        <div class="wise-refund-dialog">
+    <div id="refundOverlay" class="wise-modal">
+        <div class="wise-modal-content">
             <h3 class="wise-modal-title">Issue Refund</h3>
 
             <form id="refund-form" action="${pageContext.request.contextPath}/auth/refund-rent" method="POST" class="wise-form">
@@ -251,17 +252,16 @@
                     <span class="wise-strength-label wise-error-text hidden" data-error-for="refundAmount"></span>
                 </div>
 
-                <div class="modal-actions">
+                <div class="wise-modal-actions">
                     <button type="submit" class="wise-btn wise-btn--primary">Confirm Refund</button>
                     <button type="button" class="wise-btn wise-btn--ghost"
-                            onclick="document.getElementById('refundOverlay').classList.add('hidden')">Cancel</button>
+                            onclick="document.getElementById('refundOverlay').classList.remove('is-active')">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
 
 </main>
-
 
 <jsp:include page="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/back-to-top.jsp" />

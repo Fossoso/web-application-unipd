@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+    cleanURL();
+
     // On page load, read the storage and open the correct tab
     const activeSection = sessionStorage.getItem('activeProfileSection') || 'profile-info';
     showSection(activeSection);
@@ -22,6 +24,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+/**
+ * Cleans the current URL (removes status messages)
+ */
+function cleanURL() {
+    // Get the current URL
+    const url = new URL(window.location.href);
+
+    // Delete parameters
+    url.searchParams.delete('success');
+    url.searchParams.delete('error');
+
+    // Update the address bar without reloading the page
+    window.history.replaceState({}, '', url.toString());
+}
 
 /**
  * Handles section switching in the sidebar.
@@ -116,5 +133,5 @@ function openRefundModal(rentId, maxAmount, targetUserId) {
     amountInput.max = formattedAmount;
     amountInput.value = formattedAmount;
 
-    document.getElementById('refundOverlay').classList.remove('hidden');
+    document.getElementById('refundOverlay').classList.add('is-active');
 }
