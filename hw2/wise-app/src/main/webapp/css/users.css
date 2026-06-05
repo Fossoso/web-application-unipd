@@ -54,12 +54,12 @@
     color: var(--ink);
 }
 
-.users-empty-msg {
+.wise-table__body .users-empty-msg {
     text-align: center;
     padding: 32px 16px;
 }
 
-.users-error-msg {
+.wise-table__body .users-error-msg {
     color: var(--danger);
 }
 

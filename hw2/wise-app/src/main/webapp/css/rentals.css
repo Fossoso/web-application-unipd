@@ -98,12 +98,12 @@
     }
 }
 
-.rentals-empty-msg {
+.wise-table__body .rentals-empty-msg {
     text-align: center;
     padding: 32px 16px;
 }
 
-.rentals-error-msg {
+.wise-table__body .rentals-error-msg {
     color: var(--danger);
 }
 

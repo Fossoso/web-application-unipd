@@ -50,7 +50,10 @@ function searchRents(query) {
     if (token) headers['Authorization'] = 'Bearer ' + token;
 
     fetch(url, { method: 'GET', headers: headers })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error('Network error');
+            return response.json();
+        })
         .then(data => {
             allRents = data['resource-list'] || [];
             const now = new Date().getTime();
