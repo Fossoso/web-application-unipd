@@ -70,7 +70,8 @@
                         <div class="profile-grid-2">
                             <div class="wise-field">
                                 <label class="wise-field-label" for="name">First Name</label>
-                                <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
+                                <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly 
+                                       data-default="<c:out value='${AppUser.firstName}'/>"
                                        class="wise-input wise-profile-editable-field"
                                        required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
                                 <span class="wise-strength-label wise-error-text hidden" data-error-for="name"></span>
@@ -79,6 +80,7 @@
                             <div class="wise-field">
                                 <label class="wise-field-label" for="surname">Last Name</label>
                                 <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
+                                       data-default="<c:out value='${AppUser.lastName}'/>"
                                        class="wise-input wise-profile-editable-field"
                                        required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
                                 <span class="wise-strength-label wise-error-text hidden" data-error-for="surname"></span>
