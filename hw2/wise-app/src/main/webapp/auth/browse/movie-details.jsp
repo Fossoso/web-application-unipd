@@ -30,7 +30,7 @@
                 <div class="wd-eyebrow-row">
                     <span class="wd-mono"><c:out value="${movie.releaseYear}"/></span>
                     <span class="wd-mono">
-                        <c:out value="${movie.runningTime}"/> MINè
+                        <c:out value="${movie.runningTime}"/> MIN
                     </span>
                     <span class="wd-rating"><c:out value="${movie.ageRating.name}"/></span>
                 </div>
