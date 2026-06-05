@@ -136,7 +136,7 @@
 <script src='<c:url value="/js/form.js"/>'></script>
 <script src='<c:url value="/js/form-validation.js"/>'></script>
 <script src='<c:url value="/js/payment.js"/>'></script>
-<script src="<c:url value='/js/extend-rental.js'/>"></script>
+<script src='<c:url value="/js/extend-rental.js"/>'></script>
 
 </body>
 </html>
