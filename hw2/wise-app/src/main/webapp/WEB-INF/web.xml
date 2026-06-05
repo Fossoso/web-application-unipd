@@ -13,6 +13,12 @@
         <welcome-file>home</welcome-file>
     </welcome-file-list>
 
+    <!-- ======================== Context info ========================== -->
+    <context-param>
+        <param-name>jakarta.servlet.jsp.jstl.fmt.locale</param-name>
+        <param-value>en_EN</param-value>
+    </context-param>
+
     <!-- ======================== Filters ================================ -->
     <filter>
         <filter-name>AuthFilter</filter-name>

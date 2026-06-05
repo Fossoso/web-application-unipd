@@ -144,9 +144,9 @@
 
                                         <tr class="wise-table__row">
                                             <td class="wise-table__entity-main"><c:out value="${rent.movieTitle}"/></td>
-                                            <td><fmt:formatDate value="${rent.checkout}" pattern="yyyy-MM-dd HH:mm" /></td>
+                                            <td><fmt:formatDate value="${rent.checkout}" pattern="dd/MM/yyyy, HH:mm:ss" /></td>
                                             <td class="wise-mono wise-table__amount"><fmt:formatNumber value="${rent.amount}" minFractionDigits="2" maxFractionDigits="2"/>&euro;</td>
-                                            <td><fmt:formatDate value="${rent.expiration}" pattern="yyyy-MM-dd HH:mm" /></td>
+                                            <td><fmt:formatDate value="${rent.expiration}" pattern="dd/MM/yyyy, HH:mm:ss" /></td>
                                             <td>
                                                 <c:choose>
                                                     <c:when test="${totalRefunded > 0.0}">
@@ -190,7 +190,7 @@
                             <h3 class="refund-info-title">Need a refund?</h3>
                             <p class="refund-info-text">
                                 Write an email to <a href="mailto:admin@wise.com" class="refund-info-link">admin@wise.com</a>
-                                specifying the rental ID and your motivations for the request.
+                                specifying the rented movie and your motivations for the request.
                             </p>
                         </div>
                     </c:if>

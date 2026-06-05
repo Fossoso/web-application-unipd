@@ -28,12 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const addedMs = days * 24 * 60 * 60 * 1000;
             const newExpDate = new Date(currentExpirationMs + addedMs);
 
-            // toLocaleDateString() formats it to only show the date (e.g. 2026/05/10) without the time
+            // Extract date and time parts (we won't display the time)
             const day = String(newExpDate.getDate()).padStart(2, '0');
             const month = String(newExpDate.getMonth() + 1).padStart(2, '0');
             const year = newExpDate.getFullYear();
-
-            expirationElement.textContent = year + "-" + month + "-" + day;
+            expirationElement.textContent = `${day}/${month}/${year}`;
         }
     }
 
