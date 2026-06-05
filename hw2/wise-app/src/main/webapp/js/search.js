@@ -189,7 +189,7 @@ function createMovieCard(movie) {
 
             <div class="wise-card__overlay">
                 <p class="wise-card__title" data-movie-title></p>
-                <p class="wise-card__price">${movie.basePriceEur}€/day</p>
+                <p class="wise-card__price">${Number(movie.basePriceEur).toFixed(2)}€/day</p>
                 <span class="wise-card__show-btn">Show</span>
             </div>
         </a>

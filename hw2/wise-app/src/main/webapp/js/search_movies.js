@@ -240,7 +240,7 @@ function createMovieRow(movie) {
         <td class="wise-table__entity-id">${movie.id}</td>
         <td class="wise-table__entity-main"></td>
         <td>${movie.releaseYear}</td>
-        <td>${movie.basePriceEur}&euro;</td>
+        <td>${Number(movie.basePriceEur).toFixed(2)}&euro;</td>
         <td>
             ${movie.active 
                 ? '<span class="wise-table__entity-status wise-table__entity-status--active">Active</span>' 
