@@ -65,7 +65,7 @@
 </main>
 
 <c:import url="/jsp/include/back-to-top.jsp" />
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
 
 <script src="<c:url value='/js/scroll_row_card.js'/>"></script>

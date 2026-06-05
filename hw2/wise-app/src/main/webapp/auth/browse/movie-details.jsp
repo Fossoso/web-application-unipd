@@ -249,7 +249,7 @@
 </c:choose>
 
 <c:import url="/jsp/include/toast.jsp"/>
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 

@@ -71,8 +71,8 @@ function enableProfileEditMode() {
     document.querySelectorAll('.wise-profile-editable-field').forEach(input => {
         input.removeAttribute('readonly');
     });
-    document.getElementById('view-profile-button').style.display = 'none';
-    document.getElementById('edit-profile-buttons').style.display = 'flex';
+    document.getElementById('view-profile-button').classList.add('hidden');
+    document.getElementById('edit-profile-buttons').classList.remove('hidden');
 }
 
 /**
@@ -82,12 +82,14 @@ function enableProfileEditMode() {
 function cancelProfileEditMode() {
     document.querySelectorAll('.wise-profile-editable-field').forEach(input => {
         input.setAttribute('readonly', 'true');
-    });
-    document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
-    document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
 
-    document.getElementById('view-profile-button').style.display = 'block';
-    document.getElementById('edit-profile-buttons').style.display = 'none';
+        if (input.dataset.default) {
+            input.value = input.dataset.default;
+        }
+    });
+
+    document.getElementById('view-profile-button').classList.remove('hidden');
+    document.getElementById('edit-profile-buttons').classList.add('hidden');
 }
 
 /**
@@ -97,8 +99,8 @@ function enablePasswordEditMode() {
     document.querySelectorAll('.wise-profile-editable-password').forEach(input => {
         input.removeAttribute('readonly');
     });
-    document.getElementById('view-password-button').style.display = 'none';
-    document.getElementById('edit-password-buttons').style.display = 'flex';
+    document.getElementById('view-password-button').classList.add('hidden');
+    document.getElementById('edit-password-buttons').classList.remove('hidden');
 }
 
 /**
@@ -110,8 +112,8 @@ function cancelPasswordEditMode() {
         input.value = ""; // Clear out any typed text for security
     });
 
-    document.getElementById('view-password-button').style.display = 'block';
-    document.getElementById('edit-password-buttons').style.display = 'none';
+    document.getElementById('view-password-button').classList.remove('hidden');
+    document.getElementById('edit-password-buttons').classList.add('hidden');
 }
 
 /**

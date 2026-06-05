@@ -70,7 +70,8 @@
                         <div class="profile-grid-2">
                             <div class="wise-field">
                                 <label class="wise-field-label" for="name">First Name</label>
-                                <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly
+                                <input type="text" id="name" name="firstName" value="<c:out value='${AppUser.firstName}'/>" readonly 
+                                       data-default="<c:out value='${AppUser.firstName}'/>"
                                        class="wise-input wise-profile-editable-field"
                                        required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
                                 <span class="wise-strength-label wise-error-text hidden" data-error-for="name"></span>
@@ -79,6 +80,7 @@
                             <div class="wise-field">
                                 <label class="wise-field-label" for="surname">Last Name</label>
                                 <input type="text" id="surname" name="lastName" value="<c:out value='${AppUser.lastName}'/>" readonly
+                                       data-default="<c:out value='${AppUser.lastName}'/>"
                                        class="wise-input wise-profile-editable-field"
                                        required maxlength="50" pattern="^[\p{L}\s\-]{1,50}$" title="Only letters, spaces, and hyphens are allowed."/>
                                 <span class="wise-strength-label wise-error-text hidden" data-error-for="surname"></span>
@@ -98,7 +100,7 @@
                                     </button>
                                 </div>
 
-                                <div id="edit-profile-buttons" style="display: none;" class="profile-form-actions">
+                                <div id="edit-profile-buttons" class="profile-form-actions hidden">
                                     <button type="submit" class="wise-btn wise-btn--primary">Save Changes</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelProfileEditMode()">Cancel</button>
                                 </div>
@@ -226,7 +228,7 @@
                                     </button>
                                 </div>
 
-                                <div id="edit-password-buttons" style="display: none;" class="profile-form-actions">
+                                <div id="edit-password-buttons" class="profile-form-actions hidden">
                                     <button type="submit" class="wise-btn wise-btn--primary">Update Password</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelPasswordEditMode()">Cancel</button>
                                 </div>
@@ -273,7 +275,7 @@
 
 </main>
 
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
