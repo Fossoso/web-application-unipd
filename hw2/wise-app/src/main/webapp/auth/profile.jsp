@@ -190,7 +190,7 @@
                             <h3 class="refund-info-title">Need a refund?</h3>
                             <p class="refund-info-text">
                                 Write an email to <a href="mailto:admin@wise.com" class="refund-info-link">admin@wise.com</a>
-                                specifying the rental ID and your motivations for the request.
+                                specifying the rented movie and your motivations for the request.
                             </p>
                         </div>
                     </c:if>
