@@ -75,7 +75,7 @@ function checkEmptyWishlist() {
             wishlistContainer.innerHTML = `
                 <div class="wise-empty-container">
                     <p class="wise-no-entity">No movies found in your wishlist. Try adding something you like.</p>
-                    <a href='${CONTEXT_PATH}/auth/catalog' class="wise-btn wise-btn--primary wise-btn--lg wise-clean-link">
+                    <a href='${CONTEXT_PATH}/auth/catalog' class="wise-btn wise-btn--primary wise-btn--lg wise-btn--center wise-clean-link">
                         Go to Catalog
                     </a>
                 </div>

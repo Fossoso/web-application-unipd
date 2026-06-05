@@ -162,6 +162,10 @@ button {
     justify-content: center;
 }
 
+.wise-btn--center {
+    align-self: center;
+}
+
 .w-full {
     width: 100%;
 }
@@ -220,7 +224,6 @@ button {
 .wise-empty-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 24px;
     margin: 18px 0;
 }
@@ -239,13 +242,8 @@ button {
 .wise-result-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 32px;
     padding: 32px 0;
-}
-
-.wise-status-container {
-    width: 100%;
 }
 
 @media (hover: hover) {

@@ -33,11 +33,11 @@
     <div id="result-container" class="wise-result-container">
         <ul id="movie-list"
             class="cards-grid cards-grid--no-padding"></ul>
-        <div id="status-container" class="wise-status-container hidden">
+        <div id="status-container" class="hidden">
             <p id="status-message" class="wise-no-entity"></p>
         </div>
         <button id="load-more-btn"
-                class="wise-btn wise-btn--primary wise-btn--lg hidden">
+                class="wise-btn wise-btn--primary wise-btn--lg wise-btn--center hidden">
             Load More
         </button>
     </div>

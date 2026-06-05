@@ -30,7 +30,7 @@ function clearFileInputData(fileInput) {
 }
 
 // Restore UI file state
-function clearFileUIState(fileInput) {
+function resetFileUIState(fileInput) {
     const clearBtn = fileInput.closest('[data-file-container]')?.querySelector('[data-file-action="clear"]');
     if (clearBtn) clearBtn.classList.add('hidden');
     resetPreviewState(fileInput.id);
@@ -123,6 +123,6 @@ function handleFileChange(event) {
             preview.classList.remove('hidden');
         }
     } else {
-        clearFileUIState(fileInput);
+        resetFileUIState(fileInput);
     }
 }
