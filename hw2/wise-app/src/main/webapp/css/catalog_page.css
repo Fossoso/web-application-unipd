@@ -19,12 +19,6 @@
     padding: 0 var(--pad);
 }
 
-/* .catalog-category-title-container {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-} */
-
 .catalog-category-title {
     font-family: var(--serif);
     font-weight: 400;

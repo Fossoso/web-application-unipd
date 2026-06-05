@@ -29,6 +29,7 @@
 
 <script src="https://cdn.tailwindcss.com"></script>
 
+<link rel="icon" href="data:,">
 
 <!-- <script src="<c:url value='/js/tailwind_conf.js'/>"></script> -->
 
