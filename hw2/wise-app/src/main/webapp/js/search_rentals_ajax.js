@@ -112,14 +112,21 @@ function renderTablePage(page) {
         // Construct the row data
         tr.innerHTML = `
             <td class="wise-table__entity-id">${rent.id}</td>
-            <td>${rent.email}</td>
-            <td>${rent.firstName}</td>
-            <td>${rent.lastName}</td>
-            <td class="wise-table__entity-main">${rent.movieTitle}</td>
+            <td data-rent-email></td>
+            <td data-rent-first-name></td>
+            <td data-rent-last-name></td>
+            <td class="wise-table__entity-main" data-rent-movie-title></td>
             <td>${formattedCheckout}</td>
             <td>${formattedExpiration}</td>
             <td><span class="wise-table__entity-status ${statusClass}">${statusText}</span></td>
         `;
+
+        // Safe insert of potentially risky values
+        tr.querySelector('[data-rent-email]').textContent = rent.email;
+        tr.querySelector('[data-rent-first-name]').textContent = rent.firstName;
+        tr.querySelector('[data-rent-last-name]').textContent = rent.lastName;
+        tr.querySelector('[data-rent-movie-title]').textContent = rent.movieTitle;
+
         fragment.appendChild(tr);
     });
 

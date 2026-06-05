@@ -5,7 +5,7 @@
     <div class="wise-modal-content">
         <h3 class="wise-modal-title">Confirm Action</h3>
         <p class="wise-modal-text">
-            Are you sure you want to <strong>delete</strong> the ${param.entityLabel}: <span data-entity-name></span>?
+            Are you sure you want to <strong>delete</strong> the <c:out value="${param.entityLabel}"/>: <span data-entity-name></span>?
         </p>
         
         <form data-modal-form action="<c:url value='${param.formAction}'/>" method="post">

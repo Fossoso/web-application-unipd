@@ -95,15 +95,21 @@ function renderTablePage(page) {
 
         tr.innerHTML = `
             <td class="wise-table__entity-id">${user.id}</td>
-            <td class="wise-table__entity-main">${user.email}</td>
-            <td>${user.firstName}</td>
-            <td>${user.lastName}</td>
+            <td class="wise-table__entity-main" data-user-email></td>
+            <td data-user-first-name></td>
+            <td data-user-last-name></td>
             <td>${roleDesc}</td>
             <td>${createdDate}</td>
             <td>${updateDate}</td>
             <td><span class="wise-table__entity-status ${statusClass}">${statusText}</span></td>
             <td class="wise-table__action-container" id="actions-${user.id}"></td>
         `;
+
+        // Safe insert of potentially risky values
+        tr.querySelector('[data-user-email]').textContent = user.email;
+        tr.querySelector('[data-user-first-name]').textContent = user.firstName;
+        tr.querySelector('[data-user-last-name]').textContent = user.lastName;
+
 
         fragment.appendChild(tr);
 
