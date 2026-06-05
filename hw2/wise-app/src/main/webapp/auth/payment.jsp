@@ -40,7 +40,7 @@
                             <span>Card Number</span>
                         </label>
                         <input class="wise-input" type="text" id="cardNumber"
-                               name="cardNumber" placeholder="1234 5678 9012 3456" required
+                               name="cardNumber" placeholder="4242 4242 4242 4242" required
                                pattern="^(?:\d{4}\s?){4}$|^\d{16}$"
                                maxlength="19"
                                title="Please enter a valid 16-digit credit card number."
