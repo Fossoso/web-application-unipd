@@ -8,7 +8,6 @@
     <c:import url="include/head.jsp"/>
     <title>WISE+ — Sign in</title>
     <link rel="stylesheet" href="<c:url value='/css/auth.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 
@@ -75,7 +74,7 @@
             <c:import url="/jsp/include/message.jsp"/>
 
 
-            <form id="login-form" class="wise-form" action="<c:url value='/login'/>" method="post">
+            <form id="login-form" class="wise-form" data-auth-form action="<c:url value='/login'/>" method="post">
                 <div class="wise-field">
                     <label class="wise-field-label" for="email">
                         <span>Email</span>
@@ -102,8 +101,10 @@
                                required autocomplete="current-password"
                                title="Please enter your password."/>
                         <button type="button" class="wise-input-icon"
-                                onclick="togglePassword()" aria-label="Toggle password visibility">
-                            <svg id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
+                                data-action="toggle-password"
+                                data-toggle-for="password"
+                                aria-label="Toggle password visibility">
+                            <svg data-id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
                                  fill="none" stroke="currentColor" stroke-width="1.6">
                                 <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
                                 <circle cx="12" cy="12" r="3"/>
@@ -131,22 +132,12 @@
 
 <c:import url="include/foot.jsp"/>
 
+<script src="<c:url value='/js/auth.js'/>"></script>
 <script src="<c:url value='/js/form-validation.js'/>"></script>
-
 <script>
     document.addEventListener("DOMContentLoaded", () => {
         new WiseValidator('#login-form');
     });
-
-    function togglePassword() {
-        const input = document.getElementById('password');
-        const icon = document.getElementById('pw-icon');
-        const isText = input.type === 'text';
-        input.type = isText ? 'password' : 'text';
-        icon.innerHTML = isText
-            ? '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
-            : '<path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.1A10 10 0 0 1 22 12a17 17 0 0 1-2.5 3.5M6.6 6.6A17 17 0 0 0 2 12a16 16 0 0 0 14.5 7.4"/>';
-    }
 </script>
 
 </body>

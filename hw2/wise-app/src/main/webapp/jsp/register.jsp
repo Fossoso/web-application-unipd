@@ -8,7 +8,6 @@
     <c:import url="include/head.jsp"/>
     <title>WISE+ — Register</title>
     <link rel="stylesheet" href="<c:url value='/css/auth.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 
@@ -68,7 +67,7 @@
 
             <c:import url="/jsp/include/message.jsp"/>
 
-            <form class="wise-form" action="<c:url value='/register'/>" method="post" id="register-form">
+            <form class="wise-form" data-auth-form action="<c:url value='/register'/>" method="post" id="register-form">
 
                 <div class="wise-field-row">
                     <div class="wise-field">
@@ -116,12 +115,12 @@
                                placeholder="••••••••"
                                required autocomplete="new-password"
                                minlength="8"
-                               title="Password must be at least 8 characters long."
-                               oninput="updateStrength(this.value)"/>
+                               title="Password must be at least 8 characters long."/>
                         <button type="button" class="wise-input-icon"
-                                onclick="togglePassword('password', 'pw-icon')"
+                                data-action="toggle-password"
+                                data-toggle-for="password"
                                 aria-label="Toggle password visibility">
-                            <svg id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
+                            <svg data-id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
                                  fill="none" stroke="currentColor" stroke-width="1.6">
                                 <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
                                 <circle cx="12" cy="12" r="3"/>
@@ -147,15 +146,17 @@
                         <input class="wise-input wise-input--has-icon"
                                type="password" id="confirmPassword" name="confirmPassword"
                                placeholder="••••••••"
-                               required autocomplete="new-password" /> <button type="button" class="wise-input-icon"
-                                                                               onclick="togglePassword('confirmPassword', 'pw-icon-2')"
-                                                                               aria-label="Toggle password visibility">
-                        <svg id="pw-icon-2" width="14" height="14" viewBox="0 0 24 24"
-                             fill="none" stroke="currentColor" stroke-width="1.6">
-                            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </button>
+                               required autocomplete="new-password" /> 
+                        <button type="button" class="wise-input-icon"
+                                data-action="toggle-password"
+                                data-toggle-for="confirmPassword"
+                                aria-label="Toggle password visibility">
+                            <svg data-id="pw-icon" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
                     </div>
                     <span class="wise-strength-label wise-error-text hidden" data-error-for="confirmPassword"></span>
                 </div>
@@ -176,9 +177,11 @@
     </div>
 </div>
 
+<c:import url="include/foot.jsp"/>
+
+<script src="<c:url value='/js/auth.js'/>"></script>
 <script src="<c:url value='/js/form-validation.js'/>"></script>
 <script src="<c:url value='/js/register.js'/>"></script>
 
-<c:import url="include/foot.jsp"/>
 </body>
 </html>

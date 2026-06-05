@@ -51,6 +51,16 @@ document.querySelectorAll('.wise-card-row-container').forEach(container => {
             updateNavButtons(container);
         });
     }
+
+    // Event delegation for action buttons
+    container.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-action="scroll-carousel"]');
+        if (btn) {
+            const direction = parseInt(btn.dataset.direction, 10);
+            scrollRow(btn, direction);
+        }
+
+    });
 });
 
 // Update boundaries when the browser window is resized

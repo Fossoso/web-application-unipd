@@ -39,14 +39,14 @@
         <!-- Sidebar -->
         <aside class="profile-sidebar">
             <nav class="wise-profile-nav">
-                <button onclick="showSection('profile-info')" id="btn-profile-info" class="wise-profile-sidebar-btn active">
+                <button id="btn-profile-info" data-section="profile-info" class="wise-profile-sidebar-btn active">
                     <i class="fa-solid fa-user-gear sidebar-icon"></i> Profile Info
                 </button>
-                <button onclick="showSection('rents')" id="btn-rents" class="wise-profile-sidebar-btn">
+                <button id="btn-rents" data-section="rents" class="wise-profile-sidebar-btn">
                     <i class="fa-solid fa-clock-history sidebar-icon"></i> Rentals History
                 </button>
                 <c:if test="${AccessingUser.id == AppUser.id}">
-                    <button onclick="showSection('password-update')" id="btn-password-update" class="wise-profile-sidebar-btn">
+                    <button id="btn-password-update" data-section="password-update" class="wise-profile-sidebar-btn">
                         <i class="fa-solid fa-shield-halved sidebar-icon"></i> Password Update
                     </button>
                 </c:if>
@@ -93,14 +93,14 @@
                         <c:if test="${AccessingUser.id == AppUser.id}">
                             <div class="profile-form-actions">
                                 <div id="view-profile-button">
-                                    <button type="button" class="wise-btn wise-btn--primary" onclick="enableProfileEditMode()">
+                                    <button type="button" class="wise-btn wise-btn--primary" data-action="enable-profile-edit">
                                         <i class="fa-solid fa-pen-to-square"></i> Edit Profile
                                     </button>
                                 </div>
 
                                 <div id="edit-profile-buttons" style="display: none;" class="profile-form-actions">
                                     <button type="submit" class="wise-btn wise-btn--primary">Save Changes</button>
-                                    <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelProfileEditMode()">Cancel</button>
+                                    <button type="button" class="wise-btn wise-btn--ghost" data-action="cancel-profile-edit">Cancel</button>
                                 </div>
                             </div>
                         </c:if>
@@ -161,8 +161,7 @@
                                             <c:if test="${AccessingUser.userRole.id >= 1 && AccessingUser.id != AppUser.id}">
                                                 <td>
                                                     <c:if test="${maxRefundable > 0.0}">
-                                                        <button type="button" class="wise-btn wise-btn--primary wise-btn--sm"
-                                                                onclick="openRefundModal(${rent.id}, ${maxRefundable}, ${AppUser.id})">
+                                                        <button type="button" class="wise-btn wise-btn--primary wise-btn--sm" data-action="open-refund-modal" data-rent-id="${rent.id}" data-max-amount="${maxRefundable}" data-user-id="${AppUser.id}">
                                                             Refund
                                                         </button>
                                                     </c:if>
@@ -221,14 +220,14 @@
 
                             <div class="profile-form-actions">
                                 <div id="view-password-button">
-                                    <button type="button" class="wise-btn wise-btn--primary" onclick="enablePasswordEditMode()">
+                                    <button type="button" class="wise-btn wise-btn--primary" data-action="enable-password-edit">
                                         <i class="fa-solid fa-key"></i> Change Password
                                     </button>
                                 </div>
 
                                 <div id="edit-password-buttons" style="display: none;" class="profile-form-actions">
                                     <button type="submit" class="wise-btn wise-btn--primary">Update Password</button>
-                                    <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelPasswordEditMode()">Cancel</button>
+                                    <button type="button" class="wise-btn wise-btn--ghost" data-action="cancel-password-edit">Cancel</button>
                                 </div>
                             </div>
                         </form>
@@ -247,15 +246,12 @@
                 <input type="hidden" name="rentId" id="modalRentId" value=""/>
 
                 <div class="wise-field">
-                    <label class="wise-field-label" for="refundAmount">Amount to Refund</label>
+                    <label class="wise-field-label" for="refundAmount">Amount to Refund (€)</label>
 
                     <div class="wise-form__field-wrap" data-stepper-container>
                         <button type="button" data-stepper-action="less" class="wise-form__stepper-btn" aria-label="Less">−</button>
 
-                        <div class="wise-input-with-symbol">
-                            <input class="wise-form__stepper-input" type="number" id="refundAmount" name="amount" min="0.01" step="0.01" required>
-                            <span class="wise-input-symbol">&euro;</span>
-                        </div>
+                        <input class="wise-form__stepper-input" type="number" id="refundAmount" name="amount" min="0.01" step="0.01" required>
 
                         <button type="button" data-stepper-action="more" class="wise-form__stepper-btn" aria-label="More">+</button>
                     </div>
@@ -264,8 +260,7 @@
 
                 <div class="wise-modal-actions">
                     <button type="submit" class="wise-btn wise-btn--primary">Confirm Refund</button>
-                    <button type="button" class="wise-btn wise-btn--ghost"
-                            onclick="document.getElementById('refundOverlay').classList.remove('is-active')">Cancel</button>
+                    <button type="button" class="wise-btn wise-btn--ghost" data-action="close-refund-modal">Cancel</button>
                 </div>
             </form>
         </div>

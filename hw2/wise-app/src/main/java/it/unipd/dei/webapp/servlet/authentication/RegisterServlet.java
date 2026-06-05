@@ -18,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.regex.Pattern;
 
 
 /**
@@ -28,6 +29,12 @@ import java.sql.SQLException;
  * @since 1.0
  */
 public class RegisterServlet extends AbstractDatabaseServlet {
+
+    /**
+     * Regex for Email Address (permissive version)
+     */
+    private static final String EMAIL_REGEX = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$";
+    private static final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
     /**
      * Shows the registration form.
@@ -101,8 +108,26 @@ public class RegisterServlet extends AbstractDatabaseServlet {
                 LOGGER.error("Unable to fetch KPIs for registration page.", e);
             }
 
+            // Check if the email is valid
+            if (email == null || email.trim().isEmpty() || !EMAIL_PATTERN.matcher(email.trim()).matches()) {
+                LOGGER.info("Registration failed: invalid email.");
+                req.setAttribute("message", new Message("Invalid email. Please enter a valid address.", "E1A1", null));
+                req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
+                return;
+            }
+
+            email = email.trim();
+
+            // Check if the password is valid
+            if (password == null || password.trim().isEmpty() || password.length() < 8) {
+                LOGGER.info("Registration failed for email %s: invalid password.", email);
+                req.setAttribute("message", new Message("Password must be at least 8 characters long and cannot contain only spaces.", "E1A1", null));
+                req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
+                return;
+            }
+
             // Check if passwords match
-            if (password == null || !password.equals(confirmPassword)) {
+            if (!password.equals(confirmPassword)) {
                 LOGGER.info("Registration failed for email %s: passwords do not match.", email);
                 req.setAttribute("message", new Message("Passwords do not match. Please try again.", "E2A5", null));
                 req.getRequestDispatcher("/jsp/register.jsp").forward(req, res);
