@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Add New Worker</title>
     <meta name="description" content="Wise movie rental app - Add new worker">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 

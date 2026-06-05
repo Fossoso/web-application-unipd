@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Add New Age Rating</title>
     <meta name="description" content="Wise movie rental app - Add new age rating">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 

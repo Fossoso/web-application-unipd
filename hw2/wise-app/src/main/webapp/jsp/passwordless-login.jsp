@@ -8,7 +8,6 @@
     <c:import url="include/head.jsp"/>
     <title>WISE+ — Magic link</title>
     <link rel="stylesheet" href="<c:url value='/css/auth.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 
@@ -120,14 +119,14 @@
     </div>
 </div>
 
-<script src="<c:url value='/js/form-validation.js'/>"></script>
+<c:import url="include/foot.jsp"/>
 
+<script src="<c:url value='/js/form-validation.js'/>"></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
         new WiseValidator('#passwordless-form');
     });
 </script>
 
-<c:import url="include/foot.jsp"/>
 </body>
 </html>

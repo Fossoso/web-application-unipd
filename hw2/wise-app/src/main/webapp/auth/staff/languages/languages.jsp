@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="<c:url value='/css/table.css'/>"/>
     <link rel="stylesheet" href="<c:url value='/css/movie-dashboard.css'/>"/>
     <link rel="stylesheet" href="<c:url value='/css/pagination.css'/>"/>
-
 </head>
 <body>
 

@@ -37,8 +37,8 @@
                 </div>
 
                 <div class="wise-card-row-container">
-                    <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
-                    <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
+                    <button class="nav-btn prev" data-action="scroll-carousel" data-direction="-1" aria-label="Scroll left">&#10094;</button>
+                    <button class="nav-btn next" data-action="scroll-carousel" data-direction="1" aria-label="Scroll right">&#10095;</button>
 
                     <ul class="wise-card-row" tabindex="0" aria-label="Movies Carousel">
                         <c:forEach var="movie" items="${collection.movies}">

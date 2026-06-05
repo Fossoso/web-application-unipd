@@ -5,6 +5,49 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeSection = sessionStorage.getItem('activeProfileSection') || 'profile-info';
     showSection(activeSection);
 
+    // Sidebar navigation
+    document.querySelectorAll('.wise-profile-sidebar-btn').forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            const targetBtn = event.target.closest('.wise-profile-sidebar-btn');
+            const sectionId = targetBtn.dataset.section;
+            showSection(sectionId);
+        });
+    });
+
+    // Event delegation for action buttons
+    document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-action]');
+        if (!btn) return;
+        
+        const action = btn.dataset.action;
+
+        switch (action) {
+            case 'enable-profile-edit':
+                enableProfileEditMode();
+                break;
+            case 'cancel-profile-edit':
+                cancelProfileEditMode();
+                break;
+            case 'enable-password-edit':
+                enablePasswordEditMode();
+                break;
+            case 'cancel-password-edit':
+                cancelPasswordEditMode();
+                break;
+            case 'open-refund-modal':
+                openRefundModal(
+                    btn.dataset.rentId,
+                    parseFloat(btn.dataset.maxAmount),
+                    btn.dataset.userId
+                );
+                break;
+            case 'close-refund-modal':
+                const refundModal = document.getElementById('refundOverlay');
+                refundModal.classList.remove('is-active');
+                break;
+        }
+    });
+
     // Validate Profile Update Form
     new WiseValidator('#profile-form');
 

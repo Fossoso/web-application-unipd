@@ -7,7 +7,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>Edit Genre</title>
     <meta name="description" content="Wise movie rental app - Edit genre">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
 </head>
 <body>
 

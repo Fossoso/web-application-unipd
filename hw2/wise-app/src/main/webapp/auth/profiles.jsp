@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/table.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pagination.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/users.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/modal.css">
 </head>
 <body>
 

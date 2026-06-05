@@ -47,8 +47,8 @@
                 <i class="carousel-icon fa-solid fa-arrow-trend-up"></i>
             </div>
             <div class="wise-card-row-container">
-                <button class="nav-btn prev" onclick="scrollRow(this, -1)" aria-label="Scroll left">&#10094;</button>
-                <button class="nav-btn next" onclick="scrollRow(this, 1)" aria-label="Scroll right">&#10095;</button>
+                <button class="nav-btn prev" data-action="scroll-carousel" data-direction="-1" aria-label="Scroll left">&#10094;</button>
+                <button class="nav-btn next" data-action="scroll-carousel" data-direction="1" aria-label="Scroll right">&#10095;</button>
                 <ol class="wise-card-row" tabindex="0" aria-label="Trending Movies Carousel">
                     <c:forEach var="movie" items="${movies}" varStatus="loop">
                         <li class="wise-card-item">
