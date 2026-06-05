@@ -25,7 +25,8 @@ function handleTyping() {
  */
 function searchUsers(query) {
     const tbody = document.querySelector('#users-table tbody');
-    const paginationList = document.querySelector('#pagination-area > ol');
+    const paginationContainer = document.querySelector('#pagination-area');
+    const paginationList = paginationContainer.querySelector('ol');
 
     const url = CONTEXT_PATH + '/rest/profiles?q=' + encodeURIComponent(query);
     const token = getCookie('JWT_TOKEN');
@@ -64,6 +65,7 @@ function searchUsers(query) {
         .catch(error => {
             tbody.innerHTML = '<tr><td colspan="9" class="wise-mono wise-table__empty-msg wise-table__error-msg">Error loading users.</td></tr>';
             paginationList.replaceChildren();
+            paginationContainer.classList.add('hidden');
         });
 }
 
@@ -74,7 +76,6 @@ function searchUsers(query) {
 function renderTablePage(page) {
     const tbody = document.querySelector('#users-table tbody');
 
-    document.querySelector('#pagination-area > ol');
     const paginatedUsers = PaginationHelper.getPaginatedData(allUsers, page);
     const fragment = document.createDocumentFragment();
 
@@ -135,7 +136,7 @@ function renderTablePage(page) {
     });
 
     tbody.replaceChildren(fragment);
-    PaginationHelper.renderPages(page, allUsers.length, '#pagination-area > ol');
+    PaginationHelper.renderPages(page, allUsers.length, '#pagination-area');
 }
 
 /**

@@ -66,7 +66,7 @@
                 </thead>
                 <tbody class="wise-table__body"></tbody>
             </table>
-            <div id="pagination-area" class="wise-pagination">
+            <div id="pagination-area" class="wise-pagination hidden">
                 <ol class="wise-pagination__list"></ol>
             </div>
         </div>

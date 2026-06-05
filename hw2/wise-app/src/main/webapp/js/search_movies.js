@@ -95,7 +95,8 @@ async function searchMovies(query, currentPage) {
 function renderMovieSearchUI(state, payload = {}) {
     const table = document.getElementById('movie-table');
     const tbody = table.querySelector('tbody');
-    const paginationList = document.querySelector('#pagination-area > ol');
+    const paginationContainer = document.querySelector('#pagination-area');
+    const paginationList = paginationContainer.querySelector('ol');
 
     switch (state) {
         case 'SUCCESS':
@@ -106,6 +107,7 @@ function renderMovieSearchUI(state, payload = {}) {
         case 'EMPTY':
             tbody.replaceChildren();
             paginationList.replaceChildren();
+            paginationContainer.classList.add('hidden');
             break;
         
         case 'ERROR':
@@ -120,6 +122,7 @@ function renderMovieSearchUI(state, payload = {}) {
 
             tbody.replaceChildren(tr);
             paginationList.replaceChildren();
+            paginationContainer.classList.add('hidden');
             break;
     }
 }
@@ -146,12 +149,14 @@ function renderMovies(movies) {
 
 // Update the DOM-side pagination list
 function renderPages(currentPage, totalMovies) {
-    const paginationList = document.querySelector('#pagination-area > ol');
+    const paginationContainer = document.querySelector('#pagination-area');
+    const paginationList = paginationContainer.querySelector('ol');
     const totalPages = Math.ceil(totalMovies / limit);
     
     // You don't need to handle pagination logic if there is only one page
     if (totalPages <= 1) {
         paginationList.replaceChildren();
+        paginationContainer.classList.add('hidden');
         return; 
     }
     
@@ -222,6 +227,7 @@ function renderPages(currentPage, totalMovies) {
 
     // Attach the fragment to the live DOM
     paginationList.replaceChildren(fragment);
+    paginationContainer.classList.remove('hidden');
 }
 
 // Create a 'Movie' element ready for rendering

@@ -29,12 +29,14 @@ function searchRents(query) {
     const searchEmail = document.getElementById('checkEmail').checked;
     const searchTitle = document.getElementById('checkTitle').checked;
     const tbody = document.querySelector('#rentals-table tbody');
-    const paginationList = document.querySelector('#pagination-area > ol');
+    const paginationContainer = document.querySelector('#pagination-area');
+    const paginationList = paginationContainer.querySelector('ol');
 
     // check that at least one of the two checkbox should be checked
     if (!searchEmail && !searchTitle) {
         tbody.innerHTML = '<tr><td colspan="8" class="wise-mono rentals-empty-msg">Check at least one option for searching.</td></tr>';
         paginationList.replaceChildren();
+        paginationContainer.classList.add('hidden');
         return;
     }
 
@@ -79,6 +81,7 @@ function searchRents(query) {
         .catch(error => {
             tbody.innerHTML = '<tr><td colspan="8" class="wise-mono wise-table__empty-msg wise-table__error-msg">Error loading rentals.</td></tr>';
             paginationList.replaceChildren();
+            paginationContainer.classList.add('hidden');
         });
 }
 
@@ -124,7 +127,7 @@ function renderTablePage(page) {
     tbody.replaceChildren(fragment);
 
     // Trigger the external helper to rebuild the pagination buttons
-    PaginationHelper.renderPages(page, allRents.length, '#pagination-area > ol');
+    PaginationHelper.renderPages(page, allRents.length, '#pagination-area');
 }
 
 document.addEventListener('DOMContentLoaded', (event) => {
