@@ -9,8 +9,6 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - My Profile</title>
     <link rel="stylesheet" href="<c:url value='/css/table.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/modal.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/profile.css'/>">
 </head>
 <body>

@@ -62,8 +62,8 @@
 </main>
 
 <c:import url="/jsp/include/back-to-top.jsp" />
+<c:import url="/jsp/include/footer.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
-
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 </body>

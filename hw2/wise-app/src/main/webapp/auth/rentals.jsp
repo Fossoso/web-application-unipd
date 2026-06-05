@@ -72,7 +72,6 @@
 <c:import url="/jsp/include/back-to-top.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
 
-
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
 
 <script src="${pageContext.request.contextPath}/js/search_rentals_ajax.js"></script>

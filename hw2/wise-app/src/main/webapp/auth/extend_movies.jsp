@@ -7,8 +7,8 @@
     <c:import url="/jsp/include/head.jsp"/>
     <title>WISE - Extend Rental</title>
     <meta name="description" content="Wise movie rental app - Extend Rental page">
-    <link rel="stylesheet" href="<c:url value="/css/payment_page.css"/> ">
-    <link rel="stylesheet" href="<c:url value='/css/forms.css'/>"> </head>
+    <link rel="stylesheet" href="<c:url value='/css/payment_page.css'/> ">
+</head>
 <body class="payment-page">
 
 <c:import url="/jsp/include/header.jsp"/>
