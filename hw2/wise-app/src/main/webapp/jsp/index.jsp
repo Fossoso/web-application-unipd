@@ -72,8 +72,8 @@
     </c:if>
 </main>
 
-<%@ include file="include/footer.jsp" %>
-<c:import url="/jsp/include/back-to-top.jsp" />
+<c:import url="include/footer.jsp"/>
+<c:import url="include/back-to-top.jsp" />
 <c:import url="include/foot.jsp"/>
 
 <script src="<c:url value='/js/back_to_top.js'/>"></script>
