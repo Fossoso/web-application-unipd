@@ -71,8 +71,8 @@ function enableProfileEditMode() {
     document.querySelectorAll('.wise-profile-editable-field').forEach(input => {
         input.removeAttribute('readonly');
     });
-    document.getElementById('view-profile-button').style.display = 'none';
-    document.getElementById('edit-profile-buttons').style.display = 'flex';
+    document.getElementById('view-profile-button').classList.add('hidden');
+    document.getElementById('edit-profile-buttons').classList.remove('hidden');
 }
 
 /**
@@ -86,8 +86,8 @@ function cancelProfileEditMode() {
     document.getElementById('name').value = "<c:out value='${AppUser.firstName}'/>";
     document.getElementById('surname').value = "<c:out value='${AppUser.lastName}'/>";
 
-    document.getElementById('view-profile-button').style.display = 'block';
-    document.getElementById('edit-profile-buttons').style.display = 'none';
+    document.getElementById('view-profile-button').classList.remove('hidden');
+    document.getElementById('edit-profile-buttons').classList.add('hidden');
 }
 
 /**

@@ -98,7 +98,7 @@
                                     </button>
                                 </div>
 
-                                <div id="edit-profile-buttons" style="display: none;" class="profile-form-actions">
+                                <div id="edit-profile-buttons" class="profile-form-actions hidden">
                                     <button type="submit" class="wise-btn wise-btn--primary">Save Changes</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelProfileEditMode()">Cancel</button>
                                 </div>
@@ -226,7 +226,7 @@
                                     </button>
                                 </div>
 
-                                <div id="edit-password-buttons" style="display: none;" class="profile-form-actions">
+                                <div id="edit-password-buttons" class="profile-form-actions hidden">
                                     <button type="submit" class="wise-btn wise-btn--primary">Update Password</button>
                                     <button type="button" class="wise-btn wise-btn--ghost" onclick="cancelPasswordEditMode()">Cancel</button>
                                 </div>
@@ -273,7 +273,7 @@
 
 </main>
 
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 

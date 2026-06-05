@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -68,7 +68,7 @@
 
 </main>
 
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/back-to-top.jsp"/>
 <c:import url="/jsp/include/foot.jsp"/>
 

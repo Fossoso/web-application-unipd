@@ -30,7 +30,7 @@
                 <div class="wd-eyebrow-row">
                     <span class="wd-mono"><c:out value="${movie.releaseYear}"/></span>
                     <span class="wd-mono">
-                        <c:out value="${movie.runningTime}"/> MIN
+                        <c:out value="${movie.runningTime}"/> MINè
                     </span>
                     <span class="wd-rating"><c:out value="${movie.ageRating.name}"/></span>
                 </div>
@@ -249,7 +249,7 @@
 </c:choose>
 
 <c:import url="/jsp/include/toast.jsp"/>
-<jsp:include page="/jsp/include/footer.jsp" />
+<c:import url="/jsp/include/footer.jsp"/>
 <c:import url="/jsp/include/back-to-top.jsp" />
 <c:import url="/jsp/include/foot.jsp"/>
 
