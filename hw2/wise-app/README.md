@@ -41,6 +41,13 @@ Create an `.env` file in the root folder and, starting from the `env.example` te
   MAIL_PASS="qczn tktg gupj yncz"
   ```
 
+### Note
+  
+  To simulate the payment, here is a test credit card number:
+  ```
+  4242 4242 4242 4242
+  ```
+
 ### 2. Running the Application
 
 Depending on your needs, you can choose between two modes.
@@ -87,6 +94,10 @@ Once the application is up and running, you can access it at `http://localhost:8
 ### Email Issues (TLS)
 
 Sometimes antiviruses or firewalls try to block TLS when sending emails. If you encounter problems with email delivery, try disabling them temporarily to verify if they are causing the issue.
+
+### Windows Only: Entrypoint Scripts Error (CRLF vs LF)
+
+Windows uses CRLF as the end-of-line character, while Linux/Docker systems expect LF. We've included a `.gitattributes` file that should fix this. If containers with entrypoints fail to start, open your editor, select the faulty file, and change the format (bottom right) from CRLF to LF. Then save the file.
 
 ### Stop the Application
 

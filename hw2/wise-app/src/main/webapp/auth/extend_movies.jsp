@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +23,7 @@
                 <div class="payment-summary">
                     <h1 class="payment-summary__movie">Extend: <c:out value="${movie.title}"/></h1>
                     <p class="payment-summary__total">
-                        <span><c:out value="${basePrice}"/></span>€/day
+                        <span><fmt:formatNumber value="${movie.basePriceEur}" minFractionDigits="2" maxFractionDigits="2"/></span>€/day
                     </p>
                 </div>
 
@@ -61,7 +62,7 @@
                     <div class="payment-info-box">
                         <div class="payment-info-row">
                             <span>Total Price</span>
-                            <strong id="tot_price"><c:out value="${basePrice}"/>€</strong>
+                            <strong id="tot_price"><fmt:formatNumber value="${movie.basePriceEur}" minFractionDigits="2" maxFractionDigits="2"/>€</strong>
                         </div>
 
                         <div class="payment-info-row">

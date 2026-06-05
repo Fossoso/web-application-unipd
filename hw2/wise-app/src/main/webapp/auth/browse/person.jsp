@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -50,7 +51,7 @@
 
                                 <div class="wise-card__overlay">
                                     <p class="wise-card__title"><c:out value="${movie.title}"/></p>
-                                    <p class="wise-card__price"><c:out value="${movie.basePriceEur}"/>€/day</p>
+                                    <p class="wise-card__price"><fmt:formatNumber value="${movie.basePriceEur}" minFractionDigits="2" maxFractionDigits="2"/>€/day</p>
                                     <span class="wise-card__show-btn">Show</span>
                                 </div>
                             </a>
