@@ -31,9 +31,9 @@ import java.util.regex.Pattern;
 public class RegisterServlet extends AbstractDatabaseServlet {
 
     /**
-     * Regex for Email Address (permissive version)
+     * Standard RFC 5322-compliant Regex for Email Address
      */
-    private static final String EMAIL_REGEX = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$";
+    private static final String EMAIL_REGEX = "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$";
     private static final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
     /**
