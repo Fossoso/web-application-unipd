@@ -88,9 +88,10 @@ function renderTablePage(page) {
         const statusText = isActive ? "Active" : "Inactive";
         const statusClass = isActive ? "wise-table__entity-status--active" : "wise-table__entity-status--inactive";
 
-        // Format timestamps to local strings
-        const createdDate = user.created ? new Date(user.created).toLocaleString() : '';
-        const updateDate = user.lastUpdate ? new Date(user.lastUpdate).toLocaleString() : '';
+        // Format timestamps to DD/MM/YYYY, HH:mm:ss
+        const dateOpts = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+        const createdDate = user.created ? new Date(user.created).toLocaleString('en-GB', dateOpts) : '';
+        const updateDate = user.lastUpdate ? new Date(user.lastUpdate).toLocaleString('en-GB', dateOpts) : '';
         const roleDesc = user.userRole ? user.userRole.description : '';
 
         tr.innerHTML = `

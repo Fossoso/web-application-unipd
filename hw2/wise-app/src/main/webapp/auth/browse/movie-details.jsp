@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -119,7 +120,7 @@
                         <div class="wd-rental-expiry">
                             <span class="wd-mono">Expires</span>
                             <strong class="wd-rental-time wd-mono">
-                                <c:out value="${fn:substring(activeRentExpiration, 0, 16)}"/>
+                                <fmt:formatDate value="${activeRentExpiration}" pattern="dd/MM/yyyy, HH:mm:ss" />
                             </strong>
                         </div>
                         <div class="wd-rental-extend">

@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -21,7 +22,7 @@
 
                 <div class="payment-summary">
                     <h1 class="payment-summary__movie"><c:out value="${movie.title}"/></h1>
-                    <p class="payment-summary__total"><c:out value="${total}"/>€ total</p>
+                    <p class="payment-summary__total"><fmt:formatNumber value="${total}" minFractionDigits="2" maxFractionDigits="2"/>€ total</p>
                 </div>
 
                 <c:import url="/jsp/include/message.jsp"/>

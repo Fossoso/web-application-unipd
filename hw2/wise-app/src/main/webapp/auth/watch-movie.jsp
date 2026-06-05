@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <c:set var="movie" value="${movieDetails.movie}"/>
 
@@ -25,7 +26,7 @@
         <div class="watch-expiry">
             <span class="wise-mono">Expires:</span>
             <span class="wise-mono watch-expiry-date">
-                <c:out value="${fn:substring(expiration, 0, 16)}"/>
+                <fmt:formatDate value="${expiration}" pattern="dd/MM/yyyy, HH:mm:ss" />
             </span>
         </div>
     </div>
