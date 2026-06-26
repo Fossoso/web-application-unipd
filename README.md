@@ -17,7 +17,7 @@ Below are key interfaces demonstrating the frontend presentation layer and user 
 ![Movie Details](./hw2/slides/Screenshots/MovieDetails.png)
 
 #### Admin/Staff Management Example
-![Management Console](INSERT_PATH_TO_ADMIN_SCREENSHOT_OR_IMAGE.png)
+![Management Console](./hw2/slides/Screenshots/MovieManagement.png)
 
 ---
 
